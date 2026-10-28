@@ -1,0 +1,697 @@
+{
+  "objectInfo": {
+    "indexPath": "",
+    "keyPath": "",
+    "name": "DNS",
+    "key": "DNS",
+    "attributes": {
+      "persistent": true
+    },
+    "state": "ready",
+    "parameterCount": 1,
+    "childCount": 5,
+    "instanceCount": 0
+  },
+  "functions": [
+    {
+      "name": "setMode",
+      "type": "void",
+      "attributes": {},
+      "arguments": [
+        {
+          "name": "mode",
+          "type": "string",
+          "attributes": {
+            "mandatory": true
+          }
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "name": "Mode",
+      "type": "string",
+      "attributes": {
+        "persistent": true
+      },
+      "state": "ready",
+      "value": "Dynamic",
+      "validator": [
+        "All",
+        "Static",
+        "Dynamic",
+        "Custom"
+      ]
+    }
+  ],
+  "children": [
+    {
+      "objectInfo": {
+        "indexPath": "DNS",
+        "keyPath": "DNS",
+        "name": "Server",
+        "key": "Server",
+        "attributes": {
+          "persistent": true
+        },
+        "state": "ready",
+        "parameterCount": 18,
+        "childCount": 5,
+        "instanceCount": 0
+      },
+      "functions": [
+        {
+          "name": "setRoute",
+          "type": "bool",
+          "attributes": {},
+          "arguments": [
+            {
+              "name": "id",
+              "type": "string",
+              "attributes": {}
+            },
+            {
+              "name": "dns",
+              "type": "string",
+              "attributes": {}
+            },
+            {
+              "name": "src",
+              "type": "string",
+              "attributes": {}
+            },
+            {
+              "name": "srcmask",
+              "type": "uint8",
+              "attributes": {}
+            },
+            {
+              "name": "domain",
+              "type": "string",
+              "attributes": {}
+            },
+            {
+              "name": "metric",
+              "type": "uint8",
+              "attributes": {}
+            },
+            {
+              "name": "intf",
+              "type": "string",
+              "attributes": {}
+            },
+            {
+              "name": "commit",
+              "type": "bool",
+              "attributes": {}
+            },
+            {
+              "name": "flags",
+              "type": "uint32",
+              "attributes": {}
+            }
+          ]
+        },
+        {
+          "name": "deleteRoute",
+          "type": "bool",
+          "attributes": {},
+          "arguments": [
+            {
+              "name": "id",
+              "type": "string",
+              "attributes": {}
+            },
+            {
+              "name": "dns",
+              "type": "string",
+              "attributes": {}
+            },
+            {
+              "name": "commit",
+              "type": "bool",
+              "attributes": {}
+            }
+          ]
+        },
+        {
+          "name": "resetMetrics",
+          "type": "void",
+          "attributes": {},
+          "arguments": []
+        },
+        {
+          "name": "configureCache",
+          "type": "void",
+          "attributes": {},
+          "arguments": [
+            {
+              "name": "enable",
+              "type": "bool",
+              "attributes": {
+                "mandatory": true
+              }
+            },
+            {
+              "name": "maxCachedEntries",
+              "type": "uint32",
+              "attributes": {}
+            },
+            {
+              "name": "commit",
+              "type": "bool",
+              "attributes": {}
+            }
+          ]
+        },
+        {
+          "name": "checkServer",
+          "type": "bool",
+          "attributes": {},
+          "arguments": []
+        }
+      ],
+      "parameters": [
+        {
+          "name": "Status",
+          "type": "bool",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": true
+        }
+      ],
+      "children": [
+        {
+          "objectInfo": {
+            "indexPath": "DNS.Server",
+            "keyPath": "DNS.Server",
+            "name": "Cache",
+            "key": "Cache",
+            "attributes": {
+              "persistent": true
+            },
+            "state": "ready",
+            "parameterCount": 4,
+            "childCount": 0,
+            "instanceCount": 0
+          },
+          "functions": [
+            {
+              "name": "dump",
+              "type": "list",
+              "attributes": {},
+              "arguments": []
+            },
+            {
+              "name": "flush",
+              "type": "void",
+              "attributes": {},
+              "arguments": []
+            }
+          ],
+          "parameters": [
+            {
+              "name": "Enable",
+              "type": "bool",
+              "attributes": {
+                "persistent": true
+              },
+              "state": "ready",
+              "value": true
+            },
+            {
+              "name": "Status",
+              "type": "bool",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": true
+            },
+            {
+              "name": "MaxEntries",
+              "type": "uint32",
+              "attributes": {
+                "persistent": true
+              },
+              "state": "ready",
+              "value": 500,
+              "validator": {
+                "max": "1000"
+              }
+            },
+            {
+              "name": "NegativeCache",
+              "type": "bool",
+              "attributes": {},
+              "state": "ready",
+              "value": true
+            }
+          ],
+          "children": [],
+          "instances": []
+        },
+        {
+          "objectInfo": {
+            "indexPath": "DNS.Server",
+            "keyPath": "DNS.Server",
+            "name": "Route",
+            "key": "Route",
+            "attributes": {
+              "template": true
+            },
+            "state": "ready",
+            "parameterCount": 8,
+            "childCount": 0,
+            "instanceCount": 4
+          },
+          "templateInfo": {
+            "maxInstances": 4294967295
+          },
+          "functions": [],
+          "parameters": [
+            {
+              "name": "Status",
+              "type": "string",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": "Disabled",
+              "validator": [
+                "Disabled",
+                "Enabled",
+                "Error"
+              ]
+            },
+            {
+              "name": "DNS",
+              "type": "string",
+              "attributes": {
+                "persistent": true
+              },
+              "state": "ready",
+              "value": ""
+            }
+          ],
+          "children": [],
+          "instances": [
+            {
+              "objectInfo": {
+                "indexPath": "DNS.Server.Route",
+                "keyPath": "DNS.Server.Route",
+                "name": "1",
+                "key": "dataV6_1",
+                "attributes": {
+                  "instance": true
+                },
+                "state": "ready",
+                "parameterCount": 8,
+                "childCount": 0,
+                "instanceCount": 0
+              },
+              "functions": [],
+              "parameters": [
+                {
+                  "name": "Status",
+                  "type": "string",
+                  "attributes": {
+                    "read_only": true
+                  },
+                  "state": "ready",
+                  "value": "Enabled",
+                  "validator": [
+                    "Disabled",
+                    "Enabled",
+                    "Error"
+                  ]
+                },
+                {
+                  "name": "DNS",
+                  "type": "string",
+                  "attributes": {
+                    "persistent": true
+                  },
+                  "state": "ready",
+                  "value": "2a02:a47f:e000::53"
+                },
+                {
+                  "name": "SRC",
+                  "type": "string",
+                  "attributes": {
+                    "persistent": true
+                  },
+                  "state": "ready",
+                  "value": ""
+                },
+                {
+                  "name": "Srcmask",
+                  "type": "uint8",
+                  "attributes": {
+                    "persistent": true
+                  },
+                  "state": "ready",
+                  "value": 0
+                },
+                {
+                  "name": "Domain",
+                  "type": "string",
+                  "attributes": {
+                    "persistent": true
+                  },
+                  "state": "ready",
+                  "value": ""
+                },
+                {
+                  "name": "Metric",
+                  "type": "uint8",
+                  "attributes": {
+                    "persistent": true
+                  },
+                  "state": "ready",
+                  "value": 0
+                },
+                {
+                  "name": "Intf",
+                  "type": "string",
+                  "attributes": {
+                    "persistent": true
+                  },
+                  "state": "ready",
+                  "value": ""
+                },
+                {
+                  "name": "Flags",
+                  "type": "uint32",
+                  "attributes": {
+                    "persistent": true
+                  },
+                  "state": "ready",
+                  "value": 7
+                }
+              ],
+              "children": [],
+              "instances": []
+            },
+            {
+              "objectInfo": {
+                "indexPath": "DNS.Server.Route",
+                "keyPath": "DNS.Server.Route",
+                "name": "2",
+                "key": "dataV6_2",
+                "attributes": {
+                  "instance": true
+                },
+                "state": "ready",
+                "parameterCount": 8,
+                "childCount": 0,
+                "instanceCount": 0
+              },
+              "functions": [],
+              "parameters": [
+                {
+                  "name": "Status",
+                  "type": "string",
+                  "attributes": {
+                    "read_only": true
+                  },
+                  "state": "ready",
+                  "value": "Enabled",
+                  "validator": [
+                    "Disabled",
+                    "Enabled",
+                    "Error"
+                  ]
+                },
+                {
+                  "name": "DNS",
+                  "type": "string",
+                  "attributes": {
+                    "persistent": true
+                  },
+                  "state": "ready",
+                  "value": "2a02:a47f:e000::54"
+                },
+                {
+                  "name": "SRC",
+                  "type": "string",
+                  "attributes": {
+                    "persistent": true
+                  },
+                  "state": "ready",
+                  "value": ""
+                },
+                {
+                  "name": "Srcmask",
+                  "type": "uint8",
+                  "attributes": {
+                    "persistent": true
+                  },
+                  "state": "ready",
+                  "value": 0
+                },
+                {
+                  "name": "Domain",
+                  "type": "string",
+                  "attributes": {
+                    "persistent": true
+                  },
+                  "state": "ready",
+                  "value": ""
+                },
+                {
+                  "name": "Metric",
+                  "type": "uint8",
+                  "attributes": {
+                    "persistent": true
+                  },
+                  "state": "ready",
+                  "value": 0
+                },
+                {
+                  "name": "Intf",
+                  "type": "string",
+                  "attributes": {
+                    "persistent": true
+                  },
+                  "state": "ready",
+                  "value": ""
+                },
+                {
+                  "name": "Flags",
+                  "type": "uint32",
+                  "attributes": {
+                    "persistent": true
+                  },
+                  "state": "ready",
+                  "value": 7
+                }
+              ],
+              "children": [],
+              "instances": []
+            },
+            {
+              "objectInfo": {
+                "indexPath": "DNS.Server.Route",
+                "keyPath": "DNS.Server.Route",
+                "name": "3",
+                "key": "dataV4_1",
+                "attributes": {
+                  "instance": true
+                },
+                "state": "ready",
+                "parameterCount": 8,
+                "childCount": 0,
+                "instanceCount": 0
+              },
+              "functions": [],
+              "parameters": [
+                {
+                  "name": "Status",
+                  "type": "string",
+                  "attributes": {
+                    "read_only": true
+                  },
+                  "state": "ready",
+                  "value": "Enabled",
+                  "validator": [
+                    "Disabled",
+                    "Enabled",
+                    "Error"
+                  ]
+                },
+                {
+                  "name": "DNS",
+                  "type": "string",
+                  "attributes": {
+                    "persistent": true
+                  },
+                  "state": "ready",
+                  "value": "195.121.1.34"
+                },
+                {
+                  "name": "SRC",
+                  "type": "string",
+                  "attributes": {
+                    "persistent": true
+                  },
+                  "state": "ready",
+                  "value": ""
+                },
+                {
+                  "name": "Srcmask",
+                  "type": "uint8",
+                  "attributes": {
+                    "persistent": true
+                  },
+                  "state": "ready",
+                  "value": 0
+                },
+                {
+                  "name": "Domain",
+                  "type": "string",
+                  "attributes": {
+                    "persistent": true
+                  },
+                  "state": "ready",
+                  "value": ""
+                },
+                {
+                  "name": "Metric",
+                  "type": "uint8",
+                  "attributes": {
+                    "persistent": true
+                  },
+                  "state": "ready",
+                  "value": 0
+                },
+                {
+                  "name": "Intf",
+                  "type": "string",
+                  "attributes": {
+                    "persistent": true
+                  },
+                  "state": "ready",
+                  "value": ""
+                },
+                {
+                  "name": "Flags",
+                  "type": "uint32",
+                  "attributes": {
+                    "persistent": true
+                  },
+                  "state": "ready",
+                  "value": 3
+                }
+              ],
+              "children": [],
+              "instances": []
+            },
+            {
+              "objectInfo": {
+                "indexPath": "DNS.Server.Route",
+                "keyPath": "DNS.Server.Route",
+                "name": "4",
+                "key": "dataV4_2",
+                "attributes": {
+                  "instance": true
+                },
+                "state": "ready",
+                "parameterCount": 8,
+                "childCount": 0,
+                "instanceCount": 0
+              },
+              "functions": [],
+              "parameters": [
+                {
+                  "name": "Status",
+                  "type": "string",
+                  "attributes": {
+                    "read_only": true
+                  },
+                  "state": "ready",
+                  "value": "Enabled",
+                  "validator": [
+                    "Disabled",
+                    "Enabled",
+                    "Error"
+                  ]
+                },
+                {
+                  "name": "DNS",
+                  "type": "string",
+                  "attributes": {
+                    "persistent": true
+                  },
+                  "state": "ready",
+                  "value": "195.121.1.66"
+                },
+                {
+                  "name": "SRC",
+                  "type": "string",
+                  "attributes": {
+                    "persistent": true
+                  },
+                  "state": "ready",
+                  "value": ""
+                },
+                {
+                  "name": "Srcmask",
+                  "type": "uint8",
+                  "attributes": {
+                    "persistent": true
+                  },
+                  "state": "ready",
+                  "value": 0
+                },
+                {
+                  "name": "Domain",
+                  "type": "string",
+                  "attributes": {
+                    "persistent": true
+                  },
+                  "state": "ready",
+                  "value": ""
+                },
+                {
+                  "name": "Metric",
+                  "type": "uint8",
+                  "attributes": {
+                    "persistent": true
+                  },
+                  "state": "ready",
+                  "value": 0
+                },
+                {
+                  "name": "Intf",
+                  "type": "string",
+                  "attributes": {
+                    "persistent": true
+                  },
+                  "state": "ready",
+                  "value": ""
+                },
+                {
+                  "name": "Flags",
+                  "type": "uint32",
+                  "attributes": {
+                    "persistent": true
+                  },
+                  "state": "ready",
+                  "value": 3
+                }
+              ],
+              "children": [],
+              "instances": []
+            }
+          ]
+        }
+      ],
+      "instances": []
+    }
+  ],
+  "instances": []
+}

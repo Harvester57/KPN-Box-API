@@ -1,0 +1,134 @@
+{
+  "objectInfo": {
+    "indexPath": "",
+    "keyPath": "",
+    "name": "Tessares",
+    "key": "Tessares",
+    "attributes": {
+      "persistent": true
+    },
+    "state": "ready",
+    "parameterCount": 5,
+    "childCount": 1,
+    "instanceCount": 0
+  },
+  "functions": [],
+  "parameters": [
+    {
+      "name": "Enable",
+      "type": "bool",
+      "attributes": {
+        "persistent": true
+      },
+      "state": "ready",
+      "value": false
+    },
+    {
+      "name": "Status",
+      "type": "string",
+      "attributes": {
+        "read_only": true
+      },
+      "state": "ready",
+      "value": "DISABLED",
+      "validator": {
+        "max": "256"
+      }
+    }
+  ],
+  "children": [
+    {
+      "objectInfo": {
+        "indexPath": "Tessares",
+        "keyPath": "Tessares",
+        "name": "AuthenticationListKey",
+        "key": "AuthenticationListKey",
+        "attributes": {
+          "template": true,
+          "persistent": true
+        },
+        "state": "ready",
+        "parameterCount": 2,
+        "childCount": 0,
+        "instanceCount": 1
+      },
+      "templateInfo": {
+        "maxInstances": 4294967295
+      },
+      "functions": [],
+      "parameters": [
+        {
+          "name": "AuthenticationKey",
+          "type": "string",
+          "attributes": {
+            "read_only": true,
+            "persistent": true
+          },
+          "state": "ready",
+          "value": "",
+          "validator": {
+            "max": "256"
+          }
+        },
+        {
+          "name": "KeyTransitionPeriod",
+          "type": "uint32",
+          "attributes": {
+            "read_only": true,
+            "persistent": true
+          },
+          "state": "ready",
+          "value": 0
+        }
+      ],
+      "children": [],
+      "instances": [
+        {
+          "objectInfo": {
+            "indexPath": "Tessares.AuthenticationListKey",
+            "keyPath": "Tessares.AuthenticationListKey",
+            "name": "1",
+            "key": "Keys",
+            "attributes": {
+              "instance": true,
+              "persistent": true
+            },
+            "state": "ready",
+            "parameterCount": 2,
+            "childCount": 0,
+            "instanceCount": 0
+          },
+          "functions": [],
+          "parameters": [
+            {
+              "name": "AuthenticationKey",
+              "type": "string",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "YQWvytBWXsHRg3abWVb/QeBJjqoWrKmc/FMTIcd4AOQ=",
+              "validator": {
+                "max": "256"
+              }
+            },
+            {
+              "name": "KeyTransitionPeriod",
+              "type": "uint32",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": 0
+            }
+          ],
+          "children": [],
+          "instances": []
+        }
+      ]
+    }
+  ],
+  "instances": []
+}

@@ -1,0 +1,47 @@
+definitions:
+  # where your page definitions are hosted ('local', 'remote' or 'ensemble')
+  from: local
+
+  # for embedding definitions and assets locally with your App
+  local:
+    # directory where all your Apps definitions/assets reside
+    path: ensemble/apps/kpnApp
+
+    # appHome is the name of the home screen. This will be the first screen your App will load
+    appHome: Landing
+
+    # always use this locale for your App instead of using the system-detected locale
+    # forcedLocale: nl
+
+    # translation settings
+    i18n:
+      # Directory where all the translation files (e.g. en.yaml, es.yaml) reside.
+      # Translation will be disabled without the path.
+      path: ensemble/apps/kpnApp/translations
+      # This is not a setting but rather a way to surface the list of all supported languages
+      # to the users at runtime (e.g. user can change the App's language based on this list).
+      # Keep this in sync with all the languages you have translations for.
+      languages: ['nl', 'en']
+      # When a language is missing a translation key, we will try to look it up from this fallback translation.
+      # Make sure this fallback language has all the translation keys.
+      fallbackLanguage: nl
+
+
+
+# override any environment variables on studio.ensembleui.com here
+# e.g. load local assets instead of URL
+environmentVariables:
+  # Environment variables can have any value you want and are referenced by {env.myVariable}.
+  # Here we use it to demonstrate loading assets locally, overriding the environment variables
+  # defined in your App on studio.ensembleui.com.
+  # This asset value is empty, meaning a reference of {env.exampleAssetVariable}pic.png
+  # will be loaded locally from /ensemble/assets/pic.png
+  uiVersion: 22-12-2025
+  # this password is also in the language files
+  v10DefaultPassword: inloggen@v10
+  speedTestHost: "speedtests.kpn.com"
+  defaultMasterIp: "192.168.2.254"
+  mopinionFeedbackUrl: https://kpn.mopinion.com/survey/public/take-survey/b05812ad43af264803472da709fa246f26f079b5
+  mockData: false
+  # set to v10, v10a, v12, or v14
+  mockDataDevice: v10a

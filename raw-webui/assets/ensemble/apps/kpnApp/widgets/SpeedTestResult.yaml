@@ -1,0 +1,143 @@
+Widget:
+  inputs:
+    - title
+    - icon
+    - isError
+    - speed
+    - latency
+    - rxbytes
+    - duration
+    - RetrievedStartTS
+    - RetrievedTS
+    - previousResults
+  body:
+    Column:
+      styles:
+        width: 300
+        gap: 16
+      children:
+        - Row:
+            styles:
+              crossAxis: center
+              gap: 4
+            children:
+              - Text:
+                  text: ${title}
+                  styles:
+                    textStyle:
+                      fontFamily: "kpnMetricSemiBold"
+                      fontSize: 20
+                      fontWeight: bold
+                      color: 0xFF009900
+              - Icon:
+                  name: ${icon}
+                  library: kpnUI
+                  styles:
+                    size: 22
+                    color: 0xFF009900
+        - Divider
+        - Conditional:
+            conditions:
+              - if: ${ isError }
+                Text:
+                  text: r@kpn.error
+              - else:
+                Column:
+                  styles:
+                    gap: 12
+                  children:
+                    - LabelValueStacked:
+                        inputs:
+                          label: r@kpn.speed_test.speed
+                          value: ${ (speed / 1000).toFixed(1) } Mbps
+                          largeValue: true
+                    - Conditional:
+                        conditions:
+                          - if: ${previousResults.length > 0}
+                            widget:
+                              Row:
+                                styles:
+                                  gap: 4
+                                  crossAxis: center
+                                  padding: 4 8
+                                  backgroundColor: 0xFFEDEDED
+                                  borderRadius: 4
+                                children:
+                                  - Text:
+                                      text: r@kpn.speed_test.previous_tests
+                                      styles:
+                                        textStyle:
+                                          fontSize: 12
+                                item-template:
+                                  data: ${previousResults}
+                                  name: p
+                                  template:
+                                    Text:
+                                      styles:
+                                        textStyle:
+                                          fontSize: 12
+                                      text: ${ (p.throughput / 1000).toFixed(1) } |
+                    - LabelValueStacked:
+                        inputs:
+                          label: r@kpn.speed_test.packet_size
+                          value: ${ (rxbytes / 1000000).toFixed(1) } MB
+                    - Conditional:
+                        conditions:
+                          - if: ${previousResults.length > 0}
+                            widget:
+                              Row:
+                                styles:
+                                  gap: 4
+                                  crossAxis: center
+                                  padding: 4 8
+                                  backgroundColor: 0xFFEDEDED
+                                  borderRadius: 4
+                                children:
+                                  - Text:
+                                      text: r@kpn.speed_test.previous_tests
+                                      styles:
+                                        textStyle:
+                                          fontSize: 12
+                                item-template:
+                                  data: ${previousResults}
+                                  name: p
+                                  template:
+                                    Text:
+                                      styles:
+                                        textStyle:
+                                          fontSize: 12
+                                      text: ${ (p.rxbytes / 1000000).toFixed(1) } |
+                    - LabelValueStacked:
+                        inputs:
+                          label: r@kpn.speed_test.duration
+                          value: ${ (duration / 1000).toFixed(1) } seconds
+                    - Conditional:
+                        conditions:
+                          - if: ${previousResults.length > 0}
+                            widget:
+                              Row:
+                                styles:
+                                  gap: 4
+                                  crossAxis: center
+                                  padding: 4 8
+                                  backgroundColor: 0xFFEDEDED
+                                  borderRadius: 4
+                                children:
+                                  - Text:
+                                      text: r@kpn.speed_test.previous_tests
+                                      styles:
+                                        textStyle:
+                                          fontSize: 12
+                                item-template:
+                                  data: ${previousResults}
+                                  name: p
+                                  template:
+                                    Text:
+                                      styles:
+                                        textStyle:
+                                          fontSize: 12
+                                      text: ${ (p.duration / 1000).toFixed(1) } |
+                    - LabelValueStacked:
+                        inputs:
+                          label: r@kpn.speed_test.start_time
+                          value: ${ convertUtcToGmtPlus1(RetrievedStartTS) }

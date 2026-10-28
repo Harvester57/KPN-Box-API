@@ -1,0 +1,140 @@
+{
+  "objectInfo": {
+    "indexPath": "",
+    "keyPath": "",
+    "name": "DynDNS",
+    "key": "DynDNS",
+    "attributes": {
+      "persistent": true
+    },
+    "state": "ready",
+    "parameterCount": 3,
+    "childCount": 1,
+    "instanceCount": 0
+  },
+  "functions": [
+    {
+      "name": "getServices",
+      "type": "list",
+      "attributes": {},
+      "arguments": []
+    },
+    {
+      "name": "getHosts",
+      "type": "list",
+      "attributes": {},
+      "arguments": []
+    },
+    {
+      "name": "addHost",
+      "type": "bool",
+      "attributes": {},
+      "arguments": [
+        {
+          "name": "service",
+          "type": "string",
+          "attributes": {}
+        },
+        {
+          "name": "hostname",
+          "type": "string",
+          "attributes": {}
+        },
+        {
+          "name": "username",
+          "type": "string",
+          "attributes": {}
+        },
+        {
+          "name": "password",
+          "type": "string",
+          "attributes": {}
+        },
+        {
+          "name": "enable",
+          "type": "bool",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "name": "delHost",
+      "type": "bool",
+      "attributes": {},
+      "arguments": [
+        {
+          "name": "hostname",
+          "type": "string",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "name": "setGlobalEnable",
+      "type": "void",
+      "attributes": {},
+      "arguments": [
+        {
+          "name": "enable",
+          "type": "bool",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "name": "getGlobalEnable",
+      "type": "bool",
+      "attributes": {},
+      "arguments": []
+    },
+    {
+      "name": "setEnableOnCgnat",
+      "type": "void",
+      "attributes": {},
+      "arguments": [
+        {
+          "name": "value",
+          "type": "bool",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "name": "getEnableOnCgnat",
+      "type": "bool",
+      "attributes": {},
+      "arguments": []
+    }
+  ],
+  "parameters": [
+    {
+      "name": "Enable",
+      "type": "bool",
+      "attributes": {
+        "persistent": true
+      },
+      "state": "ready",
+      "value": false
+    },
+    {
+      "name": "EnableOnCgnat",
+      "type": "bool",
+      "attributes": {
+        "persistent": true
+      },
+      "state": "ready",
+      "value": false
+    },
+    {
+      "name": "Status",
+      "type": "string",
+      "attributes": {
+        "read_only": true
+      },
+      "state": "ready",
+      "value": "Disabled EnabledOnCgnat"
+    }
+  ],
+  "children": [],
+  "instances": []
+}

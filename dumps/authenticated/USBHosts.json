@@ -1,0 +1,1164 @@
+{
+  "objectInfo": {
+    "indexPath": "",
+    "keyPath": "",
+    "name": "USBHosts",
+    "key": "USBHosts",
+    "attributes": {
+      "persistent": true
+    },
+    "state": "ready",
+    "parameterCount": 3,
+    "childCount": 2,
+    "instanceCount": 0
+  },
+  "functions": [
+    {
+      "name": "getDevices",
+      "type": "list",
+      "attributes": {},
+      "arguments": [
+        {
+          "name": "deviceClass",
+          "type": "list",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "name": "getDevice",
+      "type": "usbdev_t",
+      "attributes": {},
+      "arguments": [
+        {
+          "name": "id",
+          "type": "string",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "name": "getTopology",
+      "type": "list",
+      "attributes": {},
+      "arguments": []
+    },
+    {
+      "name": "import",
+      "type": "void",
+      "attributes": {},
+      "arguments": []
+    },
+    {
+      "name": "export",
+      "type": "void",
+      "attributes": {},
+      "arguments": []
+    },
+    {
+      "name": "devicePlugged",
+      "type": "void",
+      "attributes": {},
+      "arguments": [
+        {
+          "name": "syspath",
+          "type": "string",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "name": "deviceUnplugged",
+      "type": "void",
+      "attributes": {},
+      "arguments": [
+        {
+          "name": "syspath",
+          "type": "string",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "name": "enableUSB3",
+      "type": "bool",
+      "attributes": {},
+      "arguments": [
+        {
+          "name": "enable",
+          "type": "bool",
+          "attributes": {
+            "mandatory": true
+          }
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "name": "PortNameNumberOfEntries",
+      "type": "uint32",
+      "attributes": {
+        "read_only": true
+      },
+      "state": "ready",
+      "value": 1
+    },
+    {
+      "name": "RootDevices",
+      "type": "string",
+      "attributes": {
+        "read_only": true
+      },
+      "state": "ready",
+      "value": ""
+    },
+    {
+      "name": "HostNumberOfEntries",
+      "type": "uint32",
+      "attributes": {
+        "read_only": true
+      },
+      "state": "ready",
+      "value": 1
+    }
+  ],
+  "children": [
+    {
+      "objectInfo": {
+        "indexPath": "USBHosts",
+        "keyPath": "USBHosts",
+        "name": "PortName",
+        "key": "PortName",
+        "attributes": {
+          "read_only": true,
+          "template": true
+        },
+        "state": "ready",
+        "parameterCount": 8,
+        "childCount": 0,
+        "instanceCount": 1
+      },
+      "templateInfo": {
+        "maxInstances": 4294967295
+      },
+      "functions": [],
+      "parameters": [
+        {
+          "name": "DevicePath",
+          "type": "string",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": ""
+        },
+        {
+          "name": "Port",
+          "type": "uint8",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": 0
+        },
+        {
+          "name": "Alias",
+          "type": "string",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": "cpe-USBPort1"
+        },
+        {
+          "name": "Name",
+          "type": "string",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": ""
+        },
+        {
+          "name": "Standard",
+          "type": "string",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": ""
+        },
+        {
+          "name": "Type",
+          "type": "string",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": "Host",
+          "validator": [
+            "Host",
+            "Hub",
+            "Device"
+          ]
+        },
+        {
+          "name": "Receptacle",
+          "type": "string",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": "Standard-A",
+          "validator": [
+            "Standard-A",
+            "Standard-B",
+            "Powered-B",
+            "Micro-AB",
+            "Micro-B"
+          ]
+        },
+        {
+          "name": "Power",
+          "type": "string",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": ""
+        }
+      ],
+      "children": [],
+      "instances": [
+        {
+          "objectInfo": {
+            "indexPath": "USBHosts.PortName",
+            "keyPath": "USBHosts.PortName",
+            "name": "1",
+            "key": "1",
+            "attributes": {
+              "instance": true
+            },
+            "state": "ready",
+            "parameterCount": 8,
+            "childCount": 0,
+            "instanceCount": 0
+          },
+          "functions": [],
+          "parameters": [
+            {
+              "name": "DevicePath",
+              "type": "string",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": "USBHosts.Host.1"
+            },
+            {
+              "name": "Port",
+              "type": "uint8",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": 0
+            },
+            {
+              "name": "Alias",
+              "type": "string",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": "cpe-USBPort1"
+            },
+            {
+              "name": "Name",
+              "type": "string",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": "USBPort1"
+            },
+            {
+              "name": "Standard",
+              "type": "string",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": ""
+            },
+            {
+              "name": "Type",
+              "type": "string",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": "Host",
+              "validator": [
+                "Host",
+                "Hub",
+                "Device"
+              ]
+            },
+            {
+              "name": "Receptacle",
+              "type": "string",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": "Standard-A",
+              "validator": [
+                "Standard-A",
+                "Standard-B",
+                "Powered-B",
+                "Micro-AB",
+                "Micro-B"
+              ]
+            },
+            {
+              "name": "Power",
+              "type": "string",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": ""
+            }
+          ],
+          "children": [],
+          "instances": []
+        }
+      ]
+    },
+    {
+      "objectInfo": {
+        "indexPath": "USBHosts",
+        "keyPath": "USBHosts",
+        "name": "Host",
+        "key": "Host",
+        "attributes": {
+          "template": true,
+          "persistent": true
+        },
+        "state": "ready",
+        "parameterCount": 4,
+        "childCount": 1,
+        "instanceCount": 1
+      },
+      "templateInfo": {
+        "maxInstances": 4294967295
+      },
+      "functions": [],
+      "parameters": [
+        {
+          "name": "Name",
+          "type": "string",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": "",
+          "validator": {
+            "max": "64"
+          }
+        },
+        {
+          "name": "EnableUSB3",
+          "type": "bool",
+          "attributes": {
+            "persistent": true
+          },
+          "state": "ready",
+          "value": true
+        },
+        {
+          "name": "Type",
+          "type": "string",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": "OHCI",
+          "validator": [
+            "OHCI",
+            "EHCI",
+            "UHCI",
+            "xHCI"
+          ]
+        },
+        {
+          "name": "DeviceNumberOfEntries",
+          "type": "uint32",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": 0
+        }
+      ],
+      "children": [
+        {
+          "objectInfo": {
+            "indexPath": "USBHosts.Host",
+            "keyPath": "USBHosts.Host",
+            "name": "Device",
+            "key": "Device",
+            "attributes": {
+              "read_only": true,
+              "template": true
+            },
+            "state": "ready",
+            "parameterCount": 20,
+            "childCount": 1,
+            "instanceCount": 0
+          },
+          "templateInfo": {
+            "maxInstances": 4294967295
+          },
+          "functions": [],
+          "parameters": [
+            {
+              "name": "DeviceUID",
+              "type": "string",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": ""
+            },
+            {
+              "name": "DeviceNumber",
+              "type": "uint32",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": 0
+            },
+            {
+              "name": "USBVersion",
+              "type": "string",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": "",
+              "validator": {
+                "max": "4"
+              }
+            },
+            {
+              "name": "DeviceClass",
+              "type": "string",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": "",
+              "validator": {
+                "max": "4"
+              }
+            },
+            {
+              "name": "DeviceSubClass",
+              "type": "string",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": "",
+              "validator": {
+                "max": "4"
+              }
+            },
+            {
+              "name": "DeviceVersion",
+              "type": "uint16",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": 0
+            },
+            {
+              "name": "DeviceProtocol",
+              "type": "string",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": "",
+              "validator": {
+                "max": "4"
+              }
+            },
+            {
+              "name": "ProductID",
+              "type": "uint16",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": 0
+            },
+            {
+              "name": "VendorID",
+              "type": "uint16",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": 0
+            },
+            {
+              "name": "Manufacturer",
+              "type": "string",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": "",
+              "validator": {
+                "max": "64"
+              }
+            },
+            {
+              "name": "ProductClass",
+              "type": "string",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": "",
+              "validator": {
+                "max": "64"
+              }
+            },
+            {
+              "name": "SerialNumber",
+              "type": "string",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": "",
+              "validator": {
+                "max": "64"
+              }
+            },
+            {
+              "name": "Port",
+              "type": "uint8",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": 0
+            },
+            {
+              "name": "PhysicalPort",
+              "type": "string",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": ""
+            },
+            {
+              "name": "Rate",
+              "type": "string",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": "Low",
+              "validator": [
+                "Low",
+                "Full",
+                "High",
+                "Super"
+              ]
+            },
+            {
+              "name": "Parent",
+              "type": "string",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": ""
+            },
+            {
+              "name": "ParentUID",
+              "type": "string",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": ""
+            },
+            {
+              "name": "MaxChildren",
+              "type": "uint32",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": 0
+            },
+            {
+              "name": "Eject",
+              "type": "bool",
+              "attributes": {},
+              "state": "ready",
+              "value": false
+            },
+            {
+              "name": "ConfigurationNumberOfEntries",
+              "type": "uint32",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": 0
+            }
+          ],
+          "children": [
+            {
+              "objectInfo": {
+                "indexPath": "USBHosts.Host.Device",
+                "keyPath": "USBHosts.Host.Device",
+                "name": "Configuration",
+                "key": "Configuration",
+                "attributes": {
+                  "read_only": true,
+                  "template": true
+                },
+                "state": "ready",
+                "parameterCount": 2,
+                "childCount": 1,
+                "instanceCount": 0
+              },
+              "templateInfo": {
+                "maxInstances": 4294967295
+              },
+              "functions": [],
+              "parameters": [
+                {
+                  "name": "ConfigurationNumber",
+                  "type": "uint32",
+                  "attributes": {
+                    "read_only": true
+                  },
+                  "state": "ready",
+                  "value": 0
+                },
+                {
+                  "name": "InterfaceNumberOfEntries",
+                  "type": "uint32",
+                  "attributes": {
+                    "read_only": true
+                  },
+                  "state": "ready",
+                  "value": 0
+                }
+              ],
+              "children": [
+                {
+                  "objectInfo": {
+                    "indexPath": "USBHosts.Host.Device.Configuration",
+                    "keyPath": "USBHosts.Host.Device.Configuration",
+                    "name": "Interface",
+                    "key": "Interface",
+                    "attributes": {
+                      "read_only": true,
+                      "template": true
+                    },
+                    "state": "ready",
+                    "parameterCount": 4,
+                    "childCount": 0,
+                    "instanceCount": 0
+                  },
+                  "templateInfo": {
+                    "maxInstances": 4294967295
+                  },
+                  "functions": [],
+                  "parameters": [
+                    {
+                      "name": "InterfaceNumber",
+                      "type": "uint8",
+                      "attributes": {
+                        "read_only": true
+                      },
+                      "state": "ready",
+                      "value": 0
+                    },
+                    {
+                      "name": "InterfaceClass",
+                      "type": "string",
+                      "attributes": {
+                        "read_only": true
+                      },
+                      "state": "ready",
+                      "value": "",
+                      "validator": {
+                        "max": "4"
+                      }
+                    },
+                    {
+                      "name": "InterfaceSubClass",
+                      "type": "string",
+                      "attributes": {
+                        "read_only": true
+                      },
+                      "state": "ready",
+                      "value": "",
+                      "validator": {
+                        "max": "4"
+                      }
+                    },
+                    {
+                      "name": "InterfaceProtocol",
+                      "type": "string",
+                      "attributes": {
+                        "read_only": true
+                      },
+                      "state": "ready",
+                      "value": "",
+                      "validator": {
+                        "max": "4"
+                      }
+                    }
+                  ],
+                  "children": [],
+                  "instances": []
+                }
+              ],
+              "instances": []
+            }
+          ],
+          "instances": []
+        }
+      ],
+      "instances": [
+        {
+          "objectInfo": {
+            "indexPath": "USBHosts.Host",
+            "keyPath": "USBHosts.Host",
+            "name": "1",
+            "key": "usbhost_1",
+            "attributes": {
+              "instance": true,
+              "persistent": true
+            },
+            "state": "ready",
+            "parameterCount": 4,
+            "childCount": 1,
+            "instanceCount": 0
+          },
+          "functions": [],
+          "parameters": [
+            {
+              "name": "Name",
+              "type": "string",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": "usbhost_1",
+              "validator": {
+                "max": "64"
+              }
+            },
+            {
+              "name": "EnableUSB3",
+              "type": "bool",
+              "attributes": {
+                "persistent": true
+              },
+              "state": "ready",
+              "value": true
+            },
+            {
+              "name": "Type",
+              "type": "string",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": "OHCI",
+              "validator": [
+                "OHCI",
+                "EHCI",
+                "UHCI",
+                "xHCI"
+              ]
+            },
+            {
+              "name": "DeviceNumberOfEntries",
+              "type": "uint32",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": 0
+            }
+          ],
+          "children": [
+            {
+              "objectInfo": {
+                "indexPath": "USBHosts.Host.1",
+                "keyPath": "USBHosts.Host.usbhost_1",
+                "name": "Device",
+                "key": "Device",
+                "attributes": {
+                  "read_only": true,
+                  "template": true
+                },
+                "state": "ready",
+                "parameterCount": 20,
+                "childCount": 1,
+                "instanceCount": 0
+              },
+              "templateInfo": {
+                "maxInstances": 4294967295
+              },
+              "functions": [],
+              "parameters": [
+                {
+                  "name": "DeviceUID",
+                  "type": "string",
+                  "attributes": {
+                    "read_only": true
+                  },
+                  "state": "ready",
+                  "value": ""
+                },
+                {
+                  "name": "DeviceNumber",
+                  "type": "uint32",
+                  "attributes": {
+                    "read_only": true
+                  },
+                  "state": "ready",
+                  "value": 0
+                },
+                {
+                  "name": "USBVersion",
+                  "type": "string",
+                  "attributes": {
+                    "read_only": true
+                  },
+                  "state": "ready",
+                  "value": "",
+                  "validator": {
+                    "max": "4"
+                  }
+                },
+                {
+                  "name": "DeviceClass",
+                  "type": "string",
+                  "attributes": {
+                    "read_only": true
+                  },
+                  "state": "ready",
+                  "value": "",
+                  "validator": {
+                    "max": "4"
+                  }
+                },
+                {
+                  "name": "DeviceSubClass",
+                  "type": "string",
+                  "attributes": {
+                    "read_only": true
+                  },
+                  "state": "ready",
+                  "value": "",
+                  "validator": {
+                    "max": "4"
+                  }
+                },
+                {
+                  "name": "DeviceVersion",
+                  "type": "uint16",
+                  "attributes": {
+                    "read_only": true
+                  },
+                  "state": "ready",
+                  "value": 0
+                },
+                {
+                  "name": "DeviceProtocol",
+                  "type": "string",
+                  "attributes": {
+                    "read_only": true
+                  },
+                  "state": "ready",
+                  "value": "",
+                  "validator": {
+                    "max": "4"
+                  }
+                },
+                {
+                  "name": "ProductID",
+                  "type": "uint16",
+                  "attributes": {
+                    "read_only": true
+                  },
+                  "state": "ready",
+                  "value": 0
+                },
+                {
+                  "name": "VendorID",
+                  "type": "uint16",
+                  "attributes": {
+                    "read_only": true
+                  },
+                  "state": "ready",
+                  "value": 0
+                },
+                {
+                  "name": "Manufacturer",
+                  "type": "string",
+                  "attributes": {
+                    "read_only": true
+                  },
+                  "state": "ready",
+                  "value": "",
+                  "validator": {
+                    "max": "64"
+                  }
+                },
+                {
+                  "name": "ProductClass",
+                  "type": "string",
+                  "attributes": {
+                    "read_only": true
+                  },
+                  "state": "ready",
+                  "value": "",
+                  "validator": {
+                    "max": "64"
+                  }
+                },
+                {
+                  "name": "SerialNumber",
+                  "type": "string",
+                  "attributes": {
+                    "read_only": true
+                  },
+                  "state": "ready",
+                  "value": "",
+                  "validator": {
+                    "max": "64"
+                  }
+                },
+                {
+                  "name": "Port",
+                  "type": "uint8",
+                  "attributes": {
+                    "read_only": true
+                  },
+                  "state": "ready",
+                  "value": 0
+                },
+                {
+                  "name": "PhysicalPort",
+                  "type": "string",
+                  "attributes": {
+                    "read_only": true
+                  },
+                  "state": "ready",
+                  "value": ""
+                },
+                {
+                  "name": "Rate",
+                  "type": "string",
+                  "attributes": {
+                    "read_only": true
+                  },
+                  "state": "ready",
+                  "value": "Low",
+                  "validator": [
+                    "Low",
+                    "Full",
+                    "High",
+                    "Super"
+                  ]
+                },
+                {
+                  "name": "Parent",
+                  "type": "string",
+                  "attributes": {
+                    "read_only": true
+                  },
+                  "state": "ready",
+                  "value": ""
+                },
+                {
+                  "name": "ParentUID",
+                  "type": "string",
+                  "attributes": {
+                    "read_only": true
+                  },
+                  "state": "ready",
+                  "value": ""
+                },
+                {
+                  "name": "MaxChildren",
+                  "type": "uint32",
+                  "attributes": {
+                    "read_only": true
+                  },
+                  "state": "ready",
+                  "value": 0
+                },
+                {
+                  "name": "Eject",
+                  "type": "bool",
+                  "attributes": {},
+                  "state": "ready",
+                  "value": false
+                },
+                {
+                  "name": "ConfigurationNumberOfEntries",
+                  "type": "uint32",
+                  "attributes": {
+                    "read_only": true
+                  },
+                  "state": "ready",
+                  "value": 0
+                }
+              ],
+              "children": [
+                {
+                  "objectInfo": {
+                    "indexPath": "USBHosts.Host.1.Device",
+                    "keyPath": "USBHosts.Host.usbhost_1.Device",
+                    "name": "Configuration",
+                    "key": "Configuration",
+                    "attributes": {
+                      "read_only": true,
+                      "template": true
+                    },
+                    "state": "ready",
+                    "parameterCount": 2,
+                    "childCount": 1,
+                    "instanceCount": 0
+                  },
+                  "templateInfo": {
+                    "maxInstances": 4294967295
+                  },
+                  "functions": [],
+                  "parameters": [
+                    {
+                      "name": "ConfigurationNumber",
+                      "type": "uint32",
+                      "attributes": {
+                        "read_only": true
+                      },
+                      "state": "ready",
+                      "value": 0
+                    },
+                    {
+                      "name": "InterfaceNumberOfEntries",
+                      "type": "uint32",
+                      "attributes": {
+                        "read_only": true
+                      },
+                      "state": "ready",
+                      "value": 0
+                    }
+                  ],
+                  "children": [
+                    {
+                      "objectInfo": {
+                        "indexPath": "USBHosts.Host.1.Device.Configuration",
+                        "keyPath": "USBHosts.Host.usbhost_1.Device.Configuration",
+                        "name": "Interface",
+                        "key": "Interface",
+                        "attributes": {
+                          "read_only": true,
+                          "template": true
+                        },
+                        "state": "ready",
+                        "parameterCount": 4,
+                        "childCount": 0,
+                        "instanceCount": 0
+                      },
+                      "templateInfo": {
+                        "maxInstances": 4294967295
+                      },
+                      "functions": [],
+                      "parameters": [
+                        {
+                          "name": "InterfaceNumber",
+                          "type": "uint8",
+                          "attributes": {
+                            "read_only": true
+                          },
+                          "state": "ready",
+                          "value": 0
+                        },
+                        {
+                          "name": "InterfaceClass",
+                          "type": "string",
+                          "attributes": {
+                            "read_only": true
+                          },
+                          "state": "ready",
+                          "value": "",
+                          "validator": {
+                            "max": "4"
+                          }
+                        },
+                        {
+                          "name": "InterfaceSubClass",
+                          "type": "string",
+                          "attributes": {
+                            "read_only": true
+                          },
+                          "state": "ready",
+                          "value": "",
+                          "validator": {
+                            "max": "4"
+                          }
+                        },
+                        {
+                          "name": "InterfaceProtocol",
+                          "type": "string",
+                          "attributes": {
+                            "read_only": true
+                          },
+                          "state": "ready",
+                          "value": "",
+                          "validator": {
+                            "max": "4"
+                          }
+                        }
+                      ],
+                      "children": [],
+                      "instances": []
+                    }
+                  ],
+                  "instances": []
+                }
+              ],
+              "instances": []
+            }
+          ],
+          "instances": []
+        }
+      ]
+    }
+  ],
+  "instances": []
+}

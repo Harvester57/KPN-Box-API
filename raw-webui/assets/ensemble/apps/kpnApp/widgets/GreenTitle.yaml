@@ -1,0 +1,11 @@
+Widget:
+  inputs: [title]
+  body:
+    Text:
+      text: ${title}
+      # selectable: true
+      styles:
+        textStyle:
+          fontSize: 24
+          color: 0xFF009900
+          fontFamily: "kpnMetricSemiBold"

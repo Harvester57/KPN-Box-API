@@ -1,0 +1,4065 @@
+{
+  "objectInfo": {
+    "indexPath": "",
+    "keyPath": "",
+    "name": "UserManagement",
+    "key": "UserManagement",
+    "attributes": {
+      "persistent": true
+    },
+    "state": "ready",
+    "parameterCount": 4,
+    "childCount": 5,
+    "instanceCount": 0
+  },
+  "functions": [
+    {
+      "name": "addUser",
+      "type": "bool",
+      "attributes": {},
+      "arguments": [
+        {
+          "name": "name",
+          "type": "string",
+          "attributes": {}
+        },
+        {
+          "name": "password",
+          "type": "string",
+          "attributes": {}
+        },
+        {
+          "name": "groups",
+          "type": "list",
+          "attributes": {}
+        },
+        {
+          "name": "enable",
+          "type": "bool",
+          "attributes": {}
+        },
+        {
+          "name": "usertype",
+          "type": "string",
+          "attributes": {}
+        },
+        {
+          "name": "salt",
+          "type": "string",
+          "attributes": {}
+        },
+        {
+          "name": "uid",
+          "type": "uint32",
+          "attributes": {}
+        },
+        {
+          "name": "linux_user",
+          "type": "bool",
+          "attributes": {}
+        },
+        {
+          "name": "friendlyname",
+          "type": "string",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "name": "changeUser",
+      "type": "bool",
+      "attributes": {},
+      "arguments": [
+        {
+          "name": "name",
+          "type": "string",
+          "attributes": {}
+        },
+        {
+          "name": "password",
+          "type": "string",
+          "attributes": {}
+        },
+        {
+          "name": "groups",
+          "type": "list",
+          "attributes": {}
+        },
+        {
+          "name": "enable",
+          "type": "bool",
+          "attributes": {}
+        },
+        {
+          "name": "usertype",
+          "type": "string",
+          "attributes": {}
+        },
+        {
+          "name": "friendlyname",
+          "type": "string",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "name": "changePasswordPrehashed",
+      "type": "bool",
+      "attributes": {},
+      "arguments": [
+        {
+          "name": "name",
+          "type": "string",
+          "attributes": {}
+        },
+        {
+          "name": "password",
+          "type": "string",
+          "attributes": {}
+        },
+        {
+          "name": "salt",
+          "type": "string",
+          "attributes": {}
+        },
+        {
+          "name": "password_type",
+          "type": "string",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "name": "changePassword",
+      "type": "bool",
+      "attributes": {},
+      "arguments": [
+        {
+          "name": "name",
+          "type": "string",
+          "attributes": {}
+        },
+        {
+          "name": "password",
+          "type": "string",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "name": "changePasswordSec",
+      "type": "bool",
+      "attributes": {},
+      "arguments": [
+        {
+          "name": "name",
+          "type": "string",
+          "attributes": {}
+        },
+        {
+          "name": "password",
+          "type": "string",
+          "attributes": {}
+        },
+        {
+          "name": "old_password",
+          "type": "string",
+          "attributes": {}
+        },
+        {
+          "name": "validationRef",
+          "type": "string",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "name": "changePasswordType",
+      "type": "void",
+      "attributes": {},
+      "arguments": [
+        {
+          "name": "name",
+          "type": "string",
+          "attributes": {
+            "mandatory": true
+          }
+        },
+        {
+          "name": "password_type",
+          "type": "string",
+          "attributes": {
+            "mandatory": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "removeUser",
+      "type": "bool",
+      "attributes": {},
+      "arguments": [
+        {
+          "name": "name",
+          "type": "string",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "name": "removeUsers",
+      "type": "bool",
+      "attributes": {},
+      "arguments": [
+        {
+          "name": "name",
+          "type": "string",
+          "attributes": {}
+        },
+        {
+          "name": "type",
+          "type": "string",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "name": "addGroup",
+      "type": "bool",
+      "attributes": {},
+      "arguments": [
+        {
+          "name": "name",
+          "type": "string",
+          "attributes": {}
+        },
+        {
+          "name": "enable",
+          "type": "bool",
+          "attributes": {}
+        },
+        {
+          "name": "linux_group",
+          "type": "bool",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "name": "changeGroup",
+      "type": "bool",
+      "attributes": {},
+      "arguments": [
+        {
+          "name": "name",
+          "type": "string",
+          "attributes": {}
+        },
+        {
+          "name": "enable",
+          "type": "bool",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "name": "removeGroup",
+      "type": "bool",
+      "attributes": {},
+      "arguments": [
+        {
+          "name": "name",
+          "type": "string",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "name": "getUsers",
+      "type": "list",
+      "attributes": {},
+      "arguments": []
+    },
+    {
+      "name": "getGroups",
+      "type": "list",
+      "attributes": {},
+      "arguments": []
+    },
+    {
+      "name": "getGroup",
+      "type": "list",
+      "attributes": {},
+      "arguments": [
+        {
+          "name": "name",
+          "type": "string",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "name": "getUsersAndGroups",
+      "type": "bool",
+      "attributes": {},
+      "arguments": [
+        {
+          "name": "users",
+          "type": "list",
+          "attributes": {
+            "out": true
+          }
+        },
+        {
+          "name": "groups",
+          "type": "list",
+          "attributes": {
+            "out": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "getUser",
+      "type": "list",
+      "attributes": {},
+      "arguments": [
+        {
+          "name": "name",
+          "type": "string",
+          "attributes": {
+            "mandatory": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "addUserToGroups",
+      "type": "bool",
+      "attributes": {},
+      "arguments": [
+        {
+          "name": "name",
+          "type": "string",
+          "attributes": {}
+        },
+        {
+          "name": "groups",
+          "type": "list",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "name": "removeUserFromGroups",
+      "type": "bool",
+      "attributes": {},
+      "arguments": [
+        {
+          "name": "name",
+          "type": "string",
+          "attributes": {}
+        },
+        {
+          "name": "groups",
+          "type": "list",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "name": "addAuthenticationLog",
+      "type": "void",
+      "attributes": {},
+      "arguments": [
+        {
+          "name": "username",
+          "type": "string",
+          "attributes": {}
+        },
+        {
+          "name": "success",
+          "type": "bool",
+          "attributes": {}
+        },
+        {
+          "name": "loginsource",
+          "type": "string",
+          "attributes": {}
+        },
+        {
+          "name": "customdata",
+          "type": "customdata_t",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "name": "getUserLog",
+      "type": "list",
+      "attributes": {},
+      "arguments": [
+        {
+          "name": "username",
+          "type": "string",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "name": "getLastLoginInfo",
+      "type": "lastlogininfo_t",
+      "attributes": {},
+      "arguments": [
+        {
+          "name": "username",
+          "type": "string",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "name": "getLoginCounters",
+      "type": "counters_t",
+      "attributes": {},
+      "arguments": []
+    },
+    {
+      "name": "resetLoginCounters",
+      "type": "void",
+      "attributes": {},
+      "arguments": []
+    },
+    {
+      "name": "export",
+      "type": "bool",
+      "attributes": {},
+      "arguments": [
+        {
+          "name": "filename",
+          "type": "string",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "name": "import",
+      "type": "bool",
+      "attributes": {},
+      "arguments": [
+        {
+          "name": "filename",
+          "type": "string",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "name": "setUserCustomData",
+      "type": "bool",
+      "attributes": {},
+      "arguments": [
+        {
+          "name": "name",
+          "type": "string",
+          "attributes": {
+            "mandatory": true
+          }
+        },
+        {
+          "name": "custom_data",
+          "type": "list",
+          "attributes": {
+            "mandatory": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "getUserCustomData",
+      "type": "bool",
+      "attributes": {},
+      "arguments": [
+        {
+          "name": "name",
+          "type": "string",
+          "attributes": {
+            "mandatory": true
+          }
+        },
+        {
+          "name": "keys",
+          "type": "list",
+          "attributes": {}
+        },
+        {
+          "name": "custom_data",
+          "type": "variant",
+          "attributes": {
+            "out": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "removeUserCustomData",
+      "type": "bool",
+      "attributes": {},
+      "arguments": [
+        {
+          "name": "name",
+          "type": "string",
+          "attributes": {
+            "mandatory": true
+          }
+        },
+        {
+          "name": "keys",
+          "type": "list",
+          "attributes": {
+            "mandatory": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "getUserFromKeyValue",
+      "type": "bool",
+      "attributes": {},
+      "arguments": [
+        {
+          "name": "key",
+          "type": "string",
+          "attributes": {
+            "mandatory": true
+          }
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "attributes": {
+            "mandatory": true
+          }
+        },
+        {
+          "name": "users",
+          "type": "list",
+          "attributes": {
+            "out": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "registerCallbacks",
+      "type": "bool",
+      "attributes": {},
+      "arguments": [
+        {
+          "name": "path",
+          "type": "string",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "name": "unregisterCallbacks",
+      "type": "bool",
+      "attributes": {},
+      "arguments": [
+        {
+          "name": "path",
+          "type": "string",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "name": "validatePassword",
+      "type": "string",
+      "attributes": {},
+      "arguments": [
+        {
+          "name": "alias",
+          "type": "string",
+          "attributes": {
+            "mandatory": true
+          }
+        },
+        {
+          "name": "password",
+          "type": "string",
+          "attributes": {
+            "mandatory": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "addPasswordValidation",
+      "type": "void",
+      "attributes": {},
+      "arguments": [
+        {
+          "name": "alias",
+          "type": "string",
+          "attributes": {
+            "mandatory": true
+          }
+        },
+        {
+          "name": "minlen",
+          "type": "int",
+          "attributes": {
+            "mandatory": true
+          }
+        },
+        {
+          "name": "maxlen",
+          "type": "int",
+          "attributes": {
+            "mandatory": true
+          }
+        },
+        {
+          "name": "minupper",
+          "type": "int",
+          "attributes": {
+            "mandatory": true
+          }
+        },
+        {
+          "name": "minlower",
+          "type": "int",
+          "attributes": {
+            "mandatory": true
+          }
+        },
+        {
+          "name": "mindigit",
+          "type": "int",
+          "attributes": {
+            "mandatory": true
+          }
+        },
+        {
+          "name": "minspecial",
+          "type": "int",
+          "attributes": {
+            "mandatory": true
+          }
+        },
+        {
+          "name": "whitelistchar",
+          "type": "string",
+          "attributes": {
+            "mandatory": true
+          }
+        },
+        {
+          "name": "blacklistchar",
+          "type": "string",
+          "attributes": {
+            "mandatory": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "removePasswordValidation",
+      "type": "bool",
+      "attributes": {},
+      "arguments": [
+        {
+          "name": "alias",
+          "type": "string",
+          "attributes": {
+            "mandatory": true
+          }
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "name": "groupRestoreFilter",
+      "type": "string",
+      "attributes": {
+        "read_only": true
+      },
+      "state": "ready",
+      "value": "cwmpd,technician"
+    },
+    {
+      "name": "GroupNumberOfEntries",
+      "type": "uint32",
+      "attributes": {
+        "read_only": true
+      },
+      "state": "ready",
+      "value": 3
+    },
+    {
+      "name": "UserNumberOfEntries",
+      "type": "uint32",
+      "attributes": {
+        "read_only": true
+      },
+      "state": "ready",
+      "value": 2
+    },
+    {
+      "name": "PasswordValidationNumberOfEntries",
+      "type": "uint32",
+      "attributes": {
+        "read_only": true
+      },
+      "state": "ready",
+      "value": 1
+    }
+  ],
+  "children": [
+    {
+      "objectInfo": {
+        "indexPath": "UserManagement",
+        "keyPath": "UserManagement",
+        "name": "Group",
+        "key": "Group",
+        "attributes": {
+          "template": true,
+          "persistent": true
+        },
+        "state": "ready",
+        "parameterCount": 5,
+        "childCount": 0,
+        "instanceCount": 3
+      },
+      "templateInfo": {
+        "maxInstances": 4294967295
+      },
+      "functions": [],
+      "parameters": [
+        {
+          "name": "Enable",
+          "type": "bool",
+          "attributes": {
+            "persistent": true
+          },
+          "state": "ready",
+          "value": true
+        },
+        {
+          "name": "GID",
+          "type": "uint32",
+          "attributes": {
+            "read_only": true,
+            "persistent": true
+          },
+          "state": "ready",
+          "value": 0
+        },
+        {
+          "name": "GroupName",
+          "type": "string",
+          "attributes": {
+            "read_only": true,
+            "persistent": true
+          },
+          "state": "ready",
+          "value": "",
+          "validator": {
+            "max": "64"
+          }
+        },
+        {
+          "name": "System",
+          "type": "bool",
+          "attributes": {
+            "read_only": true,
+            "persistent": true
+          },
+          "state": "ready",
+          "value": false
+        },
+        {
+          "name": "LinuxGroup",
+          "type": "bool",
+          "attributes": {
+            "read_only": true,
+            "persistent": true
+          },
+          "state": "ready",
+          "value": false
+        }
+      ],
+      "children": [],
+      "instances": [
+        {
+          "objectInfo": {
+            "indexPath": "UserManagement.Group",
+            "keyPath": "UserManagement.Group",
+            "name": "1",
+            "key": "httpd",
+            "attributes": {
+              "instance": true,
+              "persistent": true
+            },
+            "state": "ready",
+            "parameterCount": 5,
+            "childCount": 0,
+            "instanceCount": 0
+          },
+          "functions": [],
+          "parameters": [
+            {
+              "name": "Enable",
+              "type": "bool",
+              "attributes": {
+                "persistent": true
+              },
+              "state": "ready",
+              "value": true
+            },
+            {
+              "name": "GID",
+              "type": "uint32",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": 121
+            },
+            {
+              "name": "GroupName",
+              "type": "string",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "httpd",
+              "validator": {
+                "max": "64"
+              }
+            },
+            {
+              "name": "System",
+              "type": "bool",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": true
+            },
+            {
+              "name": "LinuxGroup",
+              "type": "bool",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": false
+            }
+          ],
+          "children": [],
+          "instances": []
+        },
+        {
+          "objectInfo": {
+            "indexPath": "UserManagement.Group",
+            "keyPath": "UserManagement.Group",
+            "name": "2",
+            "key": "admin",
+            "attributes": {
+              "instance": true,
+              "persistent": true
+            },
+            "state": "ready",
+            "parameterCount": 5,
+            "childCount": 0,
+            "instanceCount": 0
+          },
+          "functions": [],
+          "parameters": [
+            {
+              "name": "Enable",
+              "type": "bool",
+              "attributes": {
+                "persistent": true
+              },
+              "state": "ready",
+              "value": true
+            },
+            {
+              "name": "GID",
+              "type": "uint32",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": 2
+            },
+            {
+              "name": "GroupName",
+              "type": "string",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "admin",
+              "validator": {
+                "max": "64"
+              }
+            },
+            {
+              "name": "System",
+              "type": "bool",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": true
+            },
+            {
+              "name": "LinuxGroup",
+              "type": "bool",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": false
+            }
+          ],
+          "children": [],
+          "instances": []
+        }
+      ]
+    },
+    {
+      "objectInfo": {
+        "indexPath": "UserManagement",
+        "keyPath": "UserManagement",
+        "name": "User",
+        "key": "User",
+        "attributes": {
+          "template": true,
+          "persistent": true
+        },
+        "state": "ready",
+        "parameterCount": 23,
+        "childCount": 0,
+        "instanceCount": 2
+      },
+      "templateInfo": {
+        "maxInstances": 4294967295
+      },
+      "functions": [],
+      "parameters": [
+        {
+          "name": "Enable",
+          "type": "bool",
+          "attributes": {
+            "persistent": true
+          },
+          "state": "ready",
+          "value": true
+        },
+        {
+          "name": "UID",
+          "type": "uint32",
+          "attributes": {
+            "read_only": true,
+            "persistent": true
+          },
+          "state": "ready",
+          "value": 0
+        },
+        {
+          "name": "LinuxUser",
+          "type": "bool",
+          "attributes": {
+            "read_only": true,
+            "persistent": true
+          },
+          "state": "ready",
+          "value": false
+        },
+        {
+          "name": "UserName",
+          "type": "string",
+          "attributes": {
+            "read_only": true,
+            "persistent": true
+          },
+          "state": "ready",
+          "value": "",
+          "validator": {
+            "max": "64"
+          }
+        },
+        {
+          "name": "Password",
+          "type": "string",
+          "attributes": {
+            "persistent": true
+          },
+          "state": "ready",
+          "value": ""
+        },
+        {
+          "name": "FactoryPassword",
+          "type": "string",
+          "attributes": {
+            "read_only": true,
+            "persistent": true
+          },
+          "state": "ready",
+          "value": ""
+        },
+        {
+          "name": "PasswordType",
+          "type": "string",
+          "attributes": {
+            "read_only": true,
+            "persistent": true
+          },
+          "state": "ready",
+          "value": "SSHA256",
+          "validator": [
+            "MD5",
+            "SSHA256",
+            "PREHASHED-SSHA256",
+            "SSHA512",
+            "PREHASHED-SSHA512",
+            "INVALID",
+            "PREHASHED-INVALID"
+          ]
+        },
+        {
+          "name": "PasswordState",
+          "type": "uint8",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": 0
+        },
+        {
+          "name": "Salt",
+          "type": "string",
+          "attributes": {
+            "read_only": true,
+            "persistent": true
+          },
+          "state": "ready",
+          "value": "                                                                "
+        },
+        {
+          "name": "UserGroupParticipation",
+          "type": "string",
+          "attributes": {
+            "read_only": true,
+            "persistent": true
+          },
+          "state": "ready",
+          "value": ""
+        },
+        {
+          "name": "AllowFTPAccess",
+          "type": "bool",
+          "attributes": {},
+          "state": "ready",
+          "value": false
+        },
+        {
+          "name": "AllowHTTPAccess",
+          "type": "bool",
+          "attributes": {},
+          "state": "ready",
+          "value": false
+        },
+        {
+          "name": "RemoteAccessCapable",
+          "type": "bool",
+          "attributes": {},
+          "state": "ready",
+          "value": false
+        },
+        {
+          "name": "UserType",
+          "type": "string",
+          "attributes": {
+            "read_only": true,
+            "persistent": true
+          },
+          "state": "ready",
+          "value": "system",
+          "validator": [
+            "system",
+            "limited"
+          ]
+        },
+        {
+          "name": "FriendlyName",
+          "type": "string",
+          "attributes": {
+            "persistent": true
+          },
+          "state": "ready",
+          "value": ""
+        },
+        {
+          "name": "CurrentLoginTime",
+          "type": "date_time",
+          "attributes": {
+            "read_only": true,
+            "persistent": true
+          },
+          "state": "ready",
+          "value": "0001-01-01T00:00:00Z"
+        },
+        {
+          "name": "CurrentLoginSource",
+          "type": "string",
+          "attributes": {
+            "read_only": true,
+            "persistent": true
+          },
+          "state": "ready",
+          "value": "unknown"
+        },
+        {
+          "name": "CurrentLoginIP",
+          "type": "string",
+          "attributes": {
+            "read_only": true,
+            "persistent": true
+          },
+          "state": "ready",
+          "value": ""
+        },
+        {
+          "name": "PreviousLoginTime",
+          "type": "date_time",
+          "attributes": {
+            "read_only": true,
+            "persistent": true
+          },
+          "state": "ready",
+          "value": "0001-01-01T00:00:00Z"
+        },
+        {
+          "name": "PreviousLoginSource",
+          "type": "string",
+          "attributes": {
+            "read_only": true,
+            "persistent": true
+          },
+          "state": "ready",
+          "value": "unknown"
+        },
+        {
+          "name": "PreviousLoginIP",
+          "type": "string",
+          "attributes": {
+            "read_only": true,
+            "persistent": true
+          },
+          "state": "ready",
+          "value": ""
+        }
+      ],
+      "children": [],
+      "instances": [
+        {
+          "objectInfo": {
+            "indexPath": "UserManagement.User",
+            "keyPath": "UserManagement.User",
+            "name": "1",
+            "key": "admin",
+            "attributes": {
+              "instance": true,
+              "persistent": true
+            },
+            "state": "ready",
+            "parameterCount": 23,
+            "childCount": 0,
+            "instanceCount": 0
+          },
+          "functions": [],
+          "parameters": [
+            {
+              "name": "Enable",
+              "type": "bool",
+              "attributes": {
+                "persistent": true
+              },
+              "state": "ready",
+              "value": true
+            },
+            {
+              "name": "UID",
+              "type": "uint32",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": 1
+            },
+            {
+              "name": "LinuxUser",
+              "type": "bool",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": false
+            },
+            {
+              "name": "UserName",
+              "type": "string",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "admin",
+              "validator": {
+                "max": "64"
+              }
+            },
+            {
+              "name": "FactoryPassword",
+              "type": "string",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "<redacted>"
+            },
+            {
+              "name": "PasswordType",
+              "type": "string",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "SSHA256",
+              "validator": [
+                "MD5",
+                "SSHA256",
+                "PREHASHED-SSHA256",
+                "SSHA512",
+                "PREHASHED-SSHA512",
+                "INVALID",
+                "PREHASHED-INVALID"
+              ]
+            },
+            {
+              "name": "PasswordState",
+              "type": "uint8",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": 2
+            },
+            {
+              "name": "Salt",
+              "type": "string",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "<redacted>"
+            },
+            {
+              "name": "UserGroupParticipation",
+              "type": "string",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "httpd,admin"
+            },
+            {
+              "name": "AllowFTPAccess",
+              "type": "bool",
+              "attributes": {},
+              "state": "ready",
+              "value": false
+            },
+            {
+              "name": "AllowHTTPAccess",
+              "type": "bool",
+              "attributes": {},
+              "state": "ready",
+              "value": false
+            },
+            {
+              "name": "RemoteAccessCapable",
+              "type": "bool",
+              "attributes": {},
+              "state": "ready",
+              "value": false
+            },
+            {
+              "name": "UserType",
+              "type": "string",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "system",
+              "validator": [
+                "system",
+                "limited"
+              ]
+            },
+            {
+              "name": "FriendlyName",
+              "type": "string",
+              "attributes": {
+                "persistent": true
+              },
+              "state": "ready",
+              "value": ""
+            },
+            {
+              "name": "Shell",
+              "type": "string",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "/bin/false"
+            },
+            {
+              "name": "CustomData",
+              "type": "string",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "",
+              "validator": {
+                "max": "16384"
+              }
+            },
+            {
+              "name": "CurrentLoginTime",
+              "type": "date_time",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "2026-10-28T01:10:52Z"
+            },
+            {
+              "name": "CurrentLoginSource",
+              "type": "string",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "httpd-lan"
+            },
+            {
+              "name": "CurrentLoginIP",
+              "type": "string",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "192.168.2.1"
+            },
+            {
+              "name": "PreviousLoginTime",
+              "type": "date_time",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "2026-10-28T01:08:41Z"
+            },
+            {
+              "name": "PreviousLoginSource",
+              "type": "string",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "httpd-lan"
+            },
+            {
+              "name": "PreviousLoginIP",
+              "type": "string",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "192.168.2.1"
+            }
+          ],
+          "children": [],
+          "instances": []
+        },
+        {
+          "objectInfo": {
+            "indexPath": "UserManagement.User",
+            "keyPath": "UserManagement.User",
+            "name": "2",
+            "key": "cwmpd",
+            "attributes": {
+              "instance": true,
+              "persistent": true
+            },
+            "state": "ready",
+            "parameterCount": 23,
+            "childCount": 0,
+            "instanceCount": 0
+          },
+          "functions": [],
+          "parameters": [
+            {
+              "name": "Enable",
+              "type": "bool",
+              "attributes": {
+                "persistent": true
+              },
+              "state": "ready",
+              "value": true
+            },
+            {
+              "name": "UID",
+              "type": "uint32",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": 2
+            },
+            {
+              "name": "LinuxUser",
+              "type": "bool",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": false
+            },
+            {
+              "name": "UserName",
+              "type": "string",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "cwmpd",
+              "validator": {
+                "max": "64"
+              }
+            },
+            {
+              "name": "Password",
+              "type": "string",
+              "attributes": {
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "*"
+            },
+            {
+              "name": "FactoryPassword",
+              "type": "string",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": ""
+            },
+            {
+              "name": "PasswordType",
+              "type": "string",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "INVALID",
+              "validator": [
+                "MD5",
+                "SSHA256",
+                "PREHASHED-SSHA256",
+                "SSHA512",
+                "PREHASHED-SSHA512",
+                "INVALID",
+                "PREHASHED-INVALID"
+              ]
+            },
+            {
+              "name": "PasswordState",
+              "type": "uint8",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": 1
+            },
+            {
+              "name": "Salt",
+              "type": "string",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "                                                                "
+            },
+            {
+              "name": "UserGroupParticipation",
+              "type": "string",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "cwmpd"
+            },
+            {
+              "name": "AllowFTPAccess",
+              "type": "bool",
+              "attributes": {},
+              "state": "ready",
+              "value": false
+            },
+            {
+              "name": "AllowHTTPAccess",
+              "type": "bool",
+              "attributes": {},
+              "state": "ready",
+              "value": false
+            },
+            {
+              "name": "RemoteAccessCapable",
+              "type": "bool",
+              "attributes": {},
+              "state": "ready",
+              "value": false
+            },
+            {
+              "name": "UserType",
+              "type": "string",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "system",
+              "validator": [
+                "system",
+                "limited"
+              ]
+            },
+            {
+              "name": "FriendlyName",
+              "type": "string",
+              "attributes": {
+                "persistent": true
+              },
+              "state": "ready",
+              "value": ""
+            },
+            {
+              "name": "Shell",
+              "type": "string",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "/bin/false"
+            },
+            {
+              "name": "CustomData",
+              "type": "string",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "",
+              "validator": {
+                "max": "16384"
+              }
+            },
+            {
+              "name": "CurrentLoginTime",
+              "type": "date_time",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "0001-01-01T00:00:00Z"
+            },
+            {
+              "name": "CurrentLoginSource",
+              "type": "string",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "unknown"
+            },
+            {
+              "name": "CurrentLoginIP",
+              "type": "string",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": ""
+            },
+            {
+              "name": "PreviousLoginTime",
+              "type": "date_time",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "0001-01-01T00:00:00Z"
+            },
+            {
+              "name": "PreviousLoginSource",
+              "type": "string",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "unknown"
+            },
+            {
+              "name": "PreviousLoginIP",
+              "type": "string",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": ""
+            }
+          ],
+          "children": [],
+          "instances": []
+        }
+      ]
+    },
+    {
+      "objectInfo": {
+        "indexPath": "UserManagement",
+        "keyPath": "UserManagement",
+        "name": "PasswordValidation",
+        "key": "PasswordValidation",
+        "attributes": {
+          "template": true,
+          "persistent": true
+        },
+        "state": "ready",
+        "parameterCount": 10,
+        "childCount": 1,
+        "instanceCount": 1
+      },
+      "templateInfo": {
+        "maxInstances": 4294967295
+      },
+      "functions": [
+        {
+          "name": "addBlackListedPassword",
+          "type": "void",
+          "attributes": {},
+          "arguments": [
+            {
+              "name": "alias",
+              "type": "string",
+              "attributes": {
+                "mandatory": true
+              }
+            },
+            {
+              "name": "passwords",
+              "type": "string",
+              "attributes": {
+                "mandatory": true
+              }
+            }
+          ]
+        },
+        {
+          "name": "removeBlackListedPassword",
+          "type": "bool",
+          "attributes": {},
+          "arguments": [
+            {
+              "name": "alias",
+              "type": "string",
+              "attributes": {
+                "mandatory": true
+              }
+            }
+          ]
+        }
+      ],
+      "parameters": [
+        {
+          "name": "Alias",
+          "type": "string",
+          "attributes": {
+            "persistent": true
+          },
+          "state": "ready",
+          "value": "",
+          "validator": {
+            "max": "64"
+          }
+        },
+        {
+          "name": "MinLength",
+          "type": "uint8",
+          "attributes": {
+            "persistent": true
+          },
+          "state": "ready",
+          "value": 0,
+          "validator": {
+            "max": "128"
+          }
+        },
+        {
+          "name": "MaxLength",
+          "type": "uint8",
+          "attributes": {
+            "persistent": true
+          },
+          "state": "ready",
+          "value": 0,
+          "validator": {
+            "max": "128"
+          }
+        },
+        {
+          "name": "MinUpper",
+          "type": "uint8",
+          "attributes": {
+            "persistent": true
+          },
+          "state": "ready",
+          "value": 0,
+          "validator": {
+            "max": "128"
+          }
+        },
+        {
+          "name": "MinLower",
+          "type": "uint8",
+          "attributes": {
+            "persistent": true
+          },
+          "state": "ready",
+          "value": 0,
+          "validator": {
+            "max": "128"
+          }
+        },
+        {
+          "name": "MinDigit",
+          "type": "uint8",
+          "attributes": {
+            "persistent": true
+          },
+          "state": "ready",
+          "value": 0,
+          "validator": {
+            "max": "128"
+          }
+        },
+        {
+          "name": "MinSpecial",
+          "type": "uint8",
+          "attributes": {
+            "persistent": true
+          },
+          "state": "ready",
+          "value": 0,
+          "validator": {
+            "max": "128"
+          }
+        },
+        {
+          "name": "WhiteListChars",
+          "type": "string",
+          "attributes": {
+            "persistent": true
+          },
+          "state": "ready",
+          "value": ""
+        },
+        {
+          "name": "BlackListChars",
+          "type": "string",
+          "attributes": {
+            "persistent": true
+          },
+          "state": "ready",
+          "value": ""
+        },
+        {
+          "name": "BlackListedPasswordNumberOfEntries",
+          "type": "uint32",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": 0
+        }
+      ],
+      "children": [
+        {
+          "objectInfo": {
+            "indexPath": "UserManagement.PasswordValidation",
+            "keyPath": "UserManagement.PasswordValidation",
+            "name": "BlackListedPassword",
+            "key": "BlackListedPassword",
+            "attributes": {
+              "template": true,
+              "persistent": true
+            },
+            "state": "ready",
+            "parameterCount": 2,
+            "childCount": 0,
+            "instanceCount": 0
+          },
+          "templateInfo": {
+            "maxInstances": 4294967295
+          },
+          "functions": [],
+          "parameters": [
+            {
+              "name": "Alias",
+              "type": "string",
+              "attributes": {
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "",
+              "validator": {
+                "max": "64"
+              }
+            },
+            {
+              "name": "Passwords",
+              "type": "string",
+              "attributes": {
+                "persistent": true
+              },
+              "state": "ready",
+              "value": ""
+            }
+          ],
+          "children": [],
+          "instances": []
+        }
+      ],
+      "instances": [
+        {
+          "objectInfo": {
+            "indexPath": "UserManagement.PasswordValidation",
+            "keyPath": "UserManagement.PasswordValidation",
+            "name": "1",
+            "key": "default",
+            "attributes": {
+              "instance": true,
+              "persistent": true
+            },
+            "state": "ready",
+            "parameterCount": 10,
+            "childCount": 1,
+            "instanceCount": 0
+          },
+          "functions": [
+            {
+              "name": "addBlackListedPassword",
+              "type": "void",
+              "attributes": {},
+              "arguments": [
+                {
+                  "name": "alias",
+                  "type": "string",
+                  "attributes": {
+                    "mandatory": true
+                  }
+                },
+                {
+                  "name": "passwords",
+                  "type": "string",
+                  "attributes": {
+                    "mandatory": true
+                  }
+                }
+              ]
+            },
+            {
+              "name": "removeBlackListedPassword",
+              "type": "bool",
+              "attributes": {},
+              "arguments": [
+                {
+                  "name": "alias",
+                  "type": "string",
+                  "attributes": {
+                    "mandatory": true
+                  }
+                }
+              ]
+            }
+          ],
+          "parameters": [
+            {
+              "name": "Alias",
+              "type": "string",
+              "attributes": {
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "default",
+              "validator": {
+                "max": "64"
+              }
+            },
+            {
+              "name": "MinLength",
+              "type": "uint8",
+              "attributes": {
+                "persistent": true
+              },
+              "state": "ready",
+              "value": 10,
+              "validator": {
+                "max": "128"
+              }
+            },
+            {
+              "name": "MaxLength",
+              "type": "uint8",
+              "attributes": {
+                "persistent": true
+              },
+              "state": "ready",
+              "value": 128,
+              "validator": {
+                "max": "128"
+              }
+            },
+            {
+              "name": "MinUpper",
+              "type": "uint8",
+              "attributes": {
+                "persistent": true
+              },
+              "state": "ready",
+              "value": 1,
+              "validator": {
+                "max": "128"
+              }
+            },
+            {
+              "name": "MinLower",
+              "type": "uint8",
+              "attributes": {
+                "persistent": true
+              },
+              "state": "ready",
+              "value": 1,
+              "validator": {
+                "max": "128"
+              }
+            },
+            {
+              "name": "MinDigit",
+              "type": "uint8",
+              "attributes": {
+                "persistent": true
+              },
+              "state": "ready",
+              "value": 1,
+              "validator": {
+                "max": "128"
+              }
+            },
+            {
+              "name": "MinSpecial",
+              "type": "uint8",
+              "attributes": {
+                "persistent": true
+              },
+              "state": "ready",
+              "value": 1,
+              "validator": {
+                "max": "128"
+              }
+            },
+            {
+              "name": "WhiteListChars",
+              "type": "string",
+              "attributes": {
+                "persistent": true
+              },
+              "state": "ready",
+              "value": ""
+            },
+            {
+              "name": "BlackListChars",
+              "type": "string",
+              "attributes": {
+                "persistent": true
+              },
+              "state": "ready",
+              "value": ""
+            },
+            {
+              "name": "BlackListedPasswordNumberOfEntries",
+              "type": "uint32",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": 1
+            }
+          ],
+          "children": [
+            {
+              "objectInfo": {
+                "indexPath": "UserManagement.PasswordValidation.1",
+                "keyPath": "UserManagement.PasswordValidation.default",
+                "name": "BlackListedPassword",
+                "key": "BlackListedPassword",
+                "attributes": {
+                  "template": true,
+                  "persistent": true
+                },
+                "state": "ready",
+                "parameterCount": 2,
+                "childCount": 0,
+                "instanceCount": 1
+              },
+              "templateInfo": {
+                "maxInstances": 4294967295
+              },
+              "functions": [],
+              "parameters": [
+                {
+                  "name": "Alias",
+                  "type": "string",
+                  "attributes": {
+                    "persistent": true
+                  },
+                  "state": "ready",
+                  "value": "",
+                  "validator": {
+                    "max": "64"
+                  }
+                },
+                {
+                  "name": "Passwords",
+                  "type": "string",
+                  "attributes": {
+                    "persistent": true
+                  },
+                  "state": "ready",
+                  "value": ""
+                }
+              ],
+              "children": [],
+              "instances": [
+                {
+                  "objectInfo": {
+                    "indexPath": "UserManagement.PasswordValidation.1.BlackListedPassword",
+                    "keyPath": "UserManagement.PasswordValidation.default.BlackListedPassword",
+                    "name": "1",
+                    "key": "default",
+                    "attributes": {
+                      "instance": true,
+                      "persistent": true
+                    },
+                    "state": "ready",
+                    "parameterCount": 2,
+                    "childCount": 0,
+                    "instanceCount": 0
+                  },
+                  "functions": [],
+                  "parameters": [
+                    {
+                      "name": "Alias",
+                      "type": "string",
+                      "attributes": {
+                        "persistent": true
+                      },
+                      "state": "ready",
+                      "value": "default",
+                      "validator": {
+                        "max": "64"
+                      }
+                    },
+                    {
+                      "name": "Passwords",
+                      "type": "string",
+                      "attributes": {
+                        "persistent": true
+                      },
+                      "state": "ready",
+                      "value": "<redacted>"
+                    }
+                  ],
+                  "children": [],
+                  "instances": []
+                }
+              ]
+            }
+          ],
+          "instances": []
+        }
+      ]
+    },
+    {
+      "objectInfo": {
+        "indexPath": "UserManagement",
+        "keyPath": "UserManagement",
+        "name": "LoginAttempt",
+        "key": "LoginAttempt",
+        "attributes": {
+          "template": true,
+          "persistent": true
+        },
+        "state": "ready",
+        "parameterCount": 5,
+        "childCount": 0,
+        "instanceCount": 25
+      },
+      "templateInfo": {
+        "maxInstances": 4294967295
+      },
+      "functions": [],
+      "parameters": [
+        {
+          "name": "Username",
+          "type": "string",
+          "attributes": {
+            "read_only": true,
+            "persistent": true
+          },
+          "state": "ready",
+          "value": ""
+        },
+        {
+          "name": "Success",
+          "type": "bool",
+          "attributes": {
+            "read_only": true,
+            "persistent": true
+          },
+          "state": "ready",
+          "value": false
+        },
+        {
+          "name": "LoginSource",
+          "type": "string",
+          "attributes": {
+            "read_only": true,
+            "persistent": true
+          },
+          "state": "ready",
+          "value": "unknown"
+        },
+        {
+          "name": "LoginTime",
+          "type": "date_time",
+          "attributes": {
+            "read_only": true,
+            "persistent": true
+          },
+          "state": "ready",
+          "value": "0001-01-01T00:00:00Z"
+        },
+        {
+          "name": "CustomData",
+          "type": "string",
+          "attributes": {
+            "read_only": true,
+            "persistent": true
+          },
+          "state": "ready",
+          "value": ""
+        }
+      ],
+      "children": [],
+      "instances": [
+        {
+          "objectInfo": {
+            "indexPath": "UserManagement.LoginAttempt",
+            "keyPath": "UserManagement.LoginAttempt",
+            "name": "1",
+            "key": "1",
+            "attributes": {
+              "instance": true,
+              "persistent": true
+            },
+            "state": "ready",
+            "parameterCount": 5,
+            "childCount": 0,
+            "instanceCount": 0
+          },
+          "functions": [],
+          "parameters": [
+            {
+              "name": "Username",
+              "type": "string",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "admin"
+            },
+            {
+              "name": "Success",
+              "type": "bool",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": true
+            },
+            {
+              "name": "LoginSource",
+              "type": "string",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "httpd-lan"
+            },
+            {
+              "name": "LoginTime",
+              "type": "date_time",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "2026-08-22T09:19:18Z"
+            },
+            {
+              "name": "CustomData",
+              "type": "string",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "ip=192.168.2.1;appname=webui;useragent=Mozilla/5.0 (Linux, Android 10, K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Mobile Safari/537.36"
+            }
+          ],
+          "children": [],
+          "instances": []
+        },
+        {
+          "objectInfo": {
+            "indexPath": "UserManagement.LoginAttempt",
+            "keyPath": "UserManagement.LoginAttempt",
+            "name": "2",
+            "key": "2",
+            "attributes": {
+              "instance": true,
+              "persistent": true
+            },
+            "state": "ready",
+            "parameterCount": 5,
+            "childCount": 0,
+            "instanceCount": 0
+          },
+          "functions": [],
+          "parameters": [
+            {
+              "name": "Username",
+              "type": "string",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "admin"
+            },
+            {
+              "name": "Success",
+              "type": "bool",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": true
+            },
+            {
+              "name": "LoginSource",
+              "type": "string",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "httpd-lan"
+            },
+            {
+              "name": "LoginTime",
+              "type": "date_time",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "2026-08-22T09:22:24Z"
+            },
+            {
+              "name": "CustomData",
+              "type": "string",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "ip=192.168.2.1;appname=webui;useragent=Mozilla/5.0 (Windows NT 10.0, Win64, x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+            }
+          ],
+          "children": [],
+          "instances": []
+        },
+        {
+          "objectInfo": {
+            "indexPath": "UserManagement.LoginAttempt",
+            "keyPath": "UserManagement.LoginAttempt",
+            "name": "3",
+            "key": "3",
+            "attributes": {
+              "instance": true,
+              "persistent": true
+            },
+            "state": "ready",
+            "parameterCount": 5,
+            "childCount": 0,
+            "instanceCount": 0
+          },
+          "functions": [],
+          "parameters": [
+            {
+              "name": "Username",
+              "type": "string",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "admin"
+            },
+            {
+              "name": "Success",
+              "type": "bool",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": true
+            },
+            {
+              "name": "LoginSource",
+              "type": "string",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "httpd-lan"
+            },
+            {
+              "name": "LoginTime",
+              "type": "date_time",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "2026-08-22T10:01:09Z"
+            },
+            {
+              "name": "CustomData",
+              "type": "string",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "ip=192.168.2.1;appname=webui;useragent=Mozilla/5.0 (Windows NT 10.0, Win64, x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+            }
+          ],
+          "children": [],
+          "instances": []
+        },
+        {
+          "objectInfo": {
+            "indexPath": "UserManagement.LoginAttempt",
+            "keyPath": "UserManagement.LoginAttempt",
+            "name": "4",
+            "key": "4",
+            "attributes": {
+              "instance": true,
+              "persistent": true
+            },
+            "state": "ready",
+            "parameterCount": 5,
+            "childCount": 0,
+            "instanceCount": 0
+          },
+          "functions": [],
+          "parameters": [
+            {
+              "name": "Username",
+              "type": "string",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "admin"
+            },
+            {
+              "name": "Success",
+              "type": "bool",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": true
+            },
+            {
+              "name": "LoginSource",
+              "type": "string",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "httpd-lan"
+            },
+            {
+              "name": "LoginTime",
+              "type": "date_time",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "2026-08-23T12:15:15Z"
+            },
+            {
+              "name": "CustomData",
+              "type": "string",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "ip=192.168.2.1;appname=webui;useragent=Mozilla/5.0 (Windows NT 10.0, Win64, x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+            }
+          ],
+          "children": [],
+          "instances": []
+        },
+        {
+          "objectInfo": {
+            "indexPath": "UserManagement.LoginAttempt",
+            "keyPath": "UserManagement.LoginAttempt",
+            "name": "5",
+            "key": "5",
+            "attributes": {
+              "instance": true,
+              "persistent": true
+            },
+            "state": "ready",
+            "parameterCount": 5,
+            "childCount": 0,
+            "instanceCount": 0
+          },
+          "functions": [],
+          "parameters": [
+            {
+              "name": "Username",
+              "type": "string",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "admin"
+            },
+            {
+              "name": "Success",
+              "type": "bool",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": true
+            },
+            {
+              "name": "LoginSource",
+              "type": "string",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "httpd-lan"
+            },
+            {
+              "name": "LoginTime",
+              "type": "date_time",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "2026-08-27T19:58:54Z"
+            },
+            {
+              "name": "CustomData",
+              "type": "string",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "ip=192.168.2.1;appname=webui;useragent=Mozilla/5.0 (Linux, Android 10, K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Mobile Safari/537.36"
+            }
+          ],
+          "children": [],
+          "instances": []
+        },
+        {
+          "objectInfo": {
+            "indexPath": "UserManagement.LoginAttempt",
+            "keyPath": "UserManagement.LoginAttempt",
+            "name": "6",
+            "key": "6",
+            "attributes": {
+              "instance": true,
+              "persistent": true
+            },
+            "state": "ready",
+            "parameterCount": 5,
+            "childCount": 0,
+            "instanceCount": 0
+          },
+          "functions": [],
+          "parameters": [
+            {
+              "name": "Username",
+              "type": "string",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "admin"
+            },
+            {
+              "name": "Success",
+              "type": "bool",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": true
+            },
+            {
+              "name": "LoginSource",
+              "type": "string",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "httpd-lan"
+            },
+            {
+              "name": "LoginTime",
+              "type": "date_time",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "2026-09-06T14:28:53Z"
+            },
+            {
+              "name": "CustomData",
+              "type": "string",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "ip=192.168.2.1;appname=webui;useragent=Mozilla/5.0 (Windows NT 10.0, Win64, x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+            }
+          ],
+          "children": [],
+          "instances": []
+        },
+        {
+          "objectInfo": {
+            "indexPath": "UserManagement.LoginAttempt",
+            "keyPath": "UserManagement.LoginAttempt",
+            "name": "7",
+            "key": "7",
+            "attributes": {
+              "instance": true,
+              "persistent": true
+            },
+            "state": "ready",
+            "parameterCount": 5,
+            "childCount": 0,
+            "instanceCount": 0
+          },
+          "functions": [],
+          "parameters": [
+            {
+              "name": "Username",
+              "type": "string",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "admin"
+            },
+            {
+              "name": "Success",
+              "type": "bool",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": true
+            },
+            {
+              "name": "LoginSource",
+              "type": "string",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "httpd-lan"
+            },
+            {
+              "name": "LoginTime",
+              "type": "date_time",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "2026-09-10T18:59:09Z"
+            },
+            {
+              "name": "CustomData",
+              "type": "string",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "ip=192.168.2.1;appname=webui;useragent=Mozilla/5.0 (Linux, Android 10, K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Mobile Safari/537.36"
+            }
+          ],
+          "children": [],
+          "instances": []
+        },
+        {
+          "objectInfo": {
+            "indexPath": "UserManagement.LoginAttempt",
+            "keyPath": "UserManagement.LoginAttempt",
+            "name": "8",
+            "key": "8",
+            "attributes": {
+              "instance": true,
+              "persistent": true
+            },
+            "state": "ready",
+            "parameterCount": 5,
+            "childCount": 0,
+            "instanceCount": 0
+          },
+          "functions": [],
+          "parameters": [
+            {
+              "name": "Username",
+              "type": "string",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "admin"
+            },
+            {
+              "name": "Success",
+              "type": "bool",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": true
+            },
+            {
+              "name": "LoginSource",
+              "type": "string",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "httpd-lan"
+            },
+            {
+              "name": "LoginTime",
+              "type": "date_time",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "2026-09-11T19:56:17Z"
+            },
+            {
+              "name": "CustomData",
+              "type": "string",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "ip=192.168.2.1;appname=webui;useragent=Mozilla/5.0 (Windows NT 10.0, Win64, x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/153.0.0.0 Safari/537.36"
+            }
+          ],
+          "children": [],
+          "instances": []
+        },
+        {
+          "objectInfo": {
+            "indexPath": "UserManagement.LoginAttempt",
+            "keyPath": "UserManagement.LoginAttempt",
+            "name": "9",
+            "key": "9",
+            "attributes": {
+              "instance": true,
+              "persistent": true
+            },
+            "state": "ready",
+            "parameterCount": 5,
+            "childCount": 0,
+            "instanceCount": 0
+          },
+          "functions": [],
+          "parameters": [
+            {
+              "name": "Username",
+              "type": "string",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "admin"
+            },
+            {
+              "name": "Success",
+              "type": "bool",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": true
+            },
+            {
+              "name": "LoginSource",
+              "type": "string",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "httpd-lan"
+            },
+            {
+              "name": "LoginTime",
+              "type": "date_time",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "2026-09-29T22:25:04Z"
+            },
+            {
+              "name": "CustomData",
+              "type": "string",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "ip=192.168.2.1;appname=webui;useragent=Mozilla/5.0 (Windows NT 10.0, Win64, x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Safari/537.36"
+            }
+          ],
+          "children": [],
+          "instances": []
+        },
+        {
+          "objectInfo": {
+            "indexPath": "UserManagement.LoginAttempt",
+            "keyPath": "UserManagement.LoginAttempt",
+            "name": "10",
+            "key": "10",
+            "attributes": {
+              "instance": true,
+              "persistent": true
+            },
+            "state": "ready",
+            "parameterCount": 5,
+            "childCount": 0,
+            "instanceCount": 0
+          },
+          "functions": [],
+          "parameters": [
+            {
+              "name": "Username",
+              "type": "string",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "admin"
+            },
+            {
+              "name": "Success",
+              "type": "bool",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": true
+            },
+            {
+              "name": "LoginSource",
+              "type": "string",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "httpd-lan"
+            },
+            {
+              "name": "LoginTime",
+              "type": "date_time",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "2026-10-05T22:32:58Z"
+            },
+            {
+              "name": "CustomData",
+              "type": "string",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "ip=192.168.2.1;appname=webui;useragent=Mozilla/5.0 (Windows NT 10.0, Win64, x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Safari/537.36"
+            }
+          ],
+          "children": [],
+          "instances": []
+        },
+        {
+          "objectInfo": {
+            "indexPath": "UserManagement.LoginAttempt",
+            "keyPath": "UserManagement.LoginAttempt",
+            "name": "11",
+            "key": "11",
+            "attributes": {
+              "instance": true,
+              "persistent": true
+            },
+            "state": "ready",
+            "parameterCount": 5,
+            "childCount": 0,
+            "instanceCount": 0
+          },
+          "functions": [],
+          "parameters": [
+            {
+              "name": "Username",
+              "type": "string",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "admin"
+            },
+            {
+              "name": "Success",
+              "type": "bool",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": true
+            },
+            {
+              "name": "LoginSource",
+              "type": "string",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "httpd-lan"
+            },
+            {
+              "name": "LoginTime",
+              "type": "date_time",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "2026-10-12T10:14:01Z"
+            },
+            {
+              "name": "CustomData",
+              "type": "string",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "ip=192.168.2.1;appname=webui;useragent=Mozilla/5.0 (Windows NT 10.0, Win64, x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/155.0.0.0 Safari/537.36"
+            }
+          ],
+          "children": [],
+          "instances": []
+        },
+        {
+          "objectInfo": {
+            "indexPath": "UserManagement.LoginAttempt",
+            "keyPath": "UserManagement.LoginAttempt",
+            "name": "12",
+            "key": "12",
+            "attributes": {
+              "instance": true,
+              "persistent": true
+            },
+            "state": "ready",
+            "parameterCount": 5,
+            "childCount": 0,
+            "instanceCount": 0
+          },
+          "functions": [],
+          "parameters": [
+            {
+              "name": "Username",
+              "type": "string",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "admin"
+            },
+            {
+              "name": "Success",
+              "type": "bool",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": true
+            },
+            {
+              "name": "LoginSource",
+              "type": "string",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "httpd-lan"
+            },
+            {
+              "name": "LoginTime",
+              "type": "date_time",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "2026-10-12T10:19:43Z"
+            },
+            {
+              "name": "CustomData",
+              "type": "string",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "ip=192.168.2.1;appname=webui;useragent=Mozilla/5.0 (Windows NT 10.0, Win64, x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/155.0.0.0 Safari/537.36"
+            }
+          ],
+          "children": [],
+          "instances": []
+        },
+        {
+          "objectInfo": {
+            "indexPath": "UserManagement.LoginAttempt",
+            "keyPath": "UserManagement.LoginAttempt",
+            "name": "13",
+            "key": "13",
+            "attributes": {
+              "instance": true,
+              "persistent": true
+            },
+            "state": "ready",
+            "parameterCount": 5,
+            "childCount": 0,
+            "instanceCount": 0
+          },
+          "functions": [],
+          "parameters": [
+            {
+              "name": "Username",
+              "type": "string",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "admin"
+            },
+            {
+              "name": "Success",
+              "type": "bool",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": true
+            },
+            {
+              "name": "LoginSource",
+              "type": "string",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "httpd-lan"
+            },
+            {
+              "name": "LoginTime",
+              "type": "date_time",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "2026-10-25T01:18:58Z"
+            },
+            {
+              "name": "CustomData",
+              "type": "string",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "ip=192.168.2.1;appname=webui;useragent=Mozilla/5.0 (Windows NT 10.0, Win64, x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/155.0.0.0 Safari/537.36"
+            }
+          ],
+          "children": [],
+          "instances": []
+        },
+        {
+          "objectInfo": {
+            "indexPath": "UserManagement.LoginAttempt",
+            "keyPath": "UserManagement.LoginAttempt",
+            "name": "14",
+            "key": "14",
+            "attributes": {
+              "instance": true,
+              "persistent": true
+            },
+            "state": "ready",
+            "parameterCount": 5,
+            "childCount": 0,
+            "instanceCount": 0
+          },
+          "functions": [],
+          "parameters": [
+            {
+              "name": "Username",
+              "type": "string",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "admin"
+            },
+            {
+              "name": "Success",
+              "type": "bool",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": true
+            },
+            {
+              "name": "LoginSource",
+              "type": "string",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "httpd-lan"
+            },
+            {
+              "name": "LoginTime",
+              "type": "date_time",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "2026-10-25T19:30:37Z"
+            },
+            {
+              "name": "CustomData",
+              "type": "string",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "ip=192.168.2.1;appname=webui;useragent=Python-urllib/3.14"
+            }
+          ],
+          "children": [],
+          "instances": []
+        },
+        {
+          "objectInfo": {
+            "indexPath": "UserManagement.LoginAttempt",
+            "keyPath": "UserManagement.LoginAttempt",
+            "name": "15",
+            "key": "15",
+            "attributes": {
+              "instance": true,
+              "persistent": true
+            },
+            "state": "ready",
+            "parameterCount": 5,
+            "childCount": 0,
+            "instanceCount": 0
+          },
+          "functions": [],
+          "parameters": [
+            {
+              "name": "Username",
+              "type": "string",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "admin"
+            },
+            {
+              "name": "Success",
+              "type": "bool",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": true
+            },
+            {
+              "name": "LoginSource",
+              "type": "string",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "httpd-lan"
+            },
+            {
+              "name": "LoginTime",
+              "type": "date_time",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "2026-10-28T01:03:14Z"
+            },
+            {
+              "name": "CustomData",
+              "type": "string",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "ip=192.168.2.1;appname=webui;useragent=Python-urllib/3.13"
+            }
+          ],
+          "children": [],
+          "instances": []
+        },
+        {
+          "objectInfo": {
+            "indexPath": "UserManagement.LoginAttempt",
+            "keyPath": "UserManagement.LoginAttempt",
+            "name": "16",
+            "key": "16",
+            "attributes": {
+              "instance": true,
+              "persistent": true
+            },
+            "state": "ready",
+            "parameterCount": 5,
+            "childCount": 0,
+            "instanceCount": 0
+          },
+          "functions": [],
+          "parameters": [
+            {
+              "name": "Username",
+              "type": "string",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "admin"
+            },
+            {
+              "name": "Success",
+              "type": "bool",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": true
+            },
+            {
+              "name": "LoginSource",
+              "type": "string",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "httpd-lan"
+            },
+            {
+              "name": "LoginTime",
+              "type": "date_time",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "2026-10-28T01:03:55Z"
+            },
+            {
+              "name": "CustomData",
+              "type": "string",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "ip=192.168.2.1;appname=webui;useragent=Python-urllib/3.13"
+            }
+          ],
+          "children": [],
+          "instances": []
+        },
+        {
+          "objectInfo": {
+            "indexPath": "UserManagement.LoginAttempt",
+            "keyPath": "UserManagement.LoginAttempt",
+            "name": "17",
+            "key": "17",
+            "attributes": {
+              "instance": true,
+              "persistent": true
+            },
+            "state": "ready",
+            "parameterCount": 5,
+            "childCount": 0,
+            "instanceCount": 0
+          },
+          "functions": [],
+          "parameters": [
+            {
+              "name": "Username",
+              "type": "string",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "admin"
+            },
+            {
+              "name": "Success",
+              "type": "bool",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": true
+            },
+            {
+              "name": "LoginSource",
+              "type": "string",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "httpd-lan"
+            },
+            {
+              "name": "LoginTime",
+              "type": "date_time",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "2026-10-28T01:04:12Z"
+            },
+            {
+              "name": "CustomData",
+              "type": "string",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "ip=192.168.2.1;appname=webui;useragent=Python-urllib/3.13"
+            }
+          ],
+          "children": [],
+          "instances": []
+        },
+        {
+          "objectInfo": {
+            "indexPath": "UserManagement.LoginAttempt",
+            "keyPath": "UserManagement.LoginAttempt",
+            "name": "18",
+            "key": "18",
+            "attributes": {
+              "instance": true,
+              "persistent": true
+            },
+            "state": "ready",
+            "parameterCount": 5,
+            "childCount": 0,
+            "instanceCount": 0
+          },
+          "functions": [],
+          "parameters": [
+            {
+              "name": "Username",
+              "type": "string",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "admin"
+            },
+            {
+              "name": "Success",
+              "type": "bool",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": true
+            },
+            {
+              "name": "LoginSource",
+              "type": "string",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "httpd-lan"
+            },
+            {
+              "name": "LoginTime",
+              "type": "date_time",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "2026-10-28T01:04:31Z"
+            },
+            {
+              "name": "CustomData",
+              "type": "string",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "ip=192.168.2.1;appname=webui;useragent=Python-urllib/3.13"
+            }
+          ],
+          "children": [],
+          "instances": []
+        },
+        {
+          "objectInfo": {
+            "indexPath": "UserManagement.LoginAttempt",
+            "keyPath": "UserManagement.LoginAttempt",
+            "name": "19",
+            "key": "19",
+            "attributes": {
+              "instance": true,
+              "persistent": true
+            },
+            "state": "ready",
+            "parameterCount": 5,
+            "childCount": 0,
+            "instanceCount": 0
+          },
+          "functions": [],
+          "parameters": [
+            {
+              "name": "Username",
+              "type": "string",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "admin"
+            },
+            {
+              "name": "Success",
+              "type": "bool",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": true
+            },
+            {
+              "name": "LoginSource",
+              "type": "string",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "httpd-lan"
+            },
+            {
+              "name": "LoginTime",
+              "type": "date_time",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "2026-10-28T01:05:34Z"
+            },
+            {
+              "name": "CustomData",
+              "type": "string",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "ip=192.168.2.1;appname=webui;useragent=Python-urllib/3.13"
+            }
+          ],
+          "children": [],
+          "instances": []
+        },
+        {
+          "objectInfo": {
+            "indexPath": "UserManagement.LoginAttempt",
+            "keyPath": "UserManagement.LoginAttempt",
+            "name": "20",
+            "key": "20",
+            "attributes": {
+              "instance": true,
+              "persistent": true
+            },
+            "state": "ready",
+            "parameterCount": 5,
+            "childCount": 0,
+            "instanceCount": 0
+          },
+          "functions": [],
+          "parameters": [
+            {
+              "name": "Username",
+              "type": "string",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "admin"
+            },
+            {
+              "name": "Success",
+              "type": "bool",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": true
+            },
+            {
+              "name": "LoginSource",
+              "type": "string",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "httpd-lan"
+            },
+            {
+              "name": "LoginTime",
+              "type": "date_time",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "2026-10-28T01:06:09Z"
+            },
+            {
+              "name": "CustomData",
+              "type": "string",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "ip=192.168.2.1;appname=webui;useragent=Python-urllib/3.13"
+            }
+          ],
+          "children": [],
+          "instances": []
+        },
+        {
+          "objectInfo": {
+            "indexPath": "UserManagement.LoginAttempt",
+            "keyPath": "UserManagement.LoginAttempt",
+            "name": "21",
+            "key": "21",
+            "attributes": {
+              "instance": true,
+              "persistent": true
+            },
+            "state": "ready",
+            "parameterCount": 5,
+            "childCount": 0,
+            "instanceCount": 0
+          },
+          "functions": [],
+          "parameters": [
+            {
+              "name": "Username",
+              "type": "string",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "admin"
+            },
+            {
+              "name": "Success",
+              "type": "bool",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": true
+            },
+            {
+              "name": "LoginSource",
+              "type": "string",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "httpd-lan"
+            },
+            {
+              "name": "LoginTime",
+              "type": "date_time",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "2026-10-28T01:06:34Z"
+            },
+            {
+              "name": "CustomData",
+              "type": "string",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "ip=192.168.2.1;appname=webui;useragent=Python-urllib/3.13"
+            }
+          ],
+          "children": [],
+          "instances": []
+        },
+        {
+          "objectInfo": {
+            "indexPath": "UserManagement.LoginAttempt",
+            "keyPath": "UserManagement.LoginAttempt",
+            "name": "22",
+            "key": "22",
+            "attributes": {
+              "instance": true,
+              "persistent": true
+            },
+            "state": "ready",
+            "parameterCount": 5,
+            "childCount": 0,
+            "instanceCount": 0
+          },
+          "functions": [],
+          "parameters": [
+            {
+              "name": "Username",
+              "type": "string",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "admin"
+            },
+            {
+              "name": "Success",
+              "type": "bool",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": true
+            },
+            {
+              "name": "LoginSource",
+              "type": "string",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "httpd-lan"
+            },
+            {
+              "name": "LoginTime",
+              "type": "date_time",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "2026-10-28T01:07:00Z"
+            },
+            {
+              "name": "CustomData",
+              "type": "string",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "ip=192.168.2.1;appname=webui;useragent=Python-urllib/3.13"
+            }
+          ],
+          "children": [],
+          "instances": []
+        },
+        {
+          "objectInfo": {
+            "indexPath": "UserManagement.LoginAttempt",
+            "keyPath": "UserManagement.LoginAttempt",
+            "name": "23",
+            "key": "23",
+            "attributes": {
+              "instance": true,
+              "persistent": true
+            },
+            "state": "ready",
+            "parameterCount": 5,
+            "childCount": 0,
+            "instanceCount": 0
+          },
+          "functions": [],
+          "parameters": [
+            {
+              "name": "Username",
+              "type": "string",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "admin"
+            },
+            {
+              "name": "Success",
+              "type": "bool",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": true
+            },
+            {
+              "name": "LoginSource",
+              "type": "string",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "httpd-lan"
+            },
+            {
+              "name": "LoginTime",
+              "type": "date_time",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "2026-10-28T01:07:32Z"
+            },
+            {
+              "name": "CustomData",
+              "type": "string",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "ip=192.168.2.1;appname=webui;useragent=Python-urllib/3.13"
+            }
+          ],
+          "children": [],
+          "instances": []
+        },
+        {
+          "objectInfo": {
+            "indexPath": "UserManagement.LoginAttempt",
+            "keyPath": "UserManagement.LoginAttempt",
+            "name": "24",
+            "key": "24",
+            "attributes": {
+              "instance": true,
+              "persistent": true
+            },
+            "state": "ready",
+            "parameterCount": 5,
+            "childCount": 0,
+            "instanceCount": 0
+          },
+          "functions": [],
+          "parameters": [
+            {
+              "name": "Username",
+              "type": "string",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "admin"
+            },
+            {
+              "name": "Success",
+              "type": "bool",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": true
+            },
+            {
+              "name": "LoginSource",
+              "type": "string",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "httpd-lan"
+            },
+            {
+              "name": "LoginTime",
+              "type": "date_time",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "2026-10-28T01:08:41Z"
+            },
+            {
+              "name": "CustomData",
+              "type": "string",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "ip=192.168.2.1;appname=webui;useragent=Python-urllib/3.13"
+            }
+          ],
+          "children": [],
+          "instances": []
+        },
+        {
+          "objectInfo": {
+            "indexPath": "UserManagement.LoginAttempt",
+            "keyPath": "UserManagement.LoginAttempt",
+            "name": "25",
+            "key": "25",
+            "attributes": {
+              "instance": true,
+              "persistent": true
+            },
+            "state": "ready",
+            "parameterCount": 5,
+            "childCount": 0,
+            "instanceCount": 0
+          },
+          "functions": [],
+          "parameters": [
+            {
+              "name": "Username",
+              "type": "string",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "admin"
+            },
+            {
+              "name": "Success",
+              "type": "bool",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": true
+            },
+            {
+              "name": "LoginSource",
+              "type": "string",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "httpd-lan"
+            },
+            {
+              "name": "LoginTime",
+              "type": "date_time",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "2026-10-28T01:10:52Z"
+            },
+            {
+              "name": "CustomData",
+              "type": "string",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "ip=192.168.2.1;appname=webui;useragent=Python-urllib/3.13"
+            }
+          ],
+          "children": [],
+          "instances": []
+        }
+      ]
+    },
+    {
+      "objectInfo": {
+        "indexPath": "UserManagement",
+        "keyPath": "UserManagement",
+        "name": "LoginCounters",
+        "key": "LoginCounters",
+        "attributes": {
+          "persistent": true
+        },
+        "state": "ready",
+        "parameterCount": 3,
+        "childCount": 0,
+        "instanceCount": 0
+      },
+      "functions": [],
+      "parameters": [
+        {
+          "name": "LoginSuccessCounter",
+          "type": "uint32",
+          "attributes": {
+            "read_only": true,
+            "persistent": true
+          },
+          "state": "ready",
+          "value": 25
+        },
+        {
+          "name": "LoginFailureCounter",
+          "type": "uint32",
+          "attributes": {
+            "read_only": true,
+            "persistent": true
+          },
+          "state": "ready",
+          "value": 0
+        },
+        {
+          "name": "AdminWebuiSuccessCounter",
+          "type": "uint32",
+          "attributes": {
+            "read_only": true,
+            "persistent": true
+          },
+          "state": "ready",
+          "value": 25
+        }
+      ],
+      "children": [],
+      "instances": []
+    }
+  ],
+  "instances": []
+}

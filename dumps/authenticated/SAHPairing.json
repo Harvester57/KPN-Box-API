@@ -1,0 +1,1355 @@
+{
+  "objectInfo": {
+    "indexPath": "",
+    "keyPath": "",
+    "name": "SAHPairing",
+    "key": "SAHPairing",
+    "attributes": {
+      "persistent": true
+    },
+    "state": "ready",
+    "parameterCount": 11,
+    "childCount": 5,
+    "instanceCount": 0
+  },
+  "functions": [
+    {
+      "name": "startPairing",
+      "type": "void",
+      "attributes": {},
+      "arguments": []
+    },
+    {
+      "name": "startAutoPairing",
+      "type": "void",
+      "attributes": {},
+      "arguments": []
+    },
+    {
+      "name": "stopPairing",
+      "type": "void",
+      "attributes": {},
+      "arguments": []
+    },
+    {
+      "name": "stopAutoPairing",
+      "type": "void",
+      "attributes": {},
+      "arguments": []
+    },
+    {
+      "name": "setMaster",
+      "type": "void",
+      "attributes": {},
+      "arguments": []
+    },
+    {
+      "name": "setSlave",
+      "type": "void",
+      "attributes": {},
+      "arguments": []
+    },
+    {
+      "name": "unpair",
+      "type": "void",
+      "attributes": {},
+      "arguments": [
+        {
+          "name": "CN",
+          "type": "string",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "name": "addAclEntry",
+      "type": "bool",
+      "attributes": {},
+      "arguments": [
+        {
+          "name": "topic",
+          "type": "string",
+          "attributes": {
+            "mandatory": true
+          }
+        },
+        {
+          "name": "deviceClass",
+          "type": "string",
+          "attributes": {}
+        },
+        {
+          "name": "accessType",
+          "type": "string",
+          "attributes": {}
+        },
+        {
+          "name": "device",
+          "type": "string",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "name": "removeAclTopic",
+      "type": "void",
+      "attributes": {},
+      "arguments": [
+        {
+          "name": "topic",
+          "type": "string",
+          "attributes": {
+            "mandatory": true
+          }
+        },
+        {
+          "name": "deviceClass",
+          "type": "string",
+          "attributes": {}
+        },
+        {
+          "name": "device",
+          "type": "string",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "name": "setBlacklistExpression",
+      "type": "bool",
+      "attributes": {},
+      "arguments": [
+        {
+          "name": "BlacklistExpression",
+          "type": "string",
+          "attributes": {
+            "mandatory": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "setWhitelistExpression",
+      "type": "bool",
+      "attributes": {},
+      "arguments": [
+        {
+          "name": "WhitelistExpression",
+          "type": "string",
+          "attributes": {
+            "mandatory": true
+          }
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "name": "Mode",
+      "type": "string",
+      "attributes": {
+        "read_only": true
+      },
+      "state": "ready",
+      "value": "master",
+      "validator": [
+        "slave",
+        "master",
+        "unconfigured"
+      ]
+    },
+    {
+      "name": "Status",
+      "type": "string",
+      "attributes": {
+        "read_only": true
+      },
+      "state": "ready",
+      "value": "MasterIdle",
+      "validator": [
+        "Unconfigured",
+        "MasterIdle",
+        "MasterPairing",
+        "SlaveUnpaired",
+        "SlaveConnecting",
+        "SlavePairing",
+        "SlavePaired"
+      ]
+    },
+    {
+      "name": "FirmwareImageStatus",
+      "type": "string",
+      "attributes": {},
+      "state": "ready",
+      "value": "",
+      "validator": [
+        "",
+        "NoImage",
+        "Active",
+        "Downloading",
+        "Validating",
+        "Available",
+        "DownloadFailed",
+        "ValidationFailed",
+        "InstallationFailed",
+        "ActivationFailed"
+      ]
+    },
+    {
+      "name": "Uplink",
+      "type": "string",
+      "attributes": {},
+      "state": "ready",
+      "value": "None",
+      "validator": [
+        "None",
+        "Moca",
+        "Ethernet",
+        "Wifi"
+      ]
+    },
+    {
+      "name": "MaxPairedDevices",
+      "type": "uint32",
+      "attributes": {
+        "persistent": true
+      },
+      "state": "ready",
+      "value": 10
+    },
+    {
+      "name": "DevicesNumberOfEntries",
+      "type": "uint32",
+      "attributes": {
+        "read_only": true
+      },
+      "state": "ready",
+      "value": 2
+    },
+    {
+      "name": "BlacklistExpression",
+      "type": "string",
+      "attributes": {
+        "read_only": true,
+        "persistent": true
+      },
+      "state": "ready",
+      "value": ""
+    },
+    {
+      "name": "WhitelistExpression",
+      "type": "string",
+      "attributes": {
+        "read_only": true,
+        "persistent": true
+      },
+      "state": "ready",
+      "value": ""
+    }
+  ],
+  "children": [
+    {
+      "objectInfo": {
+        "indexPath": "SAHPairing",
+        "keyPath": "SAHPairing",
+        "name": "AutoPairingBlackList",
+        "key": "AutoPairingBlackList",
+        "attributes": {
+          "template": true,
+          "persistent": true
+        },
+        "state": "ready",
+        "parameterCount": 2,
+        "childCount": 0,
+        "instanceCount": 0
+      },
+      "templateInfo": {
+        "maxInstances": 4294967295
+      },
+      "functions": [],
+      "parameters": [
+        {
+          "name": "Type",
+          "type": "string",
+          "attributes": {
+            "persistent": true
+          },
+          "state": "ready",
+          "value": ""
+        },
+        {
+          "name": "Value",
+          "type": "string",
+          "attributes": {
+            "persistent": true
+          },
+          "state": "ready",
+          "value": ""
+        }
+      ],
+      "children": [],
+      "instances": []
+    },
+    {
+      "objectInfo": {
+        "indexPath": "SAHPairing",
+        "keyPath": "SAHPairing",
+        "name": "Debug",
+        "key": "Debug",
+        "attributes": {},
+        "state": "ready",
+        "parameterCount": 2,
+        "childCount": 0,
+        "instanceCount": 0
+      },
+      "functions": [
+        {
+          "name": "inject",
+          "type": "void",
+          "attributes": {},
+          "arguments": [
+            {
+              "name": "eventName",
+              "type": "string",
+              "attributes": {
+                "mandatory": true
+              }
+            },
+            {
+              "name": "eventArg",
+              "type": "variant",
+              "attributes": {}
+            }
+          ]
+        },
+        {
+          "name": "injectError",
+          "type": "void",
+          "attributes": {},
+          "arguments": [
+            {
+              "name": "errorName",
+              "type": "string",
+              "attributes": {
+                "mandatory": true
+              }
+            }
+          ]
+        }
+      ],
+      "parameters": [
+        {
+          "name": "LastEvent",
+          "type": "string",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": "Autopairing request received(02:00:00:00:02:00)"
+        },
+        {
+          "name": "LastError",
+          "type": "string",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": ""
+        }
+      ],
+      "children": [],
+      "instances": []
+    },
+    {
+      "objectInfo": {
+        "indexPath": "SAHPairing",
+        "keyPath": "SAHPairing",
+        "name": "ACL",
+        "key": "ACL",
+        "attributes": {
+          "template": true
+        },
+        "state": "ready",
+        "parameterCount": 4,
+        "childCount": 0,
+        "instanceCount": 16
+      },
+      "templateInfo": {
+        "maxInstances": 4294967295
+      },
+      "functions": [],
+      "parameters": [
+        {
+          "name": "Topic",
+          "type": "string",
+          "attributes": {},
+          "state": "ready",
+          "value": ""
+        },
+        {
+          "name": "AccessGroup",
+          "type": "string",
+          "attributes": {},
+          "state": "ready",
+          "value": "PairedDevices",
+          "validator": [
+            "Everyone",
+            "PairedDevices",
+            "SpecificDevice"
+          ]
+        },
+        {
+          "name": "SpecificDevice",
+          "type": "string",
+          "attributes": {},
+          "state": "ready",
+          "value": ""
+        },
+        {
+          "name": "AccessType",
+          "type": "string",
+          "attributes": {},
+          "state": "ready",
+          "value": "Subscribe",
+          "validator": [
+            "Publish",
+            "Subscribe",
+            "PublishAndSubscribe"
+          ]
+        }
+      ],
+      "children": [],
+      "instances": [
+        {
+          "objectInfo": {
+            "indexPath": "SAHPairing.ACL",
+            "keyPath": "SAHPairing.ACL",
+            "name": "1",
+            "key": "PairingTopic",
+            "attributes": {
+              "instance": true
+            },
+            "state": "ready",
+            "parameterCount": 4,
+            "childCount": 0,
+            "instanceCount": 0
+          },
+          "functions": [],
+          "parameters": [
+            {
+              "name": "Topic",
+              "type": "string",
+              "attributes": {},
+              "state": "ready",
+              "value": "sahpairing/from/$REMOTE/pair"
+            },
+            {
+              "name": "AccessGroup",
+              "type": "string",
+              "attributes": {},
+              "state": "ready",
+              "value": "PairedDevices",
+              "validator": [
+                "Everyone",
+                "PairedDevices",
+                "SpecificDevice"
+              ]
+            },
+            {
+              "name": "SpecificDevice",
+              "type": "string",
+              "attributes": {},
+              "state": "ready",
+              "value": ""
+            },
+            {
+              "name": "AccessType",
+              "type": "string",
+              "attributes": {},
+              "state": "ready",
+              "value": "Publish",
+              "validator": [
+                "Publish",
+                "Subscribe",
+                "PublishAndSubscribe"
+              ]
+            }
+          ],
+          "children": [],
+          "instances": []
+        },
+        {
+          "objectInfo": {
+            "indexPath": "SAHPairing.ACL",
+            "keyPath": "SAHPairing.ACL",
+            "name": "2",
+            "key": "PairingReply",
+            "attributes": {
+              "instance": true
+            },
+            "state": "ready",
+            "parameterCount": 4,
+            "childCount": 0,
+            "instanceCount": 0
+          },
+          "functions": [],
+          "parameters": [
+            {
+              "name": "Topic",
+              "type": "string",
+              "attributes": {},
+              "state": "ready",
+              "value": "sahpairing/reply/+/pair"
+            },
+            {
+              "name": "AccessGroup",
+              "type": "string",
+              "attributes": {},
+              "state": "ready",
+              "value": "PairedDevices",
+              "validator": [
+                "Everyone",
+                "PairedDevices",
+                "SpecificDevice"
+              ]
+            },
+            {
+              "name": "SpecificDevice",
+              "type": "string",
+              "attributes": {},
+              "state": "ready",
+              "value": ""
+            },
+            {
+              "name": "AccessType",
+              "type": "string",
+              "attributes": {},
+              "state": "ready",
+              "value": "Subscribe",
+              "validator": [
+                "Publish",
+                "Subscribe",
+                "PublishAndSubscribe"
+              ]
+            }
+          ],
+          "children": [],
+          "instances": []
+        },
+        {
+          "objectInfo": {
+            "indexPath": "SAHPairing.ACL",
+            "keyPath": "SAHPairing.ACL",
+            "name": "3",
+            "key": "PairingRequestForward",
+            "attributes": {
+              "instance": true
+            },
+            "state": "ready",
+            "parameterCount": 4,
+            "childCount": 0,
+            "instanceCount": 0
+          },
+          "functions": [],
+          "parameters": [
+            {
+              "name": "Topic",
+              "type": "string",
+              "attributes": {},
+              "state": "ready",
+              "value": "sahpairing/from/$REMOTE/startpair"
+            },
+            {
+              "name": "AccessGroup",
+              "type": "string",
+              "attributes": {},
+              "state": "ready",
+              "value": "PairedDevices",
+              "validator": [
+                "Everyone",
+                "PairedDevices",
+                "SpecificDevice"
+              ]
+            },
+            {
+              "name": "SpecificDevice",
+              "type": "string",
+              "attributes": {},
+              "state": "ready",
+              "value": ""
+            },
+            {
+              "name": "AccessType",
+              "type": "string",
+              "attributes": {},
+              "state": "ready",
+              "value": "Publish",
+              "validator": [
+                "Publish",
+                "Subscribe",
+                "PublishAndSubscribe"
+              ]
+            }
+          ],
+          "children": [],
+          "instances": []
+        },
+        {
+          "objectInfo": {
+            "indexPath": "SAHPairing.ACL",
+            "keyPath": "SAHPairing.ACL",
+            "name": "4",
+            "key": "AutoPairingTopic",
+            "attributes": {
+              "instance": true
+            },
+            "state": "ready",
+            "parameterCount": 4,
+            "childCount": 0,
+            "instanceCount": 0
+          },
+          "functions": [],
+          "parameters": [
+            {
+              "name": "Topic",
+              "type": "string",
+              "attributes": {},
+              "state": "ready",
+              "value": "sahpairing/from/$REMOTE/autopair"
+            },
+            {
+              "name": "AccessGroup",
+              "type": "string",
+              "attributes": {},
+              "state": "ready",
+              "value": "PairedDevices",
+              "validator": [
+                "Everyone",
+                "PairedDevices",
+                "SpecificDevice"
+              ]
+            },
+            {
+              "name": "SpecificDevice",
+              "type": "string",
+              "attributes": {},
+              "state": "ready",
+              "value": ""
+            },
+            {
+              "name": "AccessType",
+              "type": "string",
+              "attributes": {},
+              "state": "ready",
+              "value": "Publish",
+              "validator": [
+                "Publish",
+                "Subscribe",
+                "PublishAndSubscribe"
+              ]
+            }
+          ],
+          "children": [],
+          "instances": []
+        },
+        {
+          "objectInfo": {
+            "indexPath": "SAHPairing.ACL",
+            "keyPath": "SAHPairing.ACL",
+            "name": "5",
+            "key": "SyncTopic",
+            "attributes": {
+              "instance": true
+            },
+            "state": "ready",
+            "parameterCount": 4,
+            "childCount": 0,
+            "instanceCount": 0
+          },
+          "functions": [],
+          "parameters": [
+            {
+              "name": "Topic",
+              "type": "string",
+              "attributes": {},
+              "state": "ready",
+              "value": "sahpairing/from/$REMOTE/sync"
+            },
+            {
+              "name": "AccessGroup",
+              "type": "string",
+              "attributes": {},
+              "state": "ready",
+              "value": "PairedDevices",
+              "validator": [
+                "Everyone",
+                "PairedDevices",
+                "SpecificDevice"
+              ]
+            },
+            {
+              "name": "SpecificDevice",
+              "type": "string",
+              "attributes": {},
+              "state": "ready",
+              "value": ""
+            },
+            {
+              "name": "AccessType",
+              "type": "string",
+              "attributes": {},
+              "state": "ready",
+              "value": "Publish",
+              "validator": [
+                "Publish",
+                "Subscribe",
+                "PublishAndSubscribe"
+              ]
+            }
+          ],
+          "children": [],
+          "instances": []
+        },
+        {
+          "objectInfo": {
+            "indexPath": "SAHPairing.ACL",
+            "keyPath": "SAHPairing.ACL",
+            "name": "6",
+            "key": "DebugInfoRefreshPath",
+            "attributes": {
+              "instance": true
+            },
+            "state": "ready",
+            "parameterCount": 4,
+            "childCount": 0,
+            "instanceCount": 0
+          },
+          "functions": [],
+          "parameters": [
+            {
+              "name": "Topic",
+              "type": "string",
+              "attributes": {},
+              "state": "ready",
+              "value": "sah/to/all/debug/info/refresh"
+            },
+            {
+              "name": "AccessGroup",
+              "type": "string",
+              "attributes": {},
+              "state": "ready",
+              "value": "Everyone",
+              "validator": [
+                "Everyone",
+                "PairedDevices",
+                "SpecificDevice"
+              ]
+            },
+            {
+              "name": "SpecificDevice",
+              "type": "string",
+              "attributes": {},
+              "state": "ready",
+              "value": ""
+            },
+            {
+              "name": "AccessType",
+              "type": "string",
+              "attributes": {},
+              "state": "ready",
+              "value": "PublishAndSubscribe",
+              "validator": [
+                "Publish",
+                "Subscribe",
+                "PublishAndSubscribe"
+              ]
+            }
+          ],
+          "children": [],
+          "instances": []
+        },
+        {
+          "objectInfo": {
+            "indexPath": "SAHPairing.ACL",
+            "keyPath": "SAHPairing.ACL",
+            "name": "7",
+            "key": "DebugInfoStatusPath",
+            "attributes": {
+              "instance": true
+            },
+            "state": "ready",
+            "parameterCount": 4,
+            "childCount": 0,
+            "instanceCount": 0
+          },
+          "functions": [],
+          "parameters": [
+            {
+              "name": "Topic",
+              "type": "string",
+              "attributes": {},
+              "state": "ready",
+              "value": "sah/from/hgw/+/debug/info/status"
+            },
+            {
+              "name": "AccessGroup",
+              "type": "string",
+              "attributes": {},
+              "state": "ready",
+              "value": "Everyone",
+              "validator": [
+                "Everyone",
+                "PairedDevices",
+                "SpecificDevice"
+              ]
+            },
+            {
+              "name": "SpecificDevice",
+              "type": "string",
+              "attributes": {},
+              "state": "ready",
+              "value": ""
+            },
+            {
+              "name": "AccessType",
+              "type": "string",
+              "attributes": {},
+              "state": "ready",
+              "value": "PublishAndSubscribe",
+              "validator": [
+                "Publish",
+                "Subscribe",
+                "PublishAndSubscribe"
+              ]
+            }
+          ],
+          "children": [],
+          "instances": []
+        },
+        {
+          "objectInfo": {
+            "indexPath": "SAHPairing.ACL",
+            "keyPath": "SAHPairing.ACL",
+            "name": "8",
+            "key": "DebugInfoResultPath",
+            "attributes": {
+              "instance": true
+            },
+            "state": "ready",
+            "parameterCount": 4,
+            "childCount": 0,
+            "instanceCount": 0
+          },
+          "functions": [],
+          "parameters": [
+            {
+              "name": "Topic",
+              "type": "string",
+              "attributes": {},
+              "state": "ready",
+              "value": "sah/from/hgw/+/debug/info/results"
+            },
+            {
+              "name": "AccessGroup",
+              "type": "string",
+              "attributes": {},
+              "state": "ready",
+              "value": "Everyone",
+              "validator": [
+                "Everyone",
+                "PairedDevices",
+                "SpecificDevice"
+              ]
+            },
+            {
+              "name": "SpecificDevice",
+              "type": "string",
+              "attributes": {},
+              "state": "ready",
+              "value": ""
+            },
+            {
+              "name": "AccessType",
+              "type": "string",
+              "attributes": {},
+              "state": "ready",
+              "value": "PublishAndSubscribe",
+              "validator": [
+                "Publish",
+                "Subscribe",
+                "PublishAndSubscribe"
+              ]
+            }
+          ],
+          "children": [],
+          "instances": []
+        },
+        {
+          "objectInfo": {
+            "indexPath": "SAHPairing.ACL",
+            "keyPath": "SAHPairing.ACL",
+            "name": "9",
+            "key": "InvocHgwApiCall",
+            "attributes": {
+              "instance": true
+            },
+            "state": "ready",
+            "parameterCount": 4,
+            "childCount": 0,
+            "instanceCount": 0
+          },
+          "functions": [],
+          "parameters": [
+            {
+              "name": "Topic",
+              "type": "string",
+              "attributes": {},
+              "state": "ready",
+              "value": "sah/to/hgw/$REMOTE/api/#"
+            },
+            {
+              "name": "AccessGroup",
+              "type": "string",
+              "attributes": {},
+              "state": "ready",
+              "value": "PairedDevices",
+              "validator": [
+                "Everyone",
+                "PairedDevices",
+                "SpecificDevice"
+              ]
+            },
+            {
+              "name": "SpecificDevice",
+              "type": "string",
+              "attributes": {},
+              "state": "ready",
+              "value": ""
+            },
+            {
+              "name": "AccessType",
+              "type": "string",
+              "attributes": {},
+              "state": "ready",
+              "value": "Subscribe",
+              "validator": [
+                "Publish",
+                "Subscribe",
+                "PublishAndSubscribe"
+              ]
+            }
+          ],
+          "children": [],
+          "instances": []
+        },
+        {
+          "objectInfo": {
+            "indexPath": "SAHPairing.ACL",
+            "keyPath": "SAHPairing.ACL",
+            "name": "10",
+            "key": "InvocApiReply",
+            "attributes": {
+              "instance": true
+            },
+            "state": "ready",
+            "parameterCount": 4,
+            "childCount": 0,
+            "instanceCount": 0
+          },
+          "functions": [],
+          "parameters": [
+            {
+              "name": "Topic",
+              "type": "string",
+              "attributes": {},
+              "state": "ready",
+              "value": "sah/reply/+/api/#"
+            },
+            {
+              "name": "AccessGroup",
+              "type": "string",
+              "attributes": {},
+              "state": "ready",
+              "value": "PairedDevices",
+              "validator": [
+                "Everyone",
+                "PairedDevices",
+                "SpecificDevice"
+              ]
+            },
+            {
+              "name": "SpecificDevice",
+              "type": "string",
+              "attributes": {},
+              "state": "ready",
+              "value": ""
+            },
+            {
+              "name": "AccessType",
+              "type": "string",
+              "attributes": {},
+              "state": "ready",
+              "value": "Publish",
+              "validator": [
+                "Publish",
+                "Subscribe",
+                "PublishAndSubscribe"
+              ]
+            }
+          ],
+          "children": [],
+          "instances": []
+        },
+        {
+          "objectInfo": {
+            "indexPath": "SAHPairing.ACL",
+            "keyPath": "SAHPairing.ACL",
+            "name": "11",
+            "key": "SswFromMaster",
+            "attributes": {
+              "instance": true
+            },
+            "state": "ready",
+            "parameterCount": 4,
+            "childCount": 0,
+            "instanceCount": 0
+          },
+          "functions": [],
+          "parameters": [
+            {
+              "name": "Topic",
+              "type": "string",
+              "attributes": {},
+              "state": "ready",
+              "value": "wlanmgt/from/+/wlan_cs/master/#"
+            },
+            {
+              "name": "AccessGroup",
+              "type": "string",
+              "attributes": {},
+              "state": "ready",
+              "value": "PairedDevices",
+              "validator": [
+                "Everyone",
+                "PairedDevices",
+                "SpecificDevice"
+              ]
+            },
+            {
+              "name": "SpecificDevice",
+              "type": "string",
+              "attributes": {},
+              "state": "ready",
+              "value": ""
+            },
+            {
+              "name": "AccessType",
+              "type": "string",
+              "attributes": {},
+              "state": "ready",
+              "value": "PublishAndSubscribe",
+              "validator": [
+                "Publish",
+                "Subscribe",
+                "PublishAndSubscribe"
+              ]
+            }
+          ],
+          "children": [],
+          "instances": []
+        },
+        {
+          "objectInfo": {
+            "indexPath": "SAHPairing.ACL",
+            "keyPath": "SAHPairing.ACL",
+            "name": "12",
+            "key": "SswFromSlave",
+            "attributes": {
+              "instance": true
+            },
+            "state": "ready",
+            "parameterCount": 4,
+            "childCount": 0,
+            "instanceCount": 0
+          },
+          "functions": [],
+          "parameters": [
+            {
+              "name": "Topic",
+              "type": "string",
+              "attributes": {},
+              "state": "ready",
+              "value": "wlanmgt/from/+/wlan_cs/slave/#"
+            },
+            {
+              "name": "AccessGroup",
+              "type": "string",
+              "attributes": {},
+              "state": "ready",
+              "value": "PairedDevices",
+              "validator": [
+                "Everyone",
+                "PairedDevices",
+                "SpecificDevice"
+              ]
+            },
+            {
+              "name": "SpecificDevice",
+              "type": "string",
+              "attributes": {},
+              "state": "ready",
+              "value": ""
+            },
+            {
+              "name": "AccessType",
+              "type": "string",
+              "attributes": {},
+              "state": "ready",
+              "value": "PublishAndSubscribe",
+              "validator": [
+                "Publish",
+                "Subscribe",
+                "PublishAndSubscribe"
+              ]
+            }
+          ],
+          "children": [],
+          "instances": []
+        },
+        {
+          "objectInfo": {
+            "indexPath": "SAHPairing.ACL",
+            "keyPath": "SAHPairing.ACL",
+            "name": "13",
+            "key": "SswToMaster",
+            "attributes": {
+              "instance": true
+            },
+            "state": "ready",
+            "parameterCount": 4,
+            "childCount": 0,
+            "instanceCount": 0
+          },
+          "functions": [],
+          "parameters": [
+            {
+              "name": "Topic",
+              "type": "string",
+              "attributes": {},
+              "state": "ready",
+              "value": "wlanmgt/to/+/wlan_cs/master/#"
+            },
+            {
+              "name": "AccessGroup",
+              "type": "string",
+              "attributes": {},
+              "state": "ready",
+              "value": "PairedDevices",
+              "validator": [
+                "Everyone",
+                "PairedDevices",
+                "SpecificDevice"
+              ]
+            },
+            {
+              "name": "SpecificDevice",
+              "type": "string",
+              "attributes": {},
+              "state": "ready",
+              "value": ""
+            },
+            {
+              "name": "AccessType",
+              "type": "string",
+              "attributes": {},
+              "state": "ready",
+              "value": "PublishAndSubscribe",
+              "validator": [
+                "Publish",
+                "Subscribe",
+                "PublishAndSubscribe"
+              ]
+            }
+          ],
+          "children": [],
+          "instances": []
+        },
+        {
+          "objectInfo": {
+            "indexPath": "SAHPairing.ACL",
+            "keyPath": "SAHPairing.ACL",
+            "name": "14",
+            "key": "SswToSlave",
+            "attributes": {
+              "instance": true
+            },
+            "state": "ready",
+            "parameterCount": 4,
+            "childCount": 0,
+            "instanceCount": 0
+          },
+          "functions": [],
+          "parameters": [
+            {
+              "name": "Topic",
+              "type": "string",
+              "attributes": {},
+              "state": "ready",
+              "value": "wlanmgt/to/+/wlan_cs/slave/#"
+            },
+            {
+              "name": "AccessGroup",
+              "type": "string",
+              "attributes": {},
+              "state": "ready",
+              "value": "PairedDevices",
+              "validator": [
+                "Everyone",
+                "PairedDevices",
+                "SpecificDevice"
+              ]
+            },
+            {
+              "name": "SpecificDevice",
+              "type": "string",
+              "attributes": {},
+              "state": "ready",
+              "value": ""
+            },
+            {
+              "name": "AccessType",
+              "type": "string",
+              "attributes": {},
+              "state": "ready",
+              "value": "PublishAndSubscribe",
+              "validator": [
+                "Publish",
+                "Subscribe",
+                "PublishAndSubscribe"
+              ]
+            }
+          ],
+          "children": [],
+          "instances": []
+        },
+        {
+          "objectInfo": {
+            "indexPath": "SAHPairing.ACL",
+            "keyPath": "SAHPairing.ACL",
+            "name": "15",
+            "key": "SyncmqttSyncdm",
+            "attributes": {
+              "instance": true
+            },
+            "state": "ready",
+            "parameterCount": 4,
+            "childCount": 0,
+            "instanceCount": 0
+          },
+          "functions": [],
+          "parameters": [
+            {
+              "name": "Topic",
+              "type": "string",
+              "attributes": {},
+              "state": "ready",
+              "value": "syncmqtt/from/master/syncdm"
+            },
+            {
+              "name": "AccessGroup",
+              "type": "string",
+              "attributes": {},
+              "state": "ready",
+              "value": "PairedDevices",
+              "validator": [
+                "Everyone",
+                "PairedDevices",
+                "SpecificDevice"
+              ]
+            },
+            {
+              "name": "SpecificDevice",
+              "type": "string",
+              "attributes": {},
+              "state": "ready",
+              "value": ""
+            },
+            {
+              "name": "AccessType",
+              "type": "string",
+              "attributes": {},
+              "state": "ready",
+              "value": "PublishAndSubscribe",
+              "validator": [
+                "Publish",
+                "Subscribe",
+                "PublishAndSubscribe"
+              ]
+            }
+          ],
+          "children": [],
+          "instances": []
+        },
+        {
+          "objectInfo": {
+            "indexPath": "SAHPairing.ACL",
+            "keyPath": "SAHPairing.ACL",
+            "name": "16",
+            "key": "SyncmqttUpdatedm",
+            "attributes": {
+              "instance": true
+            },
+            "state": "ready",
+            "parameterCount": 4,
+            "childCount": 0,
+            "instanceCount": 0
+          },
+          "functions": [],
+          "parameters": [
+            {
+              "name": "Topic",
+              "type": "string",
+              "attributes": {},
+              "state": "ready",
+              "value": "syncmqtt/from/master/updatedm"
+            },
+            {
+              "name": "AccessGroup",
+              "type": "string",
+              "attributes": {},
+              "state": "ready",
+              "value": "PairedDevices",
+              "validator": [
+                "Everyone",
+                "PairedDevices",
+                "SpecificDevice"
+              ]
+            },
+            {
+              "name": "SpecificDevice",
+              "type": "string",
+              "attributes": {},
+              "state": "ready",
+              "value": ""
+            },
+            {
+              "name": "AccessType",
+              "type": "string",
+              "attributes": {},
+              "state": "ready",
+              "value": "PublishAndSubscribe",
+              "validator": [
+                "Publish",
+                "Subscribe",
+                "PublishAndSubscribe"
+              ]
+            }
+          ],
+          "children": [],
+          "instances": []
+        }
+      ]
+    }
+  ],
+  "instances": []
+}

@@ -1,0 +1,36 @@
+Widget:
+  inputs: [label, value]
+  body:
+    Conditional:
+      conditions:
+        - if: ${device.width > 768}
+          FittedRow:
+            semantics:
+              label: ${label}
+              hint: ${value}
+            styles:
+              childrenFits:
+                - 1
+                - 2
+            children:
+              - Text:
+                  text: ${label}
+                  selectable: true
+              - Text:
+                  text: ${value}
+                  selectable: true
+        - else:
+          Column:
+            styles:
+              gap: 4
+            children:
+              - Text:
+                  text: ${label}
+                  selectable: true
+                  styles:
+                    textStyle:
+                      color: grey
+                      fontSize: 13
+              - Text:
+                  text: ${value}
+                  selectable: true

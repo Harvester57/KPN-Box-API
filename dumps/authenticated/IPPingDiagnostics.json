@@ -1,0 +1,208 @@
+{
+  "objectInfo": {
+    "indexPath": "",
+    "keyPath": "",
+    "name": "IPPingDiagnostics",
+    "key": "IPPingDiagnostics",
+    "attributes": {},
+    "state": "ready",
+    "parameterCount": 14,
+    "childCount": 0,
+    "instanceCount": 0
+  },
+  "functions": [
+    {
+      "name": "execDiagnostic",
+      "type": "void",
+      "attributes": {},
+      "arguments": [
+        {
+          "name": "ipHost",
+          "type": "string",
+          "attributes": {}
+        },
+        {
+          "name": "interface",
+          "type": "string",
+          "attributes": {}
+        },
+        {
+          "name": "numberOfRepetitions",
+          "type": "uint32",
+          "attributes": {}
+        },
+        {
+          "name": "dataBlockSize",
+          "type": "uint32",
+          "attributes": {}
+        },
+        {
+          "name": "timeout",
+          "type": "uint32",
+          "attributes": {}
+        },
+        {
+          "name": "dscp",
+          "type": "uint32",
+          "attributes": {}
+        },
+        {
+          "name": "ProtocolVersion",
+          "type": "string",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "name": "stopDiagnostic",
+      "type": "void",
+      "attributes": {},
+      "arguments": []
+    }
+  ],
+  "parameters": [
+    {
+      "name": "Interface",
+      "type": "string",
+      "attributes": {},
+      "state": "ready",
+      "value": "",
+      "validator": {
+        "max": "256"
+      }
+    },
+    {
+      "name": "Host",
+      "type": "string",
+      "attributes": {},
+      "state": "ready",
+      "value": "8.8.8.8",
+      "validator": {
+        "max": "256"
+      }
+    },
+    {
+      "name": "NumberOfRepetitions",
+      "type": "uint32",
+      "attributes": {},
+      "state": "ready",
+      "value": 1,
+      "validator": {
+        "min": "1"
+      }
+    },
+    {
+      "name": "Timeout",
+      "type": "uint32",
+      "attributes": {},
+      "state": "ready",
+      "value": 1,
+      "validator": {
+        "min": "1"
+      }
+    },
+    {
+      "name": "DataBlockSize",
+      "type": "uint32",
+      "attributes": {},
+      "state": "ready",
+      "value": 1,
+      "validator": {
+        "min": "1",
+        "max": "65535"
+      }
+    },
+    {
+      "name": "DSCP",
+      "type": "uint32",
+      "attributes": {},
+      "state": "ready",
+      "value": 0,
+      "validator": {
+        "min": "0",
+        "max": "63"
+      }
+    },
+    {
+      "name": "ProtocolVersion",
+      "type": "string",
+      "attributes": {},
+      "state": "ready",
+      "value": "Any",
+      "validator": [
+        "Any",
+        "IPv4",
+        "IPv6"
+      ]
+    },
+    {
+      "name": "UsesDelay",
+      "type": "bool",
+      "attributes": {},
+      "state": "ready",
+      "value": false
+    },
+    {
+      "name": "SuccessCount",
+      "type": "uint32",
+      "attributes": {
+        "read_only": true
+      },
+      "state": "ready",
+      "value": 0
+    },
+    {
+      "name": "FailureCount",
+      "type": "uint32",
+      "attributes": {
+        "read_only": true
+      },
+      "state": "ready",
+      "value": 0
+    },
+    {
+      "name": "AverageResponseTime",
+      "type": "uint32",
+      "attributes": {
+        "read_only": true
+      },
+      "state": "ready",
+      "value": 0
+    },
+    {
+      "name": "MinimumResponseTime",
+      "type": "uint32",
+      "attributes": {
+        "read_only": true
+      },
+      "state": "ready",
+      "value": 0
+    },
+    {
+      "name": "MaximumResponseTime",
+      "type": "uint32",
+      "attributes": {
+        "read_only": true
+      },
+      "state": "ready",
+      "value": 0
+    },
+    {
+      "name": "DiagnosticsState",
+      "type": "string",
+      "attributes": {},
+      "state": "ready",
+      "value": "None",
+      "validator": [
+        "None",
+        "Requested",
+        "Complete",
+        "Error_CannotResolveHostName",
+        "Error_Internal",
+        "Error_Other"
+      ]
+    }
+  ],
+  "children": [],
+  "instances": []
+}

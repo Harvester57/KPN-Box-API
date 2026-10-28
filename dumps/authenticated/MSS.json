@@ -1,0 +1,813 @@
+{
+  "objectInfo": {
+    "indexPath": "",
+    "keyPath": "",
+    "name": "MSS",
+    "key": "MSS",
+    "attributes": {
+      "persistent": true
+    },
+    "state": "ready",
+    "parameterCount": 7,
+    "childCount": 3,
+    "instanceCount": 0
+  },
+  "functions": [
+    {
+      "name": "enableMSS",
+      "type": "void",
+      "attributes": {},
+      "arguments": [
+        {
+          "name": "enable",
+          "type": "bool",
+          "attributes": {
+            "mandatory": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "setMaster",
+      "type": "void",
+      "attributes": {},
+      "arguments": []
+    },
+    {
+      "name": "setSlave",
+      "type": "void",
+      "attributes": {},
+      "arguments": []
+    },
+    {
+      "name": "setAutoconfiguration",
+      "type": "void",
+      "attributes": {},
+      "arguments": []
+    },
+    {
+      "name": "export",
+      "type": "void",
+      "attributes": {},
+      "arguments": []
+    },
+    {
+      "name": "import",
+      "type": "void",
+      "attributes": {},
+      "arguments": []
+    }
+  ],
+  "parameters": [
+    {
+      "name": "Enable",
+      "type": "bool",
+      "attributes": {
+        "persistent": true
+      },
+      "state": "ready",
+      "value": true
+    },
+    {
+      "name": "Mode",
+      "type": "string",
+      "attributes": {
+        "persistent": true
+      },
+      "state": "ready",
+      "value": "Master",
+      "validator": [
+        "Unconfigured",
+        "Master",
+        "Slave",
+        "Autoconfigure"
+      ]
+    },
+    {
+      "name": "PreviousMode",
+      "type": "string",
+      "attributes": {
+        "read_only": true,
+        "persistent": true
+      },
+      "state": "ready",
+      "value": "None",
+      "validator": [
+        "None",
+        "Master",
+        "Slave"
+      ]
+    },
+    {
+      "name": "Status",
+      "type": "string",
+      "attributes": {
+        "read_only": true
+      },
+      "state": "ready",
+      "value": "Master",
+      "validator": [
+        "Disabled",
+        "MasterStarting",
+        "MasterDisconnected",
+        "Master",
+        "SlaveScanning",
+        "SlaveStarting",
+        "SlaveWaiting",
+        "Slave",
+        "Error",
+        "Selecting",
+        "WaitingForNetwork"
+      ]
+    },
+    {
+      "name": "NetworkId",
+      "type": "string",
+      "attributes": {
+        "read_only": true,
+        "persistent": true
+      },
+      "state": "ready",
+      "value": "kpn"
+    },
+    {
+      "name": "BlacklistExpression",
+      "type": "string",
+      "attributes": {
+        "persistent": true
+      },
+      "state": "ready",
+      "value": ""
+    },
+    {
+      "name": "WhitelistExpression",
+      "type": "string",
+      "attributes": {
+        "persistent": true
+      },
+      "state": "ready",
+      "value": ""
+    }
+  ],
+  "children": [
+    {
+      "objectInfo": {
+        "indexPath": "MSS",
+        "keyPath": "MSS",
+        "name": "Config",
+        "key": "Config",
+        "attributes": {
+          "persistent": true
+        },
+        "state": "ready",
+        "parameterCount": 15,
+        "childCount": 0,
+        "instanceCount": 0
+      },
+      "functions": [],
+      "parameters": [
+        {
+          "name": "AdvertisedName",
+          "type": "string",
+          "attributes": {
+            "read_only": true,
+            "persistent": true
+          },
+          "state": "ready",
+          "value": "instellen"
+        },
+        {
+          "name": "MasterElectionTimeout",
+          "type": "uint32",
+          "attributes": {
+            "read_only": true,
+            "persistent": true
+          },
+          "state": "ready",
+          "value": 10,
+          "validator": {
+            "min": "5",
+            "max": "1000"
+          }
+        },
+        {
+          "name": "SlaveElectionTimeout",
+          "type": "uint32",
+          "attributes": {
+            "read_only": true,
+            "persistent": true
+          },
+          "state": "ready",
+          "value": 180,
+          "validator": {
+            "min": "5",
+            "max": "1000"
+          }
+        },
+        {
+          "name": "DefaultElectionTimeout",
+          "type": "uint32",
+          "attributes": {
+            "read_only": true,
+            "persistent": true
+          },
+          "state": "ready",
+          "value": 60,
+          "validator": {
+            "min": "5",
+            "max": "1000"
+          }
+        },
+        {
+          "name": "ConnectionTimeout",
+          "type": "uint32",
+          "attributes": {
+            "read_only": true,
+            "persistent": true
+          },
+          "state": "ready",
+          "value": 20,
+          "validator": {
+            "min": "5",
+            "max": "1000"
+          }
+        },
+        {
+          "name": "AllowMasterNoUplink",
+          "type": "bool",
+          "attributes": {
+            "read_only": true,
+            "persistent": true
+          },
+          "state": "ready",
+          "value": true
+        },
+        {
+          "name": "AllowMasterOnWiFi",
+          "type": "bool",
+          "attributes": {
+            "read_only": true,
+            "persistent": true
+          },
+          "state": "ready",
+          "value": false
+        },
+        {
+          "name": "StartPairingImmediately",
+          "type": "bool",
+          "attributes": {
+            "read_only": true,
+            "persistent": true
+          },
+          "state": "ready",
+          "value": false
+        },
+        {
+          "name": "AutoPairingEnable",
+          "type": "bool",
+          "attributes": {
+            "persistent": true
+          },
+          "state": "ready",
+          "value": true
+        },
+        {
+          "name": "EnableReelection",
+          "type": "bool",
+          "attributes": {
+            "read_only": true,
+            "persistent": true
+          },
+          "state": "ready",
+          "value": false
+        },
+        {
+          "name": "MasterIPAddress",
+          "type": "string",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": "127.0.0.1"
+        },
+        {
+          "name": "MasterDNSSDName",
+          "type": "string",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": ""
+        },
+        {
+          "name": "ConnectPort",
+          "type": "uint16",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": 8883
+        },
+        {
+          "name": "Interface",
+          "type": "string",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": "bridge"
+        },
+        {
+          "name": "EnableNetworkIdCheck",
+          "type": "bool",
+          "attributes": {
+            "persistent": true
+          },
+          "state": "ready",
+          "value": true
+        }
+      ],
+      "children": [],
+      "instances": []
+    },
+    {
+      "objectInfo": {
+        "indexPath": "MSS",
+        "keyPath": "MSS",
+        "name": "Certificates",
+        "key": "Certificates",
+        "attributes": {
+          "read_only": true
+        },
+        "state": "ready",
+        "parameterCount": 7,
+        "childCount": 0,
+        "instanceCount": 0
+      },
+      "functions": [],
+      "parameters": [
+        {
+          "name": "RootCACert",
+          "type": "string",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": ""
+        },
+        {
+          "name": "ClientCert",
+          "type": "string",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": "cpe_client.crt"
+        },
+        {
+          "name": "ClientKey",
+          "type": "string",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": "cpe_client.key"
+        },
+        {
+          "name": "CAPath",
+          "type": "string",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": "/var/run/pass/ca-certificates"
+        },
+        {
+          "name": "ClientCertPath",
+          "type": "string",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": "/var/run/pass"
+        },
+        {
+          "name": "ClientKeyPath",
+          "type": "string",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": "/perm/certs"
+        },
+        {
+          "name": "TlsEngine",
+          "type": "bool",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": true
+        }
+      ],
+      "children": [],
+      "instances": []
+    },
+    {
+      "objectInfo": {
+        "indexPath": "MSS",
+        "keyPath": "MSS",
+        "name": "Debug",
+        "key": "Debug",
+        "attributes": {},
+        "state": "ready",
+        "parameterCount": 3,
+        "childCount": 1,
+        "instanceCount": 0
+      },
+      "functions": [
+        {
+          "name": "inject",
+          "type": "void",
+          "attributes": {},
+          "arguments": [
+            {
+              "name": "event",
+              "type": "string",
+              "attributes": {
+                "mandatory": true
+              }
+            },
+            {
+              "name": "data",
+              "type": "variant",
+              "attributes": {}
+            }
+          ]
+        }
+      ],
+      "parameters": [
+        {
+          "name": "LastEvent",
+          "type": "string",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": "master pairing completed successfully"
+        },
+        {
+          "name": "ErrorLogMaxNumberOfEntries",
+          "type": "uint32",
+          "attributes": {
+            "persistent": true
+          },
+          "state": "ready",
+          "value": 20
+        },
+        {
+          "name": "ErrorLogNumberOfEntries",
+          "type": "uint32",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": 3
+        }
+      ],
+      "children": [
+        {
+          "objectInfo": {
+            "indexPath": "MSS.Debug",
+            "keyPath": "MSS.Debug",
+            "name": "ErrorLog",
+            "key": "ErrorLog",
+            "attributes": {
+              "read_only": true,
+              "template": true,
+              "persistent": true
+            },
+            "state": "ready",
+            "parameterCount": 6,
+            "childCount": 0,
+            "instanceCount": 3
+          },
+          "templateInfo": {
+            "maxInstances": 4294967295
+          },
+          "functions": [],
+          "parameters": [
+            {
+              "name": "Name",
+              "type": "string",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": ""
+            },
+            {
+              "name": "ErrorMessage",
+              "type": "string",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": ""
+            },
+            {
+              "name": "State",
+              "type": "string",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": ""
+            },
+            {
+              "name": "LastEvent",
+              "type": "string",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": ""
+            },
+            {
+              "name": "TimeOccurred",
+              "type": "date_time",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "0001-01-01T00:00:00Z"
+            },
+            {
+              "name": "MACAddress",
+              "type": "string",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": ""
+            }
+          ],
+          "children": [],
+          "instances": [
+            {
+              "objectInfo": {
+                "indexPath": "MSS.Debug.ErrorLog",
+                "keyPath": "MSS.Debug.ErrorLog",
+                "name": "1",
+                "key": "1",
+                "attributes": {
+                  "instance": true,
+                  "persistent": true
+                },
+                "state": "ready",
+                "parameterCount": 6,
+                "childCount": 0,
+                "instanceCount": 0
+              },
+              "functions": [],
+              "parameters": [
+                {
+                  "name": "Name",
+                  "type": "string",
+                  "attributes": {
+                    "read_only": true,
+                    "persistent": true
+                  },
+                  "state": "ready",
+                  "value": "NO_ERROR"
+                },
+                {
+                  "name": "ErrorMessage",
+                  "type": "string",
+                  "attributes": {
+                    "read_only": true,
+                    "persistent": true
+                  },
+                  "state": "ready",
+                  "value": "Slave was paired successfully"
+                },
+                {
+                  "name": "State",
+                  "type": "string",
+                  "attributes": {
+                    "read_only": true,
+                    "persistent": true
+                  },
+                  "state": "ready",
+                  "value": "Master"
+                },
+                {
+                  "name": "LastEvent",
+                  "type": "string",
+                  "attributes": {
+                    "read_only": true,
+                    "persistent": true
+                  },
+                  "state": "ready",
+                  "value": "master pairing completed successfully"
+                },
+                {
+                  "name": "TimeOccurred",
+                  "type": "date_time",
+                  "attributes": {
+                    "read_only": true,
+                    "persistent": true
+                  },
+                  "state": "ready",
+                  "value": "2026-10-12T10:19:15Z"
+                },
+                {
+                  "name": "MACAddress",
+                  "type": "string",
+                  "attributes": {
+                    "read_only": true,
+                    "persistent": true
+                  },
+                  "state": "ready",
+                  "value": "02:00:00:00:02:00"
+                }
+              ],
+              "children": [],
+              "instances": []
+            },
+            {
+              "objectInfo": {
+                "indexPath": "MSS.Debug.ErrorLog",
+                "keyPath": "MSS.Debug.ErrorLog",
+                "name": "2",
+                "key": "2",
+                "attributes": {
+                  "instance": true,
+                  "persistent": true
+                },
+                "state": "ready",
+                "parameterCount": 6,
+                "childCount": 0,
+                "instanceCount": 0
+              },
+              "functions": [],
+              "parameters": [
+                {
+                  "name": "Name",
+                  "type": "string",
+                  "attributes": {
+                    "read_only": true,
+                    "persistent": true
+                  },
+                  "state": "ready",
+                  "value": "SAHPAIRING_MASTER_PAIRING_TIMEOUT"
+                },
+                {
+                  "name": "ErrorMessage",
+                  "type": "string",
+                  "attributes": {
+                    "read_only": true,
+                    "persistent": true
+                  },
+                  "state": "ready",
+                  "value": "No pairing request received from a slave within the master pairing window"
+                },
+                {
+                  "name": "State",
+                  "type": "string",
+                  "attributes": {
+                    "read_only": true,
+                    "persistent": true
+                  },
+                  "state": "ready",
+                  "value": "Master"
+                },
+                {
+                  "name": "LastEvent",
+                  "type": "string",
+                  "attributes": {
+                    "read_only": true,
+                    "persistent": true
+                  },
+                  "state": "ready",
+                  "value": "master pairing timeout"
+                },
+                {
+                  "name": "TimeOccurred",
+                  "type": "date_time",
+                  "attributes": {
+                    "read_only": true,
+                    "persistent": true
+                  },
+                  "state": "ready",
+                  "value": "2026-10-12T10:20:16Z"
+                },
+                {
+                  "name": "MACAddress",
+                  "type": "string",
+                  "attributes": {
+                    "read_only": true,
+                    "persistent": true
+                  },
+                  "state": "ready",
+                  "value": ""
+                }
+              ],
+              "children": [],
+              "instances": []
+            },
+            {
+              "objectInfo": {
+                "indexPath": "MSS.Debug.ErrorLog",
+                "keyPath": "MSS.Debug.ErrorLog",
+                "name": "3",
+                "key": "3",
+                "attributes": {
+                  "instance": true,
+                  "persistent": true
+                },
+                "state": "ready",
+                "parameterCount": 6,
+                "childCount": 0,
+                "instanceCount": 0
+              },
+              "functions": [],
+              "parameters": [
+                {
+                  "name": "Name",
+                  "type": "string",
+                  "attributes": {
+                    "read_only": true,
+                    "persistent": true
+                  },
+                  "state": "ready",
+                  "value": "NO_ERROR"
+                },
+                {
+                  "name": "ErrorMessage",
+                  "type": "string",
+                  "attributes": {
+                    "read_only": true,
+                    "persistent": true
+                  },
+                  "state": "ready",
+                  "value": "Slave was paired successfully"
+                },
+                {
+                  "name": "State",
+                  "type": "string",
+                  "attributes": {
+                    "read_only": true,
+                    "persistent": true
+                  },
+                  "state": "ready",
+                  "value": "Master"
+                },
+                {
+                  "name": "LastEvent",
+                  "type": "string",
+                  "attributes": {
+                    "read_only": true,
+                    "persistent": true
+                  },
+                  "state": "ready",
+                  "value": "master pairing completed successfully"
+                },
+                {
+                  "name": "TimeOccurred",
+                  "type": "date_time",
+                  "attributes": {
+                    "read_only": true,
+                    "persistent": true
+                  },
+                  "state": "ready",
+                  "value": "2026-10-14T13:18:17Z"
+                },
+                {
+                  "name": "MACAddress",
+                  "type": "string",
+                  "attributes": {
+                    "read_only": true,
+                    "persistent": true
+                  },
+                  "state": "ready",
+                  "value": "02:00:00:00:02:00"
+                }
+              ],
+              "children": [],
+              "instances": []
+            }
+          ]
+        }
+      ],
+      "instances": []
+    }
+  ],
+  "instances": []
+}

@@ -1,0 +1,42 @@
+{
+  "objectInfo": {
+    "indexPath": "",
+    "keyPath": "",
+    "name": "Syslog",
+    "key": "Syslog",
+    "attributes": {
+      "persistent": true
+    },
+    "state": "ready",
+    "parameterCount": 6,
+    "childCount": 8,
+    "instanceCount": 0
+  },
+  "functions": [
+    {
+      "name": "getUserSyslog",
+      "type": "variant",
+      "attributes": {},
+      "arguments": [
+        {
+          "name": "categories",
+          "type": "string",
+          "attributes": {}
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "name": "UserSyslogPath",
+      "type": "string",
+      "attributes": {
+        "persistent": true
+      },
+      "state": "ready",
+      "value": "/ext/user/all_user_logs.log"
+    }
+  ],
+  "children": [],
+  "instances": []
+}

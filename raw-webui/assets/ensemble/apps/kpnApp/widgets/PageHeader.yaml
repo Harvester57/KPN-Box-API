@@ -1,0 +1,108 @@
+Widget:
+  inputs: 
+    - title
+    - showConnectionWarning
+    - showSlaveDeviceWarning
+    - showNoMqttWarning
+  body:
+    Column:
+      styles:
+        backgroundColor: white
+        fontSize: 14
+        padding: 0 16
+      children:
+        - FlexRow:
+            semantics:
+              focusable: true
+            styles:
+              crossAxis: center
+              padding: 8 0
+            children:
+              - Text:
+                  text: ${title}
+                  styles:
+                    flexMode: expanded
+                    textStyle:
+                      color: 0xFF009900
+                      fontSize: "${device.width > 768 ? 44 : 22 }"
+                      fontFamily: "kpnMetricBold"
+
+              - Button:
+                  label: r@kpn.logout
+                  className: secondaryButton
+                  styles:
+                    flexMode: none
+                  onTap:
+                    navigateScreen:
+                      name: Logout
+                      options:
+                        clearAllScreens: true
+        - Conditional:
+            conditions:
+              - if: ${showConnectionWarning && device.width > 768}
+                Column:
+                  styles:
+                    shadowColor: 0x11000000
+                    shadowRadius: 3
+                    backgroundColor: 0xFFFBDFDF
+                    borderRadius: 8
+                    mainAxisSize: min
+                    margin: 8 0
+                  children:
+                    - Divider:
+                        styles:
+                          thickness: 5
+                          color: 0xFFE52E2E
+                    - Row:
+                        styles:
+                          gap: 8
+                          padding: 8 16
+                        children:
+                          - Icon:
+                              name: error_outline
+                              styles:
+                                size: 20
+                                color: 0xFFE52E2E
+                          - Text:
+                              text: r@kpn.no_connectivity
+                              selectable: true
+                              styles:
+                                expanded: true
+                                textStyle:
+                                  overflow: wrap
+              - elseif: ${showNoMqttWarning && device.width > 768}
+                Column:
+                  styles:
+                    shadowColor: 0x11000000
+                    shadowRadius: 3
+                    backgroundColor: 0xFFFBDFDF
+                    borderRadius: 8
+                    mainAxisSize: min
+                    margin: 8 0
+                  children:
+                    - Divider:
+                        styles:
+                          thickness: 5
+                          color: 0xFFE52E2E
+                    - Row:
+                        styles:
+                          gap: 8
+                          padding: 8 16
+                        children:
+                          - Icon:
+                              name: error_outline
+                              styles:
+                                size: 20
+                                color: 0xFFE52E2E
+                          - Text:
+                              text: r@kpn.no_mqtt_session
+                              selectable: true
+                              styles:
+                                expanded: true
+                                textStyle:
+                                  overflow: wrap
+        - Conditional:
+            conditions:
+              - if: ${showSlaveDeviceWarning && device.width > 768}
+                widget:
+                  SlaveDeviceMessage:

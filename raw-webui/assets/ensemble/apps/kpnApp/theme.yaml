@@ -1,0 +1,212 @@
+Colors:
+  darkGrey: 0xFF333333
+  white: 0xFFFFFFFF
+
+  subtleGrey: 0xFFF3F3F3
+  snowGrey: 0xFFE3E3E3
+  smokeGrey: 0xFFD3D3D3
+  silverGrey: 0xFFB3B3B3
+  mediumGrey: 0xFF939393
+  hazyGrey: 0xFF737373
+  dimGrey: 0xFF535353
+  coalGrey: 0xFF232323
+  asphaltGrey: 0xFF131313
+  cinematicBlack: 0xFF0C0C0C
+
+  darkGreen: 0xFF009900
+  darkBlue: 0xFF0077CC
+  mintBlue: 0xFFF7FCFC
+  orange: 0xFFFF9000
+  darkRed: 0xFFE52E2E
+
+  green: 0xFF00C300
+  limeGreen: 0xFFDEFF00
+  tvGreen: 0xFF00A800
+  tvLimeGreen: 0xFFC8E600
+
+  blue: 0xFF00AAFF
+  deepBlue: 0xFF00009E
+
+  darkOrange: 0xFFEE7700
+  tvOrange: 0xFFE68A00
+
+  red: 0xFFff3333
+  tvRed: 0xFFff1A1A
+
+  greenColor: 0xFF009900
+  infoColor: 0xFF0077CC
+  warningColor: 0xFFFF9000
+  dangerColor: 0xFFE52E2E
+  primary: 0xFF009900
+
+Widgets:
+
+  Button:
+    borderRadius: 100
+    backgroundColor: 0xFF0077CC
+    padding: 20 30
+
+  Input:
+    variant: box
+    margin: 10 0
+    borderColor: 0xFF939393
+    focusedBorderColor: 0xFF0077CC
+
+Text:
+  bodyMedium:
+    fontSize: 16
+    color: black
+
+
+
+Themes:
+  - Common
+  - Light:
+      default: true
+
+
+Common:
+  Tokens:
+    Colors:
+      primary: 0xFF00AAFF
+      secondary: 0xFF00C300
+
+      white: 0xFFFFFFFF
+
+      subtleGrey: 0xFFF3F3F3
+      snowGrey: 0xFFE3E3E3
+      smokeGrey: 0xFFD3D3D3
+      silverGrey: 0xFFB3B3B3
+      mediumGrey: 0xFF939393
+      hazyGrey: 0xFF737373
+      dimGrey: 0xFF535353
+      darkGrey: 0xFF333333
+      coalGrey: 0xFF232323
+      asphaltGrey: 0xFF131313
+      cinematicBlack: 0xFF0C0C0C
+
+      darkGreen: 0xFF009900
+      darkBlue: 0xFF0077CC
+      mintBlue: 0xFFF7FCFC
+      orange: 0xFFFF9000
+      darkOrange: 0xFFEE7700
+      darkRed: 0xFFE52E2E
+
+      green: 0xFF00C300
+      limeGreen: 0xFFDEFF00
+      tvGreen: 0xFF00A800
+      tvLimeGreen: 0xFFC8E600
+
+      blue: 0xFF00AAFF
+      deepBlue: 0xFF00009E
+
+  Styles:
+
+    Button:
+      backgroundColor: ${Colors.primary}
+      borderColor: ${Colors.primary}
+      borderRadius: 100
+      borderWidth: 2
+      padding: 16 24
+      labelStyle:
+        fontSize: 15
+        fontWeight: bold
+        color: white
+
+    DataGrid:
+      scrollbarBehaviour: static
+
+    Text:
+      textStyle:
+        fontSize: 16
+        color: 0xFF232323
+
+    .text13:
+      textStyle:
+        fontSize: 13
+
+
+Light:
+  inheritsFrom: Common
+
+  Styles:
+
+    View:
+      backgroundColor: 0xFFEAEAEA
+
+    
+    TabBar: 
+      tabPadding: 0 16
+      color: 0xFF009900
+      tabBackgroundColor: 0xFFFFFFFF
+      tabFontWeight: bold
+      activeTabColor: 0xFF009900
+      indicatorColor: 0xFF009900
+      indicatorThickness: 4
+    
+    Dropdown:
+      labelStyle:
+        color: ${Colors.coalGrey}
+      textStyle:
+        color: ${Colors.coalGrey}  
+      placeholderStyle:
+        color: ${Colors.coalGrey} 
+            
+    .cardContainer:
+      backgroundColor: white
+      shadowColor: 0xFFDEDEDE
+      shadowRadius: 1
+      shadowOffset: [0, 0]
+      borderRadius: 10
+      padding: 24 0 24 24
+    
+    .mainContent:
+      backgroundColor: 0xFFFFFFFF
+      shadowColor: 0xFFDEDEDE
+      shadowRadius: 3
+      shadowOffset: [0, 0]
+      borderRadius: 10
+      padding: 16 16 40 16
+      gap: 12
+
+    .secondaryButton:
+      backgroundColor: transparent
+      borderColor: ${Colors.primary}
+      borderRadius: 100
+      borderWidth: 2
+      padding: 16 24
+      labelStyle:
+        fontSize: 15
+        fontWeight: w500
+        color: ${Colors.primary}
+
+    .dangerButton:
+      backgroundColor: 0xFFE52E2E
+      borderColor: 0xFFE52E2E
+      borderRadius: 100
+      borderWidth: 2
+      padding: 16 24
+      labelStyle:
+        fontSize: 15
+        fontWeight: bold
+        color: white
+
+    .toggleButton_on:
+      borderRadius: 4
+      borderWidth: 2
+      borderColor: 0xFF009900
+      backgroundColor: 0xFF009900
+      padding: 8
+      labelStyle:
+        color: 0xFFFFFFFF
+        fontSize: 13
+
+    .toggleButton_off:
+      borderRadius: 4
+      borderWidth: 2
+      borderColor: 0xFF009900
+      backgroundColor: white
+      padding: 8
+      labelStyle:
+        color: 0xFF009900
+        fontSize: 13

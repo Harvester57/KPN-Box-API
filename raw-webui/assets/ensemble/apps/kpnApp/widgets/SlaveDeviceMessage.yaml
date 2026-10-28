@@ -1,0 +1,48 @@
+Widget:
+  body:
+    Column:
+      styles:
+        shadowColor: 0x11000000
+        shadowRadius: 3
+        backgroundColor: 0xFFFFEED9
+        borderRadius: 8
+        mainAxisSize: min
+      children:
+        - Divider:
+            styles:
+              thickness: 5
+              color: 0xFFFF9000
+        - Row:
+            styles:
+              gap: 8
+              padding: 8 16
+            children:
+              - Icon:
+                  name: error_outline
+                  styles:
+                    size: 20
+                    color: 0xFFFF9000
+              - Text:
+                  text: "r@kpn.slave_device_banner ${ ensemble.storage.masterIp != null && ensemble.storage.masterIp != '' ? 'r@kpn.slave_device_banner_button_description' : '' }"
+                  selectable: true
+                  styles:
+                    expanded: true
+                    textStyle:
+                      overflow: wrap
+                      fontSize: 13
+              - Conditional:
+                  conditions:
+                    - if: ${ensemble.storage.masterIp != null && ensemble.storage.masterIp != ''}
+                      widget:
+                        Button:
+                          label: |-
+                            r@kpn.master_device
+                              ${ensemble.storage.masterIp}
+                          styles:
+                            labelAlign: center
+                            labelStyle:
+                              fontSize: 12
+                          onTap:
+                            openUrl:
+                              url: ${"http://"+ensemble.storage.masterIp}
+                              openInExternalApp: true

@@ -1,0 +1,13 @@
+Widget:
+  inputs: [title]
+  body:
+    Text:
+      text: ${title}
+      selectable: false
+      semantics: 
+        focusable: true
+        label: ${title}
+      styles:
+        textStyle:
+          fontSize: 24
+          fontFamily: "kpnMetricSemiBold"

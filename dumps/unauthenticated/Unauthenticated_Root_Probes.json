@@ -1,0 +1,1008 @@
+{
+  "DHCPv4": {
+    "introspect_get_accessible": false,
+    "introspect_parameter_count": 0,
+    "introspect_function_count": 0,
+    "introspect_child_count": 0,
+    "rpc_get_response": {
+      "status": null,
+      "errors": [
+        {
+          "error": 13,
+          "description": "Permission denied",
+          "info": "DHCPv4"
+        }
+      ]
+    }
+  },
+  "DHCPv6": {
+    "introspect_get_accessible": false,
+    "introspect_parameter_count": 0,
+    "introspect_function_count": 0,
+    "introspect_child_count": 0,
+    "rpc_get_response": {
+      "status": null,
+      "errors": [
+        {
+          "error": 13,
+          "description": "Permission denied",
+          "info": "DHCPv6"
+        }
+      ]
+    }
+  },
+  "DNS": {
+    "introspect_get_accessible": false,
+    "introspect_parameter_count": 0,
+    "introspect_function_count": 0,
+    "introspect_child_count": 0,
+    "rpc_get_response": {
+      "status": null,
+      "errors": [
+        {
+          "error": 13,
+          "description": "Permission denied",
+          "info": "DNS"
+        }
+      ]
+    }
+  },
+  "DeviceInfo": {
+    "introspect_get_accessible": true,
+    "introspect_parameter_count": 5,
+    "introspect_function_count": 2,
+    "introspect_child_count": 1,
+    "rpc_get_response": {
+      "status": {
+        "ProductClass": "F5359s",
+        "SerialNumber": "SN0000000000001",
+        "SoftwareVersion": "V12.C.26.04.02",
+        "AdditionalSoftwareVersion": "",
+        "BaseMAC": "02:00:00:00:01:00"
+      }
+    }
+  },
+  "Devices": {
+    "introspect_get_accessible": false,
+    "introspect_parameter_count": 0,
+    "introspect_function_count": 0,
+    "introspect_child_count": 0,
+    "rpc_get_response": {
+      "status": null,
+      "errors": [
+        {
+          "error": 13,
+          "description": "Permission denied",
+          "info": "Devices"
+        }
+      ]
+    }
+  },
+  "DynDNS": {
+    "introspect_get_accessible": false,
+    "introspect_parameter_count": 0,
+    "introspect_function_count": 0,
+    "introspect_child_count": 0,
+    "rpc_get_response": {
+      "status": null,
+      "errors": [
+        {
+          "error": 13,
+          "description": "Permission denied",
+          "info": "DynDNS"
+        }
+      ]
+    }
+  },
+  "Firewall": {
+    "introspect_get_accessible": false,
+    "introspect_parameter_count": 0,
+    "introspect_function_count": 0,
+    "introspect_child_count": 0,
+    "rpc_get_response": {
+      "status": null,
+      "errors": [
+        {
+          "error": 13,
+          "description": "Permission denied",
+          "info": "Firewall"
+        }
+      ]
+    }
+  },
+  "HTTPService": {
+    "introspect_get_accessible": false,
+    "introspect_parameter_count": 0,
+    "introspect_function_count": 0,
+    "introspect_child_count": 0,
+    "rpc_get_response": {
+      "status": {}
+    }
+  },
+  "IPPingDiagnostics": {
+    "introspect_get_accessible": false,
+    "introspect_parameter_count": 0,
+    "introspect_function_count": 0,
+    "introspect_child_count": 0,
+    "rpc_get_response": {
+      "status": null,
+      "errors": [
+        {
+          "error": 13,
+          "description": "Permission denied",
+          "info": "IPPingDiagnostics"
+        }
+      ]
+    }
+  },
+  "MSS": {
+    "introspect_get_accessible": true,
+    "introspect_parameter_count": 7,
+    "introspect_function_count": 0,
+    "introspect_child_count": 3,
+    "rpc_get_response": {
+      "status": {
+        "Enable": true,
+        "Mode": "Master",
+        "PreviousMode": "None",
+        "Status": "Master",
+        "NetworkId": "kpn",
+        "BlacklistExpression": "",
+        "WhitelistExpression": ""
+      }
+    }
+  },
+  "NMC": {
+    "introspect_get_accessible": true,
+    "introspect_parameter_count": 5,
+    "introspect_function_count": 1,
+    "introspect_child_count": 4,
+    "rpc_get_response": {
+      "status": null,
+      "errors": [
+        {
+          "error": 13,
+          "description": "Permission denied",
+          "info": "NMC"
+        }
+      ]
+    }
+  },
+  "NeMo": {
+    "introspect_get_accessible": false,
+    "introspect_parameter_count": 0,
+    "introspect_function_count": 0,
+    "introspect_child_count": 0,
+    "rpc_get_response": {
+      "status": null,
+      "errors": [
+        {
+          "error": 13,
+          "description": "Permission denied",
+          "info": "NeMo"
+        }
+      ]
+    }
+  },
+  "NetMaster": {
+    "introspect_get_accessible": false,
+    "introspect_parameter_count": 0,
+    "introspect_function_count": 0,
+    "introspect_child_count": 0,
+    "rpc_get_response": {
+      "status": null,
+      "errors": [
+        {
+          "error": 13,
+          "description": "Permission denied",
+          "info": "NetMaster"
+        }
+      ]
+    }
+  },
+  "PasswordRecovery": {
+    "introspect_get_accessible": true,
+    "introspect_parameter_count": 1,
+    "introspect_function_count": 5,
+    "introspect_child_count": 0,
+    "rpc_get_response": {
+      "status": {
+        "Status": "Enabled"
+      }
+    }
+  },
+  "Phonebook": {
+    "introspect_get_accessible": false,
+    "introspect_parameter_count": 0,
+    "introspect_function_count": 0,
+    "introspect_child_count": 0,
+    "rpc_get_response": {
+      "status": null,
+      "errors": [
+        {
+          "error": 13,
+          "description": "Permission denied",
+          "info": "Phonebook"
+        }
+      ]
+    }
+  },
+  "Probe": {
+    "introspect_get_accessible": false,
+    "introspect_parameter_count": 0,
+    "introspect_function_count": 0,
+    "introspect_child_count": 0,
+    "rpc_get_response": {
+      "status": null,
+      "errors": [
+        {
+          "error": 13,
+          "description": "Permission denied",
+          "info": "Probe"
+        }
+      ]
+    }
+  },
+  "SAHPairing": {
+    "introspect_get_accessible": false,
+    "introspect_parameter_count": 0,
+    "introspect_function_count": 0,
+    "introspect_child_count": 0,
+    "rpc_get_response": {
+      "status": null,
+      "errors": [
+        {
+          "error": 13,
+          "description": "Permission denied",
+          "info": "SAHPairing"
+        }
+      ]
+    }
+  },
+  "SSW": {
+    "introspect_get_accessible": false,
+    "introspect_parameter_count": 0,
+    "introspect_function_count": 0,
+    "introspect_child_count": 0,
+    "rpc_get_response": {
+      "status": null,
+      "errors": [
+        {
+          "error": 13,
+          "description": "Permission denied",
+          "info": "SSW"
+        }
+      ]
+    }
+  },
+  "Scheduler": {
+    "introspect_get_accessible": false,
+    "introspect_parameter_count": 0,
+    "introspect_function_count": 0,
+    "introspect_child_count": 0,
+    "rpc_get_response": {
+      "status": null,
+      "errors": [
+        {
+          "error": 13,
+          "description": "Permission denied",
+          "info": "Scheduler"
+        }
+      ]
+    }
+  },
+  "StorageService": {
+    "introspect_get_accessible": false,
+    "introspect_parameter_count": 0,
+    "introspect_function_count": 0,
+    "introspect_child_count": 0,
+    "rpc_get_response": {
+      "status": null,
+      "errors": [
+        {
+          "error": 13,
+          "description": "Permission denied",
+          "info": "StorageService"
+        }
+      ]
+    }
+  },
+  "Syslog": {
+    "introspect_get_accessible": false,
+    "introspect_parameter_count": 0,
+    "introspect_function_count": 0,
+    "introspect_child_count": 0,
+    "rpc_get_response": {
+      "status": null,
+      "errors": [
+        {
+          "error": 13,
+          "description": "Permission denied",
+          "info": "Syslog"
+        }
+      ]
+    }
+  },
+  "Tessares": {
+    "introspect_get_accessible": false,
+    "introspect_parameter_count": 0,
+    "introspect_function_count": 0,
+    "introspect_child_count": 0,
+    "rpc_get_response": {
+      "status": null,
+      "errors": [
+        {
+          "error": 13,
+          "description": "Permission denied",
+          "info": "Tessares"
+        }
+      ]
+    }
+  },
+  "Time": {
+    "introspect_get_accessible": false,
+    "introspect_parameter_count": 0,
+    "introspect_function_count": 0,
+    "introspect_child_count": 0,
+    "rpc_get_response": {
+      "status": null,
+      "errors": [
+        {
+          "error": 13,
+          "description": "Permission denied",
+          "info": "Time"
+        }
+      ]
+    }
+  },
+  "ToD": {
+    "introspect_get_accessible": false,
+    "introspect_parameter_count": 0,
+    "introspect_function_count": 0,
+    "introspect_child_count": 0,
+    "rpc_get_response": {
+      "status": null,
+      "errors": [
+        {
+          "error": 13,
+          "description": "Permission denied",
+          "info": "ToD"
+        }
+      ]
+    }
+  },
+  "Traceroute": {
+    "introspect_get_accessible": false,
+    "introspect_parameter_count": 0,
+    "introspect_function_count": 0,
+    "introspect_child_count": 0,
+    "rpc_get_response": {
+      "status": null,
+      "errors": [
+        {
+          "error": 13,
+          "description": "Permission denied",
+          "info": "Traceroute"
+        }
+      ]
+    }
+  },
+  "UPnP-IGD": {
+    "introspect_get_accessible": false,
+    "introspect_parameter_count": 0,
+    "introspect_function_count": 0,
+    "introspect_child_count": 0,
+    "rpc_get_response": {
+      "status": null,
+      "errors": [
+        {
+          "error": 13,
+          "description": "Permission denied",
+          "info": "UPnP-IGD"
+        }
+      ]
+    }
+  },
+  "USBHosts": {
+    "introspect_get_accessible": false,
+    "introspect_parameter_count": 0,
+    "introspect_function_count": 0,
+    "introspect_child_count": 0,
+    "rpc_get_response": {
+      "status": null,
+      "errors": [
+        {
+          "error": 13,
+          "description": "Permission denied",
+          "info": "USBHosts"
+        }
+      ]
+    }
+  },
+  "UserInterface": {
+    "introspect_get_accessible": true,
+    "introspect_parameter_count": 1,
+    "introspect_function_count": 0,
+    "introspect_child_count": 0,
+    "rpc_get_response": {
+      "status": {
+        "SessionTimeout": "600"
+      }
+    }
+  },
+  "UserManagement": {
+    "introspect_get_accessible": false,
+    "introspect_parameter_count": 0,
+    "introspect_function_count": 0,
+    "introspect_child_count": 0,
+    "rpc_get_response": {
+      "status": null,
+      "errors": [
+        {
+          "error": 13,
+          "description": "Permission denied",
+          "info": "UserManagement"
+        }
+      ]
+    }
+  },
+  "VPN": {
+    "introspect_get_accessible": false,
+    "introspect_parameter_count": 0,
+    "introspect_function_count": 0,
+    "introspect_child_count": 0,
+    "rpc_get_response": {
+      "status": null,
+      "errors": [
+        {
+          "error": 13,
+          "description": "Permission denied",
+          "info": "VPN"
+        }
+      ]
+    }
+  },
+  "WLanManager": {
+    "introspect_get_accessible": false,
+    "introspect_parameter_count": 0,
+    "introspect_function_count": 0,
+    "introspect_child_count": 0,
+    "rpc_get_response": {
+      "status": null,
+      "errors": [
+        {
+          "error": 13,
+          "description": "Permission denied",
+          "info": "WLanManager"
+        }
+      ]
+    }
+  },
+  "WebuiupgradeService": {
+    "introspect_get_accessible": false,
+    "introspect_parameter_count": 0,
+    "introspect_function_count": 0,
+    "introspect_child_count": 0,
+    "rpc_get_response": {
+      "status": null,
+      "errors": [
+        {
+          "error": 13,
+          "description": "Permission denied",
+          "info": "WebuiupgradeService"
+        }
+      ]
+    }
+  },
+  "eventmanager": {
+    "introspect_get_accessible": true,
+    "introspect_parameter_count": 6,
+    "introspect_function_count": 4,
+    "introspect_child_count": 0,
+    "rpc_get_response": {
+      "status": {
+        "longpolling_timeout": 30000,
+        "channelinactivity_timeout": 10000,
+        "dosprotection_timeout": 5000,
+        "dosprotection_maxchannels": 15,
+        "max_subscriptions": 1000,
+        "message_servers": "default"
+      }
+    }
+  },
+  "BulkData": {
+    "introspect_get_accessible": false,
+    "introspect_parameter_count": 0,
+    "introspect_function_count": 0,
+    "introspect_child_count": 0,
+    "rpc_get_response": {
+      "status": null,
+      "errors": [
+        {
+          "error": 13,
+          "description": "Permission denied",
+          "info": "BulkData"
+        }
+      ]
+    }
+  },
+  "CaptivePortal": {
+    "introspect_get_accessible": false,
+    "introspect_parameter_count": 0,
+    "introspect_function_count": 0,
+    "introspect_child_count": 0,
+    "rpc_get_response": {
+      "status": null,
+      "errors": [
+        {
+          "error": 13,
+          "description": "Permission denied",
+          "info": "CaptivePortal"
+        }
+      ]
+    }
+  },
+  "Conntrack": {
+    "introspect_get_accessible": false,
+    "introspect_parameter_count": 0,
+    "introspect_function_count": 0,
+    "introspect_child_count": 0,
+    "rpc_get_response": {
+      "status": null,
+      "errors": [
+        {
+          "error": 13,
+          "description": "Permission denied",
+          "info": "Conntrack"
+        }
+      ]
+    }
+  },
+  "DHCPv6Client": {
+    "introspect_get_accessible": false,
+    "introspect_parameter_count": 0,
+    "introspect_function_count": 0,
+    "introspect_child_count": 0,
+    "rpc_get_response": {
+      "status": null,
+      "errors": [
+        {
+          "error": 13,
+          "description": "Permission denied",
+          "info": "DHCPv6Client"
+        }
+      ]
+    }
+  },
+  "DNSSD": {
+    "introspect_get_accessible": false,
+    "introspect_parameter_count": 0,
+    "introspect_function_count": 0,
+    "introspect_child_count": 0,
+    "rpc_get_response": {
+      "status": null,
+      "errors": [
+        {
+          "error": 13,
+          "description": "Permission denied",
+          "info": "DNSSD"
+        }
+      ]
+    }
+  },
+  "Debug": {
+    "introspect_get_accessible": false,
+    "introspect_parameter_count": 0,
+    "introspect_function_count": 0,
+    "introspect_child_count": 0,
+    "rpc_get_response": {
+      "error": 13,
+      "description": "Permission denied",
+      "info": "Debug"
+    }
+  },
+  "Device": {
+    "introspect_get_accessible": false,
+    "introspect_parameter_count": 0,
+    "introspect_function_count": 0,
+    "introspect_child_count": 0,
+    "rpc_get_response": {
+      "status": null,
+      "errors": [
+        {
+          "error": 13,
+          "description": "Permission denied",
+          "info": ""
+        }
+      ]
+    }
+  },
+  "Ethernet": {
+    "introspect_get_accessible": false,
+    "introspect_parameter_count": 0,
+    "introspect_function_count": 0,
+    "introspect_child_count": 0,
+    "rpc_get_response": {
+      "status": null,
+      "errors": [
+        {
+          "error": 13,
+          "description": "Permission denied",
+          "info": "Ethernet"
+        }
+      ]
+    }
+  },
+  "FaultMonitor": {
+    "introspect_get_accessible": false,
+    "introspect_parameter_count": 0,
+    "introspect_function_count": 0,
+    "introspect_child_count": 0,
+    "rpc_get_response": {
+      "status": null,
+      "errors": [
+        {
+          "error": 13,
+          "description": "Permission denied",
+          "info": "FaultMonitor"
+        }
+      ]
+    }
+  },
+  "IPsec": {
+    "introspect_get_accessible": false,
+    "introspect_parameter_count": 0,
+    "introspect_function_count": 0,
+    "introspect_child_count": 0,
+    "rpc_get_response": {
+      "status": null,
+      "errors": [
+        {
+          "error": 13,
+          "description": "Permission denied",
+          "info": "IPsec"
+        }
+      ]
+    }
+  },
+  "LEDs": {
+    "introspect_get_accessible": true,
+    "introspect_parameter_count": 4,
+    "introspect_function_count": 1,
+    "introspect_child_count": 1,
+    "rpc_get_response": {
+      "status": {
+        "LEDNumberOfEntries": 7,
+        "ScenarioNumberOfEntries": 16,
+        "FSMNumberOfEntries": 6,
+        "QueryNumberOfEntries": 28
+      }
+    }
+  },
+  "LocalAgent": {
+    "introspect_get_accessible": false,
+    "introspect_parameter_count": 0,
+    "introspect_function_count": 0,
+    "introspect_child_count": 0,
+    "rpc_get_response": {
+      "status": null,
+      "errors": [
+        {
+          "error": 13,
+          "description": "Permission denied",
+          "info": "LocalAgent"
+        }
+      ]
+    }
+  },
+  "MQTT": {
+    "introspect_get_accessible": false,
+    "introspect_parameter_count": 0,
+    "introspect_function_count": 0,
+    "introspect_child_count": 0,
+    "rpc_get_response": {
+      "status": null,
+      "errors": [
+        {
+          "error": 13,
+          "description": "Permission denied",
+          "info": "MQTT"
+        }
+      ]
+    }
+  },
+  "ManagementServer": {
+    "introspect_get_accessible": false,
+    "introspect_parameter_count": 0,
+    "introspect_function_count": 0,
+    "introspect_child_count": 0,
+    "rpc_get_response": {
+      "status": null,
+      "errors": [
+        {
+          "error": 13,
+          "description": "Permission denied",
+          "info": "ManagementServer"
+        }
+      ]
+    }
+  },
+  "NetDev": {
+    "introspect_get_accessible": false,
+    "introspect_parameter_count": 0,
+    "introspect_function_count": 0,
+    "introspect_child_count": 0,
+    "rpc_get_response": {
+      "status": null,
+      "errors": [
+        {
+          "error": 13,
+          "description": "Permission denied",
+          "info": "NetDev"
+        }
+      ]
+    }
+  },
+  "PPP": {
+    "introspect_get_accessible": false,
+    "introspect_parameter_count": 0,
+    "introspect_function_count": 0,
+    "introspect_child_count": 0,
+    "rpc_get_response": {
+      "status": null,
+      "errors": [
+        {
+          "error": 13,
+          "description": "Permission denied",
+          "info": "PPP"
+        }
+      ]
+    }
+  },
+  "Process": {
+    "introspect_get_accessible": false,
+    "introspect_parameter_count": 0,
+    "introspect_function_count": 0,
+    "introspect_child_count": 0,
+    "rpc_get_response": {
+      "error": 13,
+      "description": "Permission denied",
+      "info": "Process"
+    }
+  },
+  "ProcessMonitor": {
+    "introspect_get_accessible": false,
+    "introspect_parameter_count": 0,
+    "introspect_function_count": 0,
+    "introspect_child_count": 0,
+    "rpc_get_response": {
+      "status": null,
+      "errors": [
+        {
+          "error": 13,
+          "description": "Permission denied",
+          "info": "ProcessMonitor"
+        }
+      ]
+    }
+  },
+  "RouterAdvertisement": {
+    "introspect_get_accessible": false,
+    "introspect_parameter_count": 0,
+    "introspect_function_count": 0,
+    "introspect_child_count": 0,
+    "rpc_get_response": {
+      "status": null,
+      "errors": [
+        {
+          "error": 13,
+          "description": "Permission denied",
+          "info": "RouterAdvertisement"
+        }
+      ]
+    }
+  },
+  "UPnP": {
+    "introspect_get_accessible": false,
+    "introspect_parameter_count": 0,
+    "introspect_function_count": 0,
+    "introspect_child_count": 0,
+    "rpc_get_response": {
+      "status": null,
+      "errors": [
+        {
+          "error": 13,
+          "description": "Permission denied",
+          "info": "UPnP"
+        }
+      ]
+    }
+  },
+  "Upgrade": {
+    "introspect_get_accessible": false,
+    "introspect_parameter_count": 0,
+    "introspect_function_count": 0,
+    "introspect_child_count": 0,
+    "rpc_get_response": {
+      "status": null,
+      "errors": [
+        {
+          "error": 13,
+          "description": "Permission denied",
+          "info": "Upgrade"
+        }
+      ]
+    }
+  },
+  "VoiceService": {
+    "introspect_get_accessible": false,
+    "introspect_parameter_count": 0,
+    "introspect_function_count": 0,
+    "introspect_child_count": 0,
+    "rpc_get_response": {
+      "status": null,
+      "errors": [
+        {
+          "error": 13,
+          "description": "Permission denied",
+          "info": "VoiceService"
+        }
+      ]
+    }
+  },
+  "WWAN": {
+    "introspect_get_accessible": false,
+    "introspect_parameter_count": 0,
+    "introspect_function_count": 0,
+    "introspect_child_count": 0,
+    "rpc_get_response": {
+      "status": null,
+      "errors": [
+        {
+          "error": 13,
+          "description": "Permission denied",
+          "info": "WWAN"
+        }
+      ]
+    }
+  },
+  "LEDs/LED": {
+    "introspect_get_accessible": true,
+    "introspect_parameter_count": 5,
+    "introspect_function_count": 0,
+    "introspect_child_count": 0,
+    "rpc_get_response": {
+      "status": {
+        "PowerGreen": {
+          "CurrentColor": "PlainGreen",
+          "Brightness": 255,
+          "BlinkPeriod": 0,
+          "Path": "/var/dev/led/PowerGreen",
+          "CalibrationTable": "0:0,128:128,255:255"
+        },
+        "PowerRed": {
+          "CurrentColor": "Off",
+          "Brightness": 255,
+          "BlinkPeriod": 0,
+          "Path": "/var/dev/led/PowerRed",
+          "CalibrationTable": "0:0,128:128,255:255"
+        },
+        "WifiGreen": {
+          "CurrentColor": "PlainGreen",
+          "Brightness": 255,
+          "BlinkPeriod": 0,
+          "Path": "/var/dev/led/WifiGreen",
+          "CalibrationTable": "0:0,128:128,255:255"
+        },
+        "WifiRed": {
+          "CurrentColor": "Off",
+          "Brightness": 255,
+          "BlinkPeriod": 0,
+          "Path": "/var/dev/led/WifiRed",
+          "CalibrationTable": "0:0,128:128,255:255"
+        },
+        "InternetGreen": {
+          "CurrentColor": "PlainGreen",
+          "Brightness": 255,
+          "BlinkPeriod": 0,
+          "Path": "/var/dev/led/InternetGreen",
+          "CalibrationTable": "0:0,128:128,255:255"
+        },
+        "PhoneGreen": {
+          "CurrentColor": "Off",
+          "Brightness": 255,
+          "BlinkPeriod": 0,
+          "Path": "/var/dev/led/PhoneGreen",
+          "CalibrationTable": "0:0,128:128,255:255"
+        },
+        "TvGreen": {
+          "CurrentColor": "PlainGreen",
+          "Brightness": 255,
+          "BlinkPeriod": 0,
+          "Path": "/var/dev/led/TvGreen",
+          "CalibrationTable": "0:0,128:128,255:255"
+        }
+      }
+    }
+  },
+  "VoiceService/VoiceApplication": {
+    "introspect_get_accessible": false,
+    "introspect_parameter_count": 0,
+    "introspect_function_count": 0,
+    "introspect_child_count": 0,
+    "rpc_get_response": {
+      "status": null,
+      "errors": [
+        {
+          "error": 13,
+          "description": "Permission denied",
+          "info": "VoiceService.VoiceApplication"
+        }
+      ]
+    }
+  },
+  "VoiceService/VoiceApplication/VoiceProfile": {
+    "introspect_get_accessible": false,
+    "introspect_parameter_count": 0,
+    "introspect_function_count": 0,
+    "introspect_child_count": 0,
+    "rpc_get_response": {
+      "status": null,
+      "errors": [
+        {
+          "error": 13,
+          "description": "Permission denied",
+          "info": "VoiceService.VoiceApplication.VoiceProfile"
+        }
+      ]
+    }
+  },
+  "VoiceService/VoiceApplication/VoiceProfile/SIP-Trunk1": {
+    "introspect_get_accessible": false,
+    "introspect_parameter_count": 0,
+    "introspect_function_count": 0,
+    "introspect_child_count": 0,
+    "rpc_get_response": {
+      "status": null,
+      "errors": [
+        {
+          "error": 13,
+          "description": "Permission denied",
+          "info": "VoiceService.VoiceApplication.VoiceProfile.SIP-Trunk1"
+        }
+      ]
+    }
+  },
+  "VoiceService/VoiceApplication/VoiceProfile/ATA": {
+    "introspect_get_accessible": false,
+    "introspect_parameter_count": 0,
+    "introspect_function_count": 0,
+    "introspect_child_count": 0,
+    "rpc_get_response": {
+      "status": null,
+      "errors": [
+        {
+          "error": 13,
+          "description": "Permission denied",
+          "info": "VoiceService.VoiceApplication.VoiceProfile.ATA"
+        }
+      ]
+    }
+  },
+  "VoiceService/VoiceApplication/VoiceProfile/SIP-Extensions": {
+    "introspect_get_accessible": false,
+    "introspect_parameter_count": 0,
+    "introspect_function_count": 0,
+    "introspect_child_count": 0,
+    "rpc_get_response": {
+      "status": null,
+      "errors": [
+        {
+          "error": 13,
+          "description": "Permission denied",
+          "info": "VoiceService.VoiceApplication.VoiceProfile.SIP-Extensions"
+        }
+      ]
+    }
+  }
+}

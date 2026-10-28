@@ -1,0 +1,290 @@
+{
+  "objectInfo": {
+    "indexPath": "",
+    "keyPath": "",
+    "name": "Probe",
+    "key": "Probe",
+    "attributes": {
+      "persistent": true
+    },
+    "state": "ready",
+    "parameterCount": 17,
+    "childCount": 2,
+    "instanceCount": 0
+  },
+  "functions": [
+    {
+      "name": "logEvents",
+      "type": "void",
+      "attributes": {},
+      "arguments": [
+        {
+          "name": "events",
+          "type": "plib_event_list_t",
+          "attributes": {
+            "mandatory": true
+          }
+        },
+        {
+          "name": "type",
+          "type": "bool",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "name": "addTag",
+      "type": "bool",
+      "attributes": {},
+      "arguments": [
+        {
+          "name": "tag",
+          "type": "string",
+          "attributes": {
+            "mandatory": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "removeTag",
+      "type": "bool",
+      "attributes": {},
+      "arguments": [
+        {
+          "name": "tag",
+          "type": "string",
+          "attributes": {
+            "mandatory": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "clearTags",
+      "type": "bool",
+      "attributes": {},
+      "arguments": []
+    },
+    {
+      "name": "export",
+      "type": "bool",
+      "attributes": {},
+      "arguments": []
+    },
+    {
+      "name": "import",
+      "type": "bool",
+      "attributes": {},
+      "arguments": []
+    }
+  ],
+  "parameters": [
+    {
+      "name": "Version",
+      "type": "string",
+      "attributes": {
+        "read_only": true
+      },
+      "state": "ready",
+      "value": "1.0"
+    },
+    {
+      "name": "FileSizeCritical",
+      "type": "bool",
+      "attributes": {},
+      "state": "ready",
+      "value": false
+    },
+    {
+      "name": "firstXferMaxTimer",
+      "type": "uint32",
+      "attributes": {
+        "persistent": true
+      },
+      "state": "ready",
+      "value": 600,
+      "validator": {
+        "min": "0"
+      }
+    },
+    {
+      "name": "xferTimeVariation",
+      "type": "uint32",
+      "attributes": {
+        "persistent": true
+      },
+      "state": "ready",
+      "value": 60,
+      "validator": {
+        "min": "0"
+      }
+    },
+    {
+      "name": "CustomerAuthorization",
+      "type": "bool",
+      "attributes": {
+        "persistent": true
+      },
+      "state": "ready",
+      "value": true
+    },
+    {
+      "name": "LicenseStatus",
+      "type": "bool",
+      "attributes": {
+        "persistent": true
+      },
+      "state": "ready",
+      "value": true
+    },
+    {
+      "name": "MaxSize",
+      "type": "uint32",
+      "attributes": {
+        "persistent": true
+      },
+      "state": "ready",
+      "value": 100000,
+      "validator": {
+        "min": "50000"
+      }
+    },
+    {
+      "name": "BlacklistMQTT",
+      "type": "string",
+      "attributes": {
+        "persistent": true
+      },
+      "state": "ready",
+      "value": ""
+    }
+  ],
+  "children": [
+    {
+      "objectInfo": {
+        "indexPath": "Probe",
+        "keyPath": "Probe",
+        "name": "Configuration",
+        "key": "Configuration",
+        "attributes": {
+          "persistent": true
+        },
+        "state": "ready",
+        "parameterCount": 2,
+        "childCount": 1,
+        "instanceCount": 0
+      },
+      "functions": [],
+      "parameters": [
+        {
+          "name": "Enable",
+          "type": "bool",
+          "attributes": {
+            "persistent": true
+          },
+          "state": "ready",
+          "value": false
+        },
+        {
+          "name": "URL",
+          "type": "string",
+          "attributes": {
+            "persistent": true
+          },
+          "state": "ready",
+          "value": ""
+        }
+      ],
+      "children": [
+        {
+          "objectInfo": {
+            "indexPath": "Probe.Configuration",
+            "keyPath": "Probe.Configuration",
+            "name": "Type",
+            "key": "Type",
+            "attributes": {
+              "read_only": true,
+              "template": true,
+              "persistent": true
+            },
+            "state": "ready",
+            "parameterCount": 6,
+            "childCount": 0,
+            "instanceCount": 0
+          },
+          "templateInfo": {
+            "maxInstances": 4294967295
+          },
+          "functions": [],
+          "parameters": [
+            {
+              "name": "Type",
+              "type": "string",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": ""
+            },
+            {
+              "name": "Name",
+              "type": "string",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": ""
+            },
+            {
+              "name": "Status",
+              "type": "string",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": ""
+            },
+            {
+              "name": "ID",
+              "type": "int32",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": 0
+            },
+            {
+              "name": "Timestamp",
+              "type": "date_time",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "0001-01-01T00:00:00Z"
+            },
+            {
+              "name": "Interval",
+              "type": "int32",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": 0
+            }
+          ],
+          "children": [],
+          "instances": []
+        }
+      ],
+      "instances": []
+    }
+  ],
+  "instances": []
+}

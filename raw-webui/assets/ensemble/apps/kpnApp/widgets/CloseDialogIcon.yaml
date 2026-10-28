@@ -1,0 +1,10 @@
+Widget:
+  body:
+    Icon:
+      semantics:
+        hint: r@kpn.instructions.close_dialogue
+      name: 0xe993
+      library: kpnUI
+      styles:
+        color: grey
+      onTap: closeAllDialogs

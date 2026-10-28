@@ -1,0 +1,559 @@
+{
+  "objectInfo": {
+    "indexPath": "",
+    "keyPath": "",
+    "name": "ToD",
+    "key": "ToD",
+    "attributes": {},
+    "state": "ready",
+    "parameterCount": 6,
+    "childCount": 1,
+    "instanceCount": 0
+  },
+  "functions": [
+    {
+      "name": "setState",
+      "type": "bool",
+      "attributes": {
+        "message": true
+      },
+      "arguments": [
+        {
+          "name": "ID",
+          "type": "string",
+          "attributes": {}
+        },
+        {
+          "name": "state",
+          "type": "string",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "name": "export",
+      "type": "bool",
+      "attributes": {},
+      "arguments": [
+        {
+          "name": "fileName",
+          "type": "string",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "name": "import",
+      "type": "bool",
+      "attributes": {},
+      "arguments": [
+        {
+          "name": "fileName",
+          "type": "string",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "name": "configureMST",
+      "type": "void",
+      "attributes": {},
+      "arguments": [
+        {
+          "name": "enable",
+          "type": "bool",
+          "attributes": {
+            "in": true,
+            "out": true
+          }
+        },
+        {
+          "name": "granularity",
+          "type": "uint32",
+          "attributes": {
+            "in": true,
+            "out": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "setMST",
+      "type": "void",
+      "attributes": {},
+      "arguments": [
+        {
+          "name": "id",
+          "type": "string",
+          "attributes": {
+            "mandatory": true
+          }
+        },
+        {
+          "name": "subject",
+          "type": "string",
+          "attributes": {}
+        },
+        {
+          "name": "enable",
+          "type": "bool",
+          "attributes": {}
+        },
+        {
+          "name": "allowedTime",
+          "type": "map",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "name": "findMST",
+      "type": "void",
+      "attributes": {},
+      "arguments": [
+        {
+          "name": "subject",
+          "type": "string",
+          "attributes": {
+            "mandatory": true
+          }
+        },
+        {
+          "name": "ids",
+          "type": "list",
+          "attributes": {
+            "out": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "deleteMST",
+      "type": "void",
+      "attributes": {},
+      "arguments": [
+        {
+          "name": "id",
+          "type": "string",
+          "attributes": {
+            "mandatory": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "getMST",
+      "type": "void",
+      "attributes": {},
+      "arguments": [
+        {
+          "name": "id",
+          "type": "string",
+          "attributes": {
+            "mandatory": true
+          }
+        },
+        {
+          "name": "subject",
+          "type": "string",
+          "attributes": {
+            "out": true
+          }
+        },
+        {
+          "name": "enable",
+          "type": "bool",
+          "attributes": {
+            "out": true
+          }
+        },
+        {
+          "name": "status",
+          "type": "string",
+          "attributes": {
+            "out": true
+          }
+        },
+        {
+          "name": "allowedTime",
+          "type": "map",
+          "attributes": {
+            "out": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "statsMST",
+      "type": "void",
+      "attributes": {},
+      "arguments": [
+        {
+          "name": "id",
+          "type": "string",
+          "attributes": {
+            "mandatory": true
+          }
+        },
+        {
+          "name": "enable",
+          "type": "bool",
+          "attributes": {
+            "out": true
+          }
+        },
+        {
+          "name": "status",
+          "type": "string",
+          "attributes": {
+            "out": true
+          }
+        },
+        {
+          "name": "consumed",
+          "type": "uint32",
+          "attributes": {
+            "out": true
+          }
+        },
+        {
+          "name": "left",
+          "type": "uint32",
+          "attributes": {
+            "out": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "resetMST",
+      "type": "void",
+      "attributes": {},
+      "arguments": [
+        {
+          "name": "id",
+          "type": "string",
+          "attributes": {
+            "mandatory": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "listMST",
+      "type": "void",
+      "attributes": {},
+      "arguments": [
+        {
+          "name": "ids",
+          "type": "list",
+          "attributes": {
+            "out": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "addBlacklistEntry",
+      "type": "void",
+      "attributes": {},
+      "arguments": [
+        {
+          "name": "MACAddress",
+          "type": "string",
+          "attributes": {
+            "mandatory": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "deleteBlacklistEntry",
+      "type": "void",
+      "attributes": {},
+      "arguments": [
+        {
+          "name": "MACAddress",
+          "type": "string",
+          "attributes": {
+            "mandatory": true
+          }
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "name": "GlobalBlockEnable",
+      "type": "bool",
+      "attributes": {
+        "persistent": true
+      },
+      "state": "ready",
+      "value": false
+    },
+    {
+      "name": "BlockDevices",
+      "type": "bool",
+      "attributes": {
+        "persistent": true
+      },
+      "state": "ready",
+      "value": false
+    },
+    {
+      "name": "BlockExpression",
+      "type": "string",
+      "attributes": {
+        "persistent": true
+      },
+      "state": "ready",
+      "value": "lan and physical and not self and infected"
+    },
+    {
+      "name": "WhitelistDevices",
+      "type": "string",
+      "attributes": {
+        "persistent": true
+      },
+      "state": "ready",
+      "value": ""
+    },
+    {
+      "name": "WhitelistCoverage",
+      "type": "string",
+      "attributes": {
+        "persistent": true
+      },
+      "state": "ready",
+      "value": ""
+    },
+    {
+      "name": "BlacklistDevices",
+      "type": "string",
+      "attributes": {
+        "read_only": true,
+        "persistent": true
+      },
+      "state": "ready",
+      "value": ""
+    }
+  ],
+  "children": [
+    {
+      "objectInfo": {
+        "indexPath": "ToD",
+        "keyPath": "ToD",
+        "name": "MaxSurfTime",
+        "key": "MaxSurfTime",
+        "attributes": {
+          "persistent": true
+        },
+        "state": "ready",
+        "parameterCount": 3,
+        "childCount": 1,
+        "instanceCount": 0
+      },
+      "functions": [],
+      "parameters": [
+        {
+          "name": "Enable",
+          "type": "bool",
+          "attributes": {
+            "persistent": true
+          },
+          "state": "ready",
+          "value": true
+        },
+        {
+          "name": "Granularity",
+          "type": "uint32",
+          "attributes": {
+            "persistent": true
+          },
+          "state": "ready",
+          "value": 5,
+          "validator": {
+            "min": "1",
+            "max": "1440"
+          }
+        },
+        {
+          "name": "SubjectNumberOfEntries",
+          "type": "uint32",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": 0
+        }
+      ],
+      "children": [
+        {
+          "objectInfo": {
+            "indexPath": "ToD.MaxSurfTime",
+            "keyPath": "ToD.MaxSurfTime",
+            "name": "Subject",
+            "key": "Subject",
+            "attributes": {
+              "template": true,
+              "persistent": true
+            },
+            "state": "ready",
+            "parameterCount": 12,
+            "childCount": 0,
+            "instanceCount": 0
+          },
+          "templateInfo": {
+            "maxInstances": 4294967295
+          },
+          "functions": [],
+          "parameters": [
+            {
+              "name": "Subject",
+              "type": "string",
+              "attributes": {
+                "persistent": true
+              },
+              "state": "ready",
+              "value": ""
+            },
+            {
+              "name": "Enable",
+              "type": "bool",
+              "attributes": {
+                "persistent": true
+              },
+              "state": "ready",
+              "value": false
+            },
+            {
+              "name": "Status",
+              "type": "string",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": "<ERROR>"
+            },
+            {
+              "name": "AllowedMon",
+              "type": "uint32",
+              "attributes": {
+                "persistent": true
+              },
+              "state": "ready",
+              "value": 1440,
+              "validator": {
+                "min": "0",
+                "max": "1440"
+              }
+            },
+            {
+              "name": "AllowedTue",
+              "type": "uint32",
+              "attributes": {
+                "persistent": true
+              },
+              "state": "ready",
+              "value": 1440,
+              "validator": {
+                "min": "0",
+                "max": "1440"
+              }
+            },
+            {
+              "name": "AllowedWed",
+              "type": "uint32",
+              "attributes": {
+                "persistent": true
+              },
+              "state": "ready",
+              "value": 1440,
+              "validator": {
+                "min": "0",
+                "max": "1440"
+              }
+            },
+            {
+              "name": "AllowedThu",
+              "type": "uint32",
+              "attributes": {
+                "persistent": true
+              },
+              "state": "ready",
+              "value": 1440,
+              "validator": {
+                "min": "0",
+                "max": "1440"
+              }
+            },
+            {
+              "name": "AllowedFri",
+              "type": "uint32",
+              "attributes": {
+                "persistent": true
+              },
+              "state": "ready",
+              "value": 1440,
+              "validator": {
+                "min": "0",
+                "max": "1440"
+              }
+            },
+            {
+              "name": "AllowedSat",
+              "type": "uint32",
+              "attributes": {
+                "persistent": true
+              },
+              "state": "ready",
+              "value": 1440,
+              "validator": {
+                "min": "0",
+                "max": "1440"
+              }
+            },
+            {
+              "name": "AllowedSun",
+              "type": "uint32",
+              "attributes": {
+                "persistent": true
+              },
+              "state": "ready",
+              "value": 1440,
+              "validator": {
+                "min": "0",
+                "max": "1440"
+              }
+            },
+            {
+              "name": "TimeConsumed",
+              "type": "uint32",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": 0
+            },
+            {
+              "name": "TimeLeft",
+              "type": "uint32",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": 1440
+            }
+          ],
+          "children": [],
+          "instances": []
+        }
+      ],
+      "instances": []
+    }
+  ],
+  "instances": []
+}

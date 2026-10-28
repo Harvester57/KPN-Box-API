@@ -1,0 +1,163 @@
+Widget:
+  onLoad:
+    executeCode:
+      body: |
+        ensemble.storage.runDownstreamSpeedTest = [];
+        ensemble.storage.runUpstreamSpeedTest = [];
+        ensemble.storage.startPing = [];
+
+      onComplete:
+        invokeAPI:
+          name: startPing
+          inputs:
+            ipversion: "IPv4"
+            hostname: ${env.speedTestHost}
+
+          onResponse:
+            invokeAPI:
+              name: runDownstreamSpeedTest
+              onResponse:
+                invokeAPI:
+                  name: runUpstreamSpeedTest
+
+  body:
+    Column:
+      styles:
+        backgroundColor: white
+        padding: 0 0 24 0
+      children:
+        - Progress:
+            visible: ${ runDownstreamSpeedTest.isLoading && runUpstreamSpeedTest.isLoading }
+            display: linear
+            styles: { color: 0xFF009900, thickness: 8 }
+        - Column:
+            styles:
+              padding: 24
+            children:
+              - FittedRow:
+                  styles:
+                    childrenFits:
+                      - 1
+                      - auto
+                  children:
+                    - GreenTitle:
+                        inputs:
+                          title: r@kpn.speed_test.dialog_title
+                    - CloseDialogIcon
+
+        - Column:
+            styles:
+              padding: 0 24 16 24
+              gap: 16
+            children:
+              - Row:
+                  styles:
+                    mainAxis: spaceBetween
+                  children:
+                    - Column:
+                        children:
+                          - LabelValueStacked:
+                              inputs:
+                                label: r@kpn.speed_test.latency
+                                value: '${startPing.isLoading ? "-" : startPing.body.status.averageResponseTime + " ms"}'
+                          - Conditional:
+                              conditions:
+                                - if: ${ensemble.storage.startPing.length > 0}
+                                  widget:
+                                    Row:
+                                      styles:
+                                        gap: 4
+                                        crossAxis: center
+                                        padding: 4 8
+                                        backgroundColor: 0xFFEDEDED
+                                        borderRadius: 4
+                                      children:
+                                        - Text:
+                                            text: r@kpn.speed_test.previous_tests
+                                            styles:
+                                              textStyle:
+                                                fontSize: 12
+                                      item-template:
+                                        data: ${ensemble.storage.startPing}
+                                        name: p
+                                        template:
+                                          Text:
+                                            styles:
+                                              textStyle:
+                                                fontSize: 12
+                                            text: ${p} ms |
+
+                    - Button:
+                        id: retestButton
+                        label: r@kpn.speed_test.test_again
+                        onTap:
+                          executeCode:
+                            body: |
+                              // disable button
+                              retestButton.enabled = false;
+                              retestButton.label = "r@kpn.speed_test.testing";
+
+                              // capture previous result
+                              if (startPing.body.status != null && startPing.body.status.averageResponseTime != null) {
+                                var startPingHistory = ensemble.storage.startPing;
+                                startPingHistory.push(startPing.body.status.averageResponseTime);
+                                ensemble.storage.startPing = startPingHistory;
+                              }
+                              if (runDownstreamSpeedTest.body.status != null) {
+                                var runDownstreamSpeedTestHistory = ensemble.storage.runDownstreamSpeedTest;
+                                runDownstreamSpeedTestHistory.push(runDownstreamSpeedTest.body.status);
+                                ensemble.storage.runDownstreamSpeedTest = runDownstreamSpeedTestHistory;
+                              }
+                              if (runUpstreamSpeedTest.body.status != null) {
+                                var runUpstreamSpeedTestHistory = ensemble.storage.runUpstreamSpeedTest;
+                                runUpstreamSpeedTestHistory.push(runUpstreamSpeedTest.body.status);
+                                ensemble.storage.runUpstreamSpeedTest = runUpstreamSpeedTestHistory;
+                              }
+                            onComplete:
+                              invokeAPI:
+                                name: startPing
+                                inputs:
+                                  ipversion: "IPv4"
+                                  hostname: "34.141.213.235"
+                                onResponse:
+                                  invokeAPI:
+                                    name: runDownstreamSpeedTest
+                                    onResponse:
+                                      invokeAPI:
+                                        name: runUpstreamSpeedTest
+                                        onResponse: |
+                                          retestButton.enabled = true;
+                                          retestButton.label = "r@kpn.speed_test.test_again";
+
+              - Divider
+        - Flow:
+            styles:
+              padding: 0 24
+              gap: 32
+              lineGap: 16
+            children:
+              - SpeedTestResult:
+                  inputs:
+                    title: r@kpn.speed_test.downstream
+                    icon: 0xe92f
+                    isError: ${ runDownstreamSpeedTest.body.error != null }
+                    speed: ${ runDownstreamSpeedTest.body.status.throughput }
+                    latency: ${ runDownstreamSpeedTest.body.status.latency }
+                    rxbytes: ${ runDownstreamSpeedTest.body.status.rxbytes }
+                    duration: ${ runDownstreamSpeedTest.body.status.duration }
+                    RetrievedStartTS: ${ runDownstreamSpeedTest.body.status.RetrievedStartTS }
+                    RetrievedTS: ${ runDownstreamSpeedTest.body.status.RetrievedTS }
+                    previousResults: ${ ensemble.storage.runDownstreamSpeedTest }
+
+              - SpeedTestResult:
+                  inputs:
+                    title: r@kpn.speed_test.upstream
+                    icon: 0xe9b2
+                    isError: ${ runUpstreamSpeedTest.body.error != null }
+                    speed: ${ runUpstreamSpeedTest.body.status.throughput }
+                    latency: ${ runUpstreamSpeedTest.body.status.latency }
+                    rxbytes: ${ runUpstreamSpeedTest.body.status.rxbytes }
+                    duration: ${ runUpstreamSpeedTest.body.status.duration }
+                    RetrievedStartTS: ${ runUpstreamSpeedTest.body.status.RetrievedStartTS }
+                    RetrievedTS: ${ runUpstreamSpeedTest.body.status.RetrievedTS }
+                    previousResults: ${ ensemble.storage.runUpstreamSpeedTest }

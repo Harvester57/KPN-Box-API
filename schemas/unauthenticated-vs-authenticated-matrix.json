@@ -1,0 +1,3912 @@
+{
+  "unauthenticated_objects": {
+    "DeviceInfo": {
+      "key_path": "DeviceInfo",
+      "index_path": "DeviceInfo",
+      "name": "DeviceInfo",
+      "key": "DeviceInfo",
+      "attributes": {},
+      "state": "ready",
+      "template_info": null,
+      "parameter_count": 5,
+      "function_count": 2,
+      "child_keys": [
+        "GatewayInfo"
+      ],
+      "instance_keys": [],
+      "parameters": [
+        {
+          "name": "ProductClass",
+          "type": "string",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": "F5359s",
+          "validator": {
+            "max": "64"
+          }
+        },
+        {
+          "name": "SerialNumber",
+          "type": "string",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": "SN0000000000001",
+          "validator": {
+            "max": "64"
+          }
+        },
+        {
+          "name": "SoftwareVersion",
+          "type": "string",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": "V12.C.26.04.02",
+          "validator": {
+            "max": "64"
+          }
+        },
+        {
+          "name": "AdditionalSoftwareVersion",
+          "type": "string",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": "",
+          "validator": {
+            "max": "64"
+          }
+        },
+        {
+          "name": "BaseMAC",
+          "type": "string",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": "02:00:00:00:01:00",
+          "validator": null
+        }
+      ],
+      "functions": [
+        {
+          "name": "get",
+          "return_type": "variant",
+          "attributes": {},
+          "arguments": []
+        },
+        {
+          "name": "getPairingInfo",
+          "return_type": "variant",
+          "attributes": {},
+          "arguments": []
+        }
+      ]
+    },
+    "DeviceInfo.GatewayInfo": {
+      "key_path": "DeviceInfo.GatewayInfo",
+      "index_path": "DeviceInfo.GatewayInfo",
+      "name": "GatewayInfo",
+      "key": "GatewayInfo",
+      "attributes": {
+        "read_only": true
+      },
+      "state": "ready",
+      "template_info": null,
+      "parameter_count": 0,
+      "function_count": 0,
+      "child_keys": [],
+      "instance_keys": [],
+      "parameters": [],
+      "functions": []
+    },
+    "MSS": {
+      "key_path": "MSS",
+      "index_path": "MSS",
+      "name": "MSS",
+      "key": "MSS",
+      "attributes": {
+        "persistent": true
+      },
+      "state": "ready",
+      "template_info": null,
+      "parameter_count": 7,
+      "function_count": 0,
+      "child_keys": [
+        "Config",
+        "Certificates",
+        "Debug"
+      ],
+      "instance_keys": [],
+      "parameters": [
+        {
+          "name": "Enable",
+          "type": "bool",
+          "attributes": {
+            "persistent": true
+          },
+          "state": "ready",
+          "value": true,
+          "validator": null
+        },
+        {
+          "name": "Mode",
+          "type": "string",
+          "attributes": {
+            "persistent": true
+          },
+          "state": "ready",
+          "value": "Master",
+          "validator": [
+            "Unconfigured",
+            "Master",
+            "Slave",
+            "Autoconfigure"
+          ]
+        },
+        {
+          "name": "PreviousMode",
+          "type": "string",
+          "attributes": {
+            "read_only": true,
+            "persistent": true
+          },
+          "state": "ready",
+          "value": "None",
+          "validator": [
+            "None",
+            "Master",
+            "Slave"
+          ]
+        },
+        {
+          "name": "Status",
+          "type": "string",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": "Master",
+          "validator": [
+            "Disabled",
+            "MasterStarting",
+            "MasterDisconnected",
+            "Master",
+            "SlaveScanning",
+            "SlaveStarting",
+            "SlaveWaiting",
+            "Slave",
+            "Error",
+            "Selecting",
+            "WaitingForNetwork"
+          ]
+        },
+        {
+          "name": "NetworkId",
+          "type": "string",
+          "attributes": {
+            "read_only": true,
+            "persistent": true
+          },
+          "state": "ready",
+          "value": "kpn",
+          "validator": null
+        },
+        {
+          "name": "BlacklistExpression",
+          "type": "string",
+          "attributes": {
+            "persistent": true
+          },
+          "state": "ready",
+          "value": "",
+          "validator": null
+        },
+        {
+          "name": "WhitelistExpression",
+          "type": "string",
+          "attributes": {
+            "persistent": true
+          },
+          "state": "ready",
+          "value": "",
+          "validator": null
+        }
+      ],
+      "functions": []
+    },
+    "MSS.Config": {
+      "key_path": "MSS.Config",
+      "index_path": "MSS.Config",
+      "name": "Config",
+      "key": "Config",
+      "attributes": {
+        "persistent": true
+      },
+      "state": "ready",
+      "template_info": null,
+      "parameter_count": 15,
+      "function_count": 0,
+      "child_keys": [],
+      "instance_keys": [],
+      "parameters": [
+        {
+          "name": "AdvertisedName",
+          "type": "string",
+          "attributes": {
+            "read_only": true,
+            "persistent": true
+          },
+          "state": "ready",
+          "value": "instellen",
+          "validator": null
+        },
+        {
+          "name": "MasterElectionTimeout",
+          "type": "uint32",
+          "attributes": {
+            "read_only": true,
+            "persistent": true
+          },
+          "state": "ready",
+          "value": 10,
+          "validator": {
+            "min": "5",
+            "max": "1000"
+          }
+        },
+        {
+          "name": "SlaveElectionTimeout",
+          "type": "uint32",
+          "attributes": {
+            "read_only": true,
+            "persistent": true
+          },
+          "state": "ready",
+          "value": 180,
+          "validator": {
+            "min": "5",
+            "max": "1000"
+          }
+        },
+        {
+          "name": "DefaultElectionTimeout",
+          "type": "uint32",
+          "attributes": {
+            "read_only": true,
+            "persistent": true
+          },
+          "state": "ready",
+          "value": 60,
+          "validator": {
+            "min": "5",
+            "max": "1000"
+          }
+        },
+        {
+          "name": "ConnectionTimeout",
+          "type": "uint32",
+          "attributes": {
+            "read_only": true,
+            "persistent": true
+          },
+          "state": "ready",
+          "value": 20,
+          "validator": {
+            "min": "5",
+            "max": "1000"
+          }
+        },
+        {
+          "name": "AllowMasterNoUplink",
+          "type": "bool",
+          "attributes": {
+            "read_only": true,
+            "persistent": true
+          },
+          "state": "ready",
+          "value": true,
+          "validator": null
+        },
+        {
+          "name": "AllowMasterOnWiFi",
+          "type": "bool",
+          "attributes": {
+            "read_only": true,
+            "persistent": true
+          },
+          "state": "ready",
+          "value": false,
+          "validator": null
+        },
+        {
+          "name": "StartPairingImmediately",
+          "type": "bool",
+          "attributes": {
+            "read_only": true,
+            "persistent": true
+          },
+          "state": "ready",
+          "value": false,
+          "validator": null
+        },
+        {
+          "name": "AutoPairingEnable",
+          "type": "bool",
+          "attributes": {
+            "persistent": true
+          },
+          "state": "ready",
+          "value": true,
+          "validator": null
+        },
+        {
+          "name": "EnableReelection",
+          "type": "bool",
+          "attributes": {
+            "read_only": true,
+            "persistent": true
+          },
+          "state": "ready",
+          "value": false,
+          "validator": null
+        },
+        {
+          "name": "MasterIPAddress",
+          "type": "string",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": "127.0.0.1",
+          "validator": null
+        },
+        {
+          "name": "MasterDNSSDName",
+          "type": "string",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": "",
+          "validator": null
+        },
+        {
+          "name": "ConnectPort",
+          "type": "uint16",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": 8883,
+          "validator": null
+        },
+        {
+          "name": "Interface",
+          "type": "string",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": "bridge",
+          "validator": null
+        },
+        {
+          "name": "EnableNetworkIdCheck",
+          "type": "bool",
+          "attributes": {
+            "persistent": true
+          },
+          "state": "ready",
+          "value": true,
+          "validator": null
+        }
+      ],
+      "functions": []
+    },
+    "MSS.Certificates": {
+      "key_path": "MSS.Certificates",
+      "index_path": "MSS.Certificates",
+      "name": "Certificates",
+      "key": "Certificates",
+      "attributes": {
+        "read_only": true
+      },
+      "state": "ready",
+      "template_info": null,
+      "parameter_count": 7,
+      "function_count": 0,
+      "child_keys": [],
+      "instance_keys": [],
+      "parameters": [
+        {
+          "name": "RootCACert",
+          "type": "string",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": "",
+          "validator": null
+        },
+        {
+          "name": "ClientCert",
+          "type": "string",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": "cpe_client.crt",
+          "validator": null
+        },
+        {
+          "name": "ClientKey",
+          "type": "string",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": "cpe_client.key",
+          "validator": null
+        },
+        {
+          "name": "CAPath",
+          "type": "string",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": "/var/run/pass/ca-certificates",
+          "validator": null
+        },
+        {
+          "name": "ClientCertPath",
+          "type": "string",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": "/var/run/pass",
+          "validator": null
+        },
+        {
+          "name": "ClientKeyPath",
+          "type": "string",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": "/perm/certs",
+          "validator": null
+        },
+        {
+          "name": "TlsEngine",
+          "type": "bool",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": true,
+          "validator": null
+        }
+      ],
+      "functions": []
+    },
+    "MSS.Debug": {
+      "key_path": "MSS.Debug",
+      "index_path": "MSS.Debug",
+      "name": "Debug",
+      "key": "Debug",
+      "attributes": {},
+      "state": "ready",
+      "template_info": null,
+      "parameter_count": 3,
+      "function_count": 0,
+      "child_keys": [
+        "ErrorLog"
+      ],
+      "instance_keys": [],
+      "parameters": [
+        {
+          "name": "LastEvent",
+          "type": "string",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": "master pairing completed successfully",
+          "validator": null
+        },
+        {
+          "name": "ErrorLogMaxNumberOfEntries",
+          "type": "uint32",
+          "attributes": {
+            "persistent": true
+          },
+          "state": "ready",
+          "value": 20,
+          "validator": null
+        },
+        {
+          "name": "ErrorLogNumberOfEntries",
+          "type": "uint32",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": 3,
+          "validator": null
+        }
+      ],
+      "functions": []
+    },
+    "MSS.Debug.ErrorLog": {
+      "key_path": "MSS.Debug.ErrorLog",
+      "index_path": "MSS.Debug.ErrorLog",
+      "name": "ErrorLog",
+      "key": "ErrorLog",
+      "attributes": {
+        "read_only": true,
+        "template": true,
+        "persistent": true
+      },
+      "state": "ready",
+      "template_info": {
+        "maxInstances": 4294967295
+      },
+      "parameter_count": 6,
+      "function_count": 0,
+      "child_keys": [],
+      "instance_keys": [
+        "1",
+        "2",
+        "3"
+      ],
+      "parameters": [
+        {
+          "name": "Name",
+          "type": "string",
+          "attributes": {
+            "read_only": true,
+            "persistent": true
+          },
+          "state": "ready",
+          "value": "",
+          "validator": null
+        },
+        {
+          "name": "ErrorMessage",
+          "type": "string",
+          "attributes": {
+            "read_only": true,
+            "persistent": true
+          },
+          "state": "ready",
+          "value": "",
+          "validator": null
+        },
+        {
+          "name": "State",
+          "type": "string",
+          "attributes": {
+            "read_only": true,
+            "persistent": true
+          },
+          "state": "ready",
+          "value": "",
+          "validator": null
+        },
+        {
+          "name": "LastEvent",
+          "type": "string",
+          "attributes": {
+            "read_only": true,
+            "persistent": true
+          },
+          "state": "ready",
+          "value": "",
+          "validator": null
+        },
+        {
+          "name": "TimeOccurred",
+          "type": "date_time",
+          "attributes": {
+            "read_only": true,
+            "persistent": true
+          },
+          "state": "ready",
+          "value": "0001-01-01T00:00:00Z",
+          "validator": null
+        },
+        {
+          "name": "MACAddress",
+          "type": "string",
+          "attributes": {
+            "read_only": true,
+            "persistent": true
+          },
+          "state": "ready",
+          "value": "",
+          "validator": null
+        }
+      ],
+      "functions": []
+    },
+    "MSS.Debug.ErrorLog.1": {
+      "key_path": "MSS.Debug.ErrorLog.1",
+      "index_path": "MSS.Debug.ErrorLog.1",
+      "name": "1",
+      "key": "1",
+      "attributes": {
+        "instance": true,
+        "persistent": true
+      },
+      "state": "ready",
+      "template_info": null,
+      "parameter_count": 6,
+      "function_count": 0,
+      "child_keys": [],
+      "instance_keys": [],
+      "parameters": [
+        {
+          "name": "Name",
+          "type": "string",
+          "attributes": {
+            "read_only": true,
+            "persistent": true
+          },
+          "state": "ready",
+          "value": "NO_ERROR",
+          "validator": null
+        },
+        {
+          "name": "ErrorMessage",
+          "type": "string",
+          "attributes": {
+            "read_only": true,
+            "persistent": true
+          },
+          "state": "ready",
+          "value": "Slave was paired successfully",
+          "validator": null
+        },
+        {
+          "name": "State",
+          "type": "string",
+          "attributes": {
+            "read_only": true,
+            "persistent": true
+          },
+          "state": "ready",
+          "value": "Master",
+          "validator": null
+        },
+        {
+          "name": "LastEvent",
+          "type": "string",
+          "attributes": {
+            "read_only": true,
+            "persistent": true
+          },
+          "state": "ready",
+          "value": "master pairing completed successfully",
+          "validator": null
+        },
+        {
+          "name": "TimeOccurred",
+          "type": "date_time",
+          "attributes": {
+            "read_only": true,
+            "persistent": true
+          },
+          "state": "ready",
+          "value": "2026-10-12T10:19:15Z",
+          "validator": null
+        },
+        {
+          "name": "MACAddress",
+          "type": "string",
+          "attributes": {
+            "read_only": true,
+            "persistent": true
+          },
+          "state": "ready",
+          "value": "02:00:00:00:02:00",
+          "validator": null
+        }
+      ],
+      "functions": []
+    },
+    "MSS.Debug.ErrorLog.2": {
+      "key_path": "MSS.Debug.ErrorLog.2",
+      "index_path": "MSS.Debug.ErrorLog.2",
+      "name": "2",
+      "key": "2",
+      "attributes": {
+        "instance": true,
+        "persistent": true
+      },
+      "state": "ready",
+      "template_info": null,
+      "parameter_count": 6,
+      "function_count": 0,
+      "child_keys": [],
+      "instance_keys": [],
+      "parameters": [
+        {
+          "name": "Name",
+          "type": "string",
+          "attributes": {
+            "read_only": true,
+            "persistent": true
+          },
+          "state": "ready",
+          "value": "SAHPAIRING_MASTER_PAIRING_TIMEOUT",
+          "validator": null
+        },
+        {
+          "name": "ErrorMessage",
+          "type": "string",
+          "attributes": {
+            "read_only": true,
+            "persistent": true
+          },
+          "state": "ready",
+          "value": "No pairing request received from a slave within the master pairing window",
+          "validator": null
+        },
+        {
+          "name": "State",
+          "type": "string",
+          "attributes": {
+            "read_only": true,
+            "persistent": true
+          },
+          "state": "ready",
+          "value": "Master",
+          "validator": null
+        },
+        {
+          "name": "LastEvent",
+          "type": "string",
+          "attributes": {
+            "read_only": true,
+            "persistent": true
+          },
+          "state": "ready",
+          "value": "master pairing timeout",
+          "validator": null
+        },
+        {
+          "name": "TimeOccurred",
+          "type": "date_time",
+          "attributes": {
+            "read_only": true,
+            "persistent": true
+          },
+          "state": "ready",
+          "value": "2026-10-12T10:20:16Z",
+          "validator": null
+        },
+        {
+          "name": "MACAddress",
+          "type": "string",
+          "attributes": {
+            "read_only": true,
+            "persistent": true
+          },
+          "state": "ready",
+          "value": "",
+          "validator": null
+        }
+      ],
+      "functions": []
+    },
+    "MSS.Debug.ErrorLog.3": {
+      "key_path": "MSS.Debug.ErrorLog.3",
+      "index_path": "MSS.Debug.ErrorLog.3",
+      "name": "3",
+      "key": "3",
+      "attributes": {
+        "instance": true,
+        "persistent": true
+      },
+      "state": "ready",
+      "template_info": null,
+      "parameter_count": 6,
+      "function_count": 0,
+      "child_keys": [],
+      "instance_keys": [],
+      "parameters": [
+        {
+          "name": "Name",
+          "type": "string",
+          "attributes": {
+            "read_only": true,
+            "persistent": true
+          },
+          "state": "ready",
+          "value": "NO_ERROR",
+          "validator": null
+        },
+        {
+          "name": "ErrorMessage",
+          "type": "string",
+          "attributes": {
+            "read_only": true,
+            "persistent": true
+          },
+          "state": "ready",
+          "value": "Slave was paired successfully",
+          "validator": null
+        },
+        {
+          "name": "State",
+          "type": "string",
+          "attributes": {
+            "read_only": true,
+            "persistent": true
+          },
+          "state": "ready",
+          "value": "Master",
+          "validator": null
+        },
+        {
+          "name": "LastEvent",
+          "type": "string",
+          "attributes": {
+            "read_only": true,
+            "persistent": true
+          },
+          "state": "ready",
+          "value": "master pairing completed successfully",
+          "validator": null
+        },
+        {
+          "name": "TimeOccurred",
+          "type": "date_time",
+          "attributes": {
+            "read_only": true,
+            "persistent": true
+          },
+          "state": "ready",
+          "value": "2026-10-14T13:18:17Z",
+          "validator": null
+        },
+        {
+          "name": "MACAddress",
+          "type": "string",
+          "attributes": {
+            "read_only": true,
+            "persistent": true
+          },
+          "state": "ready",
+          "value": "02:00:00:00:02:00",
+          "validator": null
+        }
+      ],
+      "functions": []
+    },
+    "NMC": {
+      "key_path": "NMC",
+      "index_path": "NMC",
+      "name": "NMC",
+      "key": "NMC",
+      "attributes": {
+        "persistent": true
+      },
+      "state": "ready",
+      "template_info": null,
+      "parameter_count": 5,
+      "function_count": 1,
+      "child_keys": [
+        "RestoreInfo",
+        "Devices",
+        "GroupFunction",
+        "Autodetect"
+      ],
+      "instance_keys": [],
+      "parameters": [
+        {
+          "name": "WanMode",
+          "type": "string",
+          "attributes": {
+            "persistent": true
+          },
+          "state": "ready",
+          "value": "",
+          "validator": null
+        },
+        {
+          "name": "FactoryState",
+          "type": "bool",
+          "attributes": {
+            "read_only": true,
+            "persistent": true
+          },
+          "state": "ready",
+          "value": false,
+          "validator": null
+        },
+        {
+          "name": "OnBoardingStatus",
+          "type": "string",
+          "attributes": {
+            "read_only": true,
+            "persistent": true
+          },
+          "state": "ready",
+          "value": "Done",
+          "validator": [
+            "Init",
+            "Done",
+            "Error"
+          ]
+        },
+        {
+          "name": "MQTTUSPClientStatus",
+          "type": "string",
+          "attributes": {
+            "read_only": true,
+            "persistent": true
+          },
+          "state": "ready",
+          "value": "Connected",
+          "validator": [
+            "Disabled",
+            "Connecting",
+            "Connected",
+            "Error_Misconfigured",
+            "Error_BrokerUnreachable",
+            "Error"
+          ]
+        },
+        {
+          "name": "NumberOfParam",
+          "type": "uint32",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": 10,
+          "validator": null
+        }
+      ],
+      "functions": [
+        {
+          "name": "getWANStatus",
+          "return_type": "bool",
+          "attributes": {},
+          "arguments": [
+            {
+              "name": "LinkType",
+              "type": "string",
+              "attributes": {
+                "out": true
+              }
+            },
+            {
+              "name": "LinkState",
+              "type": "string",
+              "attributes": {
+                "out": true
+              }
+            },
+            {
+              "name": "MACAddress",
+              "type": "string",
+              "attributes": {
+                "out": true
+              }
+            },
+            {
+              "name": "Protocol",
+              "type": "string",
+              "attributes": {
+                "out": true
+              }
+            },
+            {
+              "name": "ConnectionState",
+              "type": "string",
+              "attributes": {
+                "out": true
+              }
+            },
+            {
+              "name": "LastConnectionError",
+              "type": "string",
+              "attributes": {
+                "out": true
+              }
+            },
+            {
+              "name": "IPAddress",
+              "type": "string",
+              "attributes": {
+                "out": true
+              }
+            },
+            {
+              "name": "RemoteGateway",
+              "type": "string",
+              "attributes": {
+                "out": true
+              }
+            },
+            {
+              "name": "DNSServers",
+              "type": "string",
+              "attributes": {
+                "out": true
+              }
+            },
+            {
+              "name": "IPv6Address",
+              "type": "string",
+              "attributes": {
+                "out": true
+              }
+            },
+            {
+              "name": "IPv6DelegatedPrefix",
+              "type": "string",
+              "attributes": {
+                "out": true
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "NMC.RestoreInfo": {
+      "key_path": "NMC.RestoreInfo",
+      "index_path": "NMC.RestoreInfo",
+      "name": "RestoreInfo",
+      "key": "RestoreInfo",
+      "attributes": {
+        "read_only": true,
+        "persistent": true
+      },
+      "state": "ready",
+      "template_info": null,
+      "parameter_count": 3,
+      "function_count": 0,
+      "child_keys": [],
+      "instance_keys": [],
+      "parameters": [
+        {
+          "name": "BackupVersion",
+          "type": "string",
+          "attributes": {
+            "read_only": true,
+            "persistent": true
+          },
+          "state": "ready",
+          "value": "",
+          "validator": null
+        },
+        {
+          "name": "BackupTimestamp",
+          "type": "string",
+          "attributes": {
+            "read_only": true,
+            "persistent": true
+          },
+          "state": "ready",
+          "value": "",
+          "validator": null
+        },
+        {
+          "name": "RestoreTimestamp",
+          "type": "string",
+          "attributes": {
+            "read_only": true,
+            "persistent": true
+          },
+          "state": "ready",
+          "value": "",
+          "validator": null
+        }
+      ],
+      "functions": []
+    },
+    "NMC.Devices": {
+      "key_path": "NMC.Devices",
+      "index_path": "NMC.Devices",
+      "name": "Devices",
+      "key": "Devices",
+      "attributes": {},
+      "state": "ready",
+      "template_info": null,
+      "parameter_count": 2,
+      "function_count": 7,
+      "child_keys": [],
+      "instance_keys": [],
+      "parameters": [
+        {
+          "name": "Status",
+          "type": "bool",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": true,
+          "validator": null
+        },
+        {
+          "name": "NewDeviceDetected",
+          "type": "bool",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": false,
+          "validator": null
+        }
+      ],
+      "functions": [
+        {
+          "name": "findSSW",
+          "return_type": "list",
+          "attributes": {},
+          "arguments": []
+        },
+        {
+          "name": "getDevice",
+          "return_type": "void",
+          "attributes": {},
+          "arguments": [
+            {
+              "name": "macaddress",
+              "type": "string",
+              "attributes": {}
+            },
+            {
+              "name": "flags",
+              "type": "string",
+              "attributes": {}
+            }
+          ]
+        },
+        {
+          "name": "setQoSPriority",
+          "return_type": "void",
+          "attributes": {},
+          "arguments": [
+            {
+              "name": "MACAddress",
+              "type": "string",
+              "attributes": {}
+            },
+            {
+              "name": "Priority",
+              "type": "string",
+              "attributes": {}
+            }
+          ]
+        },
+        {
+          "name": "getQoSPriority",
+          "return_type": "void",
+          "attributes": {},
+          "arguments": [
+            {
+              "name": "MACAddress",
+              "type": "string",
+              "attributes": {}
+            }
+          ]
+        },
+        {
+          "name": "resetQoSPriority",
+          "return_type": "void",
+          "attributes": {},
+          "arguments": []
+        },
+        {
+          "name": "startZTP",
+          "return_type": "void",
+          "attributes": {},
+          "arguments": [
+            {
+              "name": "MACAddress",
+              "type": "string",
+              "attributes": {}
+            }
+          ]
+        },
+        {
+          "name": "stopZTP",
+          "return_type": "void",
+          "attributes": {},
+          "arguments": [
+            {
+              "name": "MACAddress",
+              "type": "string",
+              "attributes": {}
+            }
+          ]
+        }
+      ]
+    },
+    "NMC.GroupFunction": {
+      "key_path": "NMC.GroupFunction",
+      "index_path": "NMC.GroupFunction",
+      "name": "GroupFunction",
+      "key": "GroupFunction",
+      "attributes": {
+        "persistent": true
+      },
+      "state": "ready",
+      "template_info": null,
+      "parameter_count": 0,
+      "function_count": 4,
+      "child_keys": [],
+      "instance_keys": [],
+      "parameters": [],
+      "functions": [
+        {
+          "name": "ResetAdminPassword",
+          "return_type": "void",
+          "attributes": {},
+          "arguments": []
+        },
+        {
+          "name": "wififactoryReset",
+          "return_type": "void",
+          "attributes": {},
+          "arguments": []
+        },
+        {
+          "name": "factoryReset",
+          "return_type": "void",
+          "attributes": {},
+          "arguments": []
+        },
+        {
+          "name": "reboot",
+          "return_type": "void",
+          "attributes": {},
+          "arguments": []
+        }
+      ]
+    },
+    "NMC.Autodetect": {
+      "key_path": "NMC.Autodetect",
+      "index_path": "NMC.Autodetect",
+      "name": "Autodetect",
+      "key": "Autodetect",
+      "attributes": {
+        "persistent": true
+      },
+      "state": "ready",
+      "template_info": null,
+      "parameter_count": 0,
+      "function_count": 0,
+      "child_keys": [],
+      "instance_keys": [],
+      "parameters": [],
+      "functions": []
+    },
+    "PasswordRecovery": {
+      "key_path": "PasswordRecovery",
+      "index_path": "PasswordRecovery",
+      "name": "PasswordRecovery",
+      "key": "PasswordRecovery",
+      "attributes": {
+        "persistent": true
+      },
+      "state": "ready",
+      "template_info": null,
+      "parameter_count": 1,
+      "function_count": 5,
+      "child_keys": [],
+      "instance_keys": [],
+      "parameters": [
+        {
+          "name": "Status",
+          "type": "string",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": "Enabled",
+          "validator": [
+            "Enabled",
+            "Disabled",
+            "Processing"
+          ]
+        }
+      ],
+      "functions": [
+        {
+          "name": "start",
+          "return_type": "void",
+          "attributes": {},
+          "arguments": []
+        },
+        {
+          "name": "stop",
+          "return_type": "void",
+          "attributes": {},
+          "arguments": []
+        },
+        {
+          "name": "resetAdminPassword",
+          "return_type": "int",
+          "attributes": {},
+          "arguments": []
+        },
+        {
+          "name": "setPassword",
+          "return_type": "int",
+          "attributes": {},
+          "arguments": [
+            {
+              "name": "password",
+              "type": "string",
+              "attributes": {}
+            }
+          ]
+        },
+        {
+          "name": "getStatus",
+          "return_type": "list",
+          "attributes": {},
+          "arguments": []
+        }
+      ]
+    },
+    "UserInterface": {
+      "key_path": "UserInterface",
+      "index_path": "UserInterface",
+      "name": "UserInterface",
+      "key": "UserInterface",
+      "attributes": {
+        "persistent": true
+      },
+      "state": "ready",
+      "template_info": null,
+      "parameter_count": 1,
+      "function_count": 0,
+      "child_keys": [],
+      "instance_keys": [],
+      "parameters": [
+        {
+          "name": "SessionTimeout",
+          "type": "string",
+          "attributes": {
+            "persistent": true
+          },
+          "state": "ready",
+          "value": "600",
+          "validator": null
+        }
+      ],
+      "functions": []
+    },
+    "eventmanager": {
+      "key_path": "eventmanager",
+      "index_path": "eventmanager",
+      "name": "eventmanager",
+      "key": "eventmanager",
+      "attributes": {},
+      "state": "ready",
+      "template_info": null,
+      "parameter_count": 6,
+      "function_count": 4,
+      "child_keys": [],
+      "instance_keys": [],
+      "parameters": [
+        {
+          "name": "longpolling_timeout",
+          "type": "uint32",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": 30000,
+          "validator": null
+        },
+        {
+          "name": "channelinactivity_timeout",
+          "type": "uint32",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": 10000,
+          "validator": null
+        },
+        {
+          "name": "dosprotection_timeout",
+          "type": "uint32",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": 5000,
+          "validator": null
+        },
+        {
+          "name": "dosprotection_maxchannels",
+          "type": "uint32",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": 15,
+          "validator": null
+        },
+        {
+          "name": "max_subscriptions",
+          "type": "uint32",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": 1000,
+          "validator": null
+        },
+        {
+          "name": "message_servers",
+          "type": "string",
+          "attributes": {
+            "persistent": true
+          },
+          "state": "ready",
+          "value": "default",
+          "validator": null
+        }
+      ],
+      "functions": [
+        {
+          "name": "get_events",
+          "return_type": "notification",
+          "attributes": {},
+          "arguments": [
+            {
+              "name": "channelid",
+              "type": "uint32",
+              "attributes": {}
+            },
+            {
+              "name": "events",
+              "type": "list",
+              "attributes": {}
+            }
+          ]
+        },
+        {
+          "name": "open_channel",
+          "return_type": "notification",
+          "attributes": {},
+          "arguments": [
+            {
+              "name": "events",
+              "type": "list",
+              "attributes": {}
+            }
+          ]
+        },
+        {
+          "name": "subscribe",
+          "return_type": "void",
+          "attributes": {},
+          "arguments": [
+            {
+              "name": "channelid",
+              "type": "uint32",
+              "attributes": {}
+            },
+            {
+              "name": "events",
+              "type": "list",
+              "attributes": {}
+            }
+          ]
+        },
+        {
+          "name": "unsubscribe",
+          "return_type": "void",
+          "attributes": {},
+          "arguments": [
+            {
+              "name": "channelid",
+              "type": "uint32",
+              "attributes": {}
+            },
+            {
+              "name": "events",
+              "type": "list",
+              "attributes": {}
+            }
+          ]
+        }
+      ]
+    },
+    "LEDs": {
+      "key_path": "LEDs",
+      "index_path": "LEDs",
+      "name": "LEDs",
+      "key": "LEDs",
+      "attributes": {
+        "persistent": true
+      },
+      "state": "ready",
+      "template_info": null,
+      "parameter_count": 4,
+      "function_count": 1,
+      "child_keys": [
+        "LED"
+      ],
+      "instance_keys": [],
+      "parameters": [
+        {
+          "name": "LEDNumberOfEntries",
+          "type": "uint32",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": 7,
+          "validator": null
+        },
+        {
+          "name": "ScenarioNumberOfEntries",
+          "type": "uint32",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": 16,
+          "validator": null
+        },
+        {
+          "name": "FSMNumberOfEntries",
+          "type": "uint32",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": 6,
+          "validator": null
+        },
+        {
+          "name": "QueryNumberOfEntries",
+          "type": "uint32",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": 28,
+          "validator": null
+        }
+      ],
+      "functions": [
+        {
+          "name": "getRootLEDs",
+          "return_type": "variant",
+          "attributes": {},
+          "arguments": []
+        }
+      ]
+    },
+    "LEDs.LED": {
+      "key_path": "LEDs.LED",
+      "index_path": "LEDs.LED",
+      "name": "LED",
+      "key": "LED",
+      "attributes": {
+        "read_only": true,
+        "template": true,
+        "persistent": true
+      },
+      "state": "ready",
+      "template_info": {
+        "maxInstances": 4294967295
+      },
+      "parameter_count": 5,
+      "function_count": 0,
+      "child_keys": [],
+      "instance_keys": [
+        "PowerGreen",
+        "PowerRed",
+        "WifiGreen",
+        "WifiRed",
+        "InternetGreen",
+        "PhoneGreen",
+        "TvGreen"
+      ],
+      "parameters": [
+        {
+          "name": "CurrentColor",
+          "type": "string",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": "Off",
+          "validator": null
+        },
+        {
+          "name": "Brightness",
+          "type": "uint8",
+          "attributes": {
+            "persistent": true
+          },
+          "state": "ready",
+          "value": 255,
+          "validator": {
+            "max": "255"
+          }
+        },
+        {
+          "name": "BlinkPeriod",
+          "type": "uint32",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": 0,
+          "validator": null
+        },
+        {
+          "name": "Path",
+          "type": "string",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": "",
+          "validator": null
+        },
+        {
+          "name": "CalibrationTable",
+          "type": "string",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": "0:0,128:128,255:255",
+          "validator": null
+        }
+      ],
+      "functions": []
+    },
+    "LEDs.LED.PowerGreen": {
+      "key_path": "LEDs.LED.PowerGreen",
+      "index_path": "LEDs.LED.1",
+      "name": "1",
+      "key": "PowerGreen",
+      "attributes": {
+        "instance": true,
+        "persistent": true
+      },
+      "state": "ready",
+      "template_info": null,
+      "parameter_count": 5,
+      "function_count": 0,
+      "child_keys": [],
+      "instance_keys": [],
+      "parameters": [
+        {
+          "name": "CurrentColor",
+          "type": "string",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": "PlainGreen",
+          "validator": null
+        },
+        {
+          "name": "Brightness",
+          "type": "uint8",
+          "attributes": {
+            "persistent": true
+          },
+          "state": "ready",
+          "value": 255,
+          "validator": {
+            "max": "255"
+          }
+        },
+        {
+          "name": "BlinkPeriod",
+          "type": "uint32",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": 0,
+          "validator": null
+        },
+        {
+          "name": "Path",
+          "type": "string",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": "/var/dev/led/PowerGreen",
+          "validator": null
+        },
+        {
+          "name": "CalibrationTable",
+          "type": "string",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": "0:0,128:128,255:255",
+          "validator": null
+        }
+      ],
+      "functions": []
+    },
+    "LEDs.LED.PowerRed": {
+      "key_path": "LEDs.LED.PowerRed",
+      "index_path": "LEDs.LED.2",
+      "name": "2",
+      "key": "PowerRed",
+      "attributes": {
+        "instance": true,
+        "persistent": true
+      },
+      "state": "ready",
+      "template_info": null,
+      "parameter_count": 5,
+      "function_count": 0,
+      "child_keys": [],
+      "instance_keys": [],
+      "parameters": [
+        {
+          "name": "CurrentColor",
+          "type": "string",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": "Off",
+          "validator": null
+        },
+        {
+          "name": "Brightness",
+          "type": "uint8",
+          "attributes": {
+            "persistent": true
+          },
+          "state": "ready",
+          "value": 255,
+          "validator": {
+            "max": "255"
+          }
+        },
+        {
+          "name": "BlinkPeriod",
+          "type": "uint32",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": 0,
+          "validator": null
+        },
+        {
+          "name": "Path",
+          "type": "string",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": "/var/dev/led/PowerRed",
+          "validator": null
+        },
+        {
+          "name": "CalibrationTable",
+          "type": "string",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": "0:0,128:128,255:255",
+          "validator": null
+        }
+      ],
+      "functions": []
+    },
+    "LEDs.LED.WifiGreen": {
+      "key_path": "LEDs.LED.WifiGreen",
+      "index_path": "LEDs.LED.3",
+      "name": "3",
+      "key": "WifiGreen",
+      "attributes": {
+        "instance": true,
+        "persistent": true
+      },
+      "state": "ready",
+      "template_info": null,
+      "parameter_count": 5,
+      "function_count": 0,
+      "child_keys": [],
+      "instance_keys": [],
+      "parameters": [
+        {
+          "name": "CurrentColor",
+          "type": "string",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": "PlainGreen",
+          "validator": null
+        },
+        {
+          "name": "Brightness",
+          "type": "uint8",
+          "attributes": {
+            "persistent": true
+          },
+          "state": "ready",
+          "value": 255,
+          "validator": {
+            "max": "255"
+          }
+        },
+        {
+          "name": "BlinkPeriod",
+          "type": "uint32",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": 0,
+          "validator": null
+        },
+        {
+          "name": "Path",
+          "type": "string",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": "/var/dev/led/WifiGreen",
+          "validator": null
+        },
+        {
+          "name": "CalibrationTable",
+          "type": "string",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": "0:0,128:128,255:255",
+          "validator": null
+        }
+      ],
+      "functions": []
+    },
+    "LEDs.LED.WifiRed": {
+      "key_path": "LEDs.LED.WifiRed",
+      "index_path": "LEDs.LED.4",
+      "name": "4",
+      "key": "WifiRed",
+      "attributes": {
+        "instance": true,
+        "persistent": true
+      },
+      "state": "ready",
+      "template_info": null,
+      "parameter_count": 5,
+      "function_count": 0,
+      "child_keys": [],
+      "instance_keys": [],
+      "parameters": [
+        {
+          "name": "CurrentColor",
+          "type": "string",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": "Off",
+          "validator": null
+        },
+        {
+          "name": "Brightness",
+          "type": "uint8",
+          "attributes": {
+            "persistent": true
+          },
+          "state": "ready",
+          "value": 255,
+          "validator": {
+            "max": "255"
+          }
+        },
+        {
+          "name": "BlinkPeriod",
+          "type": "uint32",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": 0,
+          "validator": null
+        },
+        {
+          "name": "Path",
+          "type": "string",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": "/var/dev/led/WifiRed",
+          "validator": null
+        },
+        {
+          "name": "CalibrationTable",
+          "type": "string",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": "0:0,128:128,255:255",
+          "validator": null
+        }
+      ],
+      "functions": []
+    },
+    "LEDs.LED.InternetGreen": {
+      "key_path": "LEDs.LED.InternetGreen",
+      "index_path": "LEDs.LED.5",
+      "name": "5",
+      "key": "InternetGreen",
+      "attributes": {
+        "instance": true,
+        "persistent": true
+      },
+      "state": "ready",
+      "template_info": null,
+      "parameter_count": 5,
+      "function_count": 0,
+      "child_keys": [],
+      "instance_keys": [],
+      "parameters": [
+        {
+          "name": "CurrentColor",
+          "type": "string",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": "PlainGreen",
+          "validator": null
+        },
+        {
+          "name": "Brightness",
+          "type": "uint8",
+          "attributes": {
+            "persistent": true
+          },
+          "state": "ready",
+          "value": 255,
+          "validator": {
+            "max": "255"
+          }
+        },
+        {
+          "name": "BlinkPeriod",
+          "type": "uint32",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": 0,
+          "validator": null
+        },
+        {
+          "name": "Path",
+          "type": "string",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": "/var/dev/led/InternetGreen",
+          "validator": null
+        },
+        {
+          "name": "CalibrationTable",
+          "type": "string",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": "0:0,128:128,255:255",
+          "validator": null
+        }
+      ],
+      "functions": []
+    },
+    "LEDs.LED.PhoneGreen": {
+      "key_path": "LEDs.LED.PhoneGreen",
+      "index_path": "LEDs.LED.6",
+      "name": "6",
+      "key": "PhoneGreen",
+      "attributes": {
+        "instance": true,
+        "persistent": true
+      },
+      "state": "ready",
+      "template_info": null,
+      "parameter_count": 5,
+      "function_count": 0,
+      "child_keys": [],
+      "instance_keys": [],
+      "parameters": [
+        {
+          "name": "CurrentColor",
+          "type": "string",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": "Off",
+          "validator": null
+        },
+        {
+          "name": "Brightness",
+          "type": "uint8",
+          "attributes": {
+            "persistent": true
+          },
+          "state": "ready",
+          "value": 255,
+          "validator": {
+            "max": "255"
+          }
+        },
+        {
+          "name": "BlinkPeriod",
+          "type": "uint32",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": 0,
+          "validator": null
+        },
+        {
+          "name": "Path",
+          "type": "string",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": "/var/dev/led/PhoneGreen",
+          "validator": null
+        },
+        {
+          "name": "CalibrationTable",
+          "type": "string",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": "0:0,128:128,255:255",
+          "validator": null
+        }
+      ],
+      "functions": []
+    },
+    "LEDs.LED.TvGreen": {
+      "key_path": "LEDs.LED.TvGreen",
+      "index_path": "LEDs.LED.7",
+      "name": "7",
+      "key": "TvGreen",
+      "attributes": {
+        "instance": true,
+        "persistent": true
+      },
+      "state": "ready",
+      "template_info": null,
+      "parameter_count": 5,
+      "function_count": 0,
+      "child_keys": [],
+      "instance_keys": [],
+      "parameters": [
+        {
+          "name": "CurrentColor",
+          "type": "string",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": "PlainGreen",
+          "validator": null
+        },
+        {
+          "name": "Brightness",
+          "type": "uint8",
+          "attributes": {
+            "persistent": true
+          },
+          "state": "ready",
+          "value": 255,
+          "validator": {
+            "max": "255"
+          }
+        },
+        {
+          "name": "BlinkPeriod",
+          "type": "uint32",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": 0,
+          "validator": null
+        },
+        {
+          "name": "Path",
+          "type": "string",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": "/var/dev/led/TvGreen",
+          "validator": null
+        },
+        {
+          "name": "CalibrationTable",
+          "type": "string",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": "0:0,128:128,255:255",
+          "validator": null
+        }
+      ],
+      "functions": []
+    }
+  },
+  "root_probe_summary": {
+    "DHCPv4": {
+      "introspect_get_accessible": false,
+      "introspect_parameter_count": 0,
+      "introspect_function_count": 0,
+      "introspect_child_count": 0,
+      "rpc_get_response": {
+        "status": null,
+        "errors": [
+          {
+            "error": 13,
+            "description": "Permission denied",
+            "info": "DHCPv4"
+          }
+        ]
+      }
+    },
+    "DHCPv6": {
+      "introspect_get_accessible": false,
+      "introspect_parameter_count": 0,
+      "introspect_function_count": 0,
+      "introspect_child_count": 0,
+      "rpc_get_response": {
+        "status": null,
+        "errors": [
+          {
+            "error": 13,
+            "description": "Permission denied",
+            "info": "DHCPv6"
+          }
+        ]
+      }
+    },
+    "DNS": {
+      "introspect_get_accessible": false,
+      "introspect_parameter_count": 0,
+      "introspect_function_count": 0,
+      "introspect_child_count": 0,
+      "rpc_get_response": {
+        "status": null,
+        "errors": [
+          {
+            "error": 13,
+            "description": "Permission denied",
+            "info": "DNS"
+          }
+        ]
+      }
+    },
+    "DeviceInfo": {
+      "introspect_get_accessible": true,
+      "introspect_parameter_count": 5,
+      "introspect_function_count": 2,
+      "introspect_child_count": 1,
+      "rpc_get_response": {
+        "status": {
+          "ProductClass": "F5359s",
+          "SerialNumber": "SN0000000000001",
+          "SoftwareVersion": "V12.C.26.04.02",
+          "AdditionalSoftwareVersion": "",
+          "BaseMAC": "02:00:00:00:01:00"
+        }
+      }
+    },
+    "Devices": {
+      "introspect_get_accessible": false,
+      "introspect_parameter_count": 0,
+      "introspect_function_count": 0,
+      "introspect_child_count": 0,
+      "rpc_get_response": {
+        "status": null,
+        "errors": [
+          {
+            "error": 13,
+            "description": "Permission denied",
+            "info": "Devices"
+          }
+        ]
+      }
+    },
+    "DynDNS": {
+      "introspect_get_accessible": false,
+      "introspect_parameter_count": 0,
+      "introspect_function_count": 0,
+      "introspect_child_count": 0,
+      "rpc_get_response": {
+        "status": null,
+        "errors": [
+          {
+            "error": 13,
+            "description": "Permission denied",
+            "info": "DynDNS"
+          }
+        ]
+      }
+    },
+    "Firewall": {
+      "introspect_get_accessible": false,
+      "introspect_parameter_count": 0,
+      "introspect_function_count": 0,
+      "introspect_child_count": 0,
+      "rpc_get_response": {
+        "status": null,
+        "errors": [
+          {
+            "error": 13,
+            "description": "Permission denied",
+            "info": "Firewall"
+          }
+        ]
+      }
+    },
+    "HTTPService": {
+      "introspect_get_accessible": false,
+      "introspect_parameter_count": 0,
+      "introspect_function_count": 0,
+      "introspect_child_count": 0,
+      "rpc_get_response": {
+        "status": {}
+      }
+    },
+    "IPPingDiagnostics": {
+      "introspect_get_accessible": false,
+      "introspect_parameter_count": 0,
+      "introspect_function_count": 0,
+      "introspect_child_count": 0,
+      "rpc_get_response": {
+        "status": null,
+        "errors": [
+          {
+            "error": 13,
+            "description": "Permission denied",
+            "info": "IPPingDiagnostics"
+          }
+        ]
+      }
+    },
+    "MSS": {
+      "introspect_get_accessible": true,
+      "introspect_parameter_count": 7,
+      "introspect_function_count": 0,
+      "introspect_child_count": 3,
+      "rpc_get_response": {
+        "status": {
+          "Enable": true,
+          "Mode": "Master",
+          "PreviousMode": "None",
+          "Status": "Master",
+          "NetworkId": "kpn",
+          "BlacklistExpression": "",
+          "WhitelistExpression": ""
+        }
+      }
+    },
+    "NMC": {
+      "introspect_get_accessible": true,
+      "introspect_parameter_count": 5,
+      "introspect_function_count": 1,
+      "introspect_child_count": 4,
+      "rpc_get_response": {
+        "status": null,
+        "errors": [
+          {
+            "error": 13,
+            "description": "Permission denied",
+            "info": "NMC"
+          }
+        ]
+      }
+    },
+    "NeMo": {
+      "introspect_get_accessible": false,
+      "introspect_parameter_count": 0,
+      "introspect_function_count": 0,
+      "introspect_child_count": 0,
+      "rpc_get_response": {
+        "status": null,
+        "errors": [
+          {
+            "error": 13,
+            "description": "Permission denied",
+            "info": "NeMo"
+          }
+        ]
+      }
+    },
+    "NetMaster": {
+      "introspect_get_accessible": false,
+      "introspect_parameter_count": 0,
+      "introspect_function_count": 0,
+      "introspect_child_count": 0,
+      "rpc_get_response": {
+        "status": null,
+        "errors": [
+          {
+            "error": 13,
+            "description": "Permission denied",
+            "info": "NetMaster"
+          }
+        ]
+      }
+    },
+    "PasswordRecovery": {
+      "introspect_get_accessible": true,
+      "introspect_parameter_count": 1,
+      "introspect_function_count": 5,
+      "introspect_child_count": 0,
+      "rpc_get_response": {
+        "status": {
+          "Status": "Enabled"
+        }
+      }
+    },
+    "Phonebook": {
+      "introspect_get_accessible": false,
+      "introspect_parameter_count": 0,
+      "introspect_function_count": 0,
+      "introspect_child_count": 0,
+      "rpc_get_response": {
+        "status": null,
+        "errors": [
+          {
+            "error": 13,
+            "description": "Permission denied",
+            "info": "Phonebook"
+          }
+        ]
+      }
+    },
+    "Probe": {
+      "introspect_get_accessible": false,
+      "introspect_parameter_count": 0,
+      "introspect_function_count": 0,
+      "introspect_child_count": 0,
+      "rpc_get_response": {
+        "status": null,
+        "errors": [
+          {
+            "error": 13,
+            "description": "Permission denied",
+            "info": "Probe"
+          }
+        ]
+      }
+    },
+    "SAHPairing": {
+      "introspect_get_accessible": false,
+      "introspect_parameter_count": 0,
+      "introspect_function_count": 0,
+      "introspect_child_count": 0,
+      "rpc_get_response": {
+        "status": null,
+        "errors": [
+          {
+            "error": 13,
+            "description": "Permission denied",
+            "info": "SAHPairing"
+          }
+        ]
+      }
+    },
+    "SSW": {
+      "introspect_get_accessible": false,
+      "introspect_parameter_count": 0,
+      "introspect_function_count": 0,
+      "introspect_child_count": 0,
+      "rpc_get_response": {
+        "status": null,
+        "errors": [
+          {
+            "error": 13,
+            "description": "Permission denied",
+            "info": "SSW"
+          }
+        ]
+      }
+    },
+    "Scheduler": {
+      "introspect_get_accessible": false,
+      "introspect_parameter_count": 0,
+      "introspect_function_count": 0,
+      "introspect_child_count": 0,
+      "rpc_get_response": {
+        "status": null,
+        "errors": [
+          {
+            "error": 13,
+            "description": "Permission denied",
+            "info": "Scheduler"
+          }
+        ]
+      }
+    },
+    "StorageService": {
+      "introspect_get_accessible": false,
+      "introspect_parameter_count": 0,
+      "introspect_function_count": 0,
+      "introspect_child_count": 0,
+      "rpc_get_response": {
+        "status": null,
+        "errors": [
+          {
+            "error": 13,
+            "description": "Permission denied",
+            "info": "StorageService"
+          }
+        ]
+      }
+    },
+    "Syslog": {
+      "introspect_get_accessible": false,
+      "introspect_parameter_count": 0,
+      "introspect_function_count": 0,
+      "introspect_child_count": 0,
+      "rpc_get_response": {
+        "status": null,
+        "errors": [
+          {
+            "error": 13,
+            "description": "Permission denied",
+            "info": "Syslog"
+          }
+        ]
+      }
+    },
+    "Tessares": {
+      "introspect_get_accessible": false,
+      "introspect_parameter_count": 0,
+      "introspect_function_count": 0,
+      "introspect_child_count": 0,
+      "rpc_get_response": {
+        "status": null,
+        "errors": [
+          {
+            "error": 13,
+            "description": "Permission denied",
+            "info": "Tessares"
+          }
+        ]
+      }
+    },
+    "Time": {
+      "introspect_get_accessible": false,
+      "introspect_parameter_count": 0,
+      "introspect_function_count": 0,
+      "introspect_child_count": 0,
+      "rpc_get_response": {
+        "status": null,
+        "errors": [
+          {
+            "error": 13,
+            "description": "Permission denied",
+            "info": "Time"
+          }
+        ]
+      }
+    },
+    "ToD": {
+      "introspect_get_accessible": false,
+      "introspect_parameter_count": 0,
+      "introspect_function_count": 0,
+      "introspect_child_count": 0,
+      "rpc_get_response": {
+        "status": null,
+        "errors": [
+          {
+            "error": 13,
+            "description": "Permission denied",
+            "info": "ToD"
+          }
+        ]
+      }
+    },
+    "Traceroute": {
+      "introspect_get_accessible": false,
+      "introspect_parameter_count": 0,
+      "introspect_function_count": 0,
+      "introspect_child_count": 0,
+      "rpc_get_response": {
+        "status": null,
+        "errors": [
+          {
+            "error": 13,
+            "description": "Permission denied",
+            "info": "Traceroute"
+          }
+        ]
+      }
+    },
+    "UPnP-IGD": {
+      "introspect_get_accessible": false,
+      "introspect_parameter_count": 0,
+      "introspect_function_count": 0,
+      "introspect_child_count": 0,
+      "rpc_get_response": {
+        "status": null,
+        "errors": [
+          {
+            "error": 13,
+            "description": "Permission denied",
+            "info": "UPnP-IGD"
+          }
+        ]
+      }
+    },
+    "USBHosts": {
+      "introspect_get_accessible": false,
+      "introspect_parameter_count": 0,
+      "introspect_function_count": 0,
+      "introspect_child_count": 0,
+      "rpc_get_response": {
+        "status": null,
+        "errors": [
+          {
+            "error": 13,
+            "description": "Permission denied",
+            "info": "USBHosts"
+          }
+        ]
+      }
+    },
+    "UserInterface": {
+      "introspect_get_accessible": true,
+      "introspect_parameter_count": 1,
+      "introspect_function_count": 0,
+      "introspect_child_count": 0,
+      "rpc_get_response": {
+        "status": {
+          "SessionTimeout": "600"
+        }
+      }
+    },
+    "UserManagement": {
+      "introspect_get_accessible": false,
+      "introspect_parameter_count": 0,
+      "introspect_function_count": 0,
+      "introspect_child_count": 0,
+      "rpc_get_response": {
+        "status": null,
+        "errors": [
+          {
+            "error": 13,
+            "description": "Permission denied",
+            "info": "UserManagement"
+          }
+        ]
+      }
+    },
+    "VPN": {
+      "introspect_get_accessible": false,
+      "introspect_parameter_count": 0,
+      "introspect_function_count": 0,
+      "introspect_child_count": 0,
+      "rpc_get_response": {
+        "status": null,
+        "errors": [
+          {
+            "error": 13,
+            "description": "Permission denied",
+            "info": "VPN"
+          }
+        ]
+      }
+    },
+    "WLanManager": {
+      "introspect_get_accessible": false,
+      "introspect_parameter_count": 0,
+      "introspect_function_count": 0,
+      "introspect_child_count": 0,
+      "rpc_get_response": {
+        "status": null,
+        "errors": [
+          {
+            "error": 13,
+            "description": "Permission denied",
+            "info": "WLanManager"
+          }
+        ]
+      }
+    },
+    "WebuiupgradeService": {
+      "introspect_get_accessible": false,
+      "introspect_parameter_count": 0,
+      "introspect_function_count": 0,
+      "introspect_child_count": 0,
+      "rpc_get_response": {
+        "status": null,
+        "errors": [
+          {
+            "error": 13,
+            "description": "Permission denied",
+            "info": "WebuiupgradeService"
+          }
+        ]
+      }
+    },
+    "eventmanager": {
+      "introspect_get_accessible": true,
+      "introspect_parameter_count": 6,
+      "introspect_function_count": 4,
+      "introspect_child_count": 0,
+      "rpc_get_response": {
+        "status": {
+          "longpolling_timeout": 30000,
+          "channelinactivity_timeout": 10000,
+          "dosprotection_timeout": 5000,
+          "dosprotection_maxchannels": 15,
+          "max_subscriptions": 1000,
+          "message_servers": "default"
+        }
+      }
+    },
+    "BulkData": {
+      "introspect_get_accessible": false,
+      "introspect_parameter_count": 0,
+      "introspect_function_count": 0,
+      "introspect_child_count": 0,
+      "rpc_get_response": {
+        "status": null,
+        "errors": [
+          {
+            "error": 13,
+            "description": "Permission denied",
+            "info": "BulkData"
+          }
+        ]
+      }
+    },
+    "CaptivePortal": {
+      "introspect_get_accessible": false,
+      "introspect_parameter_count": 0,
+      "introspect_function_count": 0,
+      "introspect_child_count": 0,
+      "rpc_get_response": {
+        "status": null,
+        "errors": [
+          {
+            "error": 13,
+            "description": "Permission denied",
+            "info": "CaptivePortal"
+          }
+        ]
+      }
+    },
+    "Conntrack": {
+      "introspect_get_accessible": false,
+      "introspect_parameter_count": 0,
+      "introspect_function_count": 0,
+      "introspect_child_count": 0,
+      "rpc_get_response": {
+        "status": null,
+        "errors": [
+          {
+            "error": 13,
+            "description": "Permission denied",
+            "info": "Conntrack"
+          }
+        ]
+      }
+    },
+    "DHCPv6Client": {
+      "introspect_get_accessible": false,
+      "introspect_parameter_count": 0,
+      "introspect_function_count": 0,
+      "introspect_child_count": 0,
+      "rpc_get_response": {
+        "status": null,
+        "errors": [
+          {
+            "error": 13,
+            "description": "Permission denied",
+            "info": "DHCPv6Client"
+          }
+        ]
+      }
+    },
+    "DNSSD": {
+      "introspect_get_accessible": false,
+      "introspect_parameter_count": 0,
+      "introspect_function_count": 0,
+      "introspect_child_count": 0,
+      "rpc_get_response": {
+        "status": null,
+        "errors": [
+          {
+            "error": 13,
+            "description": "Permission denied",
+            "info": "DNSSD"
+          }
+        ]
+      }
+    },
+    "Debug": {
+      "introspect_get_accessible": false,
+      "introspect_parameter_count": 0,
+      "introspect_function_count": 0,
+      "introspect_child_count": 0,
+      "rpc_get_response": {
+        "error": 13,
+        "description": "Permission denied",
+        "info": "Debug"
+      }
+    },
+    "Device": {
+      "introspect_get_accessible": false,
+      "introspect_parameter_count": 0,
+      "introspect_function_count": 0,
+      "introspect_child_count": 0,
+      "rpc_get_response": {
+        "status": null,
+        "errors": [
+          {
+            "error": 13,
+            "description": "Permission denied",
+            "info": ""
+          }
+        ]
+      }
+    },
+    "Ethernet": {
+      "introspect_get_accessible": false,
+      "introspect_parameter_count": 0,
+      "introspect_function_count": 0,
+      "introspect_child_count": 0,
+      "rpc_get_response": {
+        "status": null,
+        "errors": [
+          {
+            "error": 13,
+            "description": "Permission denied",
+            "info": "Ethernet"
+          }
+        ]
+      }
+    },
+    "FaultMonitor": {
+      "introspect_get_accessible": false,
+      "introspect_parameter_count": 0,
+      "introspect_function_count": 0,
+      "introspect_child_count": 0,
+      "rpc_get_response": {
+        "status": null,
+        "errors": [
+          {
+            "error": 13,
+            "description": "Permission denied",
+            "info": "FaultMonitor"
+          }
+        ]
+      }
+    },
+    "IPsec": {
+      "introspect_get_accessible": false,
+      "introspect_parameter_count": 0,
+      "introspect_function_count": 0,
+      "introspect_child_count": 0,
+      "rpc_get_response": {
+        "status": null,
+        "errors": [
+          {
+            "error": 13,
+            "description": "Permission denied",
+            "info": "IPsec"
+          }
+        ]
+      }
+    },
+    "LEDs": {
+      "introspect_get_accessible": true,
+      "introspect_parameter_count": 4,
+      "introspect_function_count": 1,
+      "introspect_child_count": 1,
+      "rpc_get_response": {
+        "status": {
+          "LEDNumberOfEntries": 7,
+          "ScenarioNumberOfEntries": 16,
+          "FSMNumberOfEntries": 6,
+          "QueryNumberOfEntries": 28
+        }
+      }
+    },
+    "LocalAgent": {
+      "introspect_get_accessible": false,
+      "introspect_parameter_count": 0,
+      "introspect_function_count": 0,
+      "introspect_child_count": 0,
+      "rpc_get_response": {
+        "status": null,
+        "errors": [
+          {
+            "error": 13,
+            "description": "Permission denied",
+            "info": "LocalAgent"
+          }
+        ]
+      }
+    },
+    "MQTT": {
+      "introspect_get_accessible": false,
+      "introspect_parameter_count": 0,
+      "introspect_function_count": 0,
+      "introspect_child_count": 0,
+      "rpc_get_response": {
+        "status": null,
+        "errors": [
+          {
+            "error": 13,
+            "description": "Permission denied",
+            "info": "MQTT"
+          }
+        ]
+      }
+    },
+    "ManagementServer": {
+      "introspect_get_accessible": false,
+      "introspect_parameter_count": 0,
+      "introspect_function_count": 0,
+      "introspect_child_count": 0,
+      "rpc_get_response": {
+        "status": null,
+        "errors": [
+          {
+            "error": 13,
+            "description": "Permission denied",
+            "info": "ManagementServer"
+          }
+        ]
+      }
+    },
+    "NetDev": {
+      "introspect_get_accessible": false,
+      "introspect_parameter_count": 0,
+      "introspect_function_count": 0,
+      "introspect_child_count": 0,
+      "rpc_get_response": {
+        "status": null,
+        "errors": [
+          {
+            "error": 13,
+            "description": "Permission denied",
+            "info": "NetDev"
+          }
+        ]
+      }
+    },
+    "PPP": {
+      "introspect_get_accessible": false,
+      "introspect_parameter_count": 0,
+      "introspect_function_count": 0,
+      "introspect_child_count": 0,
+      "rpc_get_response": {
+        "status": null,
+        "errors": [
+          {
+            "error": 13,
+            "description": "Permission denied",
+            "info": "PPP"
+          }
+        ]
+      }
+    },
+    "Process": {
+      "introspect_get_accessible": false,
+      "introspect_parameter_count": 0,
+      "introspect_function_count": 0,
+      "introspect_child_count": 0,
+      "rpc_get_response": {
+        "error": 13,
+        "description": "Permission denied",
+        "info": "Process"
+      }
+    },
+    "ProcessMonitor": {
+      "introspect_get_accessible": false,
+      "introspect_parameter_count": 0,
+      "introspect_function_count": 0,
+      "introspect_child_count": 0,
+      "rpc_get_response": {
+        "status": null,
+        "errors": [
+          {
+            "error": 13,
+            "description": "Permission denied",
+            "info": "ProcessMonitor"
+          }
+        ]
+      }
+    },
+    "RouterAdvertisement": {
+      "introspect_get_accessible": false,
+      "introspect_parameter_count": 0,
+      "introspect_function_count": 0,
+      "introspect_child_count": 0,
+      "rpc_get_response": {
+        "status": null,
+        "errors": [
+          {
+            "error": 13,
+            "description": "Permission denied",
+            "info": "RouterAdvertisement"
+          }
+        ]
+      }
+    },
+    "UPnP": {
+      "introspect_get_accessible": false,
+      "introspect_parameter_count": 0,
+      "introspect_function_count": 0,
+      "introspect_child_count": 0,
+      "rpc_get_response": {
+        "status": null,
+        "errors": [
+          {
+            "error": 13,
+            "description": "Permission denied",
+            "info": "UPnP"
+          }
+        ]
+      }
+    },
+    "Upgrade": {
+      "introspect_get_accessible": false,
+      "introspect_parameter_count": 0,
+      "introspect_function_count": 0,
+      "introspect_child_count": 0,
+      "rpc_get_response": {
+        "status": null,
+        "errors": [
+          {
+            "error": 13,
+            "description": "Permission denied",
+            "info": "Upgrade"
+          }
+        ]
+      }
+    },
+    "VoiceService": {
+      "introspect_get_accessible": false,
+      "introspect_parameter_count": 0,
+      "introspect_function_count": 0,
+      "introspect_child_count": 0,
+      "rpc_get_response": {
+        "status": null,
+        "errors": [
+          {
+            "error": 13,
+            "description": "Permission denied",
+            "info": "VoiceService"
+          }
+        ]
+      }
+    },
+    "WWAN": {
+      "introspect_get_accessible": false,
+      "introspect_parameter_count": 0,
+      "introspect_function_count": 0,
+      "introspect_child_count": 0,
+      "rpc_get_response": {
+        "status": null,
+        "errors": [
+          {
+            "error": 13,
+            "description": "Permission denied",
+            "info": "WWAN"
+          }
+        ]
+      }
+    },
+    "LEDs/LED": {
+      "introspect_get_accessible": true,
+      "introspect_parameter_count": 5,
+      "introspect_function_count": 0,
+      "introspect_child_count": 0,
+      "rpc_get_response": {
+        "status": {
+          "PowerGreen": {
+            "CurrentColor": "PlainGreen",
+            "Brightness": 255,
+            "BlinkPeriod": 0,
+            "Path": "/var/dev/led/PowerGreen",
+            "CalibrationTable": "0:0,128:128,255:255"
+          },
+          "PowerRed": {
+            "CurrentColor": "Off",
+            "Brightness": 255,
+            "BlinkPeriod": 0,
+            "Path": "/var/dev/led/PowerRed",
+            "CalibrationTable": "0:0,128:128,255:255"
+          },
+          "WifiGreen": {
+            "CurrentColor": "PlainGreen",
+            "Brightness": 255,
+            "BlinkPeriod": 0,
+            "Path": "/var/dev/led/WifiGreen",
+            "CalibrationTable": "0:0,128:128,255:255"
+          },
+          "WifiRed": {
+            "CurrentColor": "Off",
+            "Brightness": 255,
+            "BlinkPeriod": 0,
+            "Path": "/var/dev/led/WifiRed",
+            "CalibrationTable": "0:0,128:128,255:255"
+          },
+          "InternetGreen": {
+            "CurrentColor": "PlainGreen",
+            "Brightness": 255,
+            "BlinkPeriod": 0,
+            "Path": "/var/dev/led/InternetGreen",
+            "CalibrationTable": "0:0,128:128,255:255"
+          },
+          "PhoneGreen": {
+            "CurrentColor": "Off",
+            "Brightness": 255,
+            "BlinkPeriod": 0,
+            "Path": "/var/dev/led/PhoneGreen",
+            "CalibrationTable": "0:0,128:128,255:255"
+          },
+          "TvGreen": {
+            "CurrentColor": "PlainGreen",
+            "Brightness": 255,
+            "BlinkPeriod": 0,
+            "Path": "/var/dev/led/TvGreen",
+            "CalibrationTable": "0:0,128:128,255:255"
+          }
+        }
+      }
+    },
+    "VoiceService/VoiceApplication": {
+      "introspect_get_accessible": false,
+      "introspect_parameter_count": 0,
+      "introspect_function_count": 0,
+      "introspect_child_count": 0,
+      "rpc_get_response": {
+        "status": null,
+        "errors": [
+          {
+            "error": 13,
+            "description": "Permission denied",
+            "info": "VoiceService.VoiceApplication"
+          }
+        ]
+      }
+    },
+    "VoiceService/VoiceApplication/VoiceProfile": {
+      "introspect_get_accessible": false,
+      "introspect_parameter_count": 0,
+      "introspect_function_count": 0,
+      "introspect_child_count": 0,
+      "rpc_get_response": {
+        "status": null,
+        "errors": [
+          {
+            "error": 13,
+            "description": "Permission denied",
+            "info": "VoiceService.VoiceApplication.VoiceProfile"
+          }
+        ]
+      }
+    },
+    "VoiceService/VoiceApplication/VoiceProfile/SIP-Trunk1": {
+      "introspect_get_accessible": false,
+      "introspect_parameter_count": 0,
+      "introspect_function_count": 0,
+      "introspect_child_count": 0,
+      "rpc_get_response": {
+        "status": null,
+        "errors": [
+          {
+            "error": 13,
+            "description": "Permission denied",
+            "info": "VoiceService.VoiceApplication.VoiceProfile.SIP-Trunk1"
+          }
+        ]
+      }
+    },
+    "VoiceService/VoiceApplication/VoiceProfile/ATA": {
+      "introspect_get_accessible": false,
+      "introspect_parameter_count": 0,
+      "introspect_function_count": 0,
+      "introspect_child_count": 0,
+      "rpc_get_response": {
+        "status": null,
+        "errors": [
+          {
+            "error": 13,
+            "description": "Permission denied",
+            "info": "VoiceService.VoiceApplication.VoiceProfile.ATA"
+          }
+        ]
+      }
+    },
+    "VoiceService/VoiceApplication/VoiceProfile/SIP-Extensions": {
+      "introspect_get_accessible": false,
+      "introspect_parameter_count": 0,
+      "introspect_function_count": 0,
+      "introspect_child_count": 0,
+      "rpc_get_response": {
+        "status": null,
+        "errors": [
+          {
+            "error": 13,
+            "description": "Permission denied",
+            "info": "VoiceService.VoiceApplication.VoiceProfile.SIP-Extensions"
+          }
+        ]
+      }
+    }
+  },
+  "rpc_method_comparison": [
+    {
+      "service": "DeviceInfo",
+      "method": "get",
+      "parameters": {},
+      "unauthenticated_allowed": true,
+      "unauthenticated_response_preview": "{'status': {'ProductClass': 'F5359s', 'SerialNumber': 'SN0000000000001', 'SoftwareVersion': 'V12.C.26.04.02', 'AdditionalSoftwareVersion': '', 'BaseMAC': '02:00:00:00:01:00'}}",
+      "authenticated_response_preview": "{'status': {'Manufacturer': 'Sagemcom', 'ManufacturerOUI': '34495B', 'ModelName': 'SagemcomFast5359_KPN', 'Description': 'SagemcomFast5359_KPN Sagemcom NL', 'ProductClass': 'F5359s', 'SerialNumber': 'SN0000000000001', 'HardwareVersion': '1.0', 'SoftwareVersion': 'V12.C.26.04.02', 'RescueVersion': 'V"
+    },
+    {
+      "service": "DeviceInfo",
+      "method": "getPairingInfo",
+      "parameters": {},
+      "unauthenticated_allowed": true,
+      "unauthenticated_response_preview": "{'status': {'Manufacturer': 'Sagemcom', 'ModelName': 'SagemcomFast5359_KPN', 'SerialNumber': 'SN0000000000001', 'ClientCertificate': '', 'SoftwareVersion': 'V12.C.26.04.02', 'HardwareVersion': '1.0', 'BaseMAC': '02:00:00:00:01:00'}}",
+      "authenticated_response_preview": "{'status': {'Manufacturer': 'Sagemcom', 'ModelName': 'SagemcomFast5359_KPN', 'SerialNumber': 'SN0000000000001', 'ClientCertificate': '', 'SoftwareVersion': 'V12.C.26.04.02', 'HardwareVersion': '1.0', 'BaseMAC': '02:00:00:00:01:00'}}"
+    },
+    {
+      "service": "NMC",
+      "method": "get",
+      "parameters": {},
+      "unauthenticated_allowed": false,
+      "unauthenticated_response_preview": "{'status': None, 'errors': [{'error': 13, 'description': 'Permission denied', 'info': 'NMC'}]}",
+      "authenticated_response_preview": "{'status': {'WanModeList': 'Ethernet_PPP;VDSL_PPP;ADSL_PPPOA;Ethernet_DHCP', 'WanMode': 'Ethernet_PPP', 'WiFiFactoryState': True, 'FactoryState': False, 'OnBoardingStatus': 'Done', 'MQTTUSPClientStatus': 'Connected', 'Username': '58-2F-F7-34-59-80@internet', 'Password': 'ppp', 'FactoryResetScheduled"
+    },
+    {
+      "service": "NMC",
+      "method": "getWANStatus",
+      "parameters": {},
+      "unauthenticated_allowed": true,
+      "unauthenticated_response_preview": "{'status': True, 'data': {'LinkType': 'ethernet', 'LinkState': 'up', 'MACAddress': '02:00:00:00:01:00', 'Protocol': 'ppp', 'ConnectionState': 'Connected', 'LastConnectionError': 'RenewTimeout', 'IPAddress': '203.0.113.250', 'RemoteGateway': '198.51.100.1', 'DNSServers': '195.121.1.34,195.121.1.66,",
+      "authenticated_response_preview": "{'status': True, 'data': {'LinkType': 'ethernet', 'LinkState': 'up', 'MACAddress': '02:00:00:00:01:00', 'Protocol': 'ppp', 'ConnectionState': 'Connected', 'LastConnectionError': 'RenewTimeout', 'IPAddress': '203.0.113.250', 'RemoteGateway': '198.51.100.1', 'DNSServers': '195.121.1.34,195.121.1.66,"
+    },
+    {
+      "service": "NMC",
+      "method": "getWanModeList",
+      "parameters": {},
+      "unauthenticated_allowed": true,
+      "unauthenticated_response_preview": "{'status': 'Ethernet_PPP;VDSL_PPP;ADSL_PPPOA;Ethernet_DHCP'}",
+      "authenticated_response_preview": "{'status': 'Ethernet_PPP;VDSL_PPP;ADSL_PPPOA;Ethernet_DHCP'}"
+    },
+    {
+      "service": "NMC.Wifi",
+      "method": "get",
+      "parameters": {},
+      "unauthenticated_allowed": false,
+      "unauthenticated_response_preview": "{'status': None, 'errors': [{'error': 13, 'description': 'Permission denied', 'info': 'NMC.Wifi'}]}",
+      "authenticated_response_preview": "{'status': {'EnableTarget': 'Radio', 'Enable': True, 'DisableLocalWiFi': False, 'TempEnable': True, 'Status': True, 'TargetStatus': True, 'ReadOnlyStatus': True, 'PairingStatus': 'Idle', 'Scheduler': False, 'SchedulingOverride': False, 'SchedulingEnabled': False, 'SchedulingActivationTimeSlots': '',"
+    },
+    {
+      "service": "NMC.Guest",
+      "method": "get",
+      "parameters": {},
+      "unauthenticated_allowed": false,
+      "unauthenticated_response_preview": "{'status': None, 'errors': [{'error': 13, 'description': 'Permission denied', 'info': 'NMC.Guest'}]}",
+      "authenticated_response_preview": "{'status': {'Enable': True, 'Status': 'Disabled', 'BandwidthLimitation': 0, 'Address': '192.168.3.254', 'Netmask': '255.255.255.0', 'DHCPEnable': True, 'DHCPMinAddress': '192.168.3.1', 'DHCPMaxAddress': '192.168.3.32', 'LeaseTime': 14400}}"
+    },
+    {
+      "service": "NMC.Role",
+      "method": "get",
+      "parameters": {},
+      "unauthenticated_allowed": false,
+      "unauthenticated_response_preview": "{'status': None, 'errors': [{'error': 196618, 'description': 'Object or parameter not found', 'info': 'NMC.Role'}]}",
+      "authenticated_response_preview": "{'status': None, 'errors': [{'error': 196618, 'description': 'Object or parameter not found', 'info': 'NMC.Role'}]}"
+    },
+    {
+      "service": "NMC.WlanTimer",
+      "method": "getActivationTimer",
+      "parameters": {
+        "InterfaceName": "Wifi"
+      },
+      "unauthenticated_allowed": false,
+      "unauthenticated_response_preview": "{'status': None, 'errors': [{'error': 13, 'description': 'Permission denied', 'info': 'NMC.WlanTimer'}]}",
+      "authenticated_response_preview": "{'status': None, 'errors': [{'error': 1245185, 'description': 'Interface name is not a valid name', 'info': 'Wifi'}, {'error': 196639, 'description': 'Function execution failed', 'info': 'getActivationTimer'}]}"
+    },
+    {
+      "service": "MSS",
+      "method": "get",
+      "parameters": {},
+      "unauthenticated_allowed": true,
+      "unauthenticated_response_preview": "{'status': {'Enable': True, 'Mode': 'Master', 'PreviousMode': 'None', 'Status': 'Master', 'NetworkId': 'kpn', 'BlacklistExpression': '', 'WhitelistExpression': ''}}",
+      "authenticated_response_preview": "{'status': {'Enable': True, 'Mode': 'Master', 'PreviousMode': 'None', 'Status': 'Master', 'NetworkId': 'kpn', 'BlacklistExpression': '', 'WhitelistExpression': ''}}"
+    },
+    {
+      "service": "MSS.Config",
+      "method": "get",
+      "parameters": {},
+      "unauthenticated_allowed": true,
+      "unauthenticated_response_preview": "{'status': {'AdvertisedName': 'instellen', 'MasterElectionTimeout': 10, 'SlaveElectionTimeout': 180, 'DefaultElectionTimeout': 60, 'ConnectionTimeout': 20, 'AllowMasterNoUplink': True, 'AllowMasterOnWiFi': False, 'StartPairingImmediately': False, 'AutoPairingEnable': True, 'EnableReelection': False,",
+      "authenticated_response_preview": "{'status': {'AdvertisedName': 'instellen', 'MasterElectionTimeout': 10, 'SlaveElectionTimeout': 180, 'DefaultElectionTimeout': 60, 'ConnectionTimeout': 20, 'AllowMasterNoUplink': True, 'AllowMasterOnWiFi': False, 'StartPairingImmediately': False, 'AutoPairingEnable': True, 'EnableReelection': False,"
+    },
+    {
+      "service": "HTTPService",
+      "method": "get",
+      "parameters": {},
+      "unauthenticated_allowed": true,
+      "unauthenticated_response_preview": "{'status': {}}",
+      "authenticated_response_preview": "{'status': {'SessionTimeout': 1800, 'EnableWebServiceStatistics': False}}"
+    },
+    {
+      "service": "HTTPService",
+      "method": "getCurrentUser",
+      "parameters": {},
+      "unauthenticated_allowed": true,
+      "unauthenticated_response_preview": "{'status': {'user': 'anonymous', 'groups': []}}",
+      "authenticated_response_preview": "{'status': {'user': 'admin', 'groups': ['admin', 'httpd']}}"
+    },
+    {
+      "service": "HTTPService",
+      "method": "getAuthenticationModes",
+      "parameters": {},
+      "unauthenticated_allowed": true,
+      "unauthenticated_response_preview": "{'status': {'PasswordAuthentication': True, 'OneTimePasswordAuthentication': False}}",
+      "authenticated_response_preview": "{'status': {'PasswordAuthentication': True, 'OneTimePasswordAuthentication': False}}"
+    },
+    {
+      "service": "UserInterface",
+      "method": "getLanguage",
+      "parameters": {},
+      "unauthenticated_allowed": false,
+      "unauthenticated_response_preview": "{'status': None, 'errors': [{'error': 13, 'description': 'Permission denied', 'info': 'UserInterface'}]}",
+      "authenticated_response_preview": "{'status': 'en', 'data': {'availableLanguages': ['en']}}"
+    },
+    {
+      "service": "UserInterface",
+      "method": "getState",
+      "parameters": {},
+      "unauthenticated_allowed": false,
+      "unauthenticated_response_preview": "{'status': None, 'errors': [{'error': 13, 'description': 'Permission denied', 'info': 'UserInterface'}]}",
+      "authenticated_response_preview": "{'status': 'connected'}"
+    },
+    {
+      "service": "UserInterface",
+      "method": "getDebugInformation",
+      "parameters": {},
+      "unauthenticated_allowed": false,
+      "unauthenticated_response_preview": "{'status': None, 'errors': [{'error': 13, 'description': 'Permission denied', 'info': 'UserInterface'}]}",
+      "authenticated_response_preview": "{'status': None, 'errors': [{'error': 196636, 'description': 'Function is not implemented', 'info': 'getDebugInformation'}]}"
+    },
+    {
+      "service": "UserManagement",
+      "method": "getUsers",
+      "parameters": {},
+      "unauthenticated_allowed": false,
+      "unauthenticated_response_preview": "{'status': None, 'errors': [{'error': 13, 'description': 'Permission denied', 'info': 'UserManagement'}]}",
+      "authenticated_response_preview": "{'status': [{'name': 'admin', 'enable': True, 'type': 'system', 'linux_user': False, 'friendlyname': '', 'passwordstate': 2, 'groups': ['httpd', 'admin']}, {'name': 'cwmpd', 'enable': True, 'type': 'system', 'linux_user': False, 'friendlyname': '', 'passwordstate': 1, 'groups': []}]}"
+    },
+    {
+      "service": "UserManagement.User.admin",
+      "method": "get",
+      "parameters": {},
+      "unauthenticated_allowed": false,
+      "unauthenticated_response_preview": "{'status': None, 'errors': [{'error': 13, 'description': 'Permission denied', 'info': 'UserManagement.User.admin'}]}",
+      "authenticated_response_preview": "{'status': {'Enable': True, 'UID': 1, 'LinuxUser': False, 'UserName': 'admin', 'FactoryPassword': '<redacted>', 'PasswordType': 'SSHA256', 'PasswordState': 2, 'Salt': 'db23"
+    },
+    {
+      "service": "PasswordRecovery",
+      "method": "getStatus",
+      "parameters": {},
+      "unauthenticated_allowed": true,
+      "unauthenticated_response_preview": "{'status': [True, 'Enabled']}",
+      "authenticated_response_preview": "{'status': [True, 'Enabled']}"
+    },
+    {
+      "service": "Time",
+      "method": "get",
+      "parameters": {},
+      "unauthenticated_allowed": false,
+      "unauthenticated_response_preview": "{'status': None, 'errors': [{'error': 13, 'description': 'Permission denied', 'info': 'Time'}]}",
+      "authenticated_response_preview": "{'status': {'Enable': True, 'Status': 'Synchronized', 'NTPServer1': 'ntppool.time.nl', 'NTPServer2': 'time.kpn.net', 'NTPServer3': '0.nl.pool.ntp.org', 'NTPServer4': '1.nl.pool.ntp.org', 'NTPServer5': '2.nl.pool.ntp.org', 'NTPServer1IP': '', 'NTPServer2IP': '', 'NTPServer3IP': '', 'NTPServer4IP': ''"
+    },
+    {
+      "service": "Time",
+      "method": "getTime",
+      "parameters": {},
+      "unauthenticated_allowed": false,
+      "unauthenticated_response_preview": "{'status': None, 'errors': [{'error': 13, 'description': 'Permission denied', 'info': 'Time'}]}",
+      "authenticated_response_preview": "{'status': True, 'data': {'time': 'Wed, 28 Oct 2026 02:11:05 GMT+0100'}}"
+    },
+    {
+      "service": "Time",
+      "method": "getUTCTime",
+      "parameters": {},
+      "unauthenticated_allowed": false,
+      "unauthenticated_response_preview": "{'status': None, 'errors': [{'error': 13, 'description': 'Permission denied', 'info': 'Time'}]}",
+      "authenticated_response_preview": "{'status': None, 'data': {'time': 'Wed, 28 Oct 2026 01:11:05'}}"
+    },
+    {
+      "service": "Time",
+      "method": "getStatus",
+      "parameters": {},
+      "unauthenticated_allowed": false,
+      "unauthenticated_response_preview": "{'status': None, 'errors': [{'error': 13, 'description': 'Permission denied', 'info': 'Time'}]}",
+      "authenticated_response_preview": "{'status': None, 'data': {'status': 'Synchronized'}}"
+    },
+    {
+      "service": "Time",
+      "method": "getNTPServers",
+      "parameters": {},
+      "unauthenticated_allowed": false,
+      "unauthenticated_response_preview": "{'status': None, 'errors': [{'error': 13, 'description': 'Permission denied', 'info': 'Time'}]}",
+      "authenticated_response_preview": "{'status': None, 'data': {'servers': {'1': 'ntppool.time.nl', '2': 'time.kpn.net', '3': '0.nl.pool.ntp.org', '4': '1.nl.pool.ntp.org', '5': '2.nl.pool.ntp.org'}}}"
+    },
+    {
+      "service": "Time",
+      "method": "getLocalTimeZoneName",
+      "parameters": {},
+      "unauthenticated_allowed": false,
+      "unauthenticated_response_preview": "{'status': None, 'errors': [{'error': 13, 'description': 'Permission denied', 'info': 'Time'}]}",
+      "authenticated_response_preview": "{'status': True, 'data': {'timezone': 'Amsterdam, Bern, Rome, Stockholm'}}"
+    },
+    {
+      "service": "DNS",
+      "method": "get",
+      "parameters": {},
+      "unauthenticated_allowed": false,
+      "unauthenticated_response_preview": "{'status': None, 'errors': [{'error': 13, 'description': 'Permission denied', 'info': 'DNS'}]}",
+      "authenticated_response_preview": "{'status': {'Mode': 'Dynamic'}}"
+    },
+    {
+      "service": "DNS.Server",
+      "method": "getServers",
+      "parameters": {},
+      "unauthenticated_allowed": false,
+      "unauthenticated_response_preview": "{'status': None, 'errors': [{'error': 13, 'description': 'Permission denied', 'info': 'DNS.Server'}]}",
+      "authenticated_response_preview": "{'status': None, 'errors': [{'error': 13, 'description': 'Permission denied', 'info': 'DNS.Server'}]}"
+    },
+    {
+      "service": "DNS.Server.Route",
+      "method": "get",
+      "parameters": {},
+      "unauthenticated_allowed": false,
+      "unauthenticated_response_preview": "{'status': None, 'errors': [{'error': 13, 'description': 'Permission denied', 'info': 'DNS.Server.Route'}]}",
+      "authenticated_response_preview": "{'status': {'dataV6_1': {'Status': 'Enabled', 'DNS': '2a02:a47f:e000::53', 'SRC': '', 'Srcmask': 0, 'Domain': '', 'Metric': 0, 'Intf': '', 'Flags': 7}, 'dataV6_2': {'Status': 'Enabled', 'DNS': '2a02:a47f:e000::54', 'SRC': '', 'Srcmask': 0, 'Domain': '', 'Metric': 0, 'Intf': '', 'Flags': 7}, 'dataV4_"
+    },
+    {
+      "service": "DHCPv4.Server",
+      "method": "getDHCPServerPool",
+      "parameters": {
+        "id": "default"
+      },
+      "unauthenticated_allowed": false,
+      "unauthenticated_response_preview": "{'status': None, 'errors': [{'error': 13, 'description': 'Permission denied', 'info': 'DHCPv4.Server'}]}",
+      "authenticated_response_preview": "{'status': {'default': {'Enable': True, 'Authoritative': True, 'Name': 'default', 'Status': 'Enabled', 'Allocation': 'dynamic', 'PersistentLeases': False, 'LeasesOnHold': False, 'ARPProtect': False, 'Interface': 'bridge', 'DSCPMark': -1, 'MinAddress': '192.168.2.1', 'MaxAddress': '192.168.2.200', 'S"
+    },
+    {
+      "service": "DHCPv4.Server",
+      "method": "getDHCPServerPool",
+      "parameters": {
+        "id": "guest"
+      },
+      "unauthenticated_allowed": false,
+      "unauthenticated_response_preview": "{'status': None, 'errors': [{'error': 13, 'description': 'Permission denied', 'info': 'DHCPv4.Server'}]}",
+      "authenticated_response_preview": "{'status': {'guest': {'Enable': True, 'Authoritative': True, 'Name': 'guest', 'Status': 'Enabled', 'Allocation': 'dynamic', 'PersistentLeases': False, 'LeasesOnHold': False, 'ARPProtect': False, 'Interface': 'brguest', 'DSCPMark': -1, 'MinAddress': '192.168.3.1', 'MaxAddress': '192.168.3.32', 'Subne"
+    },
+    {
+      "service": "DHCPv4.Server.Pool.default",
+      "method": "getStaticLeases",
+      "parameters": {},
+      "unauthenticated_allowed": false,
+      "unauthenticated_response_preview": "{'status': None, 'errors': [{'error': 13, 'description': 'Permission denied', 'info': 'DHCPv4.Server.Pool.default'}]}",
+      "authenticated_response_preview": "{'status': [{'IPAddress': '192.168.2.1', 'MACAddress': '02:00:00:00:03:01', 'LeasePath': 'DHCPv4.Server.Pool.default.Rule.default.Lease.02:00:00:00:04:01:01'}]}"
+    },
+    {
+      "service": "DHCPv4.Server.Pool.default",
+      "method": "getLeases",
+      "parameters": {},
+      "unauthenticated_allowed": false,
+      "unauthenticated_response_preview": "{'status': None, 'errors': [{'error': 13, 'description': 'Permission denied', 'info': 'DHCPv4.Server.Pool.default'}]}",
+      "authenticated_response_preview": "{'status': {'default': {'02:00:00:00:04:01:01': {'ClientID': '02:00:00:00:04:01:01', 'IPAddress': '192.168.2.1', 'MACAddress': '02:00:00:00:03:01', 'LeaseTimeRemaining': -1349588, 'LeaseTime': 86400, 'Gateway': '', 'WaitingForPing': False, 'StoppedWaitingForPing': False, 'Active': False, 'StopLease'"
+    },
+    {
+      "service": "DHCPv4.Server.Pool.guest",
+      "method": "getLeases",
+      "parameters": {},
+      "unauthenticated_allowed": false,
+      "unauthenticated_response_preview": "{'status': None, 'errors': [{'error': 13, 'description': 'Permission denied', 'info': 'DHCPv4.Server.Pool.guest'}]}",
+      "authenticated_response_preview": "{'status': {'default': {}}}"
+    },
+    {
+      "service": "DHCPv6.Server",
+      "method": "getDHCPv6ServerPool",
+      "parameters": {},
+      "unauthenticated_allowed": false,
+      "unauthenticated_response_preview": "{'status': None, 'errors': [{'error': 13, 'description': 'Permission denied', 'info': 'DHCPv6.Server'}]}",
+      "authenticated_response_preview": "{'status': None, 'errors': [{'error': 196618, 'description': 'Object or parameter not found', 'info': 'getDHCPv6ServerPool'}]}"
+    },
+    {
+      "service": "NetMaster",
+      "method": "get",
+      "parameters": {},
+      "unauthenticated_allowed": false,
+      "unauthenticated_response_preview": "{'status': None, 'errors': [{'error': 13, 'description': 'Permission denied', 'info': 'NetMaster'}]}",
+      "authenticated_response_preview": "{'status': {'EnableInterfaces': True, 'EnableIPv6': True, 'IPv6PrefixMode': 'RAandDHCPv6', 'DisablePhysicalInterfaces': True, 'WANMode': 'Ethernet_PPP'}}"
+    },
+    {
+      "service": "NetMaster",
+      "method": "getWANMode",
+      "parameters": {},
+      "unauthenticated_allowed": false,
+      "unauthenticated_response_preview": "{'status': None, 'errors': [{'error': 13, 'description': 'Permission denied', 'info': 'NetMaster'}]}",
+      "authenticated_response_preview": "{'status': 'Ethernet_PPP'}"
+    },
+    {
+      "service": "NetMaster",
+      "method": "getWANModeList",
+      "parameters": {},
+      "unauthenticated_allowed": false,
+      "unauthenticated_response_preview": "{'status': None, 'errors': [{'error': 13, 'description': 'Permission denied', 'info': 'NetMaster'}]}",
+      "authenticated_response_preview": "{'status': 'Ethernet_PPP;VDSL_PPP;ADSL_PPPOA;Ethernet_DHCP'}"
+    },
+    {
+      "service": "NetMaster.LAN.default.Bridge.lan",
+      "method": "getIPv4",
+      "parameters": {},
+      "unauthenticated_allowed": false,
+      "unauthenticated_response_preview": "{'status': None, 'errors': [{'error': 13, 'description': 'Permission denied', 'info': 'NetMaster.LAN.default.Bridge.lan'}]}",
+      "authenticated_response_preview": "{'status': None, 'data': {'Address': '192.168.2.254', 'PrefixLength': 24, 'DHCPEnable': True, 'DHCPAuthoritative': True, 'DHCPMinAddress': '192.168.2.1', 'DHCPMaxAddress': '192.168.2.200', 'LeaseTime': 14400, 'DNSServers': '198.51.100.13,198.51.100.213', 'NTPServers': '', 'DomainSearchList': '', 'Enable"
+    },
+    {
+      "service": "NetMaster.LAN.default.Bridge.lan",
+      "method": "getIPv6Configuration",
+      "parameters": {},
+      "unauthenticated_allowed": false,
+      "unauthenticated_response_preview": "{'status': None, 'errors': [{'error': 13, 'description': 'Permission denied', 'info': 'NetMaster.LAN.default.Bridge.lan'}]}",
+      "authenticated_response_preview": "{'status': None, 'errors': [{'error': 196640, 'description': 'Missing mandatory argument', 'info': 'Name'}]}"
+    },
+    {
+      "service": "NetMaster.LAN.default.Bridge.lan.DHCPv4",
+      "method": "get",
+      "parameters": {},
+      "unauthenticated_allowed": false,
+      "unauthenticated_response_preview": "{'status': None, 'errors': [{'error': 13, 'description': 'Permission denied', 'info': 'NetMaster.LAN.default.Bridge.lan.DHCPv4'}]}",
+      "authenticated_response_preview": "{'status': {'Pool': 'default', 'Enable': True, 'Authoritative': True, 'MinAddress': '192.168.2.1', 'MaxAddress': '192.168.2.200', 'DNSServers': '198.51.100.13,198.51.100.213', 'NTPServers': '', 'DomainSearchList': '', 'LeaseTime': 14400}}"
+    },
+    {
+      "service": "NetMaster.LAN.default.Bridge.lan.HostName",
+      "method": "get",
+      "parameters": {},
+      "unauthenticated_allowed": false,
+      "unauthenticated_response_preview": "{'status': None, 'errors': [{'error': 13, 'description': 'Permission denied', 'info': 'NetMaster.LAN.default.Bridge.lan.HostName'}]}",
+      "authenticated_response_preview": "{'status': {'default': {'Name': 'mijnmodem', 'IPVersion': 0}}}"
+    },
+    {
+      "service": "Firewall",
+      "method": "get",
+      "parameters": {},
+      "unauthenticated_allowed": false,
+      "unauthenticated_response_preview": "{'status': None, 'errors': [{'error': 13, 'description': 'Permission denied', 'info': 'Firewall'}]}",
+      "authenticated_response_preview": "{'status': {'Status': 'Enabled', 'AdvancedLevel': 'Medium', 'AdvancedIPv6Level': 'Medium', 'ExcludedOriginsPCP': '', 'UpnpPortForwardingStatus': True, 'UpnpPortForwardingEnable': True, 'ChainNumberOfEntries': 20, 'ProtocolForwardingNumberOfEntries': 0, 'PinholeNumberOfEntries': 1, 'ListNumberOfEntri"
+    },
+    {
+      "service": "Firewall",
+      "method": "getFirewallLevel",
+      "parameters": {},
+      "unauthenticated_allowed": false,
+      "unauthenticated_response_preview": "{'status': None, 'errors': [{'error': 13, 'description': 'Permission denied', 'info': 'Firewall'}]}",
+      "authenticated_response_preview": "{'status': 'Medium'}"
+    },
+    {
+      "service": "Firewall",
+      "method": "getDMZ",
+      "parameters": {},
+      "unauthenticated_allowed": false,
+      "unauthenticated_response_preview": "{'status': None, 'errors': [{'error': 13, 'description': 'Permission denied', 'info': 'Firewall'}]}",
+      "authenticated_response_preview": "{'status': {'webui': {'SourceInterface': 'data', 'DestinationIPAddress': '192.168.2.1', 'SourcePrefix': '', 'Status': 'Enabled', 'Enable': True}}}"
+    },
+    {
+      "service": "Firewall",
+      "method": "getPortForwarding",
+      "parameters": {},
+      "unauthenticated_allowed": false,
+      "unauthenticated_response_preview": "{'status': None, 'errors': [{'error': 13, 'description': 'Permission denied', 'info': 'Firewall'}]}",
+      "authenticated_response_preview": "{'status': {'webui_HTTP': {'Id': 'webui_HTTP', 'Origin': 'webui', 'Description': 'HTTP', 'Status': 'Enabled', 'SourceInterface': 'data', 'Protocol': '6,17', 'ExternalPort': '80', 'InternalPort': '80', 'SourcePrefix': '', 'DestinationIPAddress': '192.168.2.1', 'DestinationMACAddress': '', 'LeaseDurat"
+    },
+    {
+      "service": "Firewall",
+      "method": "getPinhole",
+      "parameters": {},
+      "unauthenticated_allowed": false,
+      "unauthenticated_response_preview": "{'status': None, 'errors': [{'error': 13, 'description': 'Permission denied', 'info': 'Firewall'}]}",
+      "authenticated_response_preview": "{'status': {'webui_1': {'Id': 'webui_1', 'Origin': 'webui', 'Description': 'ipv6_dmz', 'Status': 'Enabled', 'SourceInterface': 'data', 'Protocol': '6,17', 'IPVersion': 6, 'SourcePort': '', 'DestinationPort': '1-65535', 'SourcePrefix': '', 'DestinationIPAddress': '2001:db8:1234::c'"
+    },
+    {
+      "service": "Firewall",
+      "method": "getCustomRule",
+      "parameters": {},
+      "unauthenticated_allowed": false,
+      "unauthenticated_response_preview": "{'status': None, 'errors': [{'error': 13, 'description': 'Permission denied', 'info': 'Firewall'}]}",
+      "authenticated_response_preview": "{'status': {'ssh': {'Id': 'ssh', 'Target': 'Accept', 'Status': 'Enabled', 'Class': 'Forward', 'IPVersion': 4, 'Protocol': '6', 'DestinationPort': '22', 'SourcePort': '', 'DestinationMACAddress': '', 'SourceMACAddress': '', 'DestinationPrefix': '', 'SourcePrefix': '', 'TargetChain': '', 'Description'"
+    },
+    {
+      "service": "Firewall",
+      "method": "getRedirect",
+      "parameters": {},
+      "unauthenticated_allowed": false,
+      "unauthenticated_response_preview": "{'status': None, 'errors': [{'error': 13, 'description': 'Permission denied', 'info': 'Firewall'}]}",
+      "authenticated_response_preview": "{'status': None, 'errors': [{'error': 196640, 'description': 'Missing mandatory argument', 'info': 'id'}]}"
+    },
+    {
+      "service": "Firewall",
+      "method": "getProtocolForwarding",
+      "parameters": {},
+      "unauthenticated_allowed": false,
+      "unauthenticated_response_preview": "{'status': None, 'errors': [{'error': 13, 'description': 'Permission denied', 'info': 'Firewall'}]}",
+      "authenticated_response_preview": "{'status': {}}"
+    },
+    {
+      "service": "Firewall",
+      "method": "getRespondToPing",
+      "parameters": {
+        "sourceInterface": "data"
+      },
+      "unauthenticated_allowed": false,
+      "unauthenticated_response_preview": "{'status': None, 'errors': [{'error': 13, 'description': 'Permission denied', 'info': 'Firewall'}]}",
+      "authenticated_response_preview": "{'status': {'enableIPv4': True, 'enableIPv6': True}}"
+    },
+    {
+      "service": "Firewall.ConnectionTracking.SIP",
+      "method": "get",
+      "parameters": {},
+      "unauthenticated_allowed": false,
+      "unauthenticated_response_preview": "{'status': None, 'errors': [{'error': 13, 'description': 'Permission denied', 'info': 'Firewall.ConnectionTracking.SIP'}]}",
+      "authenticated_response_preview": "{'status': {'Enable': True, 'Ports': '5060,5061', 'DirectMedia': False, 'DirectSignaling': False, 'TimeOut': 0}}"
+    },
+    {
+      "service": "UPnP-IGD",
+      "method": "get",
+      "parameters": {},
+      "unauthenticated_allowed": false,
+      "unauthenticated_response_preview": "{'status': None, 'errors': [{'error': 13, 'description': 'Permission denied', 'info': 'UPnP-IGD'}]}",
+      "authenticated_response_preview": "{'status': {'Enable': True, 'WANAccessProvider': 'KPN', 'ModelNumber': '1.0', 'ModelName': 'B12', 'FriendlyName': 'InternetBox', 'AllowedHostHeader': 'mijnmodem.kpn, mijnmodem.kpn.home, mijnmodem, mijnmodem.home, lan, lan.home, mijnmodem.local, instellen.local', 'AlwaysStartIgdDaemon': True, 'TR064S"
+    },
+    {
+      "service": "DynDNS",
+      "method": "getServices",
+      "parameters": {},
+      "unauthenticated_allowed": false,
+      "unauthenticated_response_preview": "{'status': None, 'errors': [{'error': 13, 'description': 'Permission denied', 'info': 'DynDNS'}]}",
+      "authenticated_response_preview": "{'status': ['dyndns', 'No-IP', 'ChangeIP', 'GnuDIP', 'AfraidFreeDNS', 'Infomaniak', 'OVH-dynhost']}"
+    },
+    {
+      "service": "DynDNS",
+      "method": "getHosts",
+      "parameters": {},
+      "unauthenticated_allowed": false,
+      "unauthenticated_response_preview": "{'status': None, 'errors': [{'error': 13, 'description': 'Permission denied', 'info': 'DynDNS'}]}",
+      "authenticated_response_preview": "{'status': []}"
+    },
+    {
+      "service": "DynDNS",
+      "method": "getGlobalEnable",
+      "parameters": {},
+      "unauthenticated_allowed": false,
+      "unauthenticated_response_preview": "{'status': None, 'errors': [{'error': 13, 'description': 'Permission denied', 'info': 'DynDNS'}]}",
+      "authenticated_response_preview": "{'status': False}"
+    },
+    {
+      "service": "DynDNS",
+      "method": "getEnableOnCgnat",
+      "parameters": {},
+      "unauthenticated_allowed": false,
+      "unauthenticated_response_preview": "{'status': None, 'errors': [{'error': 13, 'description': 'Permission denied', 'info': 'DynDNS'}]}",
+      "authenticated_response_preview": "{'status': False}"
+    },
+    {
+      "service": "Devices",
+      "method": "get",
+      "parameters": {},
+      "unauthenticated_allowed": false,
+      "unauthenticated_response_preview": "{'status': None, 'errors': [{'error': 13, 'description': 'Permission denied', 'info': 'Devices'}]}",
+      "authenticated_response_preview": "{'status': [{'Key': '02:00:00:00:01:00', 'DiscoverySource': 'selfhgw', 'Name': 'mijnmodem', 'DeviceType': 'SAH HGW', 'Active': True, 'Tags': 'self physical hgw wan sswLocal events', 'FirstSeen': '2026-08-22T09:17:58Z', 'LastConnection': '2026-08-22T09:17:58Z', 'LastChanged': '2026-10-12T10:19:17Z', "
+    },
+    {
+      "service": "Devices.Device.HGW",
+      "method": "get",
+      "parameters": {},
+      "unauthenticated_allowed": false,
+      "unauthenticated_response_preview": "{'status': None, 'errors': [{'error': 13, 'description': 'Permission denied', 'info': 'Devices.Device.HGW'}]}",
+      "authenticated_response_preview": "{'status': {'Key': '02:00:00:00:01:00', 'DiscoverySource': 'selfhgw', 'Name': 'mijnmodem', 'DeviceType': 'SAH HGW', 'Active': True, 'Tags': 'self physical hgw wan sswLocal events', 'FirstSeen': '2026-08-22T09:17:58Z', 'LastConnection': '2026-08-22T09:17:58Z', 'LastChanged': '2026-10-12T10:19:17Z', '"
+    },
+    {
+      "service": "Devices.Device.HGW",
+      "method": "topology",
+      "parameters": {},
+      "unauthenticated_allowed": false,
+      "unauthenticated_response_preview": "{'status': None, 'errors': [{'error': 13, 'description': 'Permission denied', 'info': 'Devices.Device.HGW'}]}",
+      "authenticated_response_preview": "{'status': [{'Key': 'HGW', 'DiscoverySource': 'selfhgw', 'Name': 'mijnmodem', 'DeviceType': 'SAH HGW', 'Active': True, 'Tags': 'self physical hgw wan sswLocal events', 'FirstSeen': '2026-08-22T09:17:58Z', 'LastConnection': '2026-08-22T09:17:58Z', 'LastChanged': '2026-10-12T10:19:17Z', 'Master': '58:"
+    },
+    {
+      "service": "Devices.Device.lan",
+      "method": "topology",
+      "parameters": {},
+      "unauthenticated_allowed": false,
+      "unauthenticated_response_preview": "{'status': None, 'errors': [{'error': 13, 'description': 'Permission denied', 'info': 'Devices.Device.lan'}]}",
+      "authenticated_response_preview": "{'status': [{'Key': 'lan', 'DiscoverySource': 'selflan', 'Name': 'lan', 'DeviceType': '', 'Active': True, 'Tags': 'self lan mac nemo interface ipv4 ipv6 events bridge dhcpserver', 'FirstSeen': '2026-10-12T10:19:00Z', 'LastConnection': '2026-10-12T10:19:00Z', 'LastChanged': '2026-10-12T10:19:12Z', 'M"
+    },
+    {
+      "service": "Devices.Device.guest",
+      "method": "topology",
+      "parameters": {},
+      "unauthenticated_allowed": false,
+      "unauthenticated_response_preview": "{'status': None, 'errors': [{'error': 13, 'description': 'Permission denied', 'info': 'Devices.Device.guest'}]}",
+      "authenticated_response_preview": "{'status': [{'Key': 'guest', 'DiscoverySource': 'selflan', 'Name': 'guest', 'DeviceType': '', 'Active': True, 'Tags': 'self lan mac nemo interface ipv4 ipv6 bridge dhcpserver', 'FirstSeen': '2026-10-12T10:19:06Z', 'LastConnection': '2026-10-12T10:19:06Z', 'LastChanged': '2026-10-12T10:19:13Z', 'Mast"
+    },
+    {
+      "service": "SSW.Steering.MasterConfig",
+      "method": "get",
+      "parameters": {},
+      "unauthenticated_allowed": false,
+      "unauthenticated_response_preview": "{'status': None, 'errors': [{'error': 13, 'description': 'Permission denied', 'info': 'SSW.Steering.MasterConfig'}]}",
+      "authenticated_response_preview": "{'status': {'HeartbeatTime': 60, 'SyncMode': 'MIRRORED', 'SyncEnableField': True, 'EndpointSyncEnable': False, 'ChannelMgtSyncEnable': False, 'UpdateVAPPersistentEnableOnEnableSync': True, 'RemoteRootEnabled': False, 'SupportedVersions': '1,2,3,4,5,6,7,', 'TargetBroker': 'local', 'PrplMeshDiscoveryE"
+    },
+    {
+      "service": "SAHPairing",
+      "method": "get",
+      "parameters": {},
+      "unauthenticated_allowed": false,
+      "unauthenticated_response_preview": "{'status': None, 'errors': [{'error': 13, 'description': 'Permission denied', 'info': 'SAHPairing'}]}",
+      "authenticated_response_preview": "{'status': {'Mode': 'master', 'Status': 'MasterIdle', 'FirmwareImageStatus': '', 'Uplink': 'None', 'MaxPairedDevices': 10, 'DevicesNumberOfEntries': 2, 'BlacklistExpression': '', 'WhitelistExpression': ''}}"
+    },
+    {
+      "service": "WLanManager.AccessPoint",
+      "method": "get",
+      "parameters": {},
+      "unauthenticated_allowed": false,
+      "unauthenticated_response_preview": "{'status': None, 'errors': [{'error': 13, 'description': 'Permission denied', 'info': 'WLanManager.AccessPoint'}]}",
+      "authenticated_response_preview": "{'status': {'vap2g0priv': {'Name': 'vap2g0priv', 'NetDevName': '', 'Path': 'NeMo.Intf.vap2g0priv', 'Enabled': True, 'PersistentEnabled': True, 'Status': True, 'TargetEnabled': True, 'TargetEnabledInfo': '', 'Bridge': 'bridge', 'IsBridged': True, 'Radio': 'rad2g0', 'LastEnableTime': '2026-07-24T13:49"
+    },
+    {
+      "service": "WLanManager.Repeater",
+      "method": "get",
+      "parameters": {},
+      "unauthenticated_allowed": false,
+      "unauthenticated_response_preview": "{'status': None, 'errors': [{'error': 13, 'description': 'Permission denied', 'info': 'WLanManager.Repeater'}]}",
+      "authenticated_response_preview": "{'status': None, 'errors': [{'error': 13, 'description': 'Permission denied', 'info': 'WLanManager.Repeater'}]}"
+    },
+    {
+      "service": "Scheduler",
+      "method": "getCompleteSchedules",
+      "parameters": {},
+      "unauthenticated_allowed": false,
+      "unauthenticated_response_preview": "{'status': None, 'errors': [{'error': 13, 'description': 'Permission denied', 'info': 'Scheduler'}]}",
+      "authenticated_response_preview": "{'status': None, 'errors': [{'error': 196640, 'description': 'Missing mandatory argument', 'info': 'type'}]}"
+    },
+    {
+      "service": "Scheduler",
+      "method": "getScheduleTypes",
+      "parameters": {},
+      "unauthenticated_allowed": false,
+      "unauthenticated_response_preview": "{'status': None, 'errors': [{'error': 13, 'description': 'Permission denied', 'info': 'Scheduler'}]}",
+      "authenticated_response_preview": "{'status': True, 'data': {'types': ['ToD', 'WLAN']}}"
+    },
+    {
+      "service": "ToD",
+      "method": "listMST",
+      "parameters": {},
+      "unauthenticated_allowed": false,
+      "unauthenticated_response_preview": "{'status': None, 'errors': [{'error': 13, 'description': 'Permission denied', 'info': 'ToD'}]}",
+      "authenticated_response_preview": "{'status': None, 'data': {'ids': []}}"
+    },
+    {
+      "service": "VoiceService.VoiceApplication",
+      "method": "get",
+      "parameters": {},
+      "unauthenticated_allowed": false,
+      "unauthenticated_response_preview": "{'status': None, 'errors': [{'error': 13, 'description': 'Permission denied', 'info': 'VoiceService.VoiceApplication'}]}",
+      "authenticated_response_preview": "{'status': {'X_SOFTATHOME-COM_ConfigErrorList': ''}}"
+    },
+    {
+      "service": "VoiceService.VoiceApplication",
+      "method": "listTrunks",
+      "parameters": {},
+      "unauthenticated_allowed": false,
+      "unauthenticated_response_preview": "{'status': None, 'errors': [{'error': 13, 'description': 'Permission denied', 'info': 'VoiceService.VoiceApplication'}]}",
+      "authenticated_response_preview": "{'status': [{'name': 'SIP-Trunk1', 'trunkName': 'SIP-Trunk1', 'signalingProtocol': 'SIP', 'enable': 'Disabled', 'dtmfMethod': 'RFC2833', 'trunk_lines': [{'name': 'LINE11', 'groupId': '', 'enable': 'Disabled', 'status': 'Disabled', 'statusInfo': '', 'directoryNumber': '', 'uri': '', 'authUserName': '"
+    },
+    {
+      "service": "VoiceService.VoiceApplication",
+      "method": "listHandsets",
+      "parameters": {},
+      "unauthenticated_allowed": false,
+      "unauthenticated_response_preview": "{'status': None, 'errors': [{'error': 13, 'description': 'Permission denied', 'info': 'VoiceService.VoiceApplication'}]}",
+      "authenticated_response_preview": "{'status': [{'line': 'FXS1', 'name': 'FXS1', 'enable': 'Enabled', 'status': 'Up', 'directoryNumber': '**1', 'endpointType': 'FXS', 'dtmfMethod': 'Inherit', 'outgoingTrunkLine': 'LINE11', 'outgoingSubscriberNumberId': 0, 'callWaitingEnable': False}, {'line': 'FXS2', 'name': 'FXS2', 'enable': 'Enabled"
+    },
+    {
+      "service": "VoiceService.VoiceApplication",
+      "method": "listGroups",
+      "parameters": {},
+      "unauthenticated_allowed": false,
+      "unauthenticated_response_preview": "{'status': None, 'errors': [{'error': 13, 'description': 'Permission denied', 'info': 'VoiceService.VoiceApplication'}]}",
+      "authenticated_response_preview": "{'status': [{'group_id': 'Group1', 'ep_names': []}]}"
+    },
+    {
+      "service": "VoiceService.VoiceApplication",
+      "method": "getCallList",
+      "parameters": {},
+      "unauthenticated_allowed": false,
+      "unauthenticated_response_preview": "{'status': None, 'errors': [{'error': 13, 'description': 'Permission denied', 'info': 'VoiceService.VoiceApplication'}]}",
+      "authenticated_response_preview": "{'status': []}"
+    },
+    {
+      "service": "VoiceService.VoiceApplication.VoiceProfile",
+      "method": "get",
+      "parameters": {},
+      "unauthenticated_allowed": false,
+      "unauthenticated_response_preview": "{'status': None, 'errors': [{'error': 13, 'description': 'Permission denied', 'info': 'VoiceService.VoiceApplication.VoiceProfile'}]}",
+      "authenticated_response_preview": "{'status': {'SIP-Trunk1': {'Name': ''}, 'SIP-Trunk2': {'Name': ''}, 'SIP-Trunk3': {'Name': ''}, 'SIP-Trunk4': {'Name': ''}, 'ATA': {'Name': 'ATA'}, 'SIP-Extensions': {'Name': ''}}}"
+    },
+    {
+      "service": "LEDs",
+      "method": "getRootLEDs",
+      "parameters": {},
+      "unauthenticated_allowed": true,
+      "unauthenticated_response_preview": "{'status': {'PowerGreen': {'CurrentColor': 'PlainGreen', 'Brightness': 255, 'BlinkPeriod': 0, 'Path': '/var/dev/led/PowerGreen', 'CalibrationTable': '0:0,128:128,255:255'}, 'PowerRed': {'CurrentColor': 'Off', 'Brightness': 255, 'BlinkPeriod': 0, 'Path': '/var/dev/led/PowerRed', 'CalibrationTable': '",
+      "authenticated_response_preview": "{'status': {'PowerGreen': {'CurrentColor': 'PlainGreen', 'Brightness': 255, 'BlinkPeriod': 0, 'Path': '/var/dev/led/PowerGreen', 'CalibrationTable': '0:0,128:128,255:255'}, 'PowerRed': {'CurrentColor': 'Off', 'Brightness': 255, 'BlinkPeriod': 0, 'Path': '/var/dev/led/PowerRed', 'CalibrationTable': '"
+    },
+    {
+      "service": "LEDs.LED",
+      "method": "get",
+      "parameters": {},
+      "unauthenticated_allowed": true,
+      "unauthenticated_response_preview": "{'status': {'PowerGreen': {'CurrentColor': 'PlainGreen', 'Brightness': 255, 'BlinkPeriod': 0, 'Path': '/var/dev/led/PowerGreen', 'CalibrationTable': '0:0,128:128,255:255'}, 'PowerRed': {'CurrentColor': 'Off', 'Brightness': 255, 'BlinkPeriod': 0, 'Path': '/var/dev/led/PowerRed', 'CalibrationTable': '",
+      "authenticated_response_preview": "{'status': {'PowerGreen': {'CurrentColor': 'PlainGreen', 'Brightness': 255, 'BlinkPeriod': 0, 'Path': '/var/dev/led/PowerGreen', 'CalibrationTable': '0:0,128:128,255:255'}, 'PowerRed': {'CurrentColor': 'Off', 'Brightness': 255, 'BlinkPeriod': 0, 'Path': '/var/dev/led/PowerRed', 'CalibrationTable': '"
+    },
+    {
+      "service": "LEDs.LED.Root",
+      "method": "get",
+      "parameters": {},
+      "unauthenticated_allowed": false,
+      "unauthenticated_response_preview": "{'status': None, 'errors': [{'error': 196618, 'description': 'Object or parameter not found', 'info': 'LEDs.LED.Root'}]}",
+      "authenticated_response_preview": "{'status': None, 'errors': [{'error': 196618, 'description': 'Object or parameter not found', 'info': 'LEDs.LED.Root'}]}"
+    },
+    {
+      "service": "USBHosts",
+      "method": "getDevices",
+      "parameters": {},
+      "unauthenticated_allowed": false,
+      "unauthenticated_response_preview": "{'status': None, 'errors': [{'error': 13, 'description': 'Permission denied', 'info': 'USBHosts'}]}",
+      "authenticated_response_preview": "{'status': []}"
+    },
+    {
+      "service": "USBHosts",
+      "method": "getTopology",
+      "parameters": {},
+      "unauthenticated_allowed": false,
+      "unauthenticated_response_preview": "{'status': None, 'errors': [{'error': 13, 'description': 'Permission denied', 'info': 'USBHosts'}]}",
+      "authenticated_response_preview": "{'status': []}"
+    },
+    {
+      "service": "StorageService",
+      "method": "getPhysicalMediums",
+      "parameters": {},
+      "unauthenticated_allowed": false,
+      "unauthenticated_response_preview": "{'status': None, 'errors': [{'error': 13, 'description': 'Permission denied', 'info': 'StorageService'}]}",
+      "authenticated_response_preview": "{'status': []}"
+    },
+    {
+      "service": "StorageService",
+      "method": "getLogicalVolumes",
+      "parameters": {},
+      "unauthenticated_allowed": false,
+      "unauthenticated_response_preview": "{'status': None, 'errors': [{'error': 13, 'description': 'Permission denied', 'info': 'StorageService'}]}",
+      "authenticated_response_preview": "{'status': []}"
+    },
+    {
+      "service": "VPN",
+      "method": "listServers",
+      "parameters": {},
+      "unauthenticated_allowed": false,
+      "unauthenticated_response_preview": "{'status': None, 'errors': [{'error': 13, 'description': 'Permission denied', 'info': 'VPN'}]}",
+      "authenticated_response_preview": "{'status': None, 'data': {'servers': []}}"
+    },
+    {
+      "service": "VPN",
+      "method": "listServerClients",
+      "parameters": {},
+      "unauthenticated_allowed": false,
+      "unauthenticated_response_preview": "{'status': None, 'errors': [{'error': 13, 'description': 'Permission denied', 'info': 'VPN'}]}",
+      "authenticated_response_preview": "{'status': None, 'errors': [{'error': 196640, 'description': 'Missing mandatory argument', 'info': 'server'}]}"
+    },
+    {
+      "service": "WebuiupgradeService",
+      "method": "get",
+      "parameters": {},
+      "unauthenticated_allowed": false,
+      "unauthenticated_response_preview": "{'status': None, 'errors': [{'error': 13, 'description': 'Permission denied', 'info': 'WebuiupgradeService'}]}",
+      "authenticated_response_preview": "{'status': {'SOPMinimumVersion': '0', 'URL': 'https://sah-upgrade.kpn.com/B12-latest.rui', 'ReleaseNotesURL': '', 'ReleaseNotesTypes': 'text/plain,application/json,text/html,application/octet-stream', 'ReleaseNotesPubkey': '/usr/lib/webuiupgrade_plugin/PublicKey', 'MinimumDelay': 0, 'LastSyncTime': "
+    },
+    {
+      "service": "Syslog",
+      "method": "get",
+      "parameters": {},
+      "unauthenticated_allowed": false,
+      "unauthenticated_response_preview": "{'status': None, 'errors': [{'error': 13, 'description': 'Permission denied', 'info': 'Syslog'}]}",
+      "authenticated_response_preview": "{'status': {'UserSyslogPath': '/ext/user/all_user_logs.log'}}"
+    },
+    {
+      "service": "Probe",
+      "method": "get",
+      "parameters": {},
+      "unauthenticated_allowed": false,
+      "unauthenticated_response_preview": "{'status': None, 'errors': [{'error': 13, 'description': 'Permission denied', 'info': 'Probe'}]}",
+      "authenticated_response_preview": "{'status': None, 'errors': [{'error': 13, 'description': 'Permission denied', 'info': 'Probe'}]}"
+    },
+    {
+      "service": "Tessares",
+      "method": "get",
+      "parameters": {},
+      "unauthenticated_allowed": false,
+      "unauthenticated_response_preview": "{'status': None, 'errors': [{'error': 13, 'description': 'Permission denied', 'info': 'Tessares'}]}",
+      "authenticated_response_preview": "{'status': {'Enable': False, 'Status': 'DISABLED'}}"
+    },
+    {
+      "service": "eventmanager",
+      "method": "get",
+      "parameters": {},
+      "unauthenticated_allowed": true,
+      "unauthenticated_response_preview": "{'status': {'longpolling_timeout': 30000, 'channelinactivity_timeout': 10000, 'dosprotection_timeout': 5000, 'dosprotection_maxchannels': 15, 'max_subscriptions': 1000, 'message_servers': 'default'}}",
+      "authenticated_response_preview": "{'status': {'longpolling_timeout': 30000, 'channelinactivity_timeout': 10000, 'dosprotection_timeout': 5000, 'dosprotection_maxchannels': 15, 'max_subscriptions': 1000, 'message_servers': 'default'}}"
+    }
+  ]
+}

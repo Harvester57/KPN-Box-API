@@ -1,0 +1,29 @@
+{
+  "objectInfo": {
+    "indexPath": "",
+    "keyPath": "",
+    "name": "UserInterface",
+    "key": "UserInterface",
+    "attributes": {
+      "persistent": true
+    },
+    "state": "ready",
+    "parameterCount": 5,
+    "childCount": 0,
+    "instanceCount": 0
+  },
+  "functions": [],
+  "parameters": [
+    {
+      "name": "SessionTimeout",
+      "type": "string",
+      "attributes": {
+        "persistent": true
+      },
+      "state": "ready",
+      "value": "600"
+    }
+  ],
+  "children": [],
+  "instances": []
+}

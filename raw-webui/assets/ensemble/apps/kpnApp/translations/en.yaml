@@ -1,0 +1,1093 @@
+kpn:
+  # common labels
+  copied: Copied
+  type: Type
+  typeRental: Rental Modal
+  cancel: Cancel
+  save: Save
+  confirm: Confirm
+  close: Close
+  restore: Restore
+  modify: Modify
+  add: Add
+  start: Start
+  activate: Activate
+  activate_on_saving: Activate on saving
+  protocol: Protocol
+  device: Device
+  devices: Devices
+  device_count_single: device
+  device_count_multiple: devices
+  extender_count_single: extender
+  extender_count_multiple: extenders
+  select_device: Select device
+  interface: Interface
+  mac_address: MAC address
+  host_name: Hostname
+  domain_name: Domain name
+  ip_address: IP address
+  ip4: IPv4
+  ip6: IPv6
+  ip4_ip6: IPv4/IPv6
+  ip4_address: IPv4 address
+  ip6_address: IPv6 address
+  subnet_mask: Subnet mask
+  apply: Apply
+  password: Password
+  sign_in: Sign in
+  logout: Logout
+  status: Status
+  user_name: Username
+  service_name: Service name
+  enabled: On
+  disabled: Off
+  screen_unavailable: This screen is not available
+  verbinding: Connection
+  verbinding_type: Connection type
+  device_name: Device name
+  icon: Icon
+  bitrate: Bitrate
+  time_active: Time active
+  serial_number: Serial number
+  connection_type: Connection type
+  reload: Reload
+  reload_analysis: Reload analysis
+  reloading: Loading...
+  network_name: Network name
+  speed: Speed down/up
+  manufacturer: Manufacturer
+  reset: Reset
+  print: Print
+  mode: Mode
+  filter: Filter
+  model: Model
+  led: LED
+  led_on: On
+  led_off: Off
+  on: On
+  off: Off
+  led_dimmed: Dimmed
+  unpair: Unpair
+  operational: Operational
+  continue: Continue
+  both: Both
+  description: Description
+  action: Action
+  software_version: Firmware version
+  firmware: Firmware
+  wifi_2g: 2.4 GHz
+  wifi_5g: 5 GHz
+  yes: Yes
+  no: No
+  active: Active
+  inactive: Inactive
+  custom: Custom
+  factory_default: Factory settings
+  guest_network: Guest network
+  master_device: Master Device
+  device_no_ipv6: The selected device has no IPv6 address
+  device_select_to_view_ipv6: Select a device to view the IPv6 addresses
+  wireless: Wireless
+  logging_out: Logging out...
+
+  # week days
+  monday: Monday
+  tuesday: Tuesday
+  wednesday: Wednesday
+  thursday: Thursday
+  friday: Friday
+  saturday: Saturday
+  sunday: Sunday
+  
+  # common API messages
+  success: Changes saved
+  error: An error has occurred. Please try again.
+  waiting_for_response: Waiting...
+  no_connectivity: |-
+    There is currently no active internet connection.
+    This may be a temporary situation due to maintenance. Please connect the device properly and/or restart if necessary.
+  no_mqtt_session: Attention! This device is property of KPN and is now operating in a limited functionality mode because it cannot successfully contact KPN network systems.
+  slave_device_banner: This device is functioning in slave mode. Settings can be viewed, changes must be made on the master device of this home network.
+  slave_device_banner_button_description: Click the blue button to connect to the master device.
+  # validation errors
+  invalid_ipv6: Invalid IPv6
+  invalid_ipv4: Invalid IPv4
+  invalid_port: Invalid port
+
+  languages:
+    english: English
+    dutch: Dutch
+
+  # speed test:
+  speed_test:
+    dialog_title: Internet Speed Test
+    downstream: Download
+    upstream: Upload
+    speed: Speed
+    latency: Ping
+    packet_size: Packet size
+    duration: Duration
+    start_time: Start time
+    end_time: End time
+    button_label: Speed test
+    test_again: Test again
+    previous_tests: "Previous tests:"
+    testing: Testing...
+
+  # navigation
+  nav:
+    dashboard: Dashboard
+    internet_link: Internet connection
+    local_network: Home network
+    security: Security
+    wifi: Wi-Fi network
+    phone: Telephony
+    modem_settings: Settings
+    feedback_title: Feedback web interface
+    feedback: Feedback
+    
+  # semantics (labels for Narrators only)
+  instructions:
+    submit_form: Press enter to submit form
+    close_dialogue: Press tab and then enter to close dialogue
+    open: Press enter to open
+    toggle: Press tab and then enter to toggle
+    sections_details: This section gives the details about 
+    edit_icon: Edit Button
+    edit_detail: Press tab then enter to edit 
+    delete_detail: Press tab then enter to edit 
+    delete_icon: Delete Button
+    
+    # login
+    login:
+      submit_password: Press tab to enter password then press enter to submit password
+
+  # dashboard
+  home:
+    wifi_signal_on: Wi-Fi is On
+    wifi_signal_off: Wi-Fi is Off
+    wifi_signal_extender_off: WiFi extender(s) on
+    main_wifi: Wi-Fi network
+    main_wifi_description: Number of connected devices
+    guest_wifi: Guest network
+    guest_wifi_description: Number of connected devices
+    extra_2g_wifi: Extra Wi-Fi network 2.4 GHz
+    extra_2g_wifi_description: Number of connected devices
+    extra_5g_wifi: Extra Wi-Fi network 5 GHz
+    extra_5g_wifi_description: Number of connected devices
+    wifi_active: On
+    wifi_inactive: Off
+    internet_connection: Internet connection
+    interface_type_ethernet: Fiber optic
+    interface_type_behind_router: Behind Router
+    interface_type_else: DSL
+    interface_type_dsl_hybrid: DSL + Rural Internet
+    interface_type_mobile: Mobile Network Backup
+    interface_type_mobile_hybrid: DSL + Mobile Network Hybrid
+    internet_connection_status: Connected to the internet via
+    active_connection_type: The internet connection is active
+    inactive_connection_type: The internet connection is not active
+    internet_ip_address: IP address
+    internet_last_change: Time active
+    this_modem: This device
+    info_about_device: Here are technical details about this device
+    model_name: Model
+    device_name: Name
+    serial_number: Serial number
+    firmware_version: Firmware
+    iptv: Television
+    iptv_on: Interactive TV is ready for use
+    iptv_off: Interactive TV is not active
+    iptv_on_description: You can watch TV if a TV receiver is connected.
+    iptv_stb_exists_description: "The following TV receivers have been detected:"
+    iptv_stb_not_exists_description: No connected TV receivers
+    4g_dongle: Mobile internet backup
+    4g_dongle_Connected: Mobile internet backup is active
+    4g_dongle_NotPresent: No dongle in the modem
+    4g_dongle_Unconfigured: The dongle is not configured
+    4g_dongle_Connecting: The dongle is connecting
+    4g_dongle_PendingDisconnect: The dongle will disconnect soon
+    4g_dongle_Disconnecting: The dongle is disconnecting
+    4g_dongle_Disconnected: The dongle is configured and on standby
+    phone: Telephony
+
+    phone_description_active: Landline telephony is active
+    phone_description_disabled: Landline telephony is not active
+    phone_description_error: Landline telephony is not active
+    phone_description_active_and_error: Landline telephony is not active
+    phone_active: Active
+    phone_inactive: Not active
+    phone_error: Error
+    phoneline: Phone line
+    ipv6_disabled: IPv6 function is disabled
+    ipv6_no_connection: No IPv6 internet connection
+
+    # connected devices card
+    # this will be preceded by number of connected devices, e.g. 13 in totaal
+    in_total: connected devices
+    wired: Wired
+    wired_description: Number of connected devices
+    wifi: Wi-Fi
+    wifi_description: Number of connected devices
+
+    # active filters card
+    active_filters: Filters
+    active_filters_description: Here are all the active filters
+    firewall_level: Firewall Level
+    parental_control: Parental control
+    parental_control_description: Number of managed devices
+    firewall: Port forwarding
+    firewall_description: Port forwarding active in the network
+    blocked_devices: Blocked devices
+    blocked_devices_description: Devices blocked from accessing home network
+
+    wifi_radio_toggle_description: Depending on local conditions, it may take a few minutes for Wi-Fi to be fully activated and the correct display to be visible on the webpage. This is due to legal regulations.
+    available_upgrade_version: "New firmware available:"
+    wifi_radio_toggle_description_being_turned_off: WiFi is turned off, also on the WiFi extenders if this has been selected.
+    
+    # hybrid access
+    hybrid_access: Rural Internet
+    hybrid_access_status_disabled: This service is not active on this connection.
+    hybrid_access_status_dslDown: Rural Internet service is active but the fixed DSL connection is not yet active. Check if the DSL connection is properly connected.
+    hybrid_access_status_dslUp: Is active.
+    hybrid_access_status_disconnected: The rural internet service is activated but the communication fails. Check if the rural internet box is correctly connected and contains the SIM card for mobile communication.
+    hybrid_access_status_variant: The box used for rural internet uses a fixed set of settings that are currently incorrect.
+    hybrid_access_status_variant_link: Click here to adjust them.
+    hybrid_access_status_variant_warning: |-
+      You are using the “Rural Internet” service. The current settings prevent the service from working properly. The IP address details need to be adjusted to ensure proper operation. Click the link below to restore this.
+    hybrid_access_status_variant_fix: Restore IP address and subnet mask of your modem's main network
+    
+  login:
+    welcome: Welcome
+    error: The password is incorrect. Please try again.
+    # commercial names
+    F5359s: KPN Box 12
+    WE620242s: SuperWiFi 2
+    sw1: SuperWiFi 1
+    BoxV14: KPN Box 14
+    Experia: Experia WiFi
+    H369As: Experia Box 10
+    VRV9517s: Experia Box v10A
+    unknown: Unknown
+
+    session_timeout: The session has ended. Please log in again.
+    firmware_version: "Firmware version"
+    ui_version: "UI version"
+    reset_password_cta: Forgot access password?
+    reset_password_title: Reset password
+    reset_password: Reset password
+    what_is_standard_password: What is the standard password
+    v10_standard_password: Enter a previously set password or use inloggen@v10 as the default password.
+    password_copy_button: Copy the default password
+    password_copied_to_clipboard: |-
+      Password copied.
+      Paste it into the password field.
+    reset_password_description: |
+      Reset password
+
+      Click 'Reset password'
+
+      Now press the WPS button on the modem briefly within 5 minutes for confirmation.
+
+      Now log in with the password (Admin password) mentioned on the sticker on the back of the device.
+    reset_password_step1: Click 'Reset password'
+    reset_password_step2: Now press the WiFi button on the modem briefly within 5 minutes for confirmation.
+    reset_password_extender_step2: Now press the WPS button on the extender briefly within 5 minutes for confirmation.
+    reset_password_step3: Now log in with the password (Admin password) mentioned on the sticker on the back of the device.
+    reset_password_v10_step3: Now use inloggen@v10 as default password. Immediately afterwards you will be asked to set a password of your choice.
+    reset_password_submitted: Password reset executed.
+    reset_password_error: Unfortunately, something went wrong. Please try again.
+
+    led_error: Cannot read LED value. Please try again.
+    
+    extenders:
+      searching: Searching for extenders...
+      no_extenders: There are no extenders on your network
+      extender_accessible: Accessible
+      extender_noaccessible: Inaccessible
+      extender_problem: Problem
+      extender_has_no_ip: IP address unknown
+
+    extender_without_ui_title: Please note!
+    extender_without_ui_description: The Experia WiFi and the SuperWiFi (generation 1 white) do not have a browser-based login feature. Therefore, it is not possible to connect to the device using this method. All relevant information can be managed by logging in to the master device.  
+      
+  internet_link:
+    dsl_informatie: DSL/ETH information
+    ppp_informatie: PPP information
+    info: Information
+    speed: Speed
+    internet_usage: Usage
+    4g_backup: "Mobile internet backup"
+    vpn: VPN
+    ipv6: IPv6
+    dns: DNS
+    ipv6_description: Here you can enable or disable IPv6. IPv6 is enabled by default for a well-functioning internet connection.
+    ipv6_extender_description: IPv6 is enabled by default for a well-functioning internet connection.
+    ipv6_duid: IPv6 DUID
+    dsl_status: Status
+    dsl_status_up: Connected
+    dsl_status_down: Not connected
+    dsl_act_rate: Actual rate (kBps)
+    dsl_max_rate: Maximum rate (kBps)
+    noise_margin: Noise margin (dB)
+    attenuation: Attenuation (dB)
+    power: Power (dBmV)
+    dsl_max_down: DSL Max download link speed
+    dsl_max_up: DSL Max upload link speed
+    wan_info: WAN information
+    internet_status: Status
+    internet_status_up: Connected
+    internet_status_down: Not connected
+
+    time_active: Time active
+    standard: Standard
+    line_encoding: Line encoding
+    link_encapsulation: Link encapsulation
+
+    ppp_status: PPP status
+    ppp_status_up: Connected
+    ppp_status_down: Not connected
+    ppp_keep_alive_time: PPP keepalive time
+    ppp_keep_alive_echo: PPP Keepalive retries
+    mtu: MTU
+    standard_gw_address: Standard gateway
+    ip_version: IP version
+    public_address_ipv4: IPv4 address
+    primary_dns_ipv4: Primary DNS server IPv4
+    secondary_dns_ipv4: Secondary DNS server IPv4
+    public_address_ipv6: IPv6 address
+    local_address_ipv6: IPv6 Link-Local address
+    delegated_prefix: Delegated prefix
+    primary_dns_ipv6: Primary DNS server (IPv6)
+    secondary_dns_ipv6: Secondary DNS server (IPv6)
+    ppp_username: PPP Username
+    ppp_password: PPP Password
+    internet_usage_description: Here you can find the usage data of the internet connection. This is the traffic between the device and the internet.
+    dsl_internet: DSL/Ethernet
+    wan_connection_type: Connection type
+    sent: Sent
+    received: Received
+    downstream: Downstream
+    upstream: Upstream
+    data: Data
+    packages: Packets
+    errors: Errors
+    lost_packages: Lost packets
+    unicast_packages: Unicast packets
+    multicast_packages: Multicast packets
+    broadcast_packages: Broadcast packets
+    ip_laag: IP layer
+    ppp_data: PPP data
+    wan_data: WAN data
+    extender_data: Extender data
+    ip_data: IP data
+    ip_iptv: Data Interactive TV
+    ip_bridge_guest: IP Bridge guest
+    ip_usb: IP USB
+
+    # Trace route
+    trace_route: ICMP
+    trace_route_description: |-
+      With traceroute or ping you can check the route or reachability of internet destinations.
+    trace_or_ping_route: Trace route
+    hostname_or_ip: Hostname or IP address
+    host_address: Host address
+    trace_route_failed: Traceroute failed
+    response_time: Response time
+    error_code: Error code
+    time_exceeded: Time exceeded
+    timeout: Timeout
+    completed: Traceroute completed
+    destination_unreachable: Destination unreachable
+
+    #ping
+    diagnostics_state: Diagnostics State
+    ip_host: IP Host
+    packets_success: Packets Success
+    packets_failed: Packets Failed
+    packet_size: Packet Size
+    average_response_time: Average Response Time
+    minimum_response_time: Minimum Response Time
+    maximum_response_time: Maximum Response Time
+
+    #4g
+    4g_backup_description: Here you can adjust the settings of the dongle for mobile internet backup.
+    4g_apn: APN
+    4g_pin: SIM card pin code
+    4g_phone_number: Phone number
+    4g_imsi: IMSI number
+    4g_imei: IMEI number
+    4g_manufacturer: Manufacturer
+    4g_model: Model
+
+    #dns
+    dns_description: DNS is one of the most important functions for an internet connection. Here you can set alternative DNS servers for ipv4 and/or ipv6 if the automatically obtained DNS servers should not be used.
+    dns_proxy_checkbox: Use DNS proxy (recommended)
+    dns_v4_custom_ip: Use other DNSv4 service
+    dns_v6_custom_ip: Use other DNSv6 service
+    dns_v4_primary: Primary DNSv4 service
+    dns_v4_secondary: Secondary DNSv4 service
+    dns_v6_primary: Primary DNSv6 service
+    dns_v6_secondary: Secondary DNSv6 service
+  
+    homeplugs:
+      transmission: Speed (Send / Receive)
+
+  dns_confirmations:
+    dns_settings: DNS settings
+    dns_settings_new: New DNS settings
+    dns_description: Below is an overview of the DNS settings
+    dns_warning: This will restart your network and devices may be disconnected.
+
+  # local network tabs
+  local_network:
+    topology: Topology
+    connected_devices: Connected devices
+    connected_devices_lowercase: connected devices
+    connected_devices_inactive: No longer connected devices
+    confirm_unpairing_repeater: Are you sure you want to unpair this device?
+    unpairing_repeater_description: |-
+      Unpairing extenders can be done if a previously paired device is no longer present in the home network and can be removed from the topology.
+      It can also be used to redo the pairing procedure.
+    dhcp: DHCP
+    reserved_ip: Reserve IP address
+    reserve_all: Reserve all active IP addresses
+    confirm_reserving_all_devices: Are you sure you want to reserve the IP address of all active devices?
+    reserving_ip_address: "Reserving IP address for "
+    skinping_reserving_static_ip_address: "Skipping due to static IP - "
+    dyndns: DynDNS
+    ipv6: IPv6
+    arp_table: MAC address table
+    usage: Usage
+    last_connection: Last connected
+    removing_device: Removing device...
+    removing_device_name: "Removing device "
+    remove_all_devices: Remove all devices
+    confirm_removing_all_devices: Are you sure you want to remove all inactive devices?
+    removing_all_devices: Removing all inactive devices...
+    dhcp_description: Here you can set the DHCP servers for the Wi-Fi and guest network. Devices connecting to the network will get an IP address from the DHCP server.
+    main_network: Home network
+    guest_network: Guest network
+    dhcp_server: DHCP server
+    subnet_mask_prefix: Subnet mask (bits)
+    pool_start: IP pool start address
+    pool_end: IP pool end address
+    lease_time_minutes: Lease time (in seconds)
+    dhcp_leases: DHCP leases
+    thuisnetwerk_dhcp_leases: Home network DHCP leases
+    gastnetwerk_dhcp_leases: Guest network DHCP leases
+    total_txt: Total
+    dns_server: DNS server
+    dns_server_primary: Primary DNS server
+    dns_server_secondary: Secondary DNS server
+    dhcp_authoritative: DHCP Authoritative
+    dyndns_description: |
+      Here you can set up Dynamic DNS (DynDNS). With DynDNS, you link a host or domain name to an IP address of your home network.
+    dyndns_service: DynDNS provider
+    dyndns_host: Host or domain name
+    dyndns_email: Email address or username
+    remaining_time: Remaining time
+    dhcp_type: DHCP
+    ip_type_dynamic: Dynamic
+    ip_type_reserved: Reserved
+    ip_type_static: Static
+    reserved_ip_description: |
+      Here you can reserve an IP address of your home network for a specific device.
+    ipv6_description: Here you can enable or disable prefix delegation.
+    ipv6_prefix_delegation: IPv6 prefix delegation
+    enabled_with_dhcp: Enabled with DHCPv6
+    ethernet_ports: Ethernet ports
+    ethernet_ports_description: |-
+      This page provides insight and control over the ethernet ports. Data counters received and sent are determined from the internet perspective.
+      Received counters equal downstream or downloading from the internet, sent counters equal upstream or sending to the internet.
+    ethernet_port_4_description: |-
+      Use the switch at port 4 to dedicate it exclusively for guest network use. All equipment connected to this port will then communicate via this isolated network.
+    ethernet_port_3_description: |-
+      Use the switch at port 3 to dedicate it exclusively for guest network use. All equipment connected to this port will then communicate via this isolated network.
+    connection_type_ethernet: LAN
+    connection_type_wifi: Wi-Fi
+    connection_type_main_2g: Wi-Fi network 2.4 GHz
+    connection_type_main_5g: Wi-Fi network 5 GHz
+    connection_type_guest: Guest network
+    connection_type_extra_2g: Extra Wi-Fi network 2.4 GHz
+    connection_type_extra_5g: Extra Wi-Fi network 5 GHz
+    mac_address_randomized: Randomized MAC address
+    mac_address_randomized_yes: Yes
+    mac_address_randomized_no: No
+    mac_address_randomized_tooltip: |-
+      Note that a MAC address marked as random is at risk of
+      falling outside this permission list if the Wi-Fi device
+      adjusts it dynamically. To prevent this, it is necessary
+      to set a static MAC address on the respective Wi-Fi device.
+
+    ip_address_source: IP address source
+    link_speed: Link speed
+    duplex: Duplex setting
+    max_bitrate: Max bitrate
+    current_bitrate: Current bitrate
+    data: Data
+    stp_protocol: STP protocol
+    stp_protocol_switch: Spanning Tree Mode
+    unsynced_extender_warning: This device is not successfully connected to the home network. Repeat the DIY installation and use the supplied internet cable.
+    offline_extender_warning: |-
+      This device is currently not active in the home network but was previously successfully connected to this master.
+      The device may be turned off, power supply interrupted, a schedule is active or the connection has been deliberately or inadvertently disconnected.
+      Once the device becomes active again, the connection will be automatically restored.
+    reserved_ip_edit_title: Edit reserved IP address
+    link_time: Link time
+    device_info: Device info
+    pairing_status: Pairing status
+    wifi_radio: Wi-Fi radio
+    device_schedule: Schedule
+    daily_limit: Daily limit
+    always_allow: Unblock
+    always_block: Always block
+    schedule: Block based on time schedule
+    time_countdown: Block based on time budget
+
+    # scheduling
+    apply_to_all_days: Apply to all days
+
+  topology_legend:
+    ethernet_green: ">=1 Gbit ethernet connected"
+    ethernet_red: "<1 Gbit ethernet connected"
+    wifi_green: ">=5 Ghz wireless connected"
+    wifi_red: "<5 Ghz wireless connected"
+    switch: network switch
+    plug: connected via 230v power grid
+
+  dhcp_confirmations:
+    main_dhcp: Home network DHCP
+    main_dhcp_description: Below is an overview of the DHCP settings of the home network
+    main_dhcp_warning: Changes to the DHCP settings require you to log in again via the set IP address. Connected (Wi-Fi) devices may need to be restarted to use the new settings.
+    main_dhcp_new: New Home network DHCP
+
+    guest_dhcp: Guest network DHCP
+    guest_dhcp_description: Below is an overview of the DHCP settings of the guest network
+    guest_dhcp_warning: This will restart your network and devices may be disconnected.
+    guest_dhcp_new: New Guest network DHCP
+
+
+  # wifi tabs
+  wifi:
+    main: Wi-Fi network
+    settings: Wi-Fi network
+    PMF: Protected Management Frames (PMF)
+    wifi_mesh: Mesh
+    guest_wifi: Guest network
+    guest_wifi_switch: Guest network
+    extra_wifi: Extra Wi-Fi network
+    schema: Time schedule
+    spectrum: Spectrum
+    usage: Usage
+    settings_description: |
+      Scan the QR code to connect a device directly to the Wi-Fi network.
+
+      A new QR code is created immediately if you change the Wi-Fi name or Wi-Fi password of the main network. Use the new QR code from that moment on.
+    main_wifi: Wi-Fi network
+    name_ssid: Wi-Fi name (SSID)
+    password: Wi-Fi password
+    visibility: Wi-Fi name visible
+    encryption_type: Security
+    max_clients: Maximum number of devices
+    max_clients_2g: Maximum number of devices 2.4 GHz
+    max_clients_5g: Maximum number of devices 5 GHz
+    wps_toggle: Allow WPS functionality
+    wps_pairing: Connect via WPS
+    wps_pairing_description: Devices can now connect to the Wi-Fi network via WPS.
+    pairing_in_progress: Connecting via WPS...
+    wps_pairing_failed: Connecting via WPS failed
+    wifi_reset: Reset Wi-Fi
+    wifi_reset_description: |
+      **Confirm to reset.**
+      
+      With a Wi-Fi reset, only the Wi-Fi data is reset to factory settings and cleared from the network. After this, the Wi-Fi data on the sticker (on the back or bottom of the device) will be active again.
+    wifi_reset_success: The Wi-Fi reset has been performed you can use your device.
+    wifi_mesh_description: Here you will find the data of the devices that form the mesh Wi-Fi network. These are the modem and one or more Wi-Fi boosters.
+    radio: Wi-Fi signal
+    radio_on_off: WiFi signal
+    radio_wifi_off_title: Disable Wi-Fi
+    radio_wifi_off_description: Make a choice to turn off WiFi. Only on this device or also on all WiFi extenders connected to this home network?
+    radio_wifi_off_option1: Only this device
+    radio_wifi_off_option2: Includes all extenders
+    wifi_steering_checkbox: Leave Wi-Fi on extenders
+    radio_description: Here you can adjust the settings of the Wi-Fi signal. These settings apply to the Wi-Fi network, the guest network, and the extra Wi-Fi network.
+    wireless_mode_2g: 2.4 GHz Wi-Fi standard
+    bandwidth_2g: 2.4 GHz bandwidth
+    channel_2g: 2.4 GHz channel
+    wireless_mode_5g: 5 GHz Wi-Fi standard
+    bandwidth_5g: 5 GHz bandwidth
+    channel_5g: 5 GHz channel
+    auto_select_channel: Automatic channel selection
+    guest_wifi_description: |
+      The guest network is a separate Wi-Fi network with its own Wi-Fi name and password. Guests can use the internet via the guest network but have no access to your home network.
+
+      Scan the QR code to automatically connect to the guest network.
+
+      A new QR code is created immediately if you change the Wi-Fi name or Wi-Fi password of the guest network. Use the new QR code from that moment on.
+    airtime_percentage: Bandwidth limit
+    guest_client_timebox: Guest network active time
+    guest_client_timebox_warning: |
+      **Warning!**
+
+      When the new Wi-Fi settings are saved, the Guest Wi-Fi network will be disabled after the set time
+    extra_wifi_description: |
+      Here you can create an extra Wi-Fi network that uses only the 2.4 GHz band or the 5 GHz band. Devices that only work on the 2.4 GHz band can be connected to the extra Wi-Fi network on the 2.4 GHz band.
+    extra_wifi_description_2g: |
+      Scan the QR code to connect a device directly to the Wi-Fi network on the 2.4 GHz band.
+
+      A new QR code is created immediately if you change the Wi-Fi name or Wi-Fi password of the extra Wi-Fi network. Use the new QR code from that moment on.
+    extra_wifi_2g: Extra Wi-Fi network 2.4 GHz
+    extra_wifi_5g: Extra Wi-Fi network 5 GHz
+    extra_wifi_description_5g: |
+      Scan the QR code to automatically connect to the extra Wi-Fi network on the 5 GHz band.
+
+      A new QR code is created immediately if you change the Wi-Fi name or Wi-Fi password of the extra Wi-Fi network. Use the new QR code from that moment on.
+    spectrum_description: |
+      Here you can see which Wi-Fi channel you are using from the 2.4 GHz and 5 GHz band and how busy or quiet it is on all Wi-Fi channels. The available space on a channel depends on the channels used by Wi-Fi networks in your environment and the channel you use yourself.
+
+      You can manually choose a channel at Wi-Fi signal, but this usually leads to poorer performance. For best performance, this setting is set to Automatic by default.
+
+      A Wi-Fi channel also uses space from adjacent Wi-Fi channels. In the spectrum analysis, you see the overlap between the channels used by Wi-Fi networks in your environment and the channels you use yourself.
+
+      You can manually choose the bandwidth at Wi-Fi signal, but this usually leads to poorer performance. For best performance, this setting is set to Automatic by default.
+    availability_2g: 2.4 GHz availability
+    availability_5g: 5 GHz availability
+    signal_2g: 2.4 GHz spectrum analysis
+    signal_5g: 5 GHz spectrum analysis
+    current_channel: Current channel
+    restart_all_devices: Restart all devices
+    reset_all_devices: Reset all devices to factory settings
+    mac_address_2: 2.4 GHz MAC address
+    mac_address_5: 5 GHz MAC address
+    wifi_schema: Time schedule
+    wifi_schema_description: Here you can set up a time schedule for when the Wi-Fi network is active or not. The modem consumes less power when the Wi-Fi network is not active.
+    wifi_schema_enable: Time schedule active
+    selected_wifi_schema: Selected time schedule
+    selected_wifi_schema_name: Name of selected time schedule
+    usage_description: On this page, you will find data about the internet usage of the ethernet ports in the device. Sent data is determined from the device's perspective. This means that sent data is sent from this modem or SuperWiFi point to the connected devices (downstream). Received data flows from the devices to the modem or SuperWiFi point (upstream).
+    link_speed: Link speed
+    duplex: Duplex
+    lost_packages: Lost packets
+    multicas_packets: Multicast packets
+    broadcast_packages: Broadcast packets
+    wifi_5_profile: Wi-Fi-5 profile
+    wifi_6_profile: Wi-Fi-6 profile
+    updating_in_progress: Wi-Fi settings are being changed.
+    update_wifi_error: The connection may have been lost due to the changes made. Refresh the screen manually and check if the changes are completed.
+    off: Off
+    optional: Optional 
+    required: Required
+    is_on: is on
+    is_off: is off
+    set_up_label: Set up for
+    set_up_for_older_wifi_equipment: Older generation Wi-Fi equipment
+    set_up_to_wifi_5_compatability: Wi-Fi 5 compatibility
+    set_up_to_wifi_6_compatability: Wi-Fi 6 compatibility
+    set_up_custom_wifi: Custom
+    wifi_toggle_disabled_description: This feature is unavailable because the modem's Wi-Fi is currently disabled. Enable Wi-Fi on the modem to apply changes to both the modem and any connected extenders.
+    extender_wifi_radio_settings_disabled: The extender's Wi-Fi settings cannot be configured independently of the master if it is itself connected wirelessly.
+
+  wifi_confirmations:
+    main_wifi: Change home network
+    main_wifi_description: Below is an overview of the main settings of the home network
+    main_wifi_warning: If you change the settings of the home network, all devices connected via the home network will lose their connection. They need to reconnect using the above settings.
+    main_wifi_new: New home network settings
+    main_wifi_new_description: Use the details below to connect to your home network
+
+    guest_wifi: Change Guest Wi-Fi
+    guest_wifi_description: Below is an overview of the Guest Wi-Fi settings.
+    guest_wifi_warning: If you change the settings of the Guest Wi-Fi network, all devices connected via the Guest Wi-Fi network will lose their connection. They need to reconnect using the above settings.
+    guest_wifi_new: New Guest Wi-Fi settings
+    guest_wifi_new_description: Use the details below to connect to your Guest Wi-Fi network
+
+    extra_2g_wifi: Change Extra Wi-Fi 2g
+    extra_2g_wifi_description: Below is an overview of the Extra Wi-Fi 2g settings
+    extra_2g_wifi_warning: If you change the settings of the Extra Wi-Fi network, all devices connected via the Extra Wi-Fi network 2g will lose their connection. They need to reconnect using the above settings.
+    extra_2g_wifi_new: New Extra Wi-Fi 2g settings
+    extra_2g_wifi_new_description: Use the details below to connect to your Extra 2g network
+
+    extra_5g_wifi: Change Extra Wi-Fi 5g
+    extra_5g_wifi_description: Below is an overview of the Extra Wi-Fi 5g settings
+    extra_5g_wifi_warning: If you change the settings of the Extra Wi-Fi network, all devices connected via the Extra Wi-Fi network 5g will lose their connection. They need to reconnect using the above settings.
+    extra_5g_wifi_new: New Extra 5g Wi-Fi settings
+    extra_5g_wifi_new_description: Use the details below to connect to your Extra 5g network
+
+  radio_confirmations:
+    profile_5_warning: If you change the settings of the Wi-Fi network to the Wi-Fi 5 standard, all devices connected via the Wi-Fi network will lose their connection
+    profile_5_update: The Wi-Fi network details have been changed to the Wi-Fi 5 standard
+    profile_6_warning: If you change the settings of the Wi-Fi network to the Wi-Fi 6 standard, all devices connected via the Wi-Fi network will lose their connection
+    profile_6_update: The Wi-Fi network details have been changed to the Wi-Fi 6 standard
+    wifi_signal: Change Wi-Fi signal
+    wifi_signal_warning: If you change the settings of the Wi-Fi network, all devices connected via the Wi-Fi network will lose their connection
+    wifi_signal_new: New Wi-Fi signal settings
+    wifi_signal_description: Below is an overview of your Wi-Fi signal settings
+
+  # security tabs
+  security:
+    firewall: Firewall
+    device_block: Device access
+    port_forwarding: Port forwarding
+    upnp: UPnP
+    dmz: DMZ
+    both_protocols: TCP/UDP
+    firewall_description: |
+      Here you can set the security level of the firewall.
+      This concerns all communication from the home network (LAN & Wi-Fi) to the internet.
+      Communication from the internet to the home network is completely blocked.
+      Use the port forwarding, upnp, or dmz functions for changes to this.
+    firewall_level: Security level
+    firewall_level_low: Standard
+    firewall_level_medium: Medium
+    firewall_level_high: High
+    firewall_level_custom: Custom
+    firewall_level_description_low: Use 'Custom' level to make your own choices.
+    firewall_level_description_medium: Use 'Custom' level to make your own choices.
+    firewall_level_description_high: Use 'Custom' level to make your own choices.
+    firewall_level_description_custom: The firewall can be equipped with specific settings. This is expert mode.
+    firewall_level_edit_confirmation: Are you sure you want to make this change?
+    custom_rules_title: Custom rules
+    custom_rules_description: |-
+      Here you can add or remove filter rules in the firewall.
+      Choose the buttons for the basic behavior to block everything or allow everything and then create specific block or allow actions.
+    static_rules_title: Applied rules
+    static_rules_description_low: "This security level allows everything by default. So there are no applications with restrictions below:"
+    static_rules_description_medium: "This security level allows everything by default with the following blocked applications below:"
+    static_rules_description_high: "This security level has a general outgoing block active with the following allowed applications below:"
+    static_rules_remark: This is the current set of settings for this firewall level. Choose custom security level to make your own choices.
+    add_custom_rule: Add custom rule
+    edit_custom_rule: Edit custom rule
+    firewalls_rules_progress: Please wait. The firewall rules are being checked.
+    drop_all: Block all
+    allow_all: Allow all
+    drop_all_action_description: Function to allow specific types of traffic is now active.
+    allow_all_action_description: Function to block specific types of traffic is now active.
+    custom_firewall_rules_description: The following types of traffic can be blocked or allowed depending on the basic choice made.
+    ip_version: IP version
+    allow_ping: Modem responds to pings
+    open_ports_ipv6: Open IPv6 ports
+    open_port: Open port
+    port_forwarding_edit_title: Edit port forwarding
+    port_forwarding_description: |
+      With port forwarding, you can reach devices within your home network from the internet.
+    service: Service
+    source_prefix_tooltip: |
+      Accepted example values without IP source restriction:
+        Leave field blank
+        0.0.0.0
+        0.0.0.0/0
+
+      Accepted example values with IP source restriction:
+        123.123.123.0/24 = source restricted to this subnet
+        123.123.123.123/32 = source restricted to one specific IP address
+        123.123.123.123 = source restricted to one specific IP address
+
+      Accepted example values for ports:
+        80 = only port 80
+        80-90 = series of ports from 80 to 90
+    rule_ip_tooltip: |-
+      Accepted example values without IP source restriction:
+        Leave field blank
+        0.0.0.0
+        0.0.0.0/0
+
+      Accepted example values with IP source restriction:
+        123.123.123.0/24 = source restricted to this subnet
+        123.123.123.123/32 = source restricted to one specific IP address
+        123.123.123.123 = source restricted to one specific IP address
+    rule_port_tooltip: |-
+      Accepted example values for ports:
+        80 = only port 80
+        80-90 = series of ports from 80 to 90
+    rule_id: Id  
+    custom_source_prefix: Source IP address
+    custom_source_port: Source port number
+    source_prefix: Internet IP address
+    source_port: Internet port number
+    destination_ip: Destination IP address
+    destination_port: Destination port number
+    destination_port_range_warning: When using port ranges, internet and destination port ranges must be identical.
+    action: Action
+    action_accept: Accept
+    action_drop: Drop
+    dmz_description: |
+      You are about to bypass the firewall security for the specified device. Make sure that there is a separate firewall security active on the specified device.
+    upnp_description: |
+      Here you can set up UPnP IGD (Universal Plug and Play Internet Gateway Device). With UPnP, devices within the home network can automatically open ports.
+
+      UPnP is turned off by default due to security risks. Use UPnP only if you know exactly what the security risks are.
+    upnp_igd: UPnP IGD
+    upnp_advertising_period: UPnP Advertisement Period
+    device_blocking: Wi-Fi shielding
+    device_blocking_title: Wi-Fi shielding (MAC filtering)
+    device_blocking_description: |-
+      With this function, you create a list of all Wi-Fi devices that are allowed to access this home network. Wi-Fi devices not on this list are not allowed to connect via Wi-Fi. Two categories of devices are not covered by this filter function:
+      1) Devices connected via ethernet always have access and are not included in this list.
+      2) Guest Wi-Fi network as it is intended for temporary access and is isolated from the home network.
+      Wi-Fi extenders in the home network are automatically included in this permission list. Optionally use the button to add all currently connected Wi-Fi devices at once.
+    device_blocking_switch: Device block on/off
+    allowed_devices: Allowed devices
+    mac_filtering_minimum_device_requirement: |-
+      At least 1 WiFi device must be selected when activating WiFi shielding.
+      Select the device with which the settings are now being made.
+    mac_filtering_success_message: |-
+      The Wi-Fi shielding (MAC filtering) function is now on. Make sure all Wi-Fi devices that need access are on this list. If an unintended exclusion has occurred and access via Wi-Fi is now blocked, log in to the modem via a wired device and restore the situation.
+    # parental control
+    parental_control: Parental control
+    parental_control_description: Here you can set up parental control per connected device, optionally based on a time schedule.
+    delete_custom_rule_wifi_management: These firewall rules are necessary for remote management of Wi-Fi extenders. If removed, they can be restored by adding them manually or performing a factory reset.
+    remove_whitelisted_devices: Remove all
+    whitelist_all_wifi_devices: Add all Wi-Fi devices
+    device_blocking_mac_address_hint: |-
+      Adding Wi-Fi MAC addresses can be done in several ways:
+      1) Use the button to add all currently connected Wi-Fi devices.
+      2) Use the MAC input field to add one or more (use "," between each address) MAC addresses.
+      3) The MAC address notation is 12:34:56:AB:CD:EF
+
+    portforwarding_tooltips:
+      ipv4:
+        "1": |-
+          This button indicates whether the port forward rule being created
+          should be immediately active upon creation.
+        "2": |-
+          Select a pre-selected service or create your own service via the "New" option
+          that should be reachable via the port forward.
+        "3": Select the protocol type of the service. When in doubt, use UDP/TCP.
+        "4": |-
+            The internet IP can often remain blank.
+            This option imposes a restriction on which internet IP addresses 
+            the port forward can function from.
+              Accepted example values without an internet IP source restriction:
+              Leave field blank 	- No internet IP source restriction on the port forward
+              0.0.0.0				- No internet IP source restriction on the port forward
+              0.0.0.0/0			- No internet IP source restriction on the port forward
+              
+              Accepted example values with an internet IP source restriction:
+              123.123.123.0/24 	- Internet IP source limited to the entered subnet
+              123.123.123.123/32 	- Internet IP source limited to the entered host
+              123.123.123.123		- Internet IP source limited to the entered host
+        "5": |-
+          The internet port number through which the service is accessible.
+          This port number can be set differently from the destination port number
+          but is usually the same.
+        "6": |-
+          Select here the device for which the port forward is intended.
+          The device might not be available in the list because it is turned off 
+          or has not been detected yet. Leave it blank and enter the IP address
+          in the Target IP Address field if needed.
+        "7": |-
+          Enter the IP address of the device for which the port forward is intended.
+          If a device has already been selected, the current active IP address is
+          already filled in, and no further input is needed.
+        "8": |-
+          When choosing a custom service, enter the target port number for the port forward.
+          This is already filled in when selecting a pre-selected service.
+            Accepted example values for port numbers:
+            80      Only port 80
+            80-90   Range from port 80 to 90
+
+      ipv6:
+        "1": |-
+          This button indicates whether the port forward rule being created
+          should be immediately active upon creation.
+        "2": |-
+          Select a pre-selected service or create your own service via the "New" option
+          that should be reachable via the port forward.
+        "3": Select the protocol type of the service. When in doubt, use UDP/TCP.
+        "4": |-
+          Select here the device for which the port forward is intended. 
+          The device might not be available in the list because it is turned off 
+          or has not been detected yet. Leave it blank and enter the IPv6 address 
+          in the Target IP Address field.
+        "5": |-
+          Enter a custom choice of IPv6 address or select one of the displayed
+          IPv6 addresses. If no IPv6 options are shown, the respective device
+          has no detected IPv6.
+        "6": |-
+          When choosing a custom service, enter the target port number for the port forward.
+          This is already filled in when selecting a pre-selected service.
+            Accepted example values for port numbers:
+            80      Only port 80
+            80-90   Range from port 80 to 90
+
+  # modem management tabs
+  modem:
+    information: Information
+    admin_password: Login password
+    time_ntp: Time (NTP)
+    time: Time
+    remote_help: Remote help
+    backup: Backup
+    system: System
+    performance_charts: Performance
+    performance_charts_description: Here you can view the performance of this device.
+    model_name: Model
+    login_password: Login password
+    wifi_settings: Wi-Fi settings
+    other_settings: Other settings
+    product_class: Model number
+    serial_number: Serial number
+    hardware_version: Hardware version
+    software_version: Firmware version
+    rescue_software_version: Rescue firmware version
+    bootloader_version: Bootloader version
+    rescue_bootloader_version: Rescue bootloader version
+    uptime: Time active
+    mac_base: Base (Sticker)
+    mac_2g: 2.4Ghz Wi-Fi
+    mac_5g: 5Ghz Wi-Fi
+    mac_guest_2g: Guest network 2.4Ghz Wi-Fi
+    mac_guest_5g: Guest network 5Ghz Wi-Fi
+    mac_extra_2g: Extra network 2.4Ghz Wi-Fi
+    mac_extra_5g: Extra network 5Ghz Wi-Fi
+    base_ip: IP address (internet)
+    date_time: Date and time
+    ntpservers: NTP servers
+    current_date_time: Date and time
+    change_admin_password: Change password
+    admin_password_description: |
+      Here you can change the password for this device. This password is only used for logging in to this device.
+    admin_password_helptext: A password of 8 to 63 characters is allowed. Use a combination of uppercase, lowercase, numbers, and special characters for the most secure password.
+    current_password: Current password
+    new_password: New password
+    confirm_new_password: Confirm new password
+    invalid_password: Wrong password
+    passwords_not_matching: New password and Confirm new password are not the same.
+    password_requirements_title: "Your password contains at least:"
+    password_requirements_1: 10 to 128 characters
+    password_requirements_2: Only printable ASCII characters
+    password_requirements_3: One uppercase letter, one lowercase letter, one number, and one special character
+    password_requirements_4: No more than 2 identical consecutive characters
+    system_description: You can solve some problems with internet, TV, phone, or Wi-Fi by restarting the device.
+    system_reboot_description: Restart this device
+    system_reboot: Restart
+    system_reset_description: Reset this device
+    system_reset: Reset to factory settings
+    factory_reset_dialog: All personal settings will be erased. From the network, Wi-Fi and telephony data will be automatically restored to the latest actual values so that you can continue to use KPN services. Wi-Fi extenders will automatically reconnect once the master is back.
+    device_reboot_dialog: |
+      **Confirm to restart.**
+
+       When this device restarts, all active connections will be terminated and it may take a while for the home network to be operational again. No settings are lost.
+    #remote help tab
+    remote_help_description: |
+      On this page, you can enable remote help. This makes this webpage available from the internet. You can then configure this modem remotely via the internet.
+
+      This is also used by the KPN helpdesk. If you share the set username and password with a KPN employee, they can help with the settings of your modem.
+
+      Do not share this information with everyone.
+    remote_username: Remote username
+    remote_password: Remote password
+    upgrade_modem: Upgrade your device
+    upgrade_cannot_be_verified: Upgrade service is not currently available. Try again later.
+    upgrade_modem_description: |
+      This upgrade improves the performance and security of your device. The device will automatically restart to install the new software, which takes about 10 minutes. During the upgrade, there will be a temporary interruption of your internet connection.
+    upgrade_extender_description: |
+      This upgrade improves the performance and security of your device. The device will automatically restart to install the new software, which takes about 10 minutes.
+    upgrade: Upgrade
+    available_upgrade_version: "A new firmware version is available: "
+    upgrade_unavailable: There is currently no newer version of software available for the device.
+    group_reboot: Restart home network
+    group_reset: Reset home network
+    wifi_reset: Reset to factory settings
+    group_reboot_description: When the entire home network restarts, all active connections will be terminated and it may take a while for the home network to be operational again. No settings are lost.
+    group_reset_description: All personal settings will be erased. From the network, Wi-Fi and telephony data will be automatically restored to the latest actual values so that you can continue to use KPN services. Wi-Fi extenders will also be reset and need to go through the installation procedure again.
+    session_timeout: Session timeout
+    session_timeout_desc: Set the amount of time after which you will be logged out.
+    session_timeout_5min: 5 minutes
+    session_timeout_10min: 10 minutes
+    session_timeout_15min: 15 minutes
+    session_timeout_20min: 20 minutes
+    session_timeout_30min: 30 minutes
+    device_management: Device management
+    session_management: Session management
+    copy_logs_to_clipboard: Copy logs to clipboard
+    getting_logs: Getting logs
+    logs_updated: Logs updated every 10 seconds for 5 minutes
+
+  phone:
+    info: Information
+    number_configutations: Phone number settings
+    call_history: Call history
+    phone_profile: Phone profile
+    phone_info_description: Here you can find information about the phone numbers set on the modem. KPN phone numbers are set automatically.
+    internal_calling: Internal calling
+    internal_calling_description: |
+      Internal calling is possible if you have 2 telephones. Note: only possible if the modem has more than 1 phone port!
+      
+      With **1 you call the device connected to phone port 1, with **2 you call the device on phone port 2.
+    phone_profiles: Phone numbers
+    phone_numbers: Phone number
+    origin: Set by
+    origin_user: User
+    origin_kpn: KPN
+    authentication_name: Username
+    number_configutations_description: |
+      Here you can view and set phone numbers. KPN phone numbers are set automatically. The maximum number of phone numbers is 4.
+
+      Do you have multiple phone numbers? Then you can receive incoming calls for different numbers via one phone port. For outgoing calls, one phone number must be chosen per phone port.
+
+    use_your_own_devices: Use your own device for KPN phone number
+    use_your_own_devices_button: Turn off KPN phone numbers
+    use_your_own_devices_description: |
+      If you want to set a KPN phone number on another device, the KPN phone numbers on this modem must be turned off.
+    fx_ports_incoming: Phone ports for incoming calls
+    fx_ports_outgoing: Phone ports for outgoing calls
+    no_number_selected: No phone number selected
+    call_history_description: Here you can see an overview of recent calls.
+    filter_call_history: Filter
+    call_type: Call type
+    call_type_all: All calls
+    call_type_incoming: Incoming
+    call_type_missed: Missed
+    call_type_outgoing: Outgoing
+    call_type_pushed_away: Outgoing
+    internal_phone_number: Internal phone number
+    external_phone_number: External phone number
+    date_and_time: Date and time
+    duration: Duration
+    seconds: seconds
+    on_off: Off/On
+    fx_port_1: Phone 1
+    fx_port_2: Phone 2
+
+    # phone edit modal
+    profile_configuration_modal_description: |-
+      Here you can set a phone number that is not from KPN.
+      A KPN phone number can be adjusted or removed, but the number will then no longer work on this modem. A KPN phone number will be automatically reset if you reset the modem to factory settings.
+    test: Phone test
+    test_description: With this phone test, you can let the device ring. This allows you to check if the device is functioning and properly connected to the modem.
+
+    status: Status
+    number: Phone number
+    username: Username
+    password: Password
+    proxy: Proxy
+    domain: Domain
+    server: Registrar
+
+    phone_delete_confirmation: You are about to delete a phone number set by KPN. Once deleted, it can only be restored by completely resetting the modem with the loss of most set data.
+
+    # phone edit validation
+    invalidProxyserver: Invalid proxy server
+    invalidregistrarserver: Invalid registrar server
+    invalidDomainName: Invalid domain name
+
+    sip_alg_tooltip: |-
+      SIP Application Layer Gateway function:
+      This function modifies IPv4 address information in the SIP 
+      communication of telephone equipment connected to the home network.
+      If this is not needed, the function can be disabled here.
+
+# Translation for Ensemble platform
+ensemble:
+  input:
+    required: this field is required
+    validation:
+      # minimumLength: The field must be at least $n characters long
+      # maximumLength: The field must be at most $n characters long
+      invalidPhoneType: Invalid phone number
+      invalidEmailType: Invalid email
+      invalidIPAddressType: Invalid IP address
+
+      #catch all
+      invalidInput: Invalid input

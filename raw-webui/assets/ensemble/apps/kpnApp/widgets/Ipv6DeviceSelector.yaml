@@ -1,0 +1,46 @@
+Widget:
+  events:
+    onIpSelect:
+      data:
+        ip:
+  body:
+    Conditional:
+      conditions:
+        - if: ${ ensemble.storage.deviceIpv6Items == null }
+          Text:
+            text: r@kpn.device_select_to_view_ipv6
+        - elseif: ${ ensemble.storage.deviceIpv6Items.length == 0 }
+          Text:
+            text: r@kpn.device_no_ipv6
+        - else:
+          Column:
+            styles:
+              gap: 8
+            item-template:
+              data: ${ ensemble.storage.deviceIpv6Items }
+              name: i
+              template:
+                Row:
+                  styles:
+                    gap: 24
+                    crossAxis: center
+                  children:
+                    - Button:
+                        label: r@kpn.apply
+                        styles:
+                          backgroundColor: white
+                          borderColor: 0xFF0077CC
+                          borderRadius: 100
+                          borderWidth: 2
+                          padding: 12 16
+                          labelStyle:
+                            color: 0xFF0077CC
+                            fontWeight: bold
+                            fontSize: 13
+                        onTap:
+                          dispatchEvent:
+                            onIpSelect:
+                              data:
+                                ip: ${i}
+                    - Text:
+                        text: ${i}

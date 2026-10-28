@@ -1,0 +1,318 @@
+{
+  "objectInfo": {
+    "indexPath": "",
+    "keyPath": "",
+    "name": "Phonebook",
+    "key": "Phonebook",
+    "attributes": {
+      "persistent": true
+    },
+    "state": "ready",
+    "parameterCount": 2,
+    "childCount": 1,
+    "instanceCount": 0
+  },
+  "functions": [
+    {
+      "name": "addContactAndGenUUID",
+      "type": "string",
+      "attributes": {},
+      "arguments": [
+        {
+          "name": "contact",
+          "type": "contact_t",
+          "attributes": {
+            "mandatory": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "addContact",
+      "type": "bool",
+      "attributes": {},
+      "arguments": [
+        {
+          "name": "contact",
+          "type": "contact_t",
+          "attributes": {
+            "mandatory": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "addContacts",
+      "type": "bool",
+      "attributes": {},
+      "arguments": [
+        {
+          "name": "contacts",
+          "type": "list",
+          "attributes": {
+            "mandatory": true
+          }
+        },
+        {
+          "name": "result",
+          "type": "list",
+          "attributes": {
+            "out": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "removeContactByUniqueID",
+      "type": "bool",
+      "attributes": {},
+      "arguments": [
+        {
+          "name": "uniqueID",
+          "type": "string",
+          "attributes": {
+            "mandatory": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "removeContactByVref",
+      "type": "bool",
+      "attributes": {},
+      "arguments": [
+        {
+          "name": "vref",
+          "type": "string",
+          "attributes": {
+            "mandatory": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "removeContactByFormattedName",
+      "type": "bool",
+      "attributes": {},
+      "arguments": [
+        {
+          "name": "formattedName",
+          "type": "string",
+          "attributes": {
+            "mandatory": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "removeContact",
+      "type": "bool",
+      "attributes": {},
+      "arguments": [
+        {
+          "name": "formattedName",
+          "type": "string",
+          "attributes": {
+            "mandatory": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "removeAllContacts",
+      "type": "bool",
+      "attributes": {},
+      "arguments": []
+    },
+    {
+      "name": "getContactByUniqueID",
+      "type": "contact_t",
+      "attributes": {},
+      "arguments": [
+        {
+          "name": "uniqueID",
+          "type": "string",
+          "attributes": {
+            "mandatory": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "getContactByFormattedName",
+      "type": "contact_t",
+      "attributes": {},
+      "arguments": [
+        {
+          "name": "formattedName",
+          "type": "string",
+          "attributes": {
+            "mandatory": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "getContactByVref",
+      "type": "contact_t",
+      "attributes": {},
+      "arguments": [
+        {
+          "name": "vref",
+          "type": "string",
+          "attributes": {
+            "mandatory": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "getContact",
+      "type": "contact_t",
+      "attributes": {},
+      "arguments": [
+        {
+          "name": "formattedName",
+          "type": "string",
+          "attributes": {
+            "mandatory": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "getContactByNumber",
+      "type": "contact_t",
+      "attributes": {},
+      "arguments": [
+        {
+          "name": "number",
+          "type": "string",
+          "attributes": {
+            "mandatory": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "getContactByUsername",
+      "type": "contact_t",
+      "attributes": {},
+      "arguments": [
+        {
+          "name": "username",
+          "type": "string",
+          "attributes": {
+            "mandatory": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "getAllContacts",
+      "type": "list",
+      "attributes": {},
+      "arguments": []
+    },
+    {
+      "name": "getNumberOfContacts",
+      "type": "uint32",
+      "attributes": {},
+      "arguments": []
+    },
+    {
+      "name": "getAvailableNumberOfContacts",
+      "type": "uint32",
+      "attributes": {},
+      "arguments": []
+    },
+    {
+      "name": "getMaxNumberOfContacts",
+      "type": "uint32",
+      "attributes": {},
+      "arguments": []
+    },
+    {
+      "name": "checkContactExistsWithUniqueID",
+      "type": "bool",
+      "attributes": {},
+      "arguments": [
+        {
+          "name": "uniqueID",
+          "type": "string",
+          "attributes": {
+            "mandatory": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "modifyContactByUniqueID",
+      "type": "bool",
+      "attributes": {},
+      "arguments": [
+        {
+          "name": "uniqueID",
+          "type": "string",
+          "attributes": {
+            "mandatory": true
+          }
+        },
+        {
+          "name": "contact",
+          "type": "contact_t",
+          "attributes": {
+            "mandatory": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "modifyContactByFormattedName",
+      "type": "bool",
+      "attributes": {},
+      "arguments": [
+        {
+          "name": "formattedName",
+          "type": "string",
+          "attributes": {
+            "mandatory": true
+          }
+        },
+        {
+          "name": "contact",
+          "type": "contact_t",
+          "attributes": {
+            "mandatory": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "modifyContact",
+      "type": "bool",
+      "attributes": {},
+      "arguments": [
+        {
+          "name": "formattedName",
+          "type": "string",
+          "attributes": {}
+        },
+        {
+          "name": "contact",
+          "type": "contact_t",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "name": "disableCardDavAndCleanupEntries",
+      "type": "bool",
+      "attributes": {},
+      "arguments": []
+    }
+  ],
+  "parameters": [],
+  "children": [],
+  "instances": []
+}

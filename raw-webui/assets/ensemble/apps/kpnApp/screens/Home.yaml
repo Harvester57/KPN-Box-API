@@ -1,0 +1,2756 @@
+Import:
+  - common
+  - mockData
+
+View:
+  onLoad:
+    executeActionGroup:
+      actions:
+        - startTimer:
+            id: timeoutTimer
+            options:
+              repeat: true
+              repeatInterval: 15  # repeat every 15 seconds
+            onTimer:
+              invokeAPI:
+                name: getTime
+                onResponse: |-
+                  if (!response.body.status) {
+                    // stop the timer and log out
+                    ensemble.stopTimer('timeoutTimer');
+                    ensemble.navigateScreen({
+                      'name': 'Logout',
+                      'options': {
+                        'clearAllScreens': true
+                      }
+                    });
+                  }
+        - invokeAPI:
+            name: getHybridAccessStatus
+        - invokeAPI:
+            name: getExtenders
+        - invokeAPI:
+            name: getTopology
+
+
+  styles:
+    scrollableView: true
+    showNavigation: false
+      
+    
+  Column:
+    styles:
+      fontSize: 16
+    children:
+      - PageHeader:
+          inputs:
+            title: r@kpn.nav.dashboard
+            showConnectionWarning: ${ensemble.storage.internetConnected == false}
+            showSlaveDeviceWarning: ${ isMaster() == false }
+      - Column:
+          styles:
+            backgroundColor: 0xffeaeaea
+            padding: 16
+          children:
+            - Flex:
+                id: myFlex
+                styles:
+                  gap: 16
+                  direction: '${device.width > 768 ? "horizontal" : "vertical"}'
+                children:
+                  - Column:
+                      styles:
+                        gap: 16
+                        expanded: '${myFlex.direction == "horizontal" ? true : false}'
+
+                      children:
+                        # wifi card
+                        - Column:
+                            className: cardContainer
+                            styles:
+                              padding: 24 0 8 24
+                            children:
+                              - Wifi
+
+                        # Connected devices card
+                        - Column:
+                            className: cardContainer
+                            children:
+                              - ConnectedDevices
+
+                        - Column:
+                            styles:
+                            className: cardContainer
+                            children:
+                              - Backup_4g
+                  # Column 2
+                  - Column:
+                      styles:
+                        gap: 16
+                        expanded: '${myFlex.direction == "horizontal" ? true : false}'
+                      children:
+                        - Column:
+                            className: cardContainer
+                            children:
+                              - InternetConnection
+
+                        - Column:
+                            className: cardContainer
+                            children:
+                              - IPTV
+
+                        - Column:
+                            className: cardContainer
+                            children:
+                              - Phone
+                        
+                        - Conditional:
+                            conditions:
+                              - if: ${ getHybridAccessStatus.body.status.Enable }
+                                widget:
+                                  Column:
+                                    className: cardContainer
+                                    children:
+                                      - HybridAcess
+
+
+                  # modem
+                  - Column:
+                      styles:
+                        gap: 16
+                        expanded: '${myFlex.direction == "horizontal" ? true : false}'
+                      children:
+                        - Column:
+                            className: cardContainer
+                            children:
+                              - Modem
+
+                        # filters
+                        - Column:
+                            className: cardContainer
+                            children:
+                              - ActiveFilters
+
+
+
+HybridAccessIcon:
+  inputs:
+    - color          
+  body:
+    Row:
+      styles:
+        gap: 6
+        crossAxis: end
+        padding: 4
+      children:
+        - Shape:
+            type: rectangle
+            styles:
+              width: 8
+              height: 20
+              borderRadius: 2 2 0 0
+              backgroundColor: ${color}
+        - Shape:
+            type: rectangle
+            styles:
+              width: 8
+              height: 30
+              borderRadius: 2 2 0 0
+              backgroundColor: ${color}
+        - Shape:
+            type: rectangle
+            styles:
+              width: 8
+              height: 40
+              borderRadius: 2 2 0 0
+              backgroundColor: ${color}
+        - Shape:
+            type: rectangle
+            styles:
+              width: 8
+              height: 50
+              borderRadius: 2 2 0 0
+              backgroundColor: ${color}
+
+
+HybridAccessIconBlinkingRed:
+  onLoad:
+    startTimer:
+      options:
+        repeat: true
+        maxNumberOfTimes: 300
+        repeatInterval: 1
+        startAfter: 0            
+      onTimer:
+        executeCode:
+          body: |
+            var d = new Date();
+            if (d.getSeconds() % 2 == 0) {
+              rectangle1.backgroundColor = 0xFFE52E2E;
+              rectangle2.backgroundColor = 0xFFE52E2E;
+              rectangle3.backgroundColor = 0xFFE52E2E;
+              rectangle4.backgroundColor = 0xFFE52E2E;
+            } else {
+              rectangle1.backgroundColor = 0xFFD3D3D3;
+              rectangle2.backgroundColor = 0xFFD3D3D3;
+              rectangle3.backgroundColor = 0xFFD3D3D3;
+              rectangle4.backgroundColor = 0xFFD3D3D3;
+
+            }      
+  body:
+    Row:
+      styles:
+        gap: 6
+        crossAxis: end
+        padding: 4
+      children:
+        - Shape:
+            id: rectangle1
+            type: rectangle
+            styles:
+              width: 8
+              height: 20
+              borderRadius: 2 2 0 0
+              backgroundColor: 0xFFE52E2E
+        - Shape:
+            id: rectangle2
+            type: rectangle
+            styles:
+              width: 8
+              height: 30
+              borderRadius: 2 2 0 0
+              backgroundColor: 0xFFE52E2E
+        - Shape:
+            id: rectangle3
+            type: rectangle
+            styles:
+              width: 8
+              height: 40
+              borderRadius: 2 2 0 0
+              backgroundColor: 0xFFE52E2E
+        - Shape:
+            id: rectangle4
+            type: rectangle
+            styles:
+              width: 8
+              height: 50
+              borderRadius: 2 2 0 0
+              backgroundColor: 0xFFE52E2E
+
+
+
+HybridAcess:
+  onLoad:
+    invokeAPI:
+      name: getDhcpSettings
+
+  body:
+    Column:
+      styles:
+        gap: 6
+      children:
+
+        - CardTitle:
+            inputs:
+              title: r@kpn.home.hybrid_access
+
+        
+        - Conditional:
+            conditions:
+
+              # deviating scenario
+              - if: '${ getHybridAccessStatus.body.status.Status != "DISABLED" &&  getDhcpSettings.body.deviatingFromDefaults }'
+                widget:
+                  FittedRow:
+                    styles:
+                      gap: 16
+                      padding: 0 16 0 0
+                      childrenFits:
+                        - auto
+                        - 1
+                    children:
+                      - HybridAccessIconBlinkingRed
+                      - Column:
+                          onTap:
+                            navigateScreen:
+                              name: "${device.width > 768 ? 'AppGateway' : 'AppGatewayDrawer'}"
+                              inputs:
+                                selectedIndex: 3
+                                tabIndex: 2
+                          children:
+                            - Text:
+                                styles: { overflow: wrap }
+                                selectable: true
+                                text: r@kpn.home.hybrid_access_status_variant  
+                            - Text:
+                                text: r@kpn.home.hybrid_access_status_variant_link
+                                styles:
+                                  textStyle:
+                                    color: 0xFF00AAFF
+
+              - else:
+                widget:
+                  FittedRow:
+                    styles:
+                      gap: 16
+                      crossAxis: center
+                      padding: 0 16 0 0
+                      childrenFits:
+                        - auto
+                        - 1
+                    children:
+
+                      - HybridAccessIcon:
+                          inputs:
+                            color:  "${ getHybridAccessStatus.body.status.Status == 'DISABLED' ?  0xFF939393 :
+                                        ( getHybridAccessStatus.body.status.Status == 'DSL_DOWN' ? 0xFFFF9000 :
+                                        ( getHybridAccessStatus.body.status.Status == 'DSL_UP' ? 0xFF009900 : 
+                                        ( getHybridAccessStatus.body.status.Status == 'DISCONNECTED' ? 0xFFE52E2E :  
+                                        ( getHybridAccessStatus.body.status.Status == 'CONNECTED' ? 0xFFE52E2E : 'black' ))))
+                                      }"
+                      - Text:
+                          styles: { overflow: wrap }
+                          selectable: true
+                          text: "${ getHybridAccessStatus.body.status.Status == 'DISABLED' ?  'r@kpn.home.hybrid_access_status_disabled' :
+                                        ( getHybridAccessStatus.body.status.Status == 'DSL_DOWN' ? 'r@kpn.home.hybrid_access_status_dslDown' :
+                                        ( getHybridAccessStatus.body.status.Status == 'DSL_UP' ? 'r@kpn.home.hybrid_access_status_dslUp' :
+                                        ( getHybridAccessStatus.body.status.Status == 'DISCONNECTED' ? 'r@kpn.home.hybrid_access_status_disconnected' :  
+                                        ( getHybridAccessStatus.body.status.Status == 'CONNECTED' ? 'r@kpn.home.hybrid_access_status_dslDown' : '-' ))))
+                                      }" 
+
+Wifi:
+  onLoad:
+    invokeAPI:
+      name: getWifiStatus
+
+  body:
+    Column:
+      styles:
+        gap: 6
+      semantics:
+       label: r@kpn.instructions.sections_details r@kpn.nav.wifi
+      children:
+
+        - CardTitle:
+            inputs:
+              title: r@kpn.nav.wifi
+
+        - FittedRow:
+            styles:
+              gap: 16
+              crossAxis: center
+              padding: 0 16 0 0
+              childrenFits:
+                - auto
+                - 1
+                - auto
+            children:
+              - Icon:
+                  name: "${ getWifiStatus.body.status.Enable == false ? 0xe9d3 : (getWifiStatus.body.status.DisableLocalWiFi == true ? 0xe9d3 : 0xe9d6 )}"
+                  library: kpnSI
+                  id: mainWifiIcon
+                  styles:
+                    size: 80
+                    color:  "${ getWifiStatus.body.status.Enable == false ? 0xFF939393 : (getWifiStatus.body.status.DisableLocalWiFi == true ? 0xFF939393 : 0xFF009900 ) }"
+              - Text:
+                  styles: { overflow: wrap }
+                  selectable: true
+                  text: "${ getWifiStatus.body.status.Enable == false ? 'r@kpn.home.wifi_signal_off' : (getWifiStatus.body.status.DisableLocalWiFi == true ? 'r@kpn.home.wifi_signal_extender_off' : 'r@kpn.home.wifi_signal_on' ) }"
+              - Row:
+                  testId: wifiSwitch
+                  semantics:
+                    label: "${ getWifiStatus.body.status.Enable == false ? 'r@kpn.home.wifi_signal_off' : (getWifiStatus.body.status.DisableLocalWiFi == true ? 'r@kpn.home.wifi_signal_extender_off' : 'r@kpn.home.wifi_signal_on' ) }"
+                    hint: r@kpn.instructions.toggle
+                  onTap: 
+                    executeConditionalAction:
+                      conditions:
+                        - if: ${ ensemble.storage.deviceMode == 'Master' }
+                          action:
+                            executeConditionalAction:
+                              conditions:
+                                - if: ${ wifiStatus.value }
+                                  action:
+                                    executeConditionalAction:
+                                      conditions:
+                                        - if: ${ Object.keys(ensemble.storage.extendersMacs).length > 0 }
+                                          action: 
+                                            showDialog:
+                                              widget: 
+                                                WifiOffConfirmation:
+                                              options:
+                                                style: none
+                                              onDialogDismiss: |
+                                                if ( ensemble.storage.dialogOptionSelected ) {
+                                                  wifiStatus.value = false;
+                                                  wifiStatusSwitchSpacer.size = 0;
+                                                  this.backgroundColor = 0xFFD3D3D3;
+                                                  wifiRadioIcon.backgroundColor = 'black';
+                                                }
+                                        - else:
+                                          action: 
+                                            executeCode:
+                                              body: | 
+                                                wifiStatus.value = false;
+                                                wifiStatusSwitchSpacer.size = 0;
+                                                ensemble.invokeAPI("setLocalWifiStatus", {
+                                                  "DisableLocalWiFi": true
+                                                });
+                                                this.backgroundColor = 0xFFD3D3D3;
+                                                wifiRadioIcon.backgroundColor = 'black';
+                                - else:
+                                  action: 
+                                    executeConditionalAction:
+                                      conditions:
+                                        - if: ${ getWifiStatus.body.status.DisableLocalWiFi == true }
+                                          action:
+                                            executeCode:
+                                              body: | 
+                                                wifiStatus.value = true;
+                                                wifiStatusSwitchSpacer.size = 24;
+                                                ensemble.invokeAPI("setLocalWifiStatus", {
+                                                  "DisableLocalWiFi": false
+                                                });
+                                                this.backgroundColor = 0x44009900;
+                                                wifiRadioIcon.backgroundColor = 'white';
+                                        - else:
+                                          action:
+                                            executeCode:
+                                              body: | 
+                                                wifiStatus.value = true;
+                                                wifiStatusSwitchSpacer.size = 24;
+                                                ensemble.invokeAPI("setWifiStatus", {
+                                                  "status": true,
+                                                  "DisableLocalWiFi": false
+                                                });
+                                                this.backgroundColor = 0x44009900;
+                                                wifiRadioIcon.backgroundColor = 'white';
+
+                  styles:
+                    borderRadius: 100
+                    padding: 3
+                    width: 58
+                    height: 32
+                    backgroundColor: "${ getWifiStatus.body.status.Enable == false ? 0xFFD3D3D3 : (getWifiStatus.body.status.DisableLocalWiFi == true ? 0xFFD3D3D3 : 0x44009900 ) }"
+                
+                  children:
+                    - Spacer:
+                        id: wifiStatusSwitchSpacer
+                        styles:
+                          size: "${ getWifiStatus.body.status.Enable == false ? 0 : (getWifiStatus.body.status.DisableLocalWiFi == true ? 0 : 24 ) }"
+                          
+                    - Icon:
+                        id: wifiRadioIcon
+                        name: 0xe9be
+                        library: kpnUI
+                        styles:
+                          color: "${ getWifiStatus.body.status.Enable == false ? 'black' : (getWifiStatus.body.status.DisableLocalWiFi == true ? 'black' : 'white' ) }"
+                          size: 18
+                          borderRadius: 100
+                          padding: 4
+                          backgroundColor: "${ getWifiStatus.body.status.Enable == false ? 'white' : (getWifiStatus.body.status.DisableLocalWiFi == true ? 'white' : 0xFF009900 ) }"
+
+        # use a hidden switch to control enabled flag of the second form
+        - Column:
+            styles:
+              height: 0
+            children:
+              - Switch:
+                  testId: hiddenWifiSwitch
+                  id: wifiStatus
+                  label: r@kpn.wifi.radio_on_off
+                  value: "${ getWifiStatus.body.status.Enable == false ? false : (getWifiStatus.body.status.DisableLocalWiFi == true ? false : true ) }"
+
+        - WifiTypeDetails:
+              inputs:
+                title: r@kpn.home.main_wifi
+                status: "${ ensemble.storage.mainWifiStatus == 'Up' ?  'r@kpn.home.wifi_active' : 'r@kpn.home.wifi_inactive'}"
+                ssid: ${ensemble.storage.mainWifi}
+                color: "${ ensemble.storage.mainWifiStatus == 'Up' ?  0xFF009900 : 0xFF939393 }"
+                icon: "${ ensemble.storage.mainWifiStatus == 'Up' ?  0xe9be : 0xe9bd }"
+                wifiPageTabIndex: 0
+
+        - WifiTypeDetails:
+            inputs:
+              title: r@kpn.home.guest_wifi
+              status: "${ ensemble.storage.guestWifiStatus == 'Up' ?  'r@kpn.home.wifi_active' : 'r@kpn.home.wifi_inactive'}"
+              ssid: ${ensemble.storage.guestWifi}
+              color: "${ ensemble.storage.guestWifiStatus == 'Up' ?  0xFF009900 : 0xFF939393 }"
+              icon: "${ ensemble.storage.guestWifiStatus == 'Up' ?  0xe9be : 0xe9bd }"
+              wifiPageTabIndex: 1
+
+        - WifiTypeDetails:
+            inputs:
+              title: r@kpn.home.extra_2g_wifi
+              status: "${ ensemble.storage.vap2g0extStatus == 'Up' ?  'r@kpn.home.wifi_active' : 'r@kpn.home.wifi_inactive'}"
+              ssid: ${ensemble.storage.vap2g0ext}
+              color: "${ ensemble.storage.vap2g0extStatus == 'Up' ?  0xFF009900 : 0xFF939393 }"
+              icon: "${ ensemble.storage.vap2g0extStatus == 'Up' ?  0xe9be : 0xe9bd }"
+              wifiPageTabIndex: 2
+              extraWifiTab: 0
+
+        - WifiTypeDetails:
+            inputs:
+              title: r@kpn.home.extra_5g_wifi
+              status: "${ ensemble.storage.vap5g0extStatus == 'Up' ?  'r@kpn.home.wifi_active' : 'r@kpn.home.wifi_inactive'}"
+              ssid: ${ensemble.storage.vap5g0ext}
+              color: "${ ensemble.storage.vap5g0extStatus == 'Up' ?  0xFF009900 : 0xFF939393 }"
+              icon: "${ ensemble.storage.vap5g0extStatus == 'Up' ?  0xe9be : 0xe9bd }"
+              wifiPageTabIndex: 2
+              extraWifiTab: 1
+
+WifiOffConfirmation:
+  onLoad: |
+    ensemble.storage.dialogOptionSelected = false;
+  Column:
+    styles:
+      width: 500
+      padding: 16
+      gap: 16
+      backgroundColor: white
+    children:
+      - Row:
+          styles: { mainAxis: spaceBetween }
+          children:
+            - GreenTitle:
+                inputs:
+                  title: r@kpn.wifi.radio_wifi_off_title
+            - CloseDialogIcon
+      - Column:
+          id: preSubmitContent
+          styles:
+            gap: 26
+            fontSize: 16    
+          children:
+            - Text:
+                semantics:
+                  focusable: true
+                  label: r@kpn.wifi.radio_wifi_off_description
+                text: r@kpn.wifi.radio_wifi_off_description
+            - Row:
+                styles:
+                  mainAxis: spaceBetween
+                children:
+                  - Button:
+                      label: r@kpn.wifi.radio_wifi_off_option1
+                      onTap: |
+                        ensemble.storage.dialogOptionSelected = true;
+                        ensemble.invokeAPI("setLocalWifiStatus", {
+                          "DisableLocalWiFi": true
+                        });
+                        ensemble.closeAllDialogs();
+
+                  - Button:
+                      label: r@kpn.wifi.radio_wifi_off_option2
+                      className: secondaryButton
+                      onTap: |
+                        ensemble.storage.dialogOptionSelected = true;
+                        ensemble.invokeAPI("setOverAllWifiStatus", {
+                          "status": false
+                        });
+                        ensemble.closeAllDialogs();
+
+
+WifiTypeDetails:
+  inputs:
+    - title
+    - status
+    - ssid
+    - color
+    - icon
+    - wifiPageTabIndex
+    - extraWifiTab
+  Column:
+    children:
+      - Divider
+      - Row:
+          onTap:
+            navigateScreen:
+              name: "${device.width > 768 ? 'AppGateway' : 'AppGatewayDrawer'}"
+              inputs:
+                selectedIndex: 2
+                wifiPageTabIndex: ${wifiPageTabIndex}
+                extraWifiTab: ${extraWifiTab}
+          styles: 
+            gap: 8
+            padding: 12 8 12 0
+            crossAxis: center
+            backgroundColor: white
+          children:
+            - Icon:
+                name: ${icon}
+                library: kpnUI
+                id: guestWifiIcon
+                styles:
+                  size: 24
+                  color: ${color}
+            - Column:
+                styles: { gap: 2, expanded: true }
+                children:
+                  - Text:
+                      text: ${title}
+                      styles:
+                        textStyle:
+                          fontSize: 14
+                  - Text:
+                      text: ${ssid}
+                      selectable: true
+                      styles:
+                        textStyle:
+                          fontSize: 12
+                          fontWeight: w500
+                          color: ${color}
+                          overflow: ellipsis
+            - Text:
+                text: ${status}
+            - Icon:
+                name: 0xe920
+                library: kpnUI
+                styles: { size: 24, color: 0xFF939393 }
+
+InternetConnection:
+  onLoad:
+    executeActionGroup:
+      actions:
+        - invokeAPI:
+            name: getInternetConnection
+            onResponse:
+              invokeAPI:
+                name: getHybridAccessStatus
+                onResponse:
+                  invokeAPI:
+                    name: getWWAN
+                    onResponse:
+                      invokeAPI:
+                        name: getWANInfo
+                        onResponse: |
+                          if (getWANInfo.body.data.ConnectionState == "Connected" ) {
+                            internetConnectionIcon.color = 0xFF009900;
+                            internetConnectionStatus.text = 'r@kpn.active';
+                          } else if (getWANInfo.body.data.ConnectionState == "Bound" && getWANInfo.body.data.LinkState == "up") {
+                            internetConnectionIcon.color = 0xFF009900;
+                            internetConnectionStatus.text = 'r@kpn.active';
+                          } else {
+                            internetConnectionIcon.color = 0xFFE52E2E;
+                          }
+
+                          // set connection type
+                          var isDongleConnected = getWWAN.body.status != null && getWWAN.body.status.ConnectionStatus === "Connected";
+
+                          if (isDongleConnected) {
+                              connectionType.text = "r@kpn.home.interface_type_mobile";
+                              internetConnectionIcon.color = 0xFF00AAFF;
+                          } else if (getWANInfo.body.data.ConnectionState == "Bound" && getWANInfo.body.data.LinkState == "up") {
+                              connectionType.text = "r@kpn.home.interface_type_behind_router";
+                          } else if (getWANInfo.body.data.LinkType === "ethernet") {
+                              connectionType.text = "r@kpn.home.interface_type_ethernet";
+                          } else {
+                              connectionType.text = "r@kpn.home.interface_type_else";
+                          }
+                          if (getHybridAccessStatus.body != null && getHybridAccessStatus.body.status != null && getHybridAccessStatus.body.status.Status != null) {
+                              if (getHybridAccessStatus.body.status.Status === "DSL_UP") {
+                                  if (isDongleConnected) {
+                                      connectionType.text = "r@kpn.home.interface_type_mobile_hybrid";
+                                      internetConnectionIcon.color = 0xFF00AAFF;
+                                  } else {
+                                      connectionType.text = "r@kpn.home.interface_type_dsl_hybrid";
+                                  }
+                            }
+                          }
+
+                          // set last change field
+                          if (getWANInfo.body.data.ConnectionState == "Bound" && getWANInfo.body.data.LinkState == "up") {
+                            var lastChange = getInternetConnection.body.path('$..Uptime',function (match) {match});
+                          } else {
+                            var lastChange = getInternetConnection.body.path('$..LastChange',function (match) {match});
+                          }
+                          
+                          if (lastChange != null && lastChange.length>0)
+                            connectionLastChange.text = lastChange[0].prettyDuration();
+
+        - invokeAPI:
+            name: getGlobalIPV6
+
+  Column:
+    semantics: 
+      label: r@kpn.instructions.sections_details r@kpn.nav.internet_link
+    children:
+      - CardTitle:
+          inputs:
+            title: r@kpn.nav.internet_link
+      - FittedRow:
+          semantics:
+            label: r@kpn.inactive
+          styles: 
+            crossAxis: center
+            padding: 0 16 8 0
+            childrenFits:
+              - auto
+              - 1
+              - auto
+          children:
+            - Icon:
+                name: 0xe970
+                library: kpnSI
+                id: internetConnectionIcon
+                styles: { size: 80, color: 0xFFD3D3D3 }
+            - Text:
+                id: internetConnectionStatus
+                selectable: true
+                styles: { overflow: wrap, expanded: true  }
+                text: r@kpn.inactive
+            - Conditional:
+                conditions: 
+                  - if: ${ ensemble.storage.appConfig.deviceType == "v14" }
+                    Button:
+                      label: r@kpn.speed_test.button_label
+                      endingIcon:
+                        name: 0xE8E1
+                        library: kpnUI
+                        size: 20
+                        color: 0xFF0077CC
+                      gap: 8
+                      styles:
+                        backgroundColor: 0x100077CC
+                        borderColor: white
+                        borderRadius: 100
+                        borderWidth: 1
+                        padding: 16
+                        labelStyle:
+                          color: 0xFF0077CC
+                          fontWeight: w600
+                          fontSize: 13
+                      onTap:
+                        showDialog:
+                          widget: SpeedTestDialog
+                          options:
+                            style: none
+                            minHeight: 340
+                            minWidth: 350
+                            maxWidth: 700
+                  - else:
+                    Spacer:
+                      styles:
+                        size: 1
+
+      - Divider:
+          styles: { margin: 8 0 16 0 }
+      - EyebrowText:
+          inputs:
+            title: r@kpn.ip4_address
+      - Text:
+          text: ${getWANInfo.body.data.IPAddress}
+          selectable: true
+          semantics:
+            focusable: true
+            label: r@kpn.ip4_address
+            hint: ${getWANInfo.body.data.IPAddress}
+      - Spacer:
+          styles: { size: 16 }
+
+      - EyebrowText:
+          inputs:
+            title: r@kpn.ip6_address
+      - Text:
+          text: "${getWANInfo.body.data.IPv6Address == '' ? 'r@kpn.home.ipv6_disabled' : getWANInfo.body.data.IPv6Address}"
+          selectable: true
+          semantics: 
+            focusable: true
+            label: r@kpn.ip6_address
+            hint: "${getWANInfo.body.data.IPv6Address == '' ? 'r@kpn.home.ipv6_disabled' : getWANInfo.body.data.IPv6Address}"
+          styles:
+            textStyle:
+              color: "${getGlobalIPV6.body.status == '' ? 'orange' : 'black'}"
+      
+      - Conditional:
+          conditions:
+            - if: ${getGlobalIPV6.body.status == '' && getWANInfo.body.data.IPv6Address != ''}
+              Text:
+                text: 'r@kpn.home.ipv6_no_connection'
+                semantics:
+                  focusable: true
+                  label: 'r@kpn.home.ipv6_no_connection'
+      
+      - Spacer:
+          styles: { size: 16 }
+
+      - EyebrowText:
+          inputs:
+            title: r@kpn.home.internet_last_change
+ 
+      - Text:
+         id: connectionLastChange
+         selectable: true
+         semantics:
+          focusable: true
+          label: r@kpn.home.internet_last_change
+      - Spacer:
+          styles: { size: 16 }
+
+      - EyebrowText:
+          inputs:
+            title: r@kpn.interface
+      - Text:
+          id: connectionType
+          text: "-"
+          selectable: true
+          semantics:
+            focusable: true
+            label: r@kpn.interface
+
+
+Modem:
+  onLoad:
+    executeActionGroup:
+      actions:
+        - invokeAPI:
+            name: getDeviceInfo
+        - invokeAPI:
+            name: getDeviceInfoHGW
+        - invokeAPI:
+            name: getLatestVersion
+  Column:
+    semantics:
+      label: r@kpn.instructions.sections_details r@kpn.home.this_modem
+      hint: 
+    children:
+      - CardTitle:
+          inputs:
+            title: r@kpn.home.this_modem
+
+      - Row:
+          semantics:
+            label: ${ensemble.storage.appConfig["deviceTypeLabel"]}
+          styles: { gap: 16, crossAxis: center, padding: 0 24 0 0 }
+          children:
+            - Icon:
+                name: ${ensemble.storage.appConfig["deviceIcon"]}
+                library: kpnSI
+                styles: { size: 80, color: 0xFF009900 }
+            - Text:
+                styles: { overflow: wrap, expanded: true  }
+                text: ${ensemble.storage.appConfig["deviceTypeLabel"]}
+                selectable: true
+
+      - Divider:
+          styles: { margin: 16 0 }
+      - EyebrowText:
+          inputs:
+            title: r@kpn.home.device_name
+      - Text:
+          text: ${getDeviceInfoHGW.body.status.Name}
+          selectable: true
+          semantics:
+            focusable: true
+            label: r@kpn.home.device_name
+            hint: ${getDeviceInfoHGW.body.status.Name}
+      - Spacer:
+          styles: { size: 16 }
+
+      - EyebrowText:
+          inputs:
+            title: r@kpn.operational
+      - Text:
+          text: ${getDeviceInfo.body.status.UpTime.prettyDuration()}
+          selectable: true
+          semantics:
+            focusable: true
+            label: r@kpn.operational
+            hint: ${getDeviceInfo.body.status.UpTime.prettyDuration()}
+      - Spacer:
+          styles: { size: 16 }
+
+      - EyebrowText:
+          inputs:
+            title: r@kpn.home.serial_number
+      - Text:
+          text: ${getDeviceInfo.body.status.SerialNumber}
+          selectable: true
+          semantics:
+            focusable: true
+            label: r@kpn.home.serial_number
+            hint: ${getDeviceInfo.body.status.SerialNumber}
+      - Spacer:
+          styles: { size: 16 }
+
+      - EyebrowText:
+          inputs:
+            title: r@kpn.home.firmware_version
+      - Text:
+          text: ${getDeviceInfo.body.status.SoftwareVersion}
+          selectable: true
+          semantics:
+            focusable: true
+            label: r@kpn.home.firmware_version
+            hint: ${getDeviceInfo.body.status.SoftwareVersion}
+
+      - Conditional:
+          conditions:
+            - if: ${getLatestVersion.body != null && getLatestVersion.body.data.updateAvailable == true}
+              Column:
+                onTap:
+                  navigateScreen:
+                    name: ${ensemble.storage.appConfig["appNav"]}
+                    inputs:
+                      selectedIndex: 6
+                      tabIndex: 3
+                children:
+                  - Spacer:
+                      styles: { size: 8 }
+                  - Text:
+                      semantics:
+                        focusable: true
+                        label: r@kpn.home.available_upgrade_version ${getLatestVersion.body.data.newVersion}
+                      styles:
+                        padding: 4 8
+                        margin: 0 12 0 0
+                        backgroundColor: 0xFFddebf7
+                        borderRadius: 4
+                        textStyle:
+                          fontSize: 14
+                          fontWeight: w600
+                          overflow: wrap
+                      text: r@kpn.home.available_upgrade_version ${getLatestVersion.body.data.newVersion}
+
+      - Spacer:
+          styles: { size: 16 }
+
+      - EyebrowText:
+          inputs:
+            title: r@kpn.mode
+      - Text:
+          text: ${ensemble.storage.deviceMode}
+          selectable: true
+          semantics:
+            focusable: true
+            label: r@kpn.mode
+            hint: ${ensemble.storage.deviceMode}
+
+# if USB is active, set the tv to grey
+IPTV:
+  onLoad:
+    invokeAPI:
+      name: getSTBs
+      onResponse:
+        invokeAPI:
+          name: getIPTV
+          onResponse: |
+            //@code
+            if (response.body.status.Status) {
+              activeTvDescription.visible = true;
+              tvIcon.color = 0xFF009900;
+              ensemble.invokeAPI("getIptvIp");
+            } else {
+              tvIcon.color = 0xFFE52E2E;
+            }
+  body:
+    Column:
+      semantics: 
+        label: r@kpn.instructions.sections_details r@kpn.home.iptv
+      styles: { gap: 8 }
+      children:
+        - CardTitle:
+            inputs:
+              title: r@kpn.home.iptv
+        - Row:
+            styles: { gap: 16, crossAxis: center, padding: 0 24 0 0 }
+            children:
+              - Icon:
+                  name: 0xe9c1
+                  library: kpnSI
+                  id: tvIcon
+                  styles: { size: 80, color: 0xFFD3D3D3 }
+              - Text:
+                  selectable: true
+                  styles: { overflow: wrap, expanded: true  }
+                  text: |-
+                    ${getIPTV.body.status.Status == true ? 'r@kpn.home.iptv_on' : 'r@kpn.home.iptv_off' } ${getIptvIp.body.status != null ? 'via ' + getIptvIp.body.status : '' }
+
+        # visible if TV is active
+        - Column:
+            styles: { gap: 16 }
+            visible: false
+            id: activeTvDescription
+            children:
+              - Divider
+              - EyebrowText:
+                  inputs:
+                    title: r@kpn.home.iptv_on_description
+
+        - Spacer:
+            styles:
+              size: 1
+        - Conditional:
+            conditions:
+              - if: ${getSTBs.body.status.length > 0}
+                Column:
+                  styles:
+                    margin: 8 0 0 0
+                    gap: 8
+                  children:
+                    - Text:
+                        selectable: true
+                        text: r@kpn.home.iptv_stb_exists_description
+                        styles:
+                          textStyle:
+                            fontSize: 14
+                            fontWeight: bold
+                    - Column:
+                        item-template:
+                          data: ${getSTBs.body.status}
+                          name: s
+                          template:
+                            FittedRow:
+                              styles:
+                                childrenFits:
+                                  - auto
+                                  - 1
+                                  - 1
+                                  - auto
+                                gap: 8
+                                fontSize: 12
+                                padding: 4 16 0 0
+                                crossAxis: center
+                              visible: '${s.ULinks && s.ULinks.length > 0 ? true : false}'
+                              children:
+                                - Icon:
+                                    name: 0xe9c1
+                                    library: kpnSI
+                                    styles:
+                                      size: 24
+                                - Text:
+                                    semantics:
+                                      focusable: true
+                                      label: ${s.Name}
+                                    text: ${s.Name}
+                                    selectable: true
+                                    styles:
+                                      textStyle:
+                                        overflow: ellipsis
+                                - Text:
+                                    text: ${s.IPAddress}
+                                    selectable: true
+                                    semantics:
+                                      focusable: true
+                                      label: ${s.IPAddress}
+                                    styles:
+                                      textAlign: end
+                                      padding: 0 16
+                                - Icon:
+                                    name: "${s.ULinks[0].Type == 'wifi' ? 0xe9be : 0xe978}"
+                                    library: kpnUI
+                                    styles:
+                                      size: 24
+              - else:
+                Text:
+                  selectable: true
+                  text: r@kpn.home.iptv_stb_not_exists_description
+                  styles:
+                    textStyle:
+                      fontSize: 14
+                      fontWeight: bold
+
+Backup_4g:
+  onLoad:
+    invokeAPI:
+      name: getWWAN
+      onResponse: |
+        if (response.body.status != null && response.body.status.ConnectionStatus != null) {
+          var status = response.body.status.ConnectionStatus;
+          
+          if (status == 'NotPresent') {
+            dongleStatusDescription.text = 'r@kpn.home.4g_dongle_NotPresent';
+          } else if (status == 'Unconfigured') {
+            dongleStatusDescription.text = 'r@kpn.home.4g_dongle_Unconfigured';
+            dongleIcon.color = 0xFFE52E2E;
+          } else if (status == 'Connecting') {
+            dongleStatusDescription.text = 'r@kpn.home.4g_dongle_Connecting';
+            dongleIcon.color = 0xFF009900;
+          } else if (status == 'Connected') {
+            dongleStatusDescription.text = 'r@kpn.home.4g_dongle_Connected';
+            dongleIcon.color = 0xFF009900;
+          } else if (status == 'PendingDisconnect') {
+            dongleStatusDescription.text = 'r@kpn.home.4g_dongle_PendingDisconnect';
+            dongleIcon.color = 0xFF009900;
+          } else if (status == 'Disconnecting') {
+            dongleStatusDescription.text = 'r@kpn.home.4g_dongle_Disconnecting';
+            dongleIcon.color = 0xFF009900;
+          } else if (status == 'Disconnected') {
+            dongleStatusDescription.text = 'r@kpn.home.4g_dongle_Disconnected';
+            dongleIcon.color = 0xFF939393;
+          }
+        } else {
+          dongleStatusDescription.text = '-';
+        }
+
+  Column:
+    semantics:
+      label: r@kpn.instructions.sections_details r@kpn.home.4g_dongle
+    styles: { gap: 8 }
+    children:
+      - CardTitle:
+          inputs:
+            title: r@kpn.home.4g_dongle
+      - Row:
+          semantics:
+            focusable: true
+          styles: { gap: 16, crossAxis: center }
+          children:
+            - Icon:
+                name: 0xe9dc
+                library: kpnSI
+                id: dongleIcon
+                styles: { size: 80, color: 0xFFD3D3D3 }
+            - Text:
+                selectable: true
+                styles: { overflow: wrap, expanded: true  }
+                id: dongleStatusDescription
+
+Phone:
+  onLoad:
+    invokeAPI:
+      name: getPhone
+      onError: |
+        //@code
+        phoneStatusText.text = 'r@kpn.home.phone_description_error';
+        phoneIcon.color = 0xFFE52E2E;
+
+      onResponse: |
+        //@code
+  
+        // catch error
+        if (getPhone.body.error != null) {
+          phoneStatusText.text = 'r@kpn.home.phone_description_error';
+          phoneIcon.color = 0xFFE52E2E;
+        } 
+        
+        // phone service is up
+        else {
+          var phoneLines = [];
+          var activeLineExist = false;
+          var errorLineExist = false;
+          var disabledLineExist = false;
+          
+          response.body.status.map( function(p) {
+            if (p.enable == 'Enabled')
+              phoneLines.push(p.trunk_lines[0]);
+          
+            if (p.enable == 'Enabled' && p.trunk_lines[0].status == 'Up')
+              activeLineExist = true;
+            else if (p.enable == 'Enabled' && p.trunk_lines[0].status == 'Error')
+              errorLineExist = true;
+            else if (p.enable == 'Enabled' && p.trunk_lines[0].status == 'Disabled')
+              disabledLineExist = true;
+          });
+          
+          
+          // set icon color and status
+          
+          // error and no active, red icon
+          if (activeLineExist == false && errorLineExist == true ) {
+            phoneStatusText.text = 'r@kpn.home.phone_description_error';
+            phoneIcon.color = 0xFFE52E2E;
+          }
+          
+          // disabled and no active, grey icon
+          else if (activeLineExist == false && disabledLineExist == true ) {
+            phoneStatusText.text = 'r@kpn.home.phone_description_disabled';
+            phoneIcon.color = 0xFF939393;
+          }
+          
+          // active and error, orange icon
+          else if (activeLineExist == true && errorLineExist == true ) {
+            phoneIcon.color = 0xFFFF9000;
+            phoneStatusText.text = 'r@kpn.home.phone_description_active_and_error'; 
+          }
+          
+          // active, green icon
+          else if (activeLineExist == true ) {
+            phoneIcon.color = 0xFF009900;
+            phoneStatusText.text = 'r@kpn.home.phone_description_active';
+          }
+        
+          // no line
+          else {
+            phoneStatusText.text = 'r@kpn.home.phone_description_disabled';
+            phoneIcon.color = 0xFF939393;
+          }
+          
+          response.body.PhoneLines = phoneLines;
+        }
+
+  Column:
+    semantics:
+      label: r@kpn.instructions.sections_details r@kpn.home.phone
+    styles: { gap: 8 }
+    children:
+      - CardTitle:
+          inputs:
+            title: r@kpn.home.phone
+      - Row:
+          semantics:
+            focusable: true
+          styles: { gap: 16, crossAxis: center, padding: 0 24 0 0 }
+          children:
+            - Icon:
+                name: 0xe997
+                library: kpnSI
+                id: phoneIcon
+                styles:
+                  size: 80
+                  color: 0xFFD3D3D3
+            - Text:
+                styles: { overflow: wrap, expanded: true  }
+                id: phoneStatusText
+
+      - Column:
+          item-template:
+            data: ${getPhone.body.PhoneLines}
+            name: p
+            template:
+              PhoneLineSection:
+                inputs:
+                  phone: ${p}
+
+PhoneLineSection:
+  inputs:
+    - phone
+  onLoad: |
+    //@code
+    if (phone.enable == 'Enabled' && phone.status == 'Up') {
+      phoneLineIcon.color = 0xFF009900;
+      phoneLineNumber.textStyle.color = 0xFF009900;
+      phoneLineStatus.text = 'r@kpn.home.phone_active';
+    }
+    else if (phone.enable == 'Enabled' && phone.status == 'Error') {
+      phoneLineIcon.color = 0xFFE52E2E;
+      phoneLineNumber.textStyle.color = 0xFFE52E2E;
+      phoneLineStatus.text = 'r@kpn.home.phone_error';
+    }
+    else if (phone.enable == 'Disabled' && phone.status == 'Disabled') {
+      phoneLineIcon.color = 0xFF939393;
+      phoneLineNumber.textStyle.color = 0xFF939393;
+      phoneLineStatus.text = 'r@kpn.home.phone_inactive';
+    }
+  Column:
+    children:
+      - Divider:
+          styles: { margin: 16 0 }
+      - Row:
+          onTap:
+            navigateScreen:
+              name: "${device.width > 768 ? 'AppGateway' : 'AppGatewayDrawer'}"
+              inputs:
+                selectedIndex: 5
+          styles: 
+            gap: 8
+            fontSize: 12
+            padding: 0 8 0 0
+            crossAxis: center
+          children:
+            - Icon:
+                id: phoneLineIcon
+                name: 0xe980
+                library: kpnUI
+                styles:
+                  size: 24
+                  color: 0xFF939393
+            - Spacer:
+                styles: { size: 1 }
+            - Column:
+                semantics:
+                  label: r@kpn.home.phoneline
+                  hint: ${phone.directoryNumber}
+                styles: { gap: 2 }
+                children:
+                  - Text:
+                      text: r@kpn.home.phoneline
+                      selectable: true
+                  - Text:
+                      id: phoneLineNumber
+                      text: ${phone.directoryNumber}
+                      selectable: true
+            - Spacer
+            - Text:
+                id: phoneLineStatus
+                
+            - Icon:
+                name: 0xe920
+                library: kpnUI
+                styles: { size: 24, color: 0xFF939393 }
+
+ConnectedDevices:
+  onLoad:
+    invokeAPI:
+      name: getSSWs
+      onResponse:
+        invokeAPI:
+          name: getActiveDevices
+
+  Column:
+    semantics:
+      label: r@kpn.instructions.sections_details r@kpn.local_network.connected_devices
+    children:
+      - CardTitle:
+          inputs:
+            title: r@kpn.local_network.connected_devices
+      - Row:
+          onTap:
+            navigateScreen:
+              name: "${device.width > 768 ? 'AppGateway' : 'AppGatewayDrawer'}"
+              inputs:
+                selectedIndex: 3
+          styles: { gap: 16, crossAxis: center, padding: 0 8 0 0 }
+          children:
+            - Icon:
+                name: 0xe987
+                library: kpnSI
+                styles: { size: 80, color: 0xFF009900 }
+            - Text:
+                id: totalDeviceCount
+                text: ${ getActiveDevices.body.devicesPerInterface['all'] } r@kpn.home.in_total
+                styles: { overflow: wrap, expanded: true }
+            - Icon:
+                name: 0xe920
+                library: kpnUI
+                styles: { size: 24, color: 0xFF939393 }
+      - Divider:
+          styles: { margin: 16 0 }
+      - Column:
+          children:
+            - Row:
+                styles: { gap: 8, padding: 0 24 0 0 }
+                children:
+                  - Column:
+                      semantics:
+                        focusable: true
+                        label: r@kpn.home.wired r@kpn.home.wired_description 
+                        hint: ${getActiveDevices.body.devicesPerInterface['ethernet']}
+                      children:
+                        - Text:
+                            text: r@kpn.home.wired
+                            selectable: true
+                        - EyebrowText:
+                            inputs:
+                              title: r@kpn.home.wired_description
+                  - Spacer
+                  - Text:
+                      text: ${getActiveDevices.body.devicesPerInterface['ethernet']}
+                      selectable: true
+                      styles: { color: 0xFF939393 }
+
+            # main wifi
+            - Column:
+                children:
+                  - Divider:
+                      styles: { margin: 16 0 }
+                  - Row:
+                      styles: { gap: 8, padding: 0 24 0 0 }
+                      children:
+                        - Column:
+                            semantics:
+                              label: r@kpn.home.main_wifi r@kpn.home.main_wifi_description
+                              hint: ${getActiveDevices.body.devicesPerInterface['vap2g0priv'] + getActiveDevices.body.devicesPerInterface['vap5g0priv'] }
+                            children:
+                              - Text:
+                                  text: r@kpn.home.main_wifi
+                                  selectable: true
+                              - EyebrowText:
+                                  inputs:
+                                    title: r@kpn.home.main_wifi_description
+
+                        - Spacer
+                        - Text:
+                            text: ${getActiveDevices.body.devicesPerInterface['vap2g0priv'] + getActiveDevices.body.devicesPerInterface['vap5g0priv'] }
+                            styles: { color: 0xFF939393 }
+                            selectable: true
+
+            # guest wifi
+            - Column:
+                children:
+                  - Divider:
+                      styles: { margin: 16 0 }
+                  - Row:
+                      styles: { gap: 8, padding: 0 24 0 0 }
+                      children:
+                        - Column:
+                            semantics:
+                              label: r@kpn.home.guest_wifi  r@kpn.home.guest_wifi_description
+                              hint: ${getActiveDevices.body.devicesPerInterface['vap2g0guest'] + getActiveDevices.body.devicesPerInterface['vap5g0guest'] }
+
+                            children:
+                              - Text:
+                                  text: r@kpn.home.guest_wifi
+                                  selectable: true
+                              - EyebrowText:
+                                  inputs:
+                                    title: r@kpn.home.guest_wifi_description
+                        - Spacer
+                        - Text:
+                            text: ${getActiveDevices.body.devicesPerInterface['vap2g0guest'] + getActiveDevices.body.devicesPerInterface['vap5g0guest'] }
+                            styles: { color: 0xFF939393 }
+                            selectable: true
+
+            # extra 2g wifi
+            - Column:
+                children:
+                  - Divider:
+                      styles: { margin: 16 0 }
+                  - Row:
+                      semantics:
+                        label: r@kpn.home.extra_2g_wifi r@kpn.home.extra_2g_wifi_description
+                        hint: ${getActiveDevices.body.devicesPerInterface['vap2g0ext'] + getActiveDevices.body.devicesPerInterface['vap2g0Ext']}     
+                      styles: { gap: 8, padding: 0 24 0 0 }
+                      children:
+                        - Column: 
+                            styles: { expanded: true }
+                            children:
+                              - Text:
+                                  text: r@kpn.home.extra_2g_wifi
+                                  selectable: true
+                              - EyebrowText:
+                                  inputs:
+                                    title: r@kpn.home.extra_2g_wifi_description
+
+                        - Text:
+                            text: ${getActiveDevices.body.devicesPerInterface['vap2g0ext'] + getActiveDevices.body.devicesPerInterface['vap2g0Ext']}
+                            styles: { color: 0xFF939393 }
+                            selectable: true
+
+            # extra 5g wifi
+            - Column:
+                children:
+                  - Divider:
+                      styles: { margin: 16 0 }
+                  - Row:
+                      semantics:
+                        label: r@kpn.home.extra_5g_wifi r@kpn.home.extra_5g_wifi_description
+                        hint: ${getActiveDevices.body.devicesPerInterface['vap5g0ext'] + getActiveDevices.body.devicesPerInterface['vap5g0Ext']}
+                      styles: { gap: 8, padding: 0 24 0 0 }
+                      children:
+                        - Column:       
+                            styles: { expanded: true }
+                            children:
+                              - Text:
+                                  text: r@kpn.home.extra_5g_wifi
+                                  selectable: true
+                              - EyebrowText:
+                                  inputs:
+                                    title: r@kpn.home.extra_5g_wifi_description
+                        - Text:
+                            text: ${getActiveDevices.body.devicesPerInterface['vap5g0ext'] + getActiveDevices.body.devicesPerInterface['vap5g0Ext']}
+                            styles: { color: 0xFF939393 }
+                            selectable: true
+
+ActiveFilters:
+  onLoad:
+    executeActionGroup:
+      actions:
+        - invokeAPI:
+            name: getFirewallLevel
+            onResponse: |
+              if (response.body.status == "Custom" || response.body.status == "High" )
+                filtersIcon.color = 0xFF009900;
+        - invokeAPI:
+            name: getMacFiltering
+            onResponse: |
+              if (getMacFiltering.body.status.wlanvap.vap2g0priv.MACFiltering.Mode == "WhiteList")
+                filtersIcon.color = 0xFF009900;
+        - invokeAPI:
+            name: getIPv4Rules
+            onResponse: |
+              if (getIPv4Rules.body.CustomList.length > 0)
+                filtersIcon.color = 0xFF009900;
+        # parental controls
+        - executeCode:
+            body: |
+              ensemble.storage.devicesWithParentalControlCount = 0;
+            onComplete:
+              invokeAPI:
+                name: getDevicesSchedule
+                onResponse: |
+                    if (ensemble.storage.devicesWithParentalControlCount > 0)
+                      filtersIcon.color = 0xFF009900;
+        - invokeAPI:
+            name: getDMZ
+            onResponse:
+              invokeAPI:
+                name: getIPv6OpenPorts
+                onResponse: |
+                  if (getIPv6OpenPorts.body.DmzList.length > 0 || getDMZ.body.status.webui != null)
+                    filtersIcon.color = 0xFF009900;
+
+                  // set status text
+                  if (getDMZ.body.status.webui == null && getIPv6OpenPorts.body.DmzList.length == 0) {
+                    dmzStatus.text = "r@kpn.inactive";
+                  } else {
+                    if (getDMZ.body.status.webui != null && getIPv6OpenPorts.body.DmzList.length == 0)
+                      dmzStatus.text = "IPv4 r@kpn.active";
+                    else if (getDMZ.body.status.webui == null && getIPv6OpenPorts.body.DmzList.length > 0)
+                      dmzStatus.text = "IPv6 r@kpn.active";
+                    else
+                      dmzStatus.text = "IPv4/IPv6 r@kpn.active";
+                  }
+
+
+  Column:
+    styles: { gap: 8 }
+    semantics:
+      label: r@kpn.instructions.sections_details r@kpn.home.active_filters
+    children:
+      - CardTitle:
+          inputs:
+            title: r@kpn.home.active_filters
+      - FittedRow:
+          styles:
+            childrenFits:
+              - auto
+              - auto
+              - 1
+            crossAxis: center
+            padding: 0 24 0 0
+          children:
+            - Icon:
+                id: filtersIcon
+                name: 0xe9a6
+                library: kpnSI
+                styles: { size: 80, color: 0xFF939393 }
+            - Spacer:
+                styles: { size: 16 }
+            - Text:
+                semantics:
+                  focusable: true
+                  label: r@kpn.home.active_filters_description
+                styles: { overflow: wrap  }
+                text: r@kpn.home.active_filters_description
+
+      # firewall level
+      - Column:
+          styles: { gap: 16 }
+          children:
+            - Divider
+            - Row:
+                onTap:
+                  navigateScreen:
+                    name: "${device.width > 768 ? 'AppGateway' : 'AppGatewayDrawer'}"
+                    inputs:
+                      selectedIndex: 4
+                      securityTabIndex: 0
+                styles: { gap: 8, padding: 0 8 8 0 }
+                children:
+                  - Text:
+                      text: r@kpn.home.firewall_level
+                  - Spacer
+                  - Text:
+                      text: ${ getFirewallLevelLabel(getFirewallLevel.body.status) }
+                      styles: { textStyle: { color: 0xFF939393 } }
+                  - Icon:
+                      name: 0xe920
+                      library: kpnUI
+                      styles: { size: 24, color: 0xFF939393 }
+
+      # mac filtering
+      - Column:
+          styles: { gap: 16 }
+          children:
+            - Divider
+            - Row:
+                onTap:
+                  navigateScreen:
+                    name: "${device.width > 768 ? 'AppGateway' : 'AppGatewayDrawer'}"
+                    inputs:
+                      selectedIndex: 4
+                      securityTabIndex: 1
+                styles: { gap: 8, padding: 0 8 8 0 }
+                children:
+                  - Text:
+                      text: r@kpn.security.device_blocking
+                  - Spacer
+                  - Text:
+                      text: '${getMacFiltering.body.status.wlanvap.vap2g0priv.MACFiltering.Mode == "WhiteList"  ? "r@kpn.yes" : "r@kpn.no"}'
+                      styles: { textStyle: { color: 0xFF939393 } }
+                  - Icon:
+                      name: 0xe920
+                      library: kpnUI
+                      styles: { size: 24, color: 0xFF939393 }
+
+      # parental control
+      - Column:
+          styles: { gap: 16 }
+          children:
+            - Divider
+            - Row:
+                onTap:
+                  navigateScreen:
+                    name: "${device.width > 768 ? 'AppGateway' : 'AppGatewayDrawer'}"
+                    inputs:
+                      selectedIndex: 4
+                      securityTabIndex: 2
+                styles: { gap: 8, padding: 0 8 0 0 }
+                children:
+                  - Column:
+                      children:
+                        - Text:
+                            text: r@kpn.home.parental_control
+                        - EyebrowText:
+                            inputs:
+                              title: r@kpn.home.parental_control_description
+
+                  - Spacer
+                  - Text:
+                      text: ${ensemble.storage.devicesWithParentalControlCount}
+                      styles: { textStyle: { color: 0xFF939393 } }
+                  - Icon:
+                      name: 0xe920
+                      library: kpnUI
+                      styles: { size: 24, color: 0xFF939393 }
+
+      # Port forwarding
+      - Column:
+          styles: { gap: 16 }
+          children: 
+            - Divider
+            - FittedRow:
+                onTap:
+                  navigateScreen:
+                    name: "${device.width > 768 ? 'AppGateway' : 'AppGatewayDrawer'}"
+                    inputs:
+                      selectedIndex: 4
+                      securityTabIndex: 3
+                styles: 
+                  gap: 8
+                  padding: 0 8 0 0
+                  childrenFits:
+                    - 1
+                    - auto
+                    - auto
+                    - auto
+                children:
+                  - Column:
+                      children:
+                        - Text:
+                            text: r@kpn.home.firewall
+                        - EyebrowText:
+                            inputs:
+                              title: r@kpn.home.firewall_description
+                  - Spacer:
+                      styles:
+                        size: 8
+                  - Text:
+                      text: ${getIPv4Rules.body.CustomList.length}
+                      styles: { textStyle: { color: 0xFF939393 } }
+                  - Icon:
+                      name: 0xe920
+                      library: kpnUI
+                      styles: { size: 24, color: 0xFF939393 }
+
+
+      # DMZ
+      - Column:
+          styles: { gap: 16 }
+          children:
+            - Divider
+            - Row:
+                onTap:
+                  navigateScreen:
+                    name: "${device.width > 768 ? 'AppGateway' : 'AppGatewayDrawer'}"
+                    inputs:
+                      selectedIndex: 4
+                      securityTabIndex: 5
+                      dmzTabIndex: 0
+                styles: { gap: 8, padding: 0 8 8 0 }
+                children:
+                  - Text:
+                      text: r@kpn.security.dmz
+                  - Spacer
+                  - Text:
+                      id: dmzStatus
+                      styles: { textStyle: { color: 0xFF939393 } }
+                  - Icon:
+                      name: 0xe920
+                      library: kpnUI
+                      styles: { size: 24, color: 0xFF939393 }
+
+
+
+API:
+
+  getActiveDevices:
+    uri: ${app.baseUrl}/ws/NeMo/Intf/lan:getMIBs
+    method: 'POST'
+    mockResponse: 
+      body: ${ mock_getActiveDevices }
+    headers:
+      'Content-Type': 'application/x-sah-ws-4-call+json'
+      'Authorization': 'X-Sah ${ensemble.storage.get("contextId")}'
+      'X-Context': '${ensemble.storage.get("contextId")}'
+      'Cookie': '${ensemble.storage.get("cookie")}'
+    body:
+      "service": "Devices"
+      "method": "get"
+      "parameters":
+        "expression":
+          "wifi": "not interface and wifi and .Active==true"
+          "ethernet": "not interface and eth and .Active==true"
+        "flags": "full_links"
+    onResponse: |
+      //@code
+
+      var devicesPerInterface = {
+        'all': 0,
+        'ethernet': 0,
+        'vap2g0priv': 0,
+        'vap5g0priv': 0,
+        'vap2g0guest': 0,
+        'vap5g0guest': 0,
+        'vap2g0ext': 0,
+        'vap5g0ext': 0,
+        'vap2g0Ext': 0,
+        'vap5g0Ext': 0
+      };
+
+      // count ethernet devices
+      response.body.status.ethernet.map(function(wired_device) {
+        // exclude extenders and switches
+        var tagsArray = wired_device.Tags.split(' ');
+        if (tagsArray.includes('ssw') == false && tagsArray.includes('hnid') == false) {
+
+          // exclude ghost devices
+          if (wired_device.ULinks != null && wired_device.ULinks.length > 0) {
+            // exclude alternative macs
+            if (ensemble.storage.alternative_devices_macs.includes(wired_device.Key) == false)
+              devicesPerInterface['ethernet'] = devicesPerInterface['ethernet'] + 1;
+            
+            devicesPerInterface['all'] = devicesPerInterface['all'] + 1;
+          }
+        }
+      });
+      
+      // count wifi devices
+      response.body.status.wifi.map(function(wireless_device) {
+        // exclude extenders and switches
+        var tagsArray = wireless_device.Tags.split(' ');
+        if (tagsArray.includes('ssw') == false && tagsArray.includes('hnid') == false) {
+          var interface = 'vap5g0priv';
+          // exclude ghost devices
+          if (wireless_device.ULinks != null && wireless_device.ULinks.length > 0) {
+            // exclude alternative macs
+            if (ensemble.storage.alternative_devices_macs.includes(wireless_device.Key) == false) {
+              if (devicesPerInterface[wireless_device.ULinks[0].Key] != null ) {
+                interface = wireless_device.ULinks[0].Key;
+              } else {
+                // handle devices connected to extenders
+                // example format: "Key": "_C0:D7:AA:25:AA:0F_ETH1"
+                var keyArr = wireless_device.ULinks[0].Key.split("_");
+                if (keyArr.length == 3)
+                  interface = keyArr[2];
+              }
+
+              devicesPerInterface[interface] = devicesPerInterface[interface] + 1;
+              devicesPerInterface['all'] = devicesPerInterface['all'] + 1;
+            }
+          }
+        }
+      });
+
+      response.body.devicesPerInterface = devicesPerInterface;
+      ensemble.storage.totalActiveDeviceCount = devicesPerInterface['all'];
+
+  getSSWs:
+    uri: ${app.baseUrl}/ws/NeMo/Intf/lan:getMIBs
+    method: 'POST'
+    mockResponse: 
+      body: ${ mock_getSSWs }
+    headers:
+      'Content-Type': 'application/x-sah-ws-4-call+json'
+      'Authorization': 'X-Sah ${ensemble.storage.get("contextId")}'
+      'X-Context': '${ensemble.storage.get("contextId")}'
+      'Cookie': '${ensemble.storage.get("cookie")}'
+    body:
+      "service": "Devices"
+      "method": "get"
+      "parameters":
+        "expression": "not interface and not self and ssw"
+        "flags": "alternatives"
+    onResponse: |
+      ensemble.storage.extenderCount = response.body.status.length;
+      ensemble.storage.alternative_devices_macs = [];
+      response.body.status.map(function (d) {
+
+        if (d.Alternative == null ) {
+        } else {
+          d.Alternative.map(function(a) {
+            ensemble.storage.alternative_devices_macs.push(a.Key);
+          });
+        }
+      });
+
+
+  getDeviceInfo:
+    uri: ${app.baseUrl}/ws/NeMo/Intf/lan:getMIBs
+    method: 'POST'
+    mockResponse: 
+      body: ${ getDeviceInfoMockData(env.mockDataDevice) }
+    headers:
+      'Content-Type': 'application/x-sah-ws-4-call+json'
+      'Authorization': 'X-Sah ${ensemble.storage.get("contextId")}'
+      'X-Context': '${ensemble.storage.get("contextId")}'
+      'Cookie': '${ensemble.storage.get("cookie")}'
+    body:
+      "service": "DeviceInfo"
+      "method": "get"
+      "parameters": ""
+
+  getDeviceInfoHGW:
+    uri: ${app.baseUrl}/ws/NeMo/Intf/lan:getMIBs
+    method: 'POST'
+    mockResponse: 
+      body: ${ mock_getDeviceInfoHGW }
+    headers:
+      'Content-Type': 'application/x-sah-ws-4-call+json'
+      'Authorization': 'X-Sah ${ensemble.storage.get("contextId")}'
+      'X-Context': '${ensemble.storage.get("contextId")}'
+      'Cookie': '${ensemble.storage.get("cookie")}'
+    body:
+      "service": "Devices.Device.HGW"
+      "method": "get"
+      "parameters": { }
+
+  getWifiStatus:
+    uri: ${app.baseUrl}/ws/NeMo/Intf/lan:getMIBs
+    method: 'POST'
+    mockResponse: 
+      body: ${ mock_getWifiStatus }
+    headers:
+      'Content-Type': 'application/x-sah-ws-4-call+json'
+      'Authorization': 'X-Sah ${ensemble.storage.get("contextId")}'
+      'X-Context': '${ensemble.storage.get("contextId")}'
+      'Cookie': '${ensemble.storage.get("cookie")}'
+    body:
+      "service": "NMC.Wifi"
+      "method": "get"
+      "parameters": {}
+    onResponse: |
+      if( response.body.status.Status == false || response.body.status.DisableLocalWiFi == true ) {
+        if(getObjectLength(ensemble.storage.extendersMacs) != 0 ) { 
+          ensemble.storage.extenderCount = 0;
+          for (var macAddress in ensemble.storage.extendersMacs) {
+            if (macAddress != null && ensemble.storage.extenderWifiFound != true) {
+              ensemble.storage.extenderCount++;
+
+              ensemble.invokeAPI("getExtenderWifiStatus", {
+              "mac": macAddress
+              });
+            }
+          }
+        } else {
+          ensemble.invokeAPI("getPrivWiFi");
+          ensemble.invokeAPI("getGuestWiFiInfo");
+        }
+      } else {  
+        ensemble.invokeAPI("getPrivWiFi");
+        ensemble.invokeAPI("getGuestWiFiInfo");
+      }
+
+  getExtenderWifiStatus:
+    inputs: [ mac ]
+    uri: ${app.baseUrl}/ws/NeMo/Intf/lan:getMIBs
+    method: 'POST'
+    mockResponse: 
+      body: ${ mock_getWifiStatus }
+    headers:
+      'Content-Type': 'application/x-sah-ws-4-call+json'
+      'Authorization': 'X-Sah ${ensemble.storage.get("contextId")}'
+      'X-Context': '${ensemble.storage.get("contextId")}'
+      'Cookie': '${ensemble.storage.get("cookie")}'
+    body:
+      "service": "Devices.Device.${mac}.SSW"
+      "method": "execAPI"
+      "parameters":
+        "service": "NMC.Wifi"
+        "method": "get"
+        "parameters": {}
+    onResponse: |
+      if (response.body.status != null && response.body.status.Status == true) {
+        ensemble.storage.extenderWifiFound = true;
+        ensemble.invokeAPI("getExtenderPrivWiFi", {
+          "mac": mac
+        });
+
+        ensemble.invokeAPI("getExtenderGuestWiFiInfo", {
+          "mac": mac
+        });
+      } else if (ensemble.storage.extenderCount == getObjectLength(ensemble.storage.extendersMacs) && ensemble.storage.extenderWifiFound != true) {
+        ensemble.invokeAPI("getPrivWiFi");
+        ensemble.invokeAPI("getGuestWiFiInfo");
+      }
+  
+  getExtenderPrivWiFi:
+    inputs: [ mac ]
+    uri: ${app.baseUrl}/ws/NeMo/Intf/lan:getMIBs
+    method: 'POST'
+    mockResponse: 
+      body: ${ mock_getPrivWiFi }
+    headers:
+      'Content-Type': 'application/x-sah-ws-4-call+json'
+      'Authorization': 'X-Sah ${ensemble.storage.get("contextId")}'
+      'X-Context': '${ensemble.storage.get("contextId")}'
+      'Cookie': '${ensemble.storage.get("cookie")}'
+    body:
+      "service": "Devices.Device.${mac}.SSW"
+      "method": "execAPI"
+      "parameters": {
+        "service": "NeMo.Intf.lan",
+        "method": "getMIBs",
+        "parameters": {
+          "mibs": "wlanvap",
+          "flag": "!backhaul"
+        }
+      }
+    onResponse: |
+      ensemble.storage.set('mainWifiStatus',response.body.status.wlanvap.vap2g0priv.VAPStatus);
+      ensemble.storage.set('vap2g0privStatus',response.body.status.wlanvap.vap2g0priv.VAPStatus);
+      ensemble.storage.set('vap5g0privStatus',response.body.status.wlanvap.vap5g0priv.VAPStatus);
+      ensemble.storage.set('vap2g0extStatus',response.body.status.wlanvap.vap2g0ext.VAPStatus);
+      ensemble.storage.set('vap5g0extStatus',response.body.status.wlanvap.vap5g0ext.VAPStatus);
+      
+  getExtenderGuestWiFiInfo:
+    inputs: [ mac ]
+    uri: ${app.baseUrl}/ws/NeMo/Intf/lan:getMIBs
+    method: 'POST'
+    mockResponse: 
+      body: ${ mock_getGuestWiFiInfo }
+    headers:
+      'Content-Type': 'application/x-sah-ws-4-call+json'
+      'Authorization': 'X-Sah ${ensemble.storage.get("contextId")}'
+      'X-Context': '${ensemble.storage.get("contextId")}'
+      'Cookie': '${ensemble.storage.get("cookie")}'
+    body:
+      "service": "Devices.Device.${mac}.SSW"
+      "method": "execAPI"
+      "parameters": {
+          "service": "NeMo.Intf.brguest",
+        "method": "getMIBs",
+        "parameters": { "mibs": "wlanvap", "flag": "!backhaul", "traverse": "one level down" }
+      }
+    onResponse: |
+      ensemble.storage.set('guestWifi',response.body.status.wlanvap.vap5g0guest.SSID);
+      ensemble.storage.set('vap2g0guest',response.body.status.wlanvap.vap2g0guest.SSID);
+      ensemble.storage.set('vap5g0guest',response.body.status.wlanvap.vap5g0guest.SSID);
+
+  getPrivWiFi:
+    uri: ${app.baseUrl}/ws/NeMo/Intf/lan:getMIBs
+    method: 'POST'
+    mockResponse: 
+      body: ${ mock_getPrivWiFi }
+    headers:
+      'Content-Type': 'application/x-sah-ws-4-call+json'
+      'Authorization': 'X-Sah ${ensemble.storage.get("contextId")}'
+      'X-Context': '${ensemble.storage.get("contextId")}'
+      'Cookie': '${ensemble.storage.get("cookie")}'
+    body:
+      "service": "NeMo.Intf.lan"
+      "method": "getMIBs"
+      "parameters": {
+        "mibs": "wlanvap",
+        "flag": "!backhaul"
+      }
+    onResponse: |
+      ensemble.storage.set('mainWifi',response.body.status.wlanvap.vap2g0priv.SSID);
+      ensemble.storage.set('vap2g0priv',response.body.status.wlanvap.vap2g0priv.SSID);
+      ensemble.storage.set('vap5g0priv',response.body.status.wlanvap.vap5g0priv.SSID);
+      ensemble.storage.set('vap2g0ext',response.body.status.wlanvap.vap2g0ext.SSID);
+      ensemble.storage.set('vap5g0ext',response.body.status.wlanvap.vap5g0ext.SSID);
+
+      ensemble.storage.set('mainWifiStatus',response.body.status.wlanvap.vap2g0priv.VAPStatus);
+      ensemble.storage.set('vap2g0privStatus',response.body.status.wlanvap.vap2g0priv.VAPStatus);
+      ensemble.storage.set('vap5g0privStatus',response.body.status.wlanvap.vap5g0priv.VAPStatus);
+      ensemble.storage.set('vap2g0extStatus',response.body.status.wlanvap.vap2g0ext.VAPStatus);
+      ensemble.storage.set('vap5g0extStatus',response.body.status.wlanvap.vap5g0ext.VAPStatus);
+
+  getGuestWiFiStatus:
+    uri: ${app.baseUrl}/ws/NeMo/Intf/lan:getMIBs
+    method: 'POST'
+    mockResponse: 
+      body: ${ mock_getGuestWiFiStatus }
+    headers:
+      'Content-Type': 'application/x-sah-ws-4-call+json'
+      'Authorization': 'X-Sah ${ensemble.storage.get("contextId")}'
+      'X-Context': '${ensemble.storage.get("contextId")}'
+      'Cookie': '${ensemble.storage.get("cookie")}'
+    body:
+      "service": "NMC.Guest"
+      "method": "get"
+      "parameters": ""
+
+  getGuestWiFiInfo:
+    uri: ${app.baseUrl}/ws/NeMo/Intf/lan:getMIBs
+    method: 'POST'
+    mockResponse: 
+      body: ${ mock_getGuestWiFiInfo }
+    headers:
+      'Content-Type': 'application/x-sah-ws-4-call+json'
+      'Authorization': 'X-Sah ${ensemble.storage.get("contextId")}'
+      'X-Context': '${ensemble.storage.get("contextId")}'
+      'Cookie': '${ensemble.storage.get("cookie")}'
+    body:
+      "service": "NeMo.Intf.brguest"
+      "method": "getMIBs"
+      "parameters": { mibs: "wlanvap", flag: "!backhaul", traverse: "one level down" }
+    onResponse: |
+      ensemble.storage.set('guestWifi',response.body.status.wlanvap.vap5g0guest.SSID);
+      ensemble.storage.set('vap2g0guest',response.body.status.wlanvap.vap2g0guest.SSID);
+      ensemble.storage.set('vap5g0guest',response.body.status.wlanvap.vap5g0guest.SSID);
+      ensemble.storage.set('guestWifiStatus',response.body.status.wlanvap.vap2g0guest.VAPStatus);
+
+  getWANInfo:
+    uri: ${app.baseUrl}/ws/NeMo/Intf/lan:getMIBs
+    method: 'POST'
+    mockResponse: 
+      body: ${ mock_getWANInfo }
+    headers:
+      'Content-Type': 'application/x-sah-ws-4-call+json'
+      'Authorization': 'X-Sah ${ensemble.storage.get("contextId")}'
+      'X-Context': '${ensemble.storage.get("contextId")}'
+      'Cookie': '${ensemble.storage.get("cookie")}'
+    body:
+      "service": "NMC"
+      "method": "getWANStatus"
+      "parameters": {}
+
+  getInternetConnection:
+    uri: ${app.baseUrl}/ws/NeMo/Intf/lan:getMIBs
+    method: 'POST'
+    mockResponse: 
+      body: ${ mock_getInternetConnection }
+    headers:
+      'Content-Type': 'application/x-sah-ws-4-call+json'
+      'Authorization': 'X-Sah ${ensemble.storage.get("contextId")}'
+      'X-Context': '${ensemble.storage.get("contextId")}'
+      'Cookie': '${ensemble.storage.get("cookie")}'
+    body:
+      "service": "NeMo.Intf.data"
+      "method": "getMIBs"
+      "parameters": {"mibs": "base ppp dhcp"}
+
+
+  # 4g backup
+  getWWAN:
+    uri: ${app.baseUrl}/ws/NeMo/Intf/lan:getMIBs
+    method: 'POST'
+    mockResponse: 
+      body: ${ mock_getWWAN }
+    headers:
+      'Content-Type': 'application/x-sah-ws-4-call+json'
+      'Authorization': 'X-Sah ${ensemble.storage.get("contextId")}'
+      'X-Context': '${ensemble.storage.get("contextId")}'
+      'Cookie': '${ensemble.storage.get("cookie")}'
+    body:
+      "service": "NeMo.Intf.wwan"
+      "method": "get"
+      "parameters": {}
+
+
+  getIPTV:
+    uri: ${app.baseUrl}/ws/NeMo/Intf/lan:getMIBs
+    method: 'POST'
+    mockResponse: 
+      body: ${ mock_getIPTV }
+    headers:
+      'Content-Type': 'application/x-sah-ws-4-call+json'
+      'Authorization': 'X-Sah ${ensemble.storage.get("contextId")}'
+      'X-Context': '${ensemble.storage.get("contextId")}'
+      'Cookie': '${ensemble.storage.get("cookie")}'
+    body:
+      "service": "NeMo.Intf.iptv"
+      "method": "get"
+      "parameters": {}
+
+  getSTBs:
+    uri: ${app.baseUrl}/ws/NeMo/Intf/lan:getMIBs
+    method: 'POST'
+    mockResponse: 
+      body: ${ mock_getSTBs }
+    headers:
+      'Content-Type': 'application/x-sah-ws-4-call+json'
+      'Authorization': 'X-Sah ${ensemble.storage.get("contextId")}'
+      'X-Context': '${ensemble.storage.get("contextId")}'
+      'Cookie': '${ensemble.storage.get("cookie")}'
+    body:
+      "service": "Devices"
+      "method": "get"
+      "parameters": {
+        "expression": "not interface and stb and .Active==true",
+        "flags": "full_links"
+      }
+
+  getPhone:
+    uri: ${app.baseUrl}/ws/NeMo/Intf/lan:getMIBs
+    method: 'POST'
+    mockResponse: 
+      body: ${ mock_getPhone }
+    headers:
+      'Content-Type': 'application/x-sah-ws-4-call+json'
+      'Authorization': 'X-Sah ${ensemble.storage.get("contextId")}'
+      'X-Context': '${ensemble.storage.get("contextId")}'
+      'Cookie': '${ensemble.storage.get("cookie")}'
+    body:
+      "service": "VoiceService.VoiceApplication"
+      "method": "listTrunks"
+      "parameters": {}
+
+  getCurrentUser:
+    uri: ${app.baseUrl}/ws/NeMo/Intf/lan:getMIBs
+    method: 'POST'
+    mockResponse: 
+      body: ${ mock_getCurrentUser }
+    headers:
+      'Content-Type': 'application/x-sah-ws-4-call+json'
+      'Authorization': 'X-Sah ${ensemble.storage.get("contextId")}'
+      'X-Context': '${ensemble.storage.get("contextId")}'
+      'Cookie': '${ensemble.storage.get("cookie")}'
+    body:
+      "service": "HTTPService"
+      "method": "getCurrentUser"
+      "parameters": {}
+
+
+  getDevicesSchedule:
+    uri: ${app.baseUrl}/ws/NeMo/Intf/lan:getMIBs
+    method: 'POST'
+    mockResponse: 
+      body: ${ mock_getDevicesSchedule }
+    headers:
+      'Content-Type': 'application/x-sah-ws-4-call+json'
+      'Authorization': 'X-Sah ${ensemble.storage.get("contextId")}'
+      'X-Context': '${ensemble.storage.get("contextId")}'
+      'Cookie': '${ensemble.storage.get("cookie")}'
+    body:
+      "service": "Scheduler"
+      "method": "getCompleteSchedules"
+      "parameters":
+        "type": "ToD"
+    onResponse: |
+      var devicesWithSchedule = 0; 
+      response.body.data.scheduleInfo.map(function(s) {
+        // always blocked
+        if (s.override == "Disable")
+          devicesWithSchedule = devicesWithSchedule + 1;
+
+        // blocked during certain hours
+        if (s.override == "" && s.schedule.length > 0) 
+          devicesWithSchedule = devicesWithSchedule + 1;
+      });
+
+      ensemble.storage.devicesWithParentalControlCount = devicesWithSchedule;
+
+  getIPv4Rules:
+    uri: ${app.baseUrl}/ws/NeMo/Intf/lan:getMIBs
+    method: 'POST'
+    mockResponse: 
+      body: ${ mock_getIPv4Rules }
+    headers:
+      'Content-Type': 'application/x-sah-ws-4-call+json'
+      'Authorization': 'X-Sah ${ensemble.storage.get("contextId")}'
+      'X-Context': '${ensemble.storage.get("contextId")}'
+      'Cookie': '${ensemble.storage.get("cookie")}'
+    body:
+      "service": "Firewall"
+      "method": "getPortForwarding"
+      "parameters":
+        "origin": "webui"
+    onResponse: |
+      var ipv4RulesArray = [];
+      
+      for (key in response.body.status)
+        ipv4RulesArray.push(response.body.status[key]);
+    
+      response.body.CustomList = ipv4RulesArray;
+
+  getFirewallLevel:
+    uri: ${app.baseUrl}/ws/NeMo/Intf/lan:getMIBs
+    method: 'POST'
+    mockResponse: 
+      body: ${ mock_getFirewallLevel }
+    headers:
+      'Content-Type': 'application/x-sah-ws-4-call+json'
+      'Authorization': 'X-Sah ${ensemble.storage.get("contextId")}'
+      'X-Context': '${ensemble.storage.get("contextId")}'
+      'Cookie': '${ensemble.storage.get("cookie")}'
+    body:
+      "service": "Firewall"
+      "method": "getFirewallLevel"
+      "parameters": {}
+
+  setLocalWifiStatus:
+    inputs: [DisableLocalWiFi]
+    uri: ${app.baseUrl}/ws/NeMo/Intf/lan:getMIBs
+    method: 'POST'
+    headers:
+      'Content-Type': 'application/x-sah-ws-4-call+json'
+      'Authorization': 'X-Sah ${ensemble.storage.get("contextId")}'
+      'X-Context': '${ensemble.storage.get("contextId")}'
+      'Cookie': '${ensemble.storage.get("cookie")}'
+    body:
+      "service": "NMC.Wifi"
+      "method": "set"
+      "parameters":
+        "DisableLocalWiFi": "${DisableLocalWiFi}"
+    onResponse:
+      executeCode:
+        body: |
+          // set 2g and 5g radio
+          ensemble.invokeAPI("setWifiStatus2g", { "status": !DisableLocalWiFi });
+          ensemble.invokeAPI("setWifiStatus5g", { "status": !DisableLocalWiFi });
+
+          WifiSwitchshowToast( !DisableLocalWiFi );
+        onComplete:
+          startTimer:
+            options:
+              startAfter: 30
+            onTimer:
+              invokeAPI:
+                name: getWifiStatus
+
+
+  setOverAllWifiStatus:
+    inputs: [status]
+    uri: ${app.baseUrl}/ws/NeMo/Intf/lan:getMIBs
+    method: 'POST'
+    headers:
+      'Content-Type': 'application/x-sah-ws-4-call+json'
+      'Authorization': 'X-Sah ${ensemble.storage.get("contextId")}'
+      'X-Context': '${ensemble.storage.get("contextId")}'
+      'Cookie': '${ensemble.storage.get("cookie")}'
+    body:
+      "service": "NMC.Wifi"
+      "method": "set"
+      "parameters":
+        "Enable": "${status}"
+    onResponse:
+      executeCode:
+        body: |
+          // set 2g and 5g radio
+          ensemble.invokeAPI("setWifiStatus2g", { "status": status });
+          ensemble.invokeAPI("setWifiStatus5g", { "status": status });
+
+          WifiSwitchshowToast( status );
+        onComplete:
+          startTimer:
+            options:
+              startAfter: 30
+            onTimer:
+              invokeAPI:
+                name: getWifiStatus
+
+  setWifiStatus:
+    inputs: [status,DisableLocalWiFi]
+    uri: ${app.baseUrl}/ws/NeMo/Intf/lan:getMIBs
+    method: 'POST'
+    headers:
+      'Content-Type': 'application/x-sah-ws-4-call+json'
+      'Authorization': 'X-Sah ${ensemble.storage.get("contextId")}'
+      'X-Context': '${ensemble.storage.get("contextId")}'
+      'Cookie': '${ensemble.storage.get("cookie")}'
+    body:
+      "service": "NMC.Wifi"
+      "method": "set"
+      "parameters":
+        "Enable": "${status}"
+        "DisableLocalWiFi": "${DisableLocalWiFi}"
+    onResponse:
+      executeCode:
+        body: |
+          // set 2g and 5g radio
+          ensemble.invokeAPI("setWifiStatus2g", { "status": status });
+          ensemble.invokeAPI("setWifiStatus5g", { "status": status });
+
+          WifiSwitchshowToast( status );
+        onComplete:
+          startTimer:
+            options:
+              startAfter: 30
+            onTimer:
+              invokeAPI:
+                name: getWifiStatus
+
+  setWifiStatus2g:
+    inputs: [status]
+    uri: ${app.baseUrl}/ws/NeMo/Intf/lan:getMIBs
+    method: 'POST'
+    headers:
+      'Content-Type': 'application/x-sah-ws-4-call+json'
+      'Authorization': 'X-Sah ${ensemble.storage.get("contextId")}'
+      'X-Context': '${ensemble.storage.get("contextId")}'
+      'Cookie': '${ensemble.storage.get("cookie")}'
+    body:
+      "service": "NeMo.Intf.rad2g0"
+      "method": "set"
+      "parameters":
+        "Enable": "${status}"
+    onResponse:
+      executeConditionalAction:
+        conditions:
+          - if: ${status}
+            action:
+              invokeAPI:
+                name: setWLanManager
+                inputs:
+                  service: vap2g0priv
+                  status: true
+
+  setWifiStatus5g:
+    inputs: [status]
+    uri: ${app.baseUrl}/ws/NeMo/Intf/lan:getMIBs
+    method: 'POST'
+    headers:
+      'Content-Type': 'application/x-sah-ws-4-call+json'
+      'Authorization': 'X-Sah ${ensemble.storage.get("contextId")}'
+      'X-Context': '${ensemble.storage.get("contextId")}'
+      'Cookie': '${ensemble.storage.get("cookie")}'
+    body:
+      "service": "NeMo.Intf.rad5g0"
+      "method": "set"
+      "parameters":
+        "Enable": "${status}"
+    onResponse:
+      executeConditionalAction:
+        conditions:
+          - if: ${status}
+            action:
+              invokeAPI:
+                name: setWLanManager
+                inputs:
+                  service: vap5g0priv
+                  status: true
+
+  setWLanManager:
+    inputs: [service, status]
+    uri: ${app.baseUrl}/ws/NeMo/Intf/lan:getMIBs
+    method: 'POST'
+    headers:
+      'Content-Type': 'application/x-sah-ws-4-call+json'
+      'Authorization': 'X-Sah ${ensemble.storage.get("contextId")}'
+      'X-Context': '${ensemble.storage.get("contextId")}'
+      'Cookie': '${ensemble.storage.get("cookie")}'
+    body:
+      "service": "NeMo.Intf.${service}"
+      "method": "set"
+      "parameters":
+        "PersistentEnable": ${status}
+
+  getStaticLeases:
+    uri: ${app.baseUrl}/ws/NeMo/Intf/lan:getMIBs
+    method: 'POST'
+    mockResponse: 
+      body: ${ mock_getStaticLeases }
+    headers:
+      'Content-Type': 'application/x-sah-ws-4-call+json'
+      'Authorization': 'X-Sah ${ensemble.storage.get("contextId")}'
+      'X-Context': '${ensemble.storage.get("contextId")}'
+      'Cookie': '${ensemble.storage.get("cookie")}'
+    body:
+      "service": "DHCPv4.Server.Pool.default"
+      "method": "getStaticLeases"
+      "parameters": ""
+    onResponse: |
+      //@code
+      var leasesList = [];
+      response.body.status.map(function (i) {
+        leasesList.push(i.IPAddress);
+      });
+      response.body.leasesList = leasesList;
+
+  getMacFiltering:
+    uri: ${app.baseUrl}/ws/NeMo/Intf/lan:getMIBs
+    method: 'POST'
+    mockResponse: 
+      body: ${ mock_getMacFiltering }
+    headers:
+      'Content-Type': 'application/x-sah-ws-4-call+json'
+      'Authorization': 'X-Sah ${ensemble.storage.get("contextId")}'
+      'X-Context': '${ensemble.storage.get("contextId")}'
+      'Cookie': '${ensemble.storage.get("cookie")}'
+    body:
+      "service": "NeMo.Intf.lan"
+      "method": "getMIBs"
+      "parameters":
+        "mibs": "wlanvap"
+        "flag": "!backhaul"
+  
+  getLatestVersion:
+    uri: ${app.baseUrl}/ws/NeMo/Intf/lan:getMIBs
+    method: 'POST'
+    mockResponse: 
+      body: ${ mock_getLatestVersion }
+    headers:
+      'Content-Type': 'application/x-sah-ws-4-call+json'
+      'Authorization': 'X-Sah ${ensemble.storage.get("contextId")}'
+      'X-Context': '${ensemble.storage.get("contextId")}'
+      'Cookie': '${ensemble.storage.get("cookie")}'
+    body:
+      "service": "WebuiupgradeService"
+      "method": "getLatestVersion"
+      "parameters": {}
+
+
+  getExtenders:
+    uri: ${app.baseUrl}/ws/NeMo/Intf/lan:getMIBs
+    method: 'POST'
+    mockResponse: 
+      body: ${ mock_getExtenders }
+    headers:
+      'Content-Type': 'application/x-sah-ws-4-call+json'
+      'Authorization': 'X-Sah ${ensemble.storage.get("contextId")}'
+      'X-Context': '${ensemble.storage.get("contextId")}'
+      'Cookie': '${ensemble.storage.get("cookie")}'
+    body:
+      "service": "Devices"
+      "method": "get"
+      "parameters":
+        "expression": "not interface and not self and ssw"
+        "flags": "full_links"
+    onResponse: |
+      var extenders = {};
+      var extendersMacs = {};
+      response.body.status.map(function(d) {
+        extendersMacs[d.Key] = d.Name;
+
+        var thisExtender = {};
+        thisExtender = {
+          "Name": d.Name,
+          "BaseMac": d.Key,
+          "Model": getKpnDeviceType(d.SSW.ModelName),
+          "ProductClass": d.SSW.ModelName,
+          "MacIncrementCalculation": kpnDeviceTypes[d.SSW.ModelName].macIncrementCalculation
+        }
+        extenders[d.Key] = thisExtender;
+        ensemble.storage.extenders = extenders;
+      });
+
+      // keep a flat object for fast lookup
+      ensemble.storage.extendersMacs = extendersMacs;
+
+  getDMZ:
+    uri: ${app.baseUrl}/ws/NeMo/Intf/lan:getMIBs
+    method: 'POST'
+    mockResponse: 
+      body: ${ mock_getDMZ }
+    headers:
+      'Content-Type': 'application/x-sah-ws-4-call+json'
+      'Authorization': 'X-Sah ${ensemble.storage.get("contextId")}'
+      'X-Context': '${ensemble.storage.get("contextId")}'
+      'Cookie': '${ensemble.storage.get("cookie")}'
+    body:
+      "service": "Firewall"
+      "method": "getDMZ"
+      "parameters": { }
+
+
+  getIPv6OpenPorts:
+    uri: ${app.baseUrl}/ws/NeMo/Intf/lan:getMIBs
+    method: 'POST'
+    mockResponse: 
+      body: ${ mock_getIPv6OpenPorts }
+    headers:
+      'Content-Type': 'application/x-sah-ws-4-call+json'
+      'Authorization': 'X-Sah ${ensemble.storage.get("contextId")}'
+      'X-Context': '${ensemble.storage.get("contextId")}'
+      'Cookie': '${ensemble.storage.get("cookie")}'
+    body:
+      "service": "Firewall"
+      "method": "getPinhole"
+      "parameters": {}
+    onResponse:
+      executeCode:
+        body: |
+          //@code
+          var ipv6OpenPorts = [];
+          var ipv6DmzDevices = [];
+          
+          for (key in response.body.status) {
+            ipv6OpenPorts.push(response.body.status[key]);
+
+            // if the port is 1-65535, add to DMZ list
+            if (response.body.status[key].DestinationPort == "1-65535")
+              ipv6DmzDevices.push(response.body.status[key]);
+          }
+            
+          response.body.CustomList = ipv6OpenPorts;
+          response.body.DmzList = ipv6DmzDevices;
+
+
+  getTopology:
+    uri: ${app.baseUrl}/ws/NeMo/Intf/lan:getMIBs
+    method: 'POST'
+    mockResponse: 
+      body: ${ mock_getTopology }
+    headers:
+      'Content-Type': 'application/x-sah-ws-4-call+json'
+      'Authorization': 'X-Sah ${ensemble.storage.get("contextId")}'
+      'X-Context': '${ensemble.storage.get("contextId")}'
+      'Cookie': '${ensemble.storage.get("cookie")}'
+    body:
+      "service": "Devices.Device.lan"
+      "method": "topology"
+      "parameters":
+        "expression": "not logical"
+        "flags": "no_recurse|no_actions"
+    onResponse: |
+      var ethPorts = {};
+      response.body.status[0].Children.map(function (i) {
+        var tagsArray = i.Tags.split(' ');
+        if (tagsArray.includes('eth') && tagsArray.includes('interface')) {
+          i.CurrentBitRateFormatted = formatSpeed(i.CurrentBitRate);
+          ethPorts[i.Key] = i;
+        }
+      });
+      ensemble.storage.ethPorts = ethPorts;
+
+  getIptvIp:
+    uri: ${app.baseUrl}/ws/NeMo/Intf/lan:getMIBs
+    method: 'POST'
+    mockResponse: 
+      body: ${ mock_getIptvIp }
+    headers:
+      'Content-Type': 'application/x-sah-ws-4-call+json'
+      'Authorization': 'X-Sah ${ensemble.storage.get("contextId")}'
+      'X-Context': '${ensemble.storage.get("contextId")}'
+      'Cookie': '${ensemble.storage.get("cookie")}'
+    body:
+      "service": "NeMo.Intf.iptv"
+      "method": "luckyAddrAddress"
+      "parameters":
+        "flag": "ipv4"
+        "traverse": "down"
+  
+  getGlobalIPV6:
+    url: ${app.baseUrl}/ws/NeMo/Intf/lan:getMIBs
+    method: 'POST'
+    mockResponse: 
+      body: ${ mock_getGlobalIPV6 }
+    headers:
+      'Content-Type': 'application/x-sah-ws-4-call+json'
+      'Authorization': 'X-Sah ${ensemble.storage.get("contextId")}'
+      'X-Context': '${ensemble.storage.get("contextId")}'
+      'Cookie': '${ensemble.storage.get("cookie")}'
+    body:
+      "service": "NeMo.Intf.data"
+      "method": "luckyAddrAddress"
+      "parameters":
+        "flag": "ipv6 && global && @gua"
+        "traverse": "down"
+
+
+  runUpstreamSpeedTest:
+    uri: ${app.baseUrl}/ws/NeMo/Intf/lan:getMIBs
+    method: 'POST'
+    headers:
+      'Content-Type': 'application/x-sah-ws-4-call+json'
+      'Authorization': 'X-Sah ${ensemble.storage.get("contextId")}'
+      'X-Context': '${ensemble.storage.get("contextId")}'
+      'Cookie': '${ensemble.storage.get("cookie")}'
+    mockResponse:
+      body: ${ mock_runUpstreamSpeedTest }
+    body:
+      "service": "SpeedTest.Diagnostics.Upload"
+      "method": "runDiagnostics"
+      "parameters": ""
+
+  runDownstreamSpeedTest:
+    uri: ${app.baseUrl}/ws/NeMo/Intf/lan:getMIBs
+    method: 'POST'
+    headers:
+      'Content-Type': 'application/x-sah-ws-4-call+json'
+      'Authorization': 'X-Sah ${ensemble.storage.get("contextId")}'
+      'X-Context': '${ensemble.storage.get("contextId")}'
+      'Cookie': '${ensemble.storage.get("cookie")}'
+    mockResponse:
+      body: ${ mock_runDownstreamSpeedTest }
+    body:
+      "service": "SpeedTest.Diagnostics.Download"
+      "method": "runDiagnostics"
+      "parameters": ""
+
+
+  getHybridAccessStatus:
+    uri: ${app.baseUrl}/ws/NeMo/Intf/lan:getMIBs
+    method: 'POST'
+    mockResponse: 
+      body: ${ mock_getHybridAccessStatus }
+    headers:
+      'Content-Type': 'application/x-sah-ws-4-call+json'
+      'Authorization': 'X-Sah ${ensemble.storage.get("contextId")}'
+      'X-Context': '${ensemble.storage.get("contextId")}'
+      'Cookie': '${ensemble.storage.get("cookie")}'
+    body:
+      "service": "Tessares"
+      "method": "get"
+      "parameters": {}
+    onResponse: |
+      if (response.body.status != null && response.body.status.Status != null) {
+        var cleanedStatusValue = response.body.status.Status.replace(/\n/g, '');
+        response.body.status.Status = cleanedStatusValue;
+      }
+
+
+  getDhcpSettings:
+    uri: ${app.baseUrl}/ws/NeMo/Intf/lan:getMIBs
+    method: 'POST'
+    mockResponse: 
+      body: ${ mock_getDhcpSettings }
+    headers:
+      'Content-Type': 'application/x-sah-ws-4-call+json'
+      'Authorization': 'X-Sah ${ensemble.storage.get("contextId")}'
+      'X-Context': '${ensemble.storage.get("contextId")}'
+      'Cookie': '${ensemble.storage.get("cookie")}'
+    body:
+      "service": "DHCPv4.Server"
+      "method": "getDHCPServerPool"
+      "parameters":
+        "id": "default"
+    onResponse: |
+      var deviatingFromDefaults = false;
+
+      if ( getDhcpSettings.body.status.default.Server != defaultDhcp.server)
+        deviatingFromDefaults = true;
+      if ( getDhcpSettings.body.status.default.SubnetMask != defaultDhcp.subnetMask)
+        deviatingFromDefaults = true;
+
+      response.body.deviatingFromDefaults = deviatingFromDefaults;
+      ensemble.storage.showHybridAccessWarning = deviatingFromDefaults;
+
+  startPing:
+    inputs: [ ipversion, hostname ]
+    uri: ${app.baseUrl}/ws/NeMo/Intf/lan:getMIBs
+    method: 'POST'
+    mockResponse: 
+      body: ${ mock_startPing }
+    headers:
+      'Content-Type': 'application/x-sah-ws-4-call+json'
+      'Authorization': 'X-Sah ${ensemble.storage.get("contextId")}'
+      'X-Context': '${ensemble.storage.get("contextId")}'
+      'Cookie': '${ensemble.storage.get("cookie")}'
+    body:
+      service: IPPingDiagnostics
+      method: execDiagnostic
+      parameters: 
+        ipHost: ${hostname}
+        ProtocolVersion: ${ipversion}
+
+  getTime:
+    uri: ${app.baseUrl}/ws/NeMo/Intf/lan:getMIBs
+    method: 'POST'
+    mockResponse: 
+      body: ${ mock_getTime }
+    headers:
+      'Content-Type': 'application/x-sah-ws-4-call+json'
+      'Authorization': 'X-Sah ${ensemble.storage.get("contextId")}'
+      'X-Context': '${ensemble.storage.get("contextId")}'
+      'Cookie': '${ensemble.storage.get("cookie")}'
+      'X-Sah-Request-Type': 'idle'
+    body:
+      "service": "Time"
+      "method": "getTime"
+      "parameters": ""
+
+Global: |
+  
+  function reformatDateTime (d) {
+    var dd = d.substring(8,10);
+    var mm = d.substring(5,7);
+    var yyyy = d.substring(0,4);
+    var time = d.substring(11,19);
+    return (dd + '-' + mm + '-' + yyyy + '  ' + time);
+  }  
+  
+  function getWifiSpeed(download,upload) {
+    var d = '0';
+    if (download>1000000)
+      d = Math.round(download / 1000000) + ' Gbps';
+    else if (download>0)
+      d = Math.round(download / 1000) + ' Mbps';
+  
+    var u = '0';
+    if (upload>1000000)
+      u = Math.round(upload / 1000000) + ' Gbps';
+    else if (upload>0)
+      u = Math.round(upload / 1000) + ' Mbps';
+  
+    return (d + ' / ' + u);
+  }
+  
+  
+  
+  
+  function getDeviceConnectionDetails (ULink, InterfaceName) {
+    var connectionDetails = {
+      'type': '-',
+      'typeLabel': '-',
+      'networklabel': '-'
+    }
+
+    if (ULink.Type == "ethernet") {
+      var portNumber = reformatEthernetPort(ULink.Key);
+      connectionDetails = {
+        'type': 'Ethernet',
+        'typeLabel': 'r@kpn.local_network.connection_type_ethernet',
+        'networklabel': portNumber
+      }
+    } else if (ULink.Type == "wifi") {
+      connectionDetails = {
+        'type': 'WiFi',
+        'typeLabel': 'r@kpn.local_network.connection_type_wifi',
+        'networklabel': ensemble.storage.get(ULink.Key)
+      }
+    } else if (ULink.Type == "HNID") {
+      var portNumber = reformatEthernetPort(InterfaceName);
+      connectionDetails = {
+        'type': 'Ethernet',
+        'typeLabel': 'r@kpn.local_network.connection_type_ethernet',
+        'networklabel': portNumber + ' / Switch'
+      }
+    }
+  
+    return (connectionDetails);
+  }
+
+
+  function reformatEthernetPort (interface) {
+    var ethPort = '';
+    if (interface == 'ETH0')
+      ethPort = 'Ethernet 1'
+    else if (interface == 'ETH1')
+      ethPort = 'Ethernet 2'
+    else if (interface == 'ETH2')
+      ethPort = 'Ethernet 3'
+    else if (interface == 'ETH3')
+      ethPort = 'Ethernet 4'
+
+    return (ethPort);
+  }
+  
+  function getGhostDeviceMac (inputMac) {
+
+    // get last two characters
+    var lastTwo = inputMac.substring(15,17);
+    var lastTwoNum = parseInt(lastTwo, 16);
+
+    // adjust to get the ghost device last two
+    var ghostDeviceLastTwo = lastTwoNum - 7;
+    ghostDeviceLastTwoNum = ghostDeviceLastTwo.toString(16);
+
+    // ghost device full mac
+    var ghostDeviceMac = inputMac.substring(0,14) + ':' + ghostDeviceLastTwoNum.toUpperCase();
+
+    return(ghostDeviceMac);
+  }
+
+  function getObjectLength(obj) {
+  var count = 0;
+  for (var key in obj) {
+    if (key != null) {
+      count++;
+    }
+  }
+  return count;
+  }

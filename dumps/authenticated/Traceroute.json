@@ -1,0 +1,268 @@
+{
+  "objectInfo": {
+    "indexPath": "",
+    "keyPath": "",
+    "name": "Traceroute",
+    "key": "Traceroute",
+    "attributes": {},
+    "state": "ready",
+    "parameterCount": 12,
+    "childCount": 1,
+    "instanceCount": 0
+  },
+  "functions": [
+    {
+      "name": "start_diagnostic",
+      "type": "void",
+      "attributes": {},
+      "arguments": [
+        {
+          "name": "host",
+          "type": "string",
+          "attributes": {
+            "mandatory": true
+          }
+        },
+        {
+          "name": "ipversion",
+          "type": "string",
+          "attributes": {}
+        },
+        {
+          "name": "interface",
+          "type": "string",
+          "attributes": {}
+        },
+        {
+          "name": "numberoftries",
+          "type": "uint32",
+          "attributes": {}
+        },
+        {
+          "name": "timeout",
+          "type": "uint32",
+          "attributes": {}
+        },
+        {
+          "name": "datablocksize",
+          "type": "uint32",
+          "attributes": {}
+        },
+        {
+          "name": "dscp",
+          "type": "uint32",
+          "attributes": {}
+        },
+        {
+          "name": "maxhopcount",
+          "type": "uint32",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "name": "stop_diagnostic",
+      "type": "void",
+      "attributes": {},
+      "arguments": []
+    }
+  ],
+  "parameters": [
+    {
+      "name": "DiagnosticState",
+      "type": "string",
+      "attributes": {},
+      "state": "ready",
+      "value": "None",
+      "validator": [
+        "None",
+        "Requested",
+        "Running",
+        "Canceled",
+        "Error",
+        "Error_CannotResolveHostName",
+        "Error_NoRouteToHost",
+        "Error_MaxHopCountExceeded",
+        "Error_Internal",
+        "Error_Other",
+        "Complete"
+      ]
+    },
+    {
+      "name": "Interface",
+      "type": "string",
+      "attributes": {},
+      "state": "ready",
+      "value": "",
+      "validator": {
+        "max": "256"
+      }
+    },
+    {
+      "name": "ProtocolVersion",
+      "type": "string",
+      "attributes": {},
+      "state": "ready",
+      "value": "Any",
+      "validator": [
+        "Any",
+        "IPv4",
+        "IPv6"
+      ]
+    },
+    {
+      "name": "Host",
+      "type": "string",
+      "attributes": {},
+      "state": "ready",
+      "value": "",
+      "validator": {
+        "max": "256"
+      }
+    },
+    {
+      "name": "NumberOfTries",
+      "type": "uint32",
+      "attributes": {},
+      "state": "ready",
+      "value": 3,
+      "validator": {
+        "min": "1",
+        "max": "3"
+      }
+    },
+    {
+      "name": "Timeout",
+      "type": "uint32",
+      "attributes": {},
+      "state": "ready",
+      "value": 5000,
+      "validator": {
+        "min": "1"
+      }
+    },
+    {
+      "name": "DataBlockSize",
+      "type": "uint32",
+      "attributes": {},
+      "state": "ready",
+      "value": 38,
+      "validator": {
+        "min": "1",
+        "max": "65535"
+      }
+    },
+    {
+      "name": "DSCP",
+      "type": "uint32",
+      "attributes": {},
+      "state": "ready",
+      "value": 0,
+      "validator": {
+        "min": "0",
+        "max": "63"
+      }
+    },
+    {
+      "name": "MaxHopCount",
+      "type": "uint32",
+      "attributes": {},
+      "state": "ready",
+      "value": 30,
+      "validator": {
+        "min": "1",
+        "max": "64"
+      }
+    },
+    {
+      "name": "IPAddressUsed",
+      "type": "string",
+      "attributes": {
+        "read_only": true
+      },
+      "state": "ready",
+      "value": "",
+      "validator": {
+        "max": "45"
+      }
+    },
+    {
+      "name": "ResponseTime",
+      "type": "uint32",
+      "attributes": {
+        "read_only": true
+      },
+      "state": "ready",
+      "value": 0
+    },
+    {
+      "name": "RouteHopsNumberOfEntries",
+      "type": "uint32",
+      "attributes": {
+        "read_only": true
+      },
+      "state": "ready",
+      "value": 0
+    }
+  ],
+  "children": [
+    {
+      "objectInfo": {
+        "indexPath": "Traceroute",
+        "keyPath": "Traceroute",
+        "name": "RouteHops",
+        "key": "RouteHops",
+        "attributes": {
+          "template": true
+        },
+        "state": "ready",
+        "parameterCount": 4,
+        "childCount": 0,
+        "instanceCount": 0
+      },
+      "templateInfo": {
+        "maxInstances": 4294967295
+      },
+      "functions": [],
+      "parameters": [
+        {
+          "name": "Host",
+          "type": "string",
+          "attributes": {},
+          "state": "ready",
+          "value": "",
+          "validator": {
+            "max": "256"
+          }
+        },
+        {
+          "name": "HostAddress",
+          "type": "string",
+          "attributes": {},
+          "state": "ready",
+          "value": ""
+        },
+        {
+          "name": "ErrorCode",
+          "type": "uint32",
+          "attributes": {},
+          "state": "ready",
+          "value": 0
+        },
+        {
+          "name": "RTTimes",
+          "type": "string",
+          "attributes": {},
+          "state": "ready",
+          "value": "",
+          "validator": {
+            "max": "16"
+          }
+        }
+      ],
+      "children": [],
+      "instances": []
+    }
+  ],
+  "instances": []
+}

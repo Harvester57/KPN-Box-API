@@ -1,0 +1,108 @@
+{
+  "objectInfo": {
+    "indexPath": "",
+    "keyPath": "",
+    "name": "DeviceInfo",
+    "key": "DeviceInfo",
+    "attributes": {},
+    "state": "ready",
+    "parameterCount": 30,
+    "childCount": 4,
+    "instanceCount": 0
+  },
+  "functions": [
+    {
+      "name": "get",
+      "type": "variant",
+      "attributes": {},
+      "arguments": []
+    },
+    {
+      "name": "getPairingInfo",
+      "type": "variant",
+      "attributes": {},
+      "arguments": []
+    }
+  ],
+  "parameters": [
+    {
+      "name": "ProductClass",
+      "type": "string",
+      "attributes": {
+        "read_only": true
+      },
+      "state": "ready",
+      "value": "F5359s",
+      "validator": {
+        "max": "64"
+      }
+    },
+    {
+      "name": "SerialNumber",
+      "type": "string",
+      "attributes": {
+        "read_only": true
+      },
+      "state": "ready",
+      "value": "SN0000000000001",
+      "validator": {
+        "max": "64"
+      }
+    },
+    {
+      "name": "SoftwareVersion",
+      "type": "string",
+      "attributes": {
+        "read_only": true
+      },
+      "state": "ready",
+      "value": "V12.C.26.04.02",
+      "validator": {
+        "max": "64"
+      }
+    },
+    {
+      "name": "AdditionalSoftwareVersion",
+      "type": "string",
+      "attributes": {
+        "read_only": true
+      },
+      "state": "ready",
+      "value": "",
+      "validator": {
+        "max": "64"
+      }
+    },
+    {
+      "name": "BaseMAC",
+      "type": "string",
+      "attributes": {
+        "read_only": true
+      },
+      "state": "ready",
+      "value": "02:00:00:00:01:00"
+    }
+  ],
+  "children": [
+    {
+      "objectInfo": {
+        "indexPath": "DeviceInfo",
+        "keyPath": "DeviceInfo",
+        "name": "GatewayInfo",
+        "key": "GatewayInfo",
+        "attributes": {
+          "read_only": true
+        },
+        "state": "ready",
+        "parameterCount": 3,
+        "childCount": 0,
+        "instanceCount": 0
+      },
+      "functions": [],
+      "parameters": [],
+      "children": [],
+      "instances": []
+    }
+  ],
+  "instances": []
+}

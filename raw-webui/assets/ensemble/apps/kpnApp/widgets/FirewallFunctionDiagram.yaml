@@ -1,0 +1,82 @@
+Widget:
+  inputs:
+  body:
+    Row:
+      styles:
+        crossAxis: center
+        gap: 16
+        width: 440
+      children:
+        - Column:
+            styles:
+              crossAxis: center
+              gap: 8
+            children:
+              - Icon:
+                  name: 0xe970
+                  library: kpnSI
+                  styles:
+                    size: 80
+                    color: 0xFF009900
+              - Text:
+                  text: internet
+                  styles:
+                    textStyle:
+                      color: 0xFF009900
+                      fontWeight: w600
+        - Column:
+            styles:
+              crossAxis: center
+              gap: 8
+            children:
+              - Image:
+                  source: arrow_left.png
+                  styles:
+                    width: 48
+              - Text:
+                  text: " "
+        - Column:
+            styles:
+              crossAxis: center
+              gap: 8
+            children:
+              - Icon:
+                  name: 0xe9cc
+                  library: kpnSI
+                  styles:
+                    size: 80
+                    color: 0xFF009900
+              - Text:
+                  text: modem
+                  styles:
+                    textStyle:
+                      color: 0xFF009900
+                      fontWeight: w600
+        - Column:
+            styles:
+              crossAxis: center
+              gap: 8
+            children:
+              - Image:
+                  source: arrow_left.png
+                  styles:
+                    width: 48
+              - Text:
+                  text: " "
+        - Column:
+            styles:
+              crossAxis: center
+              gap: 8
+            children:
+              - Icon:
+                  name: 0xE96A
+                  library: kpnSI
+                  styles:
+                    size: 80
+                    color: 0xFF009900
+              - Text:
+                  text: thuisnetwerk
+                  styles:
+                    textStyle:
+                      color: 0xFF009900
+                      fontWeight: w600

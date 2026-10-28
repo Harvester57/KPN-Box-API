@@ -1,0 +1,6 @@
+{
+    "baseUrl": "http://mijnmodem.kpn",
+    "useBrowserUrl": true,
+    "envVariables": {
+    }
+}

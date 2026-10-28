@@ -1,0 +1,143 @@
+{
+  "objectInfo": {
+    "indexPath": "",
+    "keyPath": "",
+    "name": "UserInterface",
+    "key": "UserInterface",
+    "attributes": {
+      "persistent": true
+    },
+    "state": "ready",
+    "parameterCount": 5,
+    "childCount": 0,
+    "instanceCount": 0
+  },
+  "functions": [
+    {
+      "name": "getLanguage",
+      "type": "string",
+      "attributes": {},
+      "arguments": [
+        {
+          "name": "availableLanguages",
+          "type": "string",
+          "attributes": {
+            "out": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "setLanguage",
+      "type": "bool",
+      "attributes": {},
+      "arguments": [
+        {
+          "name": "currentLanguage",
+          "type": "string",
+          "attributes": {
+            "mandatory": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "setState",
+      "type": "string",
+      "attributes": {},
+      "arguments": [
+        {
+          "name": "currentState",
+          "type": "string",
+          "attributes": {
+            "mandatory": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "getState",
+      "type": "string",
+      "attributes": {},
+      "arguments": []
+    },
+    {
+      "name": "export",
+      "type": "bool",
+      "attributes": {},
+      "arguments": [
+        {
+          "name": "fileName",
+          "type": "string",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "name": "import",
+      "type": "bool",
+      "attributes": {},
+      "arguments": [
+        {
+          "name": "fileName",
+          "type": "string",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "name": "getDebugInformation",
+      "type": "variant",
+      "attributes": {},
+      "arguments": []
+    }
+  ],
+  "parameters": [
+    {
+      "name": "AvailableLanguages",
+      "type": "string",
+      "attributes": {
+        "read_only": true
+      },
+      "state": "ready",
+      "value": "en"
+    },
+    {
+      "name": "CurrentLanguage",
+      "type": "string",
+      "attributes": {
+        "persistent": true
+      },
+      "state": "ready",
+      "value": "en",
+      "validator": [
+        "en"
+      ]
+    },
+    {
+      "name": "BackupFileName",
+      "type": "string",
+      "attributes": {
+        "persistent": true
+      },
+      "state": "ready",
+      "value": ""
+    },
+    {
+      "name": "CurrentState",
+      "type": "string",
+      "attributes": {
+        "persistent": true
+      },
+      "state": "ready",
+      "value": "connected",
+      "validator": [
+        "installed",
+        "connected",
+        ""
+      ]
+    }
+  ],
+  "children": [],
+  "instances": []
+}

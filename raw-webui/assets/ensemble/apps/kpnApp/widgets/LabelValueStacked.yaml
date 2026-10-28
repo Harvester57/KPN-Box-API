@@ -1,0 +1,21 @@
+Widget:
+  inputs: [label, value, largeValue]
+  body:
+    Column:
+      styles:
+        gap: 2
+      children:
+        - Text:
+            text: ${label}
+            selectable: true
+            styles:
+              textStyle:
+                color: grey
+                fontSize: 13
+        - Text:
+            text: ${value}
+            selectable: true
+            styles:
+              textStyle:
+                fontSize: "${ largeValue ? 22 : 16 }"
+                fontWeight: "${ largeValue ? 'w600' : 'w400' }"

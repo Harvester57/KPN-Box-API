@@ -1,0 +1,436 @@
+{
+  "objectInfo": {
+    "indexPath": "",
+    "keyPath": "",
+    "name": "WebuiupgradeService",
+    "key": "WebuiupgradeService",
+    "attributes": {
+      "persistent": true
+    },
+    "state": "ready",
+    "parameterCount": 12,
+    "childCount": 3,
+    "instanceCount": 0
+  },
+  "functions": [
+    {
+      "name": "openfile",
+      "type": "openfile_return_t",
+      "attributes": {},
+      "arguments": [
+        {
+          "name": "filemap",
+          "type": "filemap_t",
+          "attributes": {}
+        },
+        {
+          "name": "cert",
+          "type": "bool",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "name": "verifyRUIVersion",
+      "type": "bool",
+      "attributes": {},
+      "arguments": [
+        {
+          "name": "filetype",
+          "type": "string",
+          "attributes": {}
+        },
+        {
+          "name": "version",
+          "type": "string",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "name": "getLatestVersion",
+      "type": "void",
+      "attributes": {},
+      "arguments": [
+        {
+          "name": "useCachedValue",
+          "type": "bool",
+          "attributes": {}
+        },
+        {
+          "name": "url",
+          "type": "string",
+          "attributes": {}
+        },
+        {
+          "name": "updateAvailable",
+          "type": "bool",
+          "attributes": {
+            "out": true
+          }
+        },
+        {
+          "name": "currentVersion",
+          "type": "string",
+          "attributes": {
+            "out": true
+          }
+        },
+        {
+          "name": "newVersion",
+          "type": "string",
+          "attributes": {
+            "out": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "upgrade",
+      "type": "void",
+      "attributes": {},
+      "arguments": [
+        {
+          "name": "url",
+          "type": "string",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "name": "getReleaseNotes",
+      "type": "void",
+      "attributes": {},
+      "arguments": [
+        {
+          "name": "version",
+          "type": "string",
+          "attributes": {}
+        },
+        {
+          "name": "language",
+          "type": "string",
+          "attributes": {}
+        },
+        {
+          "name": "releaseNotes",
+          "type": "string",
+          "attributes": {
+            "out": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "isCustomFileTypeSupported",
+      "type": "bool",
+      "attributes": {},
+      "arguments": [
+        {
+          "name": "filetype",
+          "type": "string",
+          "attributes": {}
+        },
+        {
+          "name": "cert",
+          "type": "bool",
+          "attributes": {}
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "name": "SOPMinimumVersion",
+      "type": "string",
+      "attributes": {
+        "persistent": true
+      },
+      "state": "ready",
+      "value": "0"
+    },
+    {
+      "name": "URL",
+      "type": "string",
+      "attributes": {
+        "persistent": true
+      },
+      "state": "ready",
+      "value": "https://sah-upgrade.kpn.com/B12-latest.rui"
+    },
+    {
+      "name": "ReleaseNotesURL",
+      "type": "string",
+      "attributes": {
+        "persistent": true
+      },
+      "state": "ready",
+      "value": ""
+    },
+    {
+      "name": "ReleaseNotesTypes",
+      "type": "string",
+      "attributes": {
+        "persistent": true
+      },
+      "state": "ready",
+      "value": "text/plain,application/json,text/html,application/octet-stream"
+    },
+    {
+      "name": "ReleaseNotesPubkey",
+      "type": "string",
+      "attributes": {
+        "persistent": true
+      },
+      "state": "ready",
+      "value": "/usr/lib/webuiupgrade_plugin/PublicKey"
+    },
+    {
+      "name": "MinimumDelay",
+      "type": "uint32",
+      "attributes": {
+        "persistent": true
+      },
+      "state": "ready",
+      "value": 0
+    },
+    {
+      "name": "LastSyncTime",
+      "type": "date_time",
+      "attributes": {
+        "read_only": true
+      },
+      "state": "ready",
+      "value": "2026-10-25T01:19:00Z"
+    },
+    {
+      "name": "MaxCachedVersionAge",
+      "type": "uint32",
+      "attributes": {
+        "persistent": true
+      },
+      "state": "ready",
+      "value": 0
+    },
+    {
+      "name": "NewVersion",
+      "type": "string",
+      "attributes": {
+        "read_only": true
+      },
+      "state": "ready",
+      "value": "26.04.02.0"
+    },
+    {
+      "name": "UpgradeOnly",
+      "type": "bool",
+      "attributes": {
+        "persistent": true
+      },
+      "state": "ready",
+      "value": true
+    },
+    {
+      "name": "Enable",
+      "type": "bool",
+      "attributes": {
+        "persistent": true
+      },
+      "state": "ready",
+      "value": true
+    },
+    {
+      "name": "Status",
+      "type": "string",
+      "attributes": {
+        "read_only": true
+      },
+      "state": "ready",
+      "value": ""
+    }
+  ],
+  "children": [
+    {
+      "objectInfo": {
+        "indexPath": "WebuiupgradeService",
+        "keyPath": "WebuiupgradeService",
+        "name": "VendorConfigFile",
+        "key": "VendorConfigFile",
+        "attributes": {
+          "read_only": true,
+          "template": true
+        },
+        "state": "ready",
+        "parameterCount": 4,
+        "childCount": 0,
+        "instanceCount": 0
+      },
+      "templateInfo": {
+        "maxInstances": 4294967295
+      },
+      "functions": [],
+      "parameters": [
+        {
+          "name": "FileType",
+          "type": "string",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": ""
+        },
+        {
+          "name": "URL",
+          "type": "string",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": ""
+        },
+        {
+          "name": "Enable",
+          "type": "bool",
+          "attributes": {
+            "persistent": true
+          },
+          "state": "ready",
+          "value": false
+        },
+        {
+          "name": "AlwaysAllowTLSAuthentication",
+          "type": "bool",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": false
+        }
+      ],
+      "children": [],
+      "instances": []
+    },
+    {
+      "objectInfo": {
+        "indexPath": "WebuiupgradeService",
+        "keyPath": "WebuiupgradeService",
+        "name": "AutoCheck",
+        "key": "AutoCheck",
+        "attributes": {
+          "persistent": true
+        },
+        "state": "ready",
+        "parameterCount": 4,
+        "childCount": 0,
+        "instanceCount": 0
+      },
+      "functions": [],
+      "parameters": [
+        {
+          "name": "Enable",
+          "type": "bool",
+          "attributes": {
+            "persistent": true
+          },
+          "state": "ready",
+          "value": false
+        },
+        {
+          "name": "CheckAtBoot",
+          "type": "bool",
+          "attributes": {
+            "persistent": true
+          },
+          "state": "ready",
+          "value": false
+        },
+        {
+          "name": "Interval",
+          "type": "uint32",
+          "attributes": {
+            "persistent": true
+          },
+          "state": "ready",
+          "value": 86400
+        },
+        {
+          "name": "TimeReference",
+          "type": "date_time",
+          "attributes": {
+            "persistent": true
+          },
+          "state": "ready",
+          "value": "0001-01-01T00:00:00Z"
+        }
+      ],
+      "children": [],
+      "instances": []
+    },
+    {
+      "objectInfo": {
+        "indexPath": "WebuiupgradeService",
+        "keyPath": "WebuiupgradeService",
+        "name": "Authentication",
+        "key": "Authentication",
+        "attributes": {
+          "persistent": true
+        },
+        "state": "ready",
+        "parameterCount": 5,
+        "childCount": 0,
+        "instanceCount": 0
+      },
+      "functions": [],
+      "parameters": [
+        {
+          "name": "Username",
+          "type": "string",
+          "attributes": {
+            "persistent": true
+          },
+          "state": "ready",
+          "value": ""
+        },
+        {
+          "name": "Password",
+          "type": "string",
+          "attributes": {
+            "persistent": true
+          },
+          "state": "ready",
+          "value": ""
+        },
+        {
+          "name": "CACert",
+          "type": "string",
+          "attributes": {
+            "persistent": true
+          },
+          "state": "ready",
+          "value": "/usr/share/ca-certificates/sah-upgrade.kpn.com.pem"
+        },
+        {
+          "name": "ClientCert",
+          "type": "string",
+          "attributes": {
+            "persistent": true
+          },
+          "state": "ready",
+          "value": ""
+        },
+        {
+          "name": "PrivateKey",
+          "type": "string",
+          "attributes": {
+            "persistent": true
+          },
+          "state": "ready",
+          "value": ""
+        }
+      ],
+      "children": [],
+      "instances": []
+    }
+  ],
+  "instances": []
+}

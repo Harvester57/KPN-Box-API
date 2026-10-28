@@ -1,0 +1,2262 @@
+{
+  "objectInfo": {
+    "indexPath": "",
+    "keyPath": "",
+    "name": "VPN",
+    "key": "VPN",
+    "attributes": {
+      "persistent": true
+    },
+    "state": "ready",
+    "parameterCount": 6,
+    "childCount": 4,
+    "instanceCount": 0
+  },
+  "functions": [
+    {
+      "name": "setServer",
+      "type": "void",
+      "attributes": {},
+      "arguments": [
+        {
+          "name": "server",
+          "type": "string",
+          "attributes": {
+            "mandatory": true
+          }
+        },
+        {
+          "name": "enable",
+          "type": "bool",
+          "attributes": {}
+        },
+        {
+          "name": "settings",
+          "type": "variant",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "name": "deleteServer",
+      "type": "void",
+      "attributes": {},
+      "arguments": [
+        {
+          "name": "server",
+          "type": "string",
+          "attributes": {
+            "mandatory": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "getServer",
+      "type": "void",
+      "attributes": {},
+      "arguments": [
+        {
+          "name": "server",
+          "type": "string",
+          "attributes": {
+            "mandatory": true
+          }
+        },
+        {
+          "name": "settings",
+          "type": "variant",
+          "attributes": {
+            "out": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "listServers",
+      "type": "void",
+      "attributes": {},
+      "arguments": [
+        {
+          "name": "servers",
+          "type": "list",
+          "attributes": {
+            "out": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "setServerClient",
+      "type": "void",
+      "attributes": {},
+      "arguments": [
+        {
+          "name": "server",
+          "type": "string",
+          "attributes": {
+            "mandatory": true
+          }
+        },
+        {
+          "name": "client",
+          "type": "string",
+          "attributes": {
+            "mandatory": true
+          }
+        },
+        {
+          "name": "enable",
+          "type": "bool",
+          "attributes": {}
+        },
+        {
+          "name": "settings",
+          "type": "variant",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "name": "deleteServerClient",
+      "type": "void",
+      "attributes": {},
+      "arguments": [
+        {
+          "name": "server",
+          "type": "string",
+          "attributes": {
+            "mandatory": true
+          }
+        },
+        {
+          "name": "client",
+          "type": "string",
+          "attributes": {
+            "mandatory": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "getServerClient",
+      "type": "void",
+      "attributes": {},
+      "arguments": [
+        {
+          "name": "server",
+          "type": "string",
+          "attributes": {
+            "mandatory": true
+          }
+        },
+        {
+          "name": "client",
+          "type": "string",
+          "attributes": {
+            "mandatory": true
+          }
+        },
+        {
+          "name": "settings",
+          "type": "variant",
+          "attributes": {
+            "out": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "listServerClients",
+      "type": "void",
+      "attributes": {},
+      "arguments": [
+        {
+          "name": "server",
+          "type": "string",
+          "attributes": {
+            "mandatory": true
+          }
+        },
+        {
+          "name": "clients",
+          "type": "list",
+          "attributes": {
+            "out": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "getServersConfig",
+      "type": "void",
+      "attributes": {},
+      "arguments": [
+        {
+          "name": "config",
+          "type": "variant",
+          "attributes": {
+            "out": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "disconnectServerClient",
+      "type": "void",
+      "attributes": {},
+      "arguments": [
+        {
+          "name": "server",
+          "type": "string",
+          "attributes": {
+            "mandatory": true
+          }
+        },
+        {
+          "name": "client",
+          "type": "string",
+          "attributes": {
+            "mandatory": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "enableServer",
+      "type": "void",
+      "attributes": {},
+      "arguments": [
+        {
+          "name": "enable",
+          "type": "bool",
+          "attributes": {}
+        },
+        {
+          "name": "enabled",
+          "type": "bool",
+          "attributes": {
+            "out": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "setSite2Site",
+      "type": "void",
+      "attributes": {},
+      "arguments": [
+        {
+          "name": "name",
+          "type": "string",
+          "attributes": {
+            "mandatory": true
+          }
+        },
+        {
+          "name": "enable",
+          "type": "bool",
+          "attributes": {}
+        },
+        {
+          "name": "settings",
+          "type": "variant",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "name": "deleteSite2Site",
+      "type": "void",
+      "attributes": {},
+      "arguments": [
+        {
+          "name": "name",
+          "type": "string",
+          "attributes": {
+            "mandatory": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "getSite2Site",
+      "type": "void",
+      "attributes": {},
+      "arguments": [
+        {
+          "name": "name",
+          "type": "string",
+          "attributes": {
+            "mandatory": true
+          }
+        },
+        {
+          "name": "settings",
+          "type": "variant",
+          "attributes": {
+            "out": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "listSite2Site",
+      "type": "void",
+      "attributes": {},
+      "arguments": [
+        {
+          "name": "names",
+          "type": "list",
+          "attributes": {
+            "out": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "getSite2SitesConfig",
+      "type": "void",
+      "attributes": {},
+      "arguments": [
+        {
+          "name": "config",
+          "type": "variant",
+          "attributes": {
+            "out": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "disconnectSite2Site",
+      "type": "void",
+      "attributes": {},
+      "arguments": [
+        {
+          "name": "name",
+          "type": "string",
+          "attributes": {
+            "mandatory": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "enableSite2Site",
+      "type": "void",
+      "attributes": {},
+      "arguments": [
+        {
+          "name": "enable",
+          "type": "bool",
+          "attributes": {}
+        },
+        {
+          "name": "enabled",
+          "type": "bool",
+          "attributes": {
+            "out": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "export",
+      "type": "bool",
+      "attributes": {},
+      "arguments": [
+        {
+          "name": "fileName",
+          "type": "string",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "name": "import",
+      "type": "bool",
+      "attributes": {},
+      "arguments": [
+        {
+          "name": "fileName",
+          "type": "string",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "name": "setIPsecConfiguration",
+      "type": "void",
+      "attributes": {},
+      "arguments": [
+        {
+          "name": "profile",
+          "type": "string",
+          "attributes": {
+            "mandatory": true
+          }
+        },
+        {
+          "name": "settings",
+          "type": "variant",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "name": "deleteIPsecConfiguration",
+      "type": "void",
+      "attributes": {},
+      "arguments": [
+        {
+          "name": "profile",
+          "type": "string",
+          "attributes": {
+            "mandatory": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "getIPsecConfiguration",
+      "type": "void",
+      "attributes": {},
+      "arguments": [
+        {
+          "name": "profile",
+          "type": "string",
+          "attributes": {
+            "mandatory": true
+          }
+        },
+        {
+          "name": "settings",
+          "type": "variant",
+          "attributes": {
+            "out": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "listIPsecConfigurations",
+      "type": "void",
+      "attributes": {},
+      "arguments": [
+        {
+          "name": "profiles",
+          "type": "list",
+          "attributes": {
+            "out": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "setPPPConfiguration",
+      "type": "void",
+      "attributes": {},
+      "arguments": [
+        {
+          "name": "profile",
+          "type": "string",
+          "attributes": {
+            "mandatory": true
+          }
+        },
+        {
+          "name": "settings",
+          "type": "variant",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "name": "deletePPPConfiguration",
+      "type": "void",
+      "attributes": {},
+      "arguments": [
+        {
+          "name": "profile",
+          "type": "string",
+          "attributes": {
+            "mandatory": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "getPPPConfiguration",
+      "type": "void",
+      "attributes": {},
+      "arguments": [
+        {
+          "name": "profile",
+          "type": "string",
+          "attributes": {
+            "mandatory": true
+          }
+        },
+        {
+          "name": "settings",
+          "type": "variant",
+          "attributes": {
+            "out": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "listPPPConfigurations",
+      "type": "void",
+      "attributes": {},
+      "arguments": [
+        {
+          "name": "profiles",
+          "type": "list",
+          "attributes": {
+            "out": true
+          }
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "name": "ServerEnable",
+      "type": "bool",
+      "attributes": {
+        "persistent": true
+      },
+      "state": "ready",
+      "value": true
+    },
+    {
+      "name": "ServerNumberOfEntries",
+      "type": "uint32",
+      "attributes": {
+        "read_only": true
+      },
+      "state": "ready",
+      "value": 0
+    },
+    {
+      "name": "Site2SiteEnable",
+      "type": "bool",
+      "attributes": {
+        "persistent": true
+      },
+      "state": "ready",
+      "value": true
+    },
+    {
+      "name": "Site2SiteNumberOfEntries",
+      "type": "uint32",
+      "attributes": {
+        "read_only": true
+      },
+      "state": "ready",
+      "value": 0
+    },
+    {
+      "name": "IPsecConfigurationNumberOfEntries",
+      "type": "uint32",
+      "attributes": {
+        "read_only": true
+      },
+      "state": "ready",
+      "value": 3
+    },
+    {
+      "name": "PPPConfigurationNumberOfEntries",
+      "type": "uint32",
+      "attributes": {
+        "read_only": true
+      },
+      "state": "ready",
+      "value": 1
+    }
+  ],
+  "children": [
+    {
+      "objectInfo": {
+        "indexPath": "VPN",
+        "keyPath": "VPN",
+        "name": "Server",
+        "key": "Server",
+        "attributes": {
+          "template": true,
+          "persistent": true
+        },
+        "state": "ready",
+        "parameterCount": 21,
+        "childCount": 1,
+        "instanceCount": 0
+      },
+      "templateInfo": {
+        "maxInstances": 4294967295
+      },
+      "functions": [],
+      "parameters": [
+        {
+          "name": "Name",
+          "type": "string",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": ""
+        },
+        {
+          "name": "Enable",
+          "type": "bool",
+          "attributes": {
+            "persistent": true
+          },
+          "state": "ready",
+          "value": false
+        },
+        {
+          "name": "Status",
+          "type": "string",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": "Disabled",
+          "validator": [
+            "Disabled",
+            "Enabling",
+            "Enabled",
+            "Misconfigured",
+            "Error"
+          ]
+        },
+        {
+          "name": "SetupStage",
+          "type": "string",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": "Disabled"
+        },
+        {
+          "name": "AllowedTypes",
+          "type": "string",
+          "attributes": {
+            "persistent": true
+          },
+          "state": "ready",
+          "value": "L2TP-IPsecPSK,IKEv2-IPsecPSK"
+        },
+        {
+          "name": "ListenPort",
+          "type": "uint32",
+          "attributes": {
+            "persistent": true
+          },
+          "state": "ready",
+          "value": 1701
+        },
+        {
+          "name": "Interface",
+          "type": "string",
+          "attributes": {
+            "persistent": true
+          },
+          "state": "ready",
+          "value": "data",
+          "validator": [
+            "data"
+          ]
+        },
+        {
+          "name": "InterfaceIPAddress",
+          "type": "string",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": ""
+        },
+        {
+          "name": "IPsecAuthenticationMethod",
+          "type": "string",
+          "attributes": {
+            "persistent": true
+          },
+          "state": "ready",
+          "value": "PSK",
+          "validator": [
+            "PSK"
+          ]
+        },
+        {
+          "name": "IPsecPreSharedKey",
+          "type": "string",
+          "attributes": {
+            "persistent": true
+          },
+          "state": "ready",
+          "value": ""
+        },
+        {
+          "name": "IPsecConfiguration",
+          "type": "string",
+          "attributes": {
+            "persistent": true
+          },
+          "state": "ready",
+          "value": "default"
+        },
+        {
+          "name": "IPsecConfigurationIKEv2PSK",
+          "type": "string",
+          "attributes": {
+            "persistent": true
+          },
+          "state": "ready",
+          "value": "ikev2psk"
+        },
+        {
+          "name": "IPVersion",
+          "type": "uint32",
+          "attributes": {
+            "persistent": true
+          },
+          "state": "ready",
+          "value": 4,
+          "validator": [
+            "4"
+          ]
+        },
+        {
+          "name": "DHCPPool",
+          "type": "string",
+          "attributes": {
+            "persistent": true
+          },
+          "state": "ready",
+          "value": "default"
+        },
+        {
+          "name": "RemoteHost",
+          "type": "string",
+          "attributes": {
+            "persistent": true
+          },
+          "state": "ready",
+          "value": ""
+        },
+        {
+          "name": "MaxConnections",
+          "type": "uint32",
+          "attributes": {
+            "persistent": true
+          },
+          "state": "ready",
+          "value": 0
+        },
+        {
+          "name": "BlockSIP",
+          "type": "bool",
+          "attributes": {
+            "persistent": true
+          },
+          "state": "ready",
+          "value": false
+        },
+        {
+          "name": "InternetAccessMode",
+          "type": "string",
+          "attributes": {
+            "persistent": true
+          },
+          "state": "ready",
+          "value": "THROUGHVPN",
+          "validator": [
+            "THROUGHVPN",
+            "DIRECTLY",
+            "NOACCESS"
+          ]
+        },
+        {
+          "name": "MaxInstancesOfClients",
+          "type": "uint32",
+          "attributes": {
+            "read_only": true,
+            "persistent": true
+          },
+          "state": "ready",
+          "value": 0
+        },
+        {
+          "name": "PPPConfiguration",
+          "type": "string",
+          "attributes": {
+            "persistent": true
+          },
+          "state": "ready",
+          "value": "default"
+        },
+        {
+          "name": "ClientNumberOfEntries",
+          "type": "uint32",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": 0
+        }
+      ],
+      "children": [
+        {
+          "objectInfo": {
+            "indexPath": "VPN.Server",
+            "keyPath": "VPN.Server",
+            "name": "Client",
+            "key": "Client",
+            "attributes": {
+              "template": true,
+              "persistent": true
+            },
+            "state": "ready",
+            "parameterCount": 17,
+            "childCount": 0,
+            "instanceCount": 0
+          },
+          "templateInfo": {
+            "maxInstances": 4294967295
+          },
+          "functions": [],
+          "parameters": [
+            {
+              "name": "Name",
+              "type": "string",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": ""
+            },
+            {
+              "name": "UniqueIdentifier",
+              "type": "string",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": ""
+            },
+            {
+              "name": "Enable",
+              "type": "bool",
+              "attributes": {
+                "persistent": true
+              },
+              "state": "ready",
+              "value": false
+            },
+            {
+              "name": "Status",
+              "type": "string",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": "Disabled",
+              "validator": [
+                "Disabled",
+                "Enabled",
+                "Misconfigured",
+                "Error"
+              ]
+            },
+            {
+              "name": "Username",
+              "type": "string",
+              "attributes": {
+                "persistent": true
+              },
+              "state": "ready",
+              "value": ""
+            },
+            {
+              "name": "Password",
+              "type": "string",
+              "attributes": {
+                "persistent": true
+              },
+              "state": "ready",
+              "value": ""
+            },
+            {
+              "name": "Type",
+              "type": "string",
+              "attributes": {
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "L2TP-IPsecPSK",
+              "validator": [
+                "L2TP-IPsecPSK",
+                "IKEv2-IPsecPSK"
+              ]
+            },
+            {
+              "name": "IPSecIdentifier",
+              "type": "string",
+              "attributes": {
+                "persistent": true
+              },
+              "state": "ready",
+              "value": ""
+            },
+            {
+              "name": "Connected",
+              "type": "bool",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": false
+            },
+            {
+              "name": "ConnectTimestamp",
+              "type": "date_time",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": "0001-01-01T00:00:00Z"
+            },
+            {
+              "name": "ConnectionDuration",
+              "type": "uint32",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": 0
+            },
+            {
+              "name": "LastConnectTimestamp",
+              "type": "date_time",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "0001-01-01T00:00:00Z"
+            },
+            {
+              "name": "LastConnectionDuration",
+              "type": "uint32",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": 0
+            },
+            {
+              "name": "PublicIPAddress",
+              "type": "string",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": ""
+            },
+            {
+              "name": "Port",
+              "type": "uint32",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": 0
+            },
+            {
+              "name": "PrivateIPAddress",
+              "type": "string",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": ""
+            },
+            {
+              "name": "PPPInterface",
+              "type": "string",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": ""
+            }
+          ],
+          "children": [],
+          "instances": []
+        }
+      ],
+      "instances": []
+    },
+    {
+      "objectInfo": {
+        "indexPath": "VPN",
+        "keyPath": "VPN",
+        "name": "Site2Site",
+        "key": "Site2Site",
+        "attributes": {
+          "template": true,
+          "persistent": true
+        },
+        "state": "ready",
+        "parameterCount": 24,
+        "childCount": 0,
+        "instanceCount": 0
+      },
+      "templateInfo": {
+        "maxInstances": 4294967295
+      },
+      "functions": [],
+      "parameters": [
+        {
+          "name": "Name",
+          "type": "string",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": ""
+        },
+        {
+          "name": "Enable",
+          "type": "bool",
+          "attributes": {
+            "persistent": true
+          },
+          "state": "ready",
+          "value": false
+        },
+        {
+          "name": "Status",
+          "type": "string",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": "Disabled",
+          "validator": [
+            "Disabled",
+            "Enabling",
+            "Enabled",
+            "Misconfigured",
+            "Error"
+          ]
+        },
+        {
+          "name": "SetupStage",
+          "type": "string",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": "Disabled"
+        },
+        {
+          "name": "WANInterface",
+          "type": "string",
+          "attributes": {
+            "persistent": true
+          },
+          "state": "ready",
+          "value": "data"
+        },
+        {
+          "name": "WANInterfaceIPAddress",
+          "type": "string",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": ""
+        },
+        {
+          "name": "LANInterface",
+          "type": "string",
+          "attributes": {
+            "persistent": true
+          },
+          "state": "ready",
+          "value": "lan"
+        },
+        {
+          "name": "LANInterfaceSubnet",
+          "type": "string",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": ""
+        },
+        {
+          "name": "IPsecAuthenticationMethod",
+          "type": "string",
+          "attributes": {
+            "persistent": true
+          },
+          "state": "ready",
+          "value": "PSK",
+          "validator": [
+            "PSK"
+          ]
+        },
+        {
+          "name": "IPsecPreSharedKey",
+          "type": "string",
+          "attributes": {
+            "persistent": true
+          },
+          "state": "ready",
+          "value": ""
+        },
+        {
+          "name": "IPsecConfiguration",
+          "type": "string",
+          "attributes": {
+            "persistent": true
+          },
+          "state": "ready",
+          "value": "s2s-dfault"
+        },
+        {
+          "name": "IPsecConnectionMode",
+          "type": "string",
+          "attributes": {
+            "persistent": true
+          },
+          "state": "ready",
+          "value": "Automatic",
+          "validator": [
+            "Automatic"
+          ]
+        },
+        {
+          "name": "IPsecLocalID",
+          "type": "string",
+          "attributes": {
+            "persistent": true
+          },
+          "state": "ready",
+          "value": ""
+        },
+        {
+          "name": "IPsecRemoteID",
+          "type": "string",
+          "attributes": {
+            "persistent": true
+          },
+          "state": "ready",
+          "value": ""
+        },
+        {
+          "name": "IPVersion",
+          "type": "uint32",
+          "attributes": {
+            "persistent": true
+          },
+          "state": "ready",
+          "value": 4,
+          "validator": [
+            "4"
+          ]
+        },
+        {
+          "name": "RemoteHost",
+          "type": "string",
+          "attributes": {
+            "persistent": true
+          },
+          "state": "ready",
+          "value": ""
+        },
+        {
+          "name": "RemoteHostIPAddress",
+          "type": "string",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": ""
+        },
+        {
+          "name": "RemoteHostSubnet",
+          "type": "string",
+          "attributes": {
+            "persistent": true
+          },
+          "state": "ready",
+          "value": ""
+        },
+        {
+          "name": "RemoteHostInterval",
+          "type": "uint32",
+          "attributes": {
+            "persistent": true
+          },
+          "state": "ready",
+          "value": 180
+        },
+        {
+          "name": "Connected",
+          "type": "bool",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": false
+        },
+        {
+          "name": "ConnectTimestamp",
+          "type": "date_time",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": "0001-01-01T00:00:00Z"
+        },
+        {
+          "name": "ConnectionDuration",
+          "type": "uint32",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": 0
+        },
+        {
+          "name": "LastConnectTimestamp",
+          "type": "date_time",
+          "attributes": {
+            "read_only": true,
+            "persistent": true
+          },
+          "state": "ready",
+          "value": "0001-01-01T00:00:00Z"
+        },
+        {
+          "name": "LastConnectionDuration",
+          "type": "uint32",
+          "attributes": {
+            "read_only": true,
+            "persistent": true
+          },
+          "state": "ready",
+          "value": 0
+        }
+      ],
+      "children": [],
+      "instances": []
+    },
+    {
+      "objectInfo": {
+        "indexPath": "VPN",
+        "keyPath": "VPN",
+        "name": "IPsecConfiguration",
+        "key": "IPsecConfiguration",
+        "attributes": {
+          "template": true,
+          "persistent": true
+        },
+        "state": "ready",
+        "parameterCount": 17,
+        "childCount": 0,
+        "instanceCount": 3
+      },
+      "templateInfo": {
+        "maxInstances": 4294967295
+      },
+      "functions": [],
+      "parameters": [
+        {
+          "name": "Name",
+          "type": "string",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": ""
+        },
+        {
+          "name": "Mode",
+          "type": "string",
+          "attributes": {
+            "persistent": true
+          },
+          "state": "ready",
+          "value": "Transport",
+          "validator": [
+            "Transport",
+            "Tunnel"
+          ]
+        },
+        {
+          "name": "Protocol",
+          "type": "string",
+          "attributes": {
+            "persistent": true
+          },
+          "state": "ready",
+          "value": "ESP",
+          "validator": [
+            "ESP",
+            "AH"
+          ]
+        },
+        {
+          "name": "IKEVersion",
+          "type": "string",
+          "attributes": {
+            "persistent": true
+          },
+          "state": "ready",
+          "value": "IKEv1v2",
+          "validator": [
+            "IKEv1",
+            "IKEv2",
+            "IKEv1v2"
+          ]
+        },
+        {
+          "name": "IKEv2AllowedEncryptionAlgorithm",
+          "type": "string",
+          "attributes": {
+            "persistent": true
+          },
+          "state": "ready",
+          "value": "AES-CBC, AES-256-CBC",
+          "validator": {
+            "max": "256"
+          }
+        },
+        {
+          "name": "IKEv2AllowedPseudoRandomFunctions",
+          "type": "string",
+          "attributes": {
+            "persistent": true
+          },
+          "state": "ready",
+          "value": "HMAC-MD5, HMAC-SHA1",
+          "validator": {
+            "max": "256"
+          }
+        },
+        {
+          "name": "IKEv2AllowedIntegrityAlgorithms",
+          "type": "string",
+          "attributes": {
+            "persistent": true
+          },
+          "state": "ready",
+          "value": "HMAC-MD5-96, HMAC-SHA1-96, HMAC-SHA2-256-128",
+          "validator": {
+            "max": "256"
+          }
+        },
+        {
+          "name": "IKEv2AllowedDiffieHellmanGroupTransforms",
+          "type": "string",
+          "attributes": {
+            "persistent": true
+          },
+          "state": "ready",
+          "value": "MODP-1024, MODP-2048, MODP-3072",
+          "validator": {
+            "max": "256"
+          }
+        },
+        {
+          "name": "ESPAllowedEncryptionAlgorithms",
+          "type": "string",
+          "attributes": {
+            "persistent": true
+          },
+          "state": "ready",
+          "value": "AES-CBC, AES-256-CBC",
+          "validator": {
+            "max": "256"
+          }
+        },
+        {
+          "name": "ESPAllowedIntegrityAlgorithms",
+          "type": "string",
+          "attributes": {
+            "persistent": true
+          },
+          "state": "ready",
+          "value": "HMAC-MD5-96, HMAC-SHA1-96, HMAC-SHA2-256-128",
+          "validator": {
+            "max": "256"
+          }
+        },
+        {
+          "name": "ESPAllowedDiffieHellmanGroupTransforms",
+          "type": "string",
+          "attributes": {
+            "persistent": true
+          },
+          "state": "ready",
+          "value": "",
+          "validator": {
+            "max": "256"
+          }
+        },
+        {
+          "name": "AHAllowedIntegrityAlgorithms",
+          "type": "string",
+          "attributes": {
+            "persistent": true
+          },
+          "state": "ready",
+          "value": "HMAC-MD5-96, HMAC-SHA1-96",
+          "validator": {
+            "max": "256"
+          }
+        },
+        {
+          "name": "AHAllowedDiffieHellmanGroupTransforms",
+          "type": "string",
+          "attributes": {
+            "persistent": true
+          },
+          "state": "ready",
+          "value": "",
+          "validator": {
+            "max": "256"
+          }
+        },
+        {
+          "name": "IKEPhase1Duration",
+          "type": "uint32",
+          "attributes": {
+            "persistent": true
+          },
+          "state": "ready",
+          "value": 3600
+        },
+        {
+          "name": "IKEPhase2Duration",
+          "type": "uint32",
+          "attributes": {
+            "persistent": true
+          },
+          "state": "ready",
+          "value": 3600
+        },
+        {
+          "name": "IKEDeadPeerDetectionTimeout",
+          "type": "uint32",
+          "attributes": {
+            "persistent": true
+          },
+          "state": "ready",
+          "value": 0
+        },
+        {
+          "name": "IKEIDType",
+          "type": "string",
+          "attributes": {
+            "persistent": true
+          },
+          "state": "ready",
+          "value": "ID_TYPE_UNSPEC",
+          "validator": [
+            "ID_TYPE_UNSPEC",
+            "ID_TYPE_FQDN"
+          ]
+        }
+      ],
+      "children": [],
+      "instances": [
+        {
+          "objectInfo": {
+            "indexPath": "VPN.IPsecConfiguration",
+            "keyPath": "VPN.IPsecConfiguration",
+            "name": "1",
+            "key": "default",
+            "attributes": {
+              "instance": true,
+              "persistent": true
+            },
+            "state": "ready",
+            "parameterCount": 17,
+            "childCount": 0,
+            "instanceCount": 0
+          },
+          "functions": [],
+          "parameters": [
+            {
+              "name": "Name",
+              "type": "string",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": "default"
+            },
+            {
+              "name": "Mode",
+              "type": "string",
+              "attributes": {
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "Transport",
+              "validator": [
+                "Transport",
+                "Tunnel"
+              ]
+            },
+            {
+              "name": "Protocol",
+              "type": "string",
+              "attributes": {
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "ESP",
+              "validator": [
+                "ESP",
+                "AH"
+              ]
+            },
+            {
+              "name": "IKEVersion",
+              "type": "string",
+              "attributes": {
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "IKEv1",
+              "validator": [
+                "IKEv1",
+                "IKEv2",
+                "IKEv1v2"
+              ]
+            },
+            {
+              "name": "IKEv2AllowedEncryptionAlgorithm",
+              "type": "string",
+              "attributes": {
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "AES-CBC, AES-256-CBC",
+              "validator": {
+                "max": "256"
+              }
+            },
+            {
+              "name": "IKEv2AllowedPseudoRandomFunctions",
+              "type": "string",
+              "attributes": {
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "HMAC-MD5, HMAC-SHA1",
+              "validator": {
+                "max": "256"
+              }
+            },
+            {
+              "name": "IKEv2AllowedIntegrityAlgorithms",
+              "type": "string",
+              "attributes": {
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "HMAC-MD5-96, HMAC-SHA1-96, HMAC-SHA2-256-128",
+              "validator": {
+                "max": "256"
+              }
+            },
+            {
+              "name": "IKEv2AllowedDiffieHellmanGroupTransforms",
+              "type": "string",
+              "attributes": {
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "MODP-1024, MODP-2048, MODP-3072",
+              "validator": {
+                "max": "256"
+              }
+            },
+            {
+              "name": "ESPAllowedEncryptionAlgorithms",
+              "type": "string",
+              "attributes": {
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "AES-CBC, AES-256-CBC",
+              "validator": {
+                "max": "256"
+              }
+            },
+            {
+              "name": "ESPAllowedIntegrityAlgorithms",
+              "type": "string",
+              "attributes": {
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "HMAC-MD5-96, HMAC-SHA1-96, HMAC-SHA2-256-128",
+              "validator": {
+                "max": "256"
+              }
+            },
+            {
+              "name": "ESPAllowedDiffieHellmanGroupTransforms",
+              "type": "string",
+              "attributes": {
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "",
+              "validator": {
+                "max": "256"
+              }
+            },
+            {
+              "name": "AHAllowedIntegrityAlgorithms",
+              "type": "string",
+              "attributes": {
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "HMAC-MD5-96, HMAC-SHA1-96",
+              "validator": {
+                "max": "256"
+              }
+            },
+            {
+              "name": "AHAllowedDiffieHellmanGroupTransforms",
+              "type": "string",
+              "attributes": {
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "",
+              "validator": {
+                "max": "256"
+              }
+            },
+            {
+              "name": "IKEPhase1Duration",
+              "type": "uint32",
+              "attributes": {
+                "persistent": true
+              },
+              "state": "ready",
+              "value": 3600
+            },
+            {
+              "name": "IKEPhase2Duration",
+              "type": "uint32",
+              "attributes": {
+                "persistent": true
+              },
+              "state": "ready",
+              "value": 3600
+            },
+            {
+              "name": "IKEDeadPeerDetectionTimeout",
+              "type": "uint32",
+              "attributes": {
+                "persistent": true
+              },
+              "state": "ready",
+              "value": 0
+            },
+            {
+              "name": "IKEIDType",
+              "type": "string",
+              "attributes": {
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "ID_TYPE_UNSPEC",
+              "validator": [
+                "ID_TYPE_UNSPEC",
+                "ID_TYPE_FQDN"
+              ]
+            }
+          ],
+          "children": [],
+          "instances": []
+        },
+        {
+          "objectInfo": {
+            "indexPath": "VPN.IPsecConfiguration",
+            "keyPath": "VPN.IPsecConfiguration",
+            "name": "2",
+            "key": "ikev2psk",
+            "attributes": {
+              "instance": true,
+              "persistent": true
+            },
+            "state": "ready",
+            "parameterCount": 17,
+            "childCount": 0,
+            "instanceCount": 0
+          },
+          "functions": [],
+          "parameters": [
+            {
+              "name": "Name",
+              "type": "string",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": "ikev2psk"
+            },
+            {
+              "name": "Mode",
+              "type": "string",
+              "attributes": {
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "Tunnel",
+              "validator": [
+                "Transport",
+                "Tunnel"
+              ]
+            },
+            {
+              "name": "Protocol",
+              "type": "string",
+              "attributes": {
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "ESP",
+              "validator": [
+                "ESP",
+                "AH"
+              ]
+            },
+            {
+              "name": "IKEVersion",
+              "type": "string",
+              "attributes": {
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "IKEv2",
+              "validator": [
+                "IKEv1",
+                "IKEv2",
+                "IKEv1v2"
+              ]
+            },
+            {
+              "name": "IKEv2AllowedEncryptionAlgorithm",
+              "type": "string",
+              "attributes": {
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "AES-CBC, AES-192-CBC, AES-256-CBC, AES-128-GCM-16, AES-256-GCM-16",
+              "validator": {
+                "max": "256"
+              }
+            },
+            {
+              "name": "IKEv2AllowedPseudoRandomFunctions",
+              "type": "string",
+              "attributes": {
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "HMAC-SHA1, HMAC-SHA2-256, HMAC-SHA2-384, HMAC-SHA2-512",
+              "validator": {
+                "max": "256"
+              }
+            },
+            {
+              "name": "IKEv2AllowedIntegrityAlgorithms",
+              "type": "string",
+              "attributes": {
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "HMAC-SHA1-96, HMAC-SHA2-256-128, HMAC-SHA2-384-192, HMAC-SHA2-512-256",
+              "validator": {
+                "max": "256"
+              }
+            },
+            {
+              "name": "IKEv2AllowedDiffieHellmanGroupTransforms",
+              "type": "string",
+              "attributes": {
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "MODP-1536, MODP-2048, MODP-2048-PRIME-256, MODP-3072, MODP-4096, MODP-6144, MODP-8192, ECP-256, ECP-384",
+              "validator": {
+                "max": "256"
+              }
+            },
+            {
+              "name": "ESPAllowedEncryptionAlgorithms",
+              "type": "string",
+              "attributes": {
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "AES-CBC, AES-192-CBC, AES-256-CBC, AES-128-GCM-16, AES-256-GCM-16",
+              "validator": {
+                "max": "256"
+              }
+            },
+            {
+              "name": "ESPAllowedIntegrityAlgorithms",
+              "type": "string",
+              "attributes": {
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "HMAC-SHA1-96, HMAC-SHA2-256-128, HMAC-SHA2-384-192, HMAC-SHA2-512-256",
+              "validator": {
+                "max": "256"
+              }
+            },
+            {
+              "name": "ESPAllowedDiffieHellmanGroupTransforms",
+              "type": "string",
+              "attributes": {
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "",
+              "validator": {
+                "max": "256"
+              }
+            },
+            {
+              "name": "AHAllowedIntegrityAlgorithms",
+              "type": "string",
+              "attributes": {
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "HMAC-MD5-96, HMAC-SHA1-96",
+              "validator": {
+                "max": "256"
+              }
+            },
+            {
+              "name": "AHAllowedDiffieHellmanGroupTransforms",
+              "type": "string",
+              "attributes": {
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "",
+              "validator": {
+                "max": "256"
+              }
+            },
+            {
+              "name": "IKEPhase1Duration",
+              "type": "uint32",
+              "attributes": {
+                "persistent": true
+              },
+              "state": "ready",
+              "value": 3600
+            },
+            {
+              "name": "IKEPhase2Duration",
+              "type": "uint32",
+              "attributes": {
+                "persistent": true
+              },
+              "state": "ready",
+              "value": 3600
+            },
+            {
+              "name": "IKEDeadPeerDetectionTimeout",
+              "type": "uint32",
+              "attributes": {
+                "persistent": true
+              },
+              "state": "ready",
+              "value": 90
+            },
+            {
+              "name": "IKEIDType",
+              "type": "string",
+              "attributes": {
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "ID_TYPE_UNSPEC",
+              "validator": [
+                "ID_TYPE_UNSPEC",
+                "ID_TYPE_FQDN"
+              ]
+            }
+          ],
+          "children": [],
+          "instances": []
+        },
+        {
+          "objectInfo": {
+            "indexPath": "VPN.IPsecConfiguration",
+            "keyPath": "VPN.IPsecConfiguration",
+            "name": "3",
+            "key": "s2s-dfault",
+            "attributes": {
+              "instance": true,
+              "persistent": true
+            },
+            "state": "ready",
+            "parameterCount": 17,
+            "childCount": 0,
+            "instanceCount": 0
+          },
+          "functions": [],
+          "parameters": [
+            {
+              "name": "Name",
+              "type": "string",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": "s2s-dfault"
+            },
+            {
+              "name": "Mode",
+              "type": "string",
+              "attributes": {
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "Tunnel",
+              "validator": [
+                "Transport",
+                "Tunnel"
+              ]
+            },
+            {
+              "name": "Protocol",
+              "type": "string",
+              "attributes": {
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "ESP",
+              "validator": [
+                "ESP",
+                "AH"
+              ]
+            },
+            {
+              "name": "IKEVersion",
+              "type": "string",
+              "attributes": {
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "IKEv1v2",
+              "validator": [
+                "IKEv1",
+                "IKEv2",
+                "IKEv1v2"
+              ]
+            },
+            {
+              "name": "IKEv2AllowedEncryptionAlgorithm",
+              "type": "string",
+              "attributes": {
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "AES-CBC, AES-256-CBC",
+              "validator": {
+                "max": "256"
+              }
+            },
+            {
+              "name": "IKEv2AllowedPseudoRandomFunctions",
+              "type": "string",
+              "attributes": {
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "HMAC-MD5, HMAC-SHA1",
+              "validator": {
+                "max": "256"
+              }
+            },
+            {
+              "name": "IKEv2AllowedIntegrityAlgorithms",
+              "type": "string",
+              "attributes": {
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "HMAC-MD5-96, HMAC-SHA1-96, HMAC-SHA2-256-128",
+              "validator": {
+                "max": "256"
+              }
+            },
+            {
+              "name": "IKEv2AllowedDiffieHellmanGroupTransforms",
+              "type": "string",
+              "attributes": {
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "MODP-1024, MODP-2048, MODP-3072",
+              "validator": {
+                "max": "256"
+              }
+            },
+            {
+              "name": "ESPAllowedEncryptionAlgorithms",
+              "type": "string",
+              "attributes": {
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "AES-CBC, AES-256-CBC",
+              "validator": {
+                "max": "256"
+              }
+            },
+            {
+              "name": "ESPAllowedIntegrityAlgorithms",
+              "type": "string",
+              "attributes": {
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "HMAC-MD5-96, HMAC-SHA1-96, HMAC-SHA2-256-128",
+              "validator": {
+                "max": "256"
+              }
+            },
+            {
+              "name": "ESPAllowedDiffieHellmanGroupTransforms",
+              "type": "string",
+              "attributes": {
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "",
+              "validator": {
+                "max": "256"
+              }
+            },
+            {
+              "name": "AHAllowedIntegrityAlgorithms",
+              "type": "string",
+              "attributes": {
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "HMAC-MD5-96, HMAC-SHA1-96",
+              "validator": {
+                "max": "256"
+              }
+            },
+            {
+              "name": "AHAllowedDiffieHellmanGroupTransforms",
+              "type": "string",
+              "attributes": {
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "",
+              "validator": {
+                "max": "256"
+              }
+            },
+            {
+              "name": "IKEPhase1Duration",
+              "type": "uint32",
+              "attributes": {
+                "persistent": true
+              },
+              "state": "ready",
+              "value": 3600
+            },
+            {
+              "name": "IKEPhase2Duration",
+              "type": "uint32",
+              "attributes": {
+                "persistent": true
+              },
+              "state": "ready",
+              "value": 3600
+            },
+            {
+              "name": "IKEDeadPeerDetectionTimeout",
+              "type": "uint32",
+              "attributes": {
+                "persistent": true
+              },
+              "state": "ready",
+              "value": 90
+            },
+            {
+              "name": "IKEIDType",
+              "type": "string",
+              "attributes": {
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "ID_TYPE_UNSPEC",
+              "validator": [
+                "ID_TYPE_UNSPEC",
+                "ID_TYPE_FQDN"
+              ]
+            }
+          ],
+          "children": [],
+          "instances": []
+        }
+      ]
+    },
+    {
+      "objectInfo": {
+        "indexPath": "VPN",
+        "keyPath": "VPN",
+        "name": "PPPConfiguration",
+        "key": "PPPConfiguration",
+        "attributes": {
+          "template": true,
+          "persistent": true
+        },
+        "state": "ready",
+        "parameterCount": 4,
+        "childCount": 0,
+        "instanceCount": 1
+      },
+      "templateInfo": {
+        "maxInstances": 4294967295
+      },
+      "functions": [],
+      "parameters": [
+        {
+          "name": "Name",
+          "type": "string",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": ""
+        },
+        {
+          "name": "AllowedAuthProtocols",
+          "type": "string",
+          "attributes": {
+            "persistent": true
+          },
+          "state": "ready",
+          "value": "pap,chap,mschapv1,mschapv2"
+        },
+        {
+          "name": "LCPEchoInterval",
+          "type": "uint32",
+          "attributes": {
+            "persistent": true
+          },
+          "state": "ready",
+          "value": 5
+        },
+        {
+          "name": "LCPEchoFailureCount",
+          "type": "uint32",
+          "attributes": {
+            "persistent": true
+          },
+          "state": "ready",
+          "value": 6
+        }
+      ],
+      "children": [],
+      "instances": [
+        {
+          "objectInfo": {
+            "indexPath": "VPN.PPPConfiguration",
+            "keyPath": "VPN.PPPConfiguration",
+            "name": "1",
+            "key": "default",
+            "attributes": {
+              "instance": true,
+              "persistent": true
+            },
+            "state": "ready",
+            "parameterCount": 4,
+            "childCount": 0,
+            "instanceCount": 0
+          },
+          "functions": [],
+          "parameters": [
+            {
+              "name": "Name",
+              "type": "string",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": "default"
+            },
+            {
+              "name": "AllowedAuthProtocols",
+              "type": "string",
+              "attributes": {
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "pap,chap,mschapv1,mschapv2"
+            },
+            {
+              "name": "LCPEchoInterval",
+              "type": "uint32",
+              "attributes": {
+                "persistent": true
+              },
+              "state": "ready",
+              "value": 5
+            },
+            {
+              "name": "LCPEchoFailureCount",
+              "type": "uint32",
+              "attributes": {
+                "persistent": true
+              },
+              "state": "ready",
+              "value": 6
+            }
+          ],
+          "children": [],
+          "instances": []
+        }
+      ]
+    }
+  ],
+  "instances": []
+}

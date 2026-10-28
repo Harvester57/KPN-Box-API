@@ -1,0 +1,136 @@
+{
+  "objectInfo": {
+    "indexPath": "",
+    "keyPath": "",
+    "name": "eventmanager",
+    "key": "eventmanager",
+    "attributes": {},
+    "state": "ready",
+    "parameterCount": 6,
+    "childCount": 1,
+    "instanceCount": 0
+  },
+  "functions": [
+    {
+      "name": "get_events",
+      "type": "notification",
+      "attributes": {},
+      "arguments": [
+        {
+          "name": "channelid",
+          "type": "uint32",
+          "attributes": {}
+        },
+        {
+          "name": "events",
+          "type": "list",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "name": "open_channel",
+      "type": "notification",
+      "attributes": {},
+      "arguments": [
+        {
+          "name": "events",
+          "type": "list",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "name": "subscribe",
+      "type": "void",
+      "attributes": {},
+      "arguments": [
+        {
+          "name": "channelid",
+          "type": "uint32",
+          "attributes": {}
+        },
+        {
+          "name": "events",
+          "type": "list",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "name": "unsubscribe",
+      "type": "void",
+      "attributes": {},
+      "arguments": [
+        {
+          "name": "channelid",
+          "type": "uint32",
+          "attributes": {}
+        },
+        {
+          "name": "events",
+          "type": "list",
+          "attributes": {}
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "name": "longpolling_timeout",
+      "type": "uint32",
+      "attributes": {
+        "read_only": true
+      },
+      "state": "ready",
+      "value": 30000
+    },
+    {
+      "name": "channelinactivity_timeout",
+      "type": "uint32",
+      "attributes": {
+        "read_only": true
+      },
+      "state": "ready",
+      "value": 10000
+    },
+    {
+      "name": "dosprotection_timeout",
+      "type": "uint32",
+      "attributes": {
+        "read_only": true
+      },
+      "state": "ready",
+      "value": 5000
+    },
+    {
+      "name": "dosprotection_maxchannels",
+      "type": "uint32",
+      "attributes": {
+        "read_only": true
+      },
+      "state": "ready",
+      "value": 15
+    },
+    {
+      "name": "max_subscriptions",
+      "type": "uint32",
+      "attributes": {
+        "read_only": true
+      },
+      "state": "ready",
+      "value": 1000
+    },
+    {
+      "name": "message_servers",
+      "type": "string",
+      "attributes": {
+        "persistent": true
+      },
+      "state": "ready",
+      "value": "default"
+    }
+  ],
+  "children": [],
+  "instances": []
+}

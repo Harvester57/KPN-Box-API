@@ -1,0 +1,1557 @@
+{
+  "objectInfo": {
+    "indexPath": "",
+    "keyPath": "",
+    "name": "StorageService",
+    "key": "StorageService",
+    "attributes": {
+      "persistent": true
+    },
+    "state": "ready",
+    "parameterCount": 6,
+    "childCount": 4,
+    "instanceCount": 0
+  },
+  "functions": [
+    {
+      "name": "getLogicalVolume",
+      "type": "logicalVolume_t",
+      "attributes": {},
+      "arguments": [
+        {
+          "name": "uri",
+          "type": "string",
+          "attributes": {
+            "mandatory": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "getLogicalVolumes",
+      "type": "list",
+      "attributes": {},
+      "arguments": []
+    },
+    {
+      "name": "getPhysicalMedium",
+      "type": "physicalMedium_t",
+      "attributes": {},
+      "arguments": [
+        {
+          "name": "uri",
+          "type": "string",
+          "attributes": {
+            "mandatory": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "getPhysicalMediums",
+      "type": "list",
+      "attributes": {},
+      "arguments": []
+    },
+    {
+      "name": "startSMARTCheck",
+      "type": "bool",
+      "attributes": {},
+      "arguments": [
+        {
+          "name": "uri",
+          "type": "string",
+          "attributes": {
+            "mandatory": true
+          }
+        },
+        {
+          "name": "type",
+          "type": "string",
+          "attributes": {
+            "mandatory": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "stopSMARTCheck",
+      "type": "bool",
+      "attributes": {},
+      "arguments": [
+        {
+          "name": "uri",
+          "type": "string",
+          "attributes": {
+            "mandatory": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "getSMARTCheckStatus",
+      "type": "bool",
+      "attributes": {},
+      "arguments": [
+        {
+          "name": "uri",
+          "type": "string",
+          "attributes": {
+            "mandatory": true
+          }
+        },
+        {
+          "name": "status",
+          "type": "uint32_t",
+          "attributes": {}
+        },
+        {
+          "name": "progress",
+          "type": "uint32",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "name": "getSMARTCheckAttributes",
+      "type": "bool",
+      "attributes": {},
+      "arguments": [
+        {
+          "name": "uri",
+          "type": "string",
+          "attributes": {
+            "mandatory": true
+          }
+        },
+        {
+          "name": "attributes",
+          "type": "list",
+          "attributes": {
+            "out": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "startFileSystemCheck",
+      "type": "bool",
+      "attributes": {},
+      "arguments": [
+        {
+          "name": "uri",
+          "type": "string",
+          "attributes": {
+            "mandatory": true
+          }
+        },
+        {
+          "name": "repair",
+          "type": "bool",
+          "attributes": {
+            "mandatory": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "stopFileSystemCheck",
+      "type": "bool",
+      "attributes": {},
+      "arguments": [
+        {
+          "name": "uri",
+          "type": "string",
+          "attributes": {
+            "mandatory": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "getFileSystemCheckStatus",
+      "type": "bool",
+      "attributes": {},
+      "arguments": [
+        {
+          "name": "uri",
+          "type": "string",
+          "attributes": {
+            "mandatory": true
+          }
+        },
+        {
+          "name": "status",
+          "type": "uint32",
+          "attributes": {
+            "out": true
+          }
+        },
+        {
+          "name": "progress",
+          "type": "uint32",
+          "attributes": {
+            "out": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "setLogicalVolumeName",
+      "type": "bool",
+      "attributes": {},
+      "arguments": [
+        {
+          "name": "uri",
+          "type": "string",
+          "attributes": {
+            "mandatory": true
+          }
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "attributes": {
+            "mandatory": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "readDirectory",
+      "type": "list",
+      "attributes": {},
+      "arguments": [
+        {
+          "name": "uri",
+          "type": "string",
+          "attributes": {
+            "mandatory": true
+          }
+        },
+        {
+          "name": "path",
+          "type": "string",
+          "attributes": {
+            "mandatory": true
+          }
+        },
+        {
+          "name": "options",
+          "type": "object",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "name": "makeDirectory",
+      "type": "bool",
+      "attributes": {},
+      "arguments": [
+        {
+          "name": "uri",
+          "type": "string",
+          "attributes": {
+            "mandatory": true
+          }
+        },
+        {
+          "name": "path",
+          "type": "string",
+          "attributes": {
+            "mandatory": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "copyFile",
+      "type": "bool",
+      "attributes": {},
+      "arguments": [
+        {
+          "name": "srcuri",
+          "type": "string",
+          "attributes": {
+            "mandatory": true
+          }
+        },
+        {
+          "name": "srcpath",
+          "type": "string",
+          "attributes": {
+            "mandatory": true
+          }
+        },
+        {
+          "name": "desturi",
+          "type": "string",
+          "attributes": {
+            "mandatory": true
+          }
+        },
+        {
+          "name": "destpath",
+          "type": "string",
+          "attributes": {
+            "mandatory": true
+          }
+        },
+        {
+          "name": "options",
+          "type": "list",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "name": "moveFile",
+      "type": "bool",
+      "attributes": {},
+      "arguments": [
+        {
+          "name": "srcuri",
+          "type": "string",
+          "attributes": {
+            "mandatory": true
+          }
+        },
+        {
+          "name": "srcpath",
+          "type": "string",
+          "attributes": {
+            "mandatory": true
+          }
+        },
+        {
+          "name": "desturi",
+          "type": "string",
+          "attributes": {
+            "mandatory": true
+          }
+        },
+        {
+          "name": "destpath",
+          "type": "string",
+          "attributes": {
+            "mandatory": true
+          }
+        },
+        {
+          "name": "options",
+          "type": "list",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "name": "deleteFile",
+      "type": "bool",
+      "attributes": {},
+      "arguments": [
+        {
+          "name": "uri",
+          "type": "string",
+          "attributes": {
+            "mandatory": true
+          }
+        },
+        {
+          "name": "path",
+          "type": "string",
+          "attributes": {
+            "mandatory": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "openFile",
+      "type": "variant",
+      "attributes": {},
+      "arguments": [
+        {
+          "name": "uri",
+          "type": "string",
+          "attributes": {
+            "mandatory": true
+          }
+        },
+        {
+          "name": "path",
+          "type": "string",
+          "attributes": {
+            "mandatory": true
+          }
+        },
+        {
+          "name": "mode",
+          "type": "uint32",
+          "attributes": {}
+        },
+        {
+          "name": "options",
+          "type": "list",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "name": "checkLogicalVolumeUsed",
+      "type": "bool",
+      "attributes": {},
+      "arguments": [
+        {
+          "name": "uri",
+          "type": "string",
+          "attributes": {
+            "mandatory": true
+          }
+        },
+        {
+          "name": "users",
+          "type": "list",
+          "attributes": {
+            "out": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "grantUserAccess",
+      "type": "bool",
+      "attributes": {},
+      "arguments": [
+        {
+          "name": "uri",
+          "type": "string",
+          "attributes": {
+            "mandatory": true
+          }
+        },
+        {
+          "name": "path",
+          "type": "string",
+          "attributes": {
+            "mandatory": true
+          }
+        },
+        {
+          "name": "username",
+          "type": "string",
+          "attributes": {
+            "mandatory": true
+          }
+        },
+        {
+          "name": "permissions",
+          "type": "uint8_t",
+          "attributes": {
+            "mandatory": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "grantGroupAccess",
+      "type": "bool",
+      "attributes": {},
+      "arguments": [
+        {
+          "name": "uri",
+          "type": "string",
+          "attributes": {
+            "mandatory": true
+          }
+        },
+        {
+          "name": "path",
+          "type": "string",
+          "attributes": {
+            "mandatory": true
+          }
+        },
+        {
+          "name": "groupname",
+          "type": "string",
+          "attributes": {
+            "mandatory": true
+          }
+        },
+        {
+          "name": "permissions",
+          "type": "uint8_t",
+          "attributes": {
+            "mandatory": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "ejectPhysicalMedium",
+      "type": "bool",
+      "attributes": {},
+      "arguments": [
+        {
+          "name": "uri",
+          "type": "string",
+          "attributes": {
+            "mandatory": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "ejectLogicalVolume",
+      "type": "bool",
+      "attributes": {},
+      "arguments": [
+        {
+          "name": "uri",
+          "type": "string",
+          "attributes": {
+            "mandatory": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "getShareList",
+      "type": "bool",
+      "attributes": {},
+      "arguments": [
+        {
+          "name": "userAccount",
+          "type": "string",
+          "attributes": {}
+        },
+        {
+          "name": "shares",
+          "type": "list",
+          "attributes": {
+            "out": true
+          }
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "name": "Enable",
+      "type": "bool",
+      "attributes": {
+        "persistent": true
+      },
+      "state": "ready",
+      "value": true
+    },
+    {
+      "name": "PhysicalMediumNumberOfEntries",
+      "type": "uint32",
+      "attributes": {
+        "read_only": true
+      },
+      "state": "ready",
+      "value": 0
+    },
+    {
+      "name": "LogicalVolumeNumberOfEntries",
+      "type": "uint32",
+      "attributes": {
+        "read_only": true
+      },
+      "state": "ready",
+      "value": 0
+    },
+    {
+      "name": "RulesNumberOfEntries",
+      "type": "uint32",
+      "attributes": {
+        "read_only": true
+      },
+      "state": "ready",
+      "value": 0
+    },
+    {
+      "name": "UserAccountNumberOfEntries",
+      "type": "uint32",
+      "attributes": {
+        "read_only": true
+      },
+      "state": "ready",
+      "value": 0
+    },
+    {
+      "name": "GrantGroupAccess",
+      "type": "string",
+      "attributes": {
+        "read_only": true,
+        "persistent": true
+      },
+      "state": "ready",
+      "value": "admin,webdav"
+    }
+  ],
+  "children": [
+    {
+      "objectInfo": {
+        "indexPath": "StorageService",
+        "keyPath": "StorageService",
+        "name": "Rules",
+        "key": "Rules",
+        "attributes": {
+          "read_only": true,
+          "template": true,
+          "persistent": true
+        },
+        "state": "ready",
+        "parameterCount": 2,
+        "childCount": 1,
+        "instanceCount": 0
+      },
+      "templateInfo": {
+        "maxInstances": 4294967295
+      },
+      "functions": [],
+      "parameters": [
+        {
+          "name": "Condition",
+          "type": "string",
+          "attributes": {
+            "read_only": true,
+            "persistent": true
+          },
+          "state": "ready",
+          "value": ""
+        },
+        {
+          "name": "TargetNumberOfEntries",
+          "type": "uint32",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": 0
+        }
+      ],
+      "children": [
+        {
+          "objectInfo": {
+            "indexPath": "StorageService.Rules",
+            "keyPath": "StorageService.Rules",
+            "name": "Target",
+            "key": "Target",
+            "attributes": {
+              "read_only": true,
+              "template": true,
+              "persistent": true
+            },
+            "state": "ready",
+            "parameterCount": 2,
+            "childCount": 0,
+            "instanceCount": 0
+          },
+          "templateInfo": {
+            "maxInstances": 4294967295
+          },
+          "functions": [],
+          "parameters": [
+            {
+              "name": "Path",
+              "type": "string",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": ""
+            },
+            {
+              "name": "Value",
+              "type": "string",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": ""
+            }
+          ],
+          "children": [],
+          "instances": []
+        }
+      ],
+      "instances": []
+    },
+    {
+      "objectInfo": {
+        "indexPath": "StorageService",
+        "keyPath": "StorageService",
+        "name": "Capabilities",
+        "key": "Capabilities",
+        "attributes": {},
+        "state": "ready",
+        "parameterCount": 8,
+        "childCount": 0,
+        "instanceCount": 0
+      },
+      "functions": [],
+      "parameters": [
+        {
+          "name": "FTPCapable",
+          "type": "bool",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": false
+        },
+        {
+          "name": "SFTPCapable",
+          "type": "bool",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": false
+        },
+        {
+          "name": "HTTPCapable",
+          "type": "bool",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": false
+        },
+        {
+          "name": "SHTTPCapable",
+          "type": "bool",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": false
+        },
+        {
+          "name": "HTTPWritable",
+          "type": "bool",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": false
+        },
+        {
+          "name": "SupportedNetworkProtocols",
+          "type": "string",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": ""
+        },
+        {
+          "name": "SupportedFileSystemTypes",
+          "type": "string",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": "FAT16,FAT32,NTFS,HFS,HFS+,HFSJ,ext2,ext3,ext4,NFS,PTP"
+        },
+        {
+          "name": "VolumeEncryptionCapable",
+          "type": "bool",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": false
+        }
+      ],
+      "children": [],
+      "instances": []
+    },
+    {
+      "objectInfo": {
+        "indexPath": "StorageService",
+        "keyPath": "StorageService",
+        "name": "PhysicalMedium",
+        "key": "PhysicalMedium",
+        "attributes": {
+          "template": true,
+          "persistent": true
+        },
+        "state": "ready",
+        "parameterCount": 16,
+        "childCount": 1,
+        "instanceCount": 0
+      },
+      "templateInfo": {
+        "maxInstances": 4294967295
+      },
+      "functions": [],
+      "parameters": [
+        {
+          "name": "URI",
+          "type": "string",
+          "attributes": {
+            "read_only": true,
+            "persistent": true
+          },
+          "state": "ready",
+          "value": ""
+        },
+        {
+          "name": "Name",
+          "type": "string",
+          "attributes": {
+            "persistent": true
+          },
+          "state": "ready",
+          "value": ""
+        },
+        {
+          "name": "Flags",
+          "type": "string",
+          "attributes": {
+            "persistent": true
+          },
+          "state": "ready",
+          "value": ""
+        },
+        {
+          "name": "Vendor",
+          "type": "string",
+          "attributes": {
+            "read_only": true,
+            "persistent": true
+          },
+          "state": "ready",
+          "value": ""
+        },
+        {
+          "name": "Model",
+          "type": "string",
+          "attributes": {
+            "read_only": true,
+            "persistent": true
+          },
+          "state": "ready",
+          "value": ""
+        },
+        {
+          "name": "SerialNumber",
+          "type": "string",
+          "attributes": {
+            "read_only": true,
+            "persistent": true
+          },
+          "state": "ready",
+          "value": ""
+        },
+        {
+          "name": "FirmwareVersion",
+          "type": "string",
+          "attributes": {
+            "read_only": true,
+            "persistent": true
+          },
+          "state": "ready",
+          "value": ""
+        },
+        {
+          "name": "ConnectionType",
+          "type": "string",
+          "attributes": {
+            "read_only": true,
+            "persistent": true
+          },
+          "state": "ready",
+          "value": "USB 1.1",
+          "validator": [
+            "USB 1.1",
+            "USB 2.0",
+            "USB 3.0",
+            "IEEE1394",
+            "IEEE1394b",
+            "IDE",
+            "EIDE",
+            "ATA/33",
+            "ATA/66",
+            "ATA/100",
+            "ATA/133",
+            "SATA/150",
+            "SATA/300",
+            "SCSI-1",
+            "Fast SCSI",
+            "Fast-Wide SCSI",
+            "Ultra SCSI",
+            "Ultra Wide SCSI",
+            "Ultra2 SCSI",
+            "Ultra2 Wide SCSI",
+            "Ultra3 SCSI",
+            "Ultra-320 SCSI",
+            "Ultra-640 SCSI",
+            "SSA",
+            "SSA-40",
+            "Fibre Channel",
+            "MMC"
+          ]
+        },
+        {
+          "name": "Removable",
+          "type": "bool",
+          "attributes": {
+            "read_only": true,
+            "persistent": true
+          },
+          "state": "ready",
+          "value": false
+        },
+        {
+          "name": "Capacity",
+          "type": "uint64",
+          "attributes": {
+            "read_only": true,
+            "persistent": true
+          },
+          "state": "ready",
+          "value": 0
+        },
+        {
+          "name": "Status",
+          "type": "string",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": "Offline",
+          "validator": [
+            "Online",
+            "Standby",
+            "Offline",
+            "Disconnected",
+            "Restoring"
+          ]
+        },
+        {
+          "name": "Uptime",
+          "type": "uint32",
+          "attributes": {
+            "read_only": true,
+            "persistent": true
+          },
+          "state": "ready",
+          "value": 0
+        },
+        {
+          "name": "SMARTCapable",
+          "type": "bool",
+          "attributes": {
+            "read_only": true,
+            "persistent": true
+          },
+          "state": "ready",
+          "value": false
+        },
+        {
+          "name": "Temperature",
+          "type": "uint32",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": 0
+        },
+        {
+          "name": "Health",
+          "type": "string",
+          "attributes": {
+            "read_only": true,
+            "persistent": true
+          },
+          "state": "ready",
+          "value": "OK",
+          "validator": [
+            "OK",
+            "Failing",
+            "Error"
+          ]
+        },
+        {
+          "name": "HotSwappable",
+          "type": "bool",
+          "attributes": {
+            "read_only": true,
+            "persistent": true
+          },
+          "state": "ready",
+          "value": false
+        }
+      ],
+      "children": [
+        {
+          "objectInfo": {
+            "indexPath": "StorageService.PhysicalMedium",
+            "keyPath": "StorageService.PhysicalMedium",
+            "name": "Kernel",
+            "key": "Kernel",
+            "attributes": {
+              "persistent": true
+            },
+            "state": "ready",
+            "parameterCount": 2,
+            "childCount": 0,
+            "instanceCount": 0
+          },
+          "functions": [],
+          "parameters": [
+            {
+              "name": "SysfsPath",
+              "type": "string",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": ""
+            },
+            {
+              "name": "DevfsPath",
+              "type": "string",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": ""
+            }
+          ],
+          "children": [],
+          "instances": []
+        }
+      ],
+      "instances": []
+    },
+    {
+      "objectInfo": {
+        "indexPath": "StorageService",
+        "keyPath": "StorageService",
+        "name": "LogicalVolume",
+        "key": "LogicalVolume",
+        "attributes": {
+          "template": true,
+          "persistent": true
+        },
+        "state": "ready",
+        "parameterCount": 24,
+        "childCount": 3,
+        "instanceCount": 0
+      },
+      "templateInfo": {
+        "maxInstances": 4294967295
+      },
+      "functions": [],
+      "parameters": [
+        {
+          "name": "URI",
+          "type": "string",
+          "attributes": {
+            "read_only": true,
+            "persistent": true
+          },
+          "state": "ready",
+          "value": ""
+        },
+        {
+          "name": "Name",
+          "type": "string",
+          "attributes": {
+            "persistent": true
+          },
+          "state": "ready",
+          "value": ""
+        },
+        {
+          "name": "Status",
+          "type": "string",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": "Offline",
+          "validator": [
+            "Offline",
+            "Online",
+            "Error",
+            "Disconnected"
+          ]
+        },
+        {
+          "name": "Enable",
+          "type": "bool",
+          "attributes": {
+            "persistent": true
+          },
+          "state": "ready",
+          "value": false
+        },
+        {
+          "name": "Flags",
+          "type": "string",
+          "attributes": {
+            "persistent": true
+          },
+          "state": "ready",
+          "value": ""
+        },
+        {
+          "name": "PhysicalReference",
+          "type": "string",
+          "attributes": {
+            "read_only": true,
+            "persistent": true
+          },
+          "state": "ready",
+          "value": "",
+          "validator": {
+            "max": "256"
+          }
+        },
+        {
+          "name": "PhysicalURI",
+          "type": "string",
+          "attributes": {
+            "read_only": true,
+            "persistent": true
+          },
+          "state": "ready",
+          "value": ""
+        },
+        {
+          "name": "FileSystem",
+          "type": "string",
+          "attributes": {
+            "read_only": true,
+            "persistent": true
+          },
+          "state": "ready",
+          "value": "Unknown",
+          "validator": [
+            "Unknown",
+            "FAT16",
+            "FAT32",
+            "NTFS",
+            "HFS",
+            "HFS+",
+            "HFSJ",
+            "ext2",
+            "ext3",
+            "ext4",
+            "XFS",
+            "REISER",
+            "WebDAV",
+            "NFS",
+            "PTP",
+            "exFAT"
+          ]
+        },
+        {
+          "name": "FileSystemStatus",
+          "type": "uint32",
+          "attributes": {
+            "read_only": true,
+            "persistent": true
+          },
+          "state": "ready",
+          "value": 0,
+          "validator": [
+            "0",
+            "1",
+            "2",
+            "4",
+            "8",
+            "16",
+            "32",
+            "128"
+          ]
+        },
+        {
+          "name": "FileSystemCheck",
+          "type": "bool",
+          "attributes": {},
+          "state": "ready",
+          "value": false
+        },
+        {
+          "name": "LastFileSystemCheck",
+          "type": "date_time",
+          "attributes": {
+            "persistent": true
+          },
+          "state": "ready",
+          "value": "0001-01-01T00:00:00Z"
+        },
+        {
+          "name": "FileSystemCheckNeeded",
+          "type": "bool",
+          "attributes": {
+            "persistent": true
+          },
+          "state": "ready",
+          "value": false
+        },
+        {
+          "name": "FileSystemCheckDateNeeded",
+          "type": "bool",
+          "attributes": {
+            "persistent": true
+          },
+          "state": "ready",
+          "value": true
+        },
+        {
+          "name": "Capacity",
+          "type": "uint64",
+          "attributes": {
+            "persistent": true
+          },
+          "state": "ready",
+          "value": 0
+        },
+        {
+          "name": "CapacityKb",
+          "type": "uint64",
+          "attributes": {
+            "persistent": true
+          },
+          "state": "ready",
+          "value": 0
+        },
+        {
+          "name": "UsedSpace",
+          "type": "uint64",
+          "attributes": {
+            "read_only": true,
+            "persistent": true
+          },
+          "state": "ready",
+          "value": 0
+        },
+        {
+          "name": "UsedSpaceKb",
+          "type": "uint64",
+          "attributes": {
+            "read_only": true,
+            "persistent": true
+          },
+          "state": "ready",
+          "value": 0
+        },
+        {
+          "name": "Encrypted",
+          "type": "bool",
+          "attributes": {
+            "read_only": true,
+            "persistent": true
+          },
+          "state": "ready",
+          "value": false
+        },
+        {
+          "name": "FolderNumberOfEntries",
+          "type": "uint32",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": 0
+        },
+        {
+          "name": "PreferredMountPoint",
+          "type": "string",
+          "attributes": {
+            "persistent": true
+          },
+          "state": "ready",
+          "value": ""
+        },
+        {
+          "name": "AutoMount",
+          "type": "bool",
+          "attributes": {
+            "persistent": true
+          },
+          "state": "ready",
+          "value": true
+        },
+        {
+          "name": "MountPoint",
+          "type": "string",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": ""
+        },
+        {
+          "name": "LastError",
+          "type": "string",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": ""
+        },
+        {
+          "name": "MountOptions",
+          "type": "string",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": ""
+        }
+      ],
+      "children": [
+        {
+          "objectInfo": {
+            "indexPath": "StorageService.LogicalVolume",
+            "keyPath": "StorageService.LogicalVolume",
+            "name": "Kernel",
+            "key": "Kernel",
+            "attributes": {
+              "persistent": true
+            },
+            "state": "ready",
+            "parameterCount": 4,
+            "childCount": 0,
+            "instanceCount": 0
+          },
+          "functions": [],
+          "parameters": [
+            {
+              "name": "UUID",
+              "type": "string",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": ""
+            },
+            {
+              "name": "Label",
+              "type": "string",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": ""
+            },
+            {
+              "name": "SysfsPath",
+              "type": "string",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": ""
+            },
+            {
+              "name": "DevfsPath",
+              "type": "string",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": ""
+            }
+          ],
+          "children": [],
+          "instances": []
+        },
+        {
+          "objectInfo": {
+            "indexPath": "StorageService.LogicalVolume",
+            "keyPath": "StorageService.LogicalVolume",
+            "name": "Process",
+            "key": "Process",
+            "attributes": {
+              "template": true
+            },
+            "state": "ready",
+            "parameterCount": 2,
+            "childCount": 0,
+            "instanceCount": 0
+          },
+          "templateInfo": {
+            "maxInstances": 4294967295
+          },
+          "functions": [],
+          "parameters": [
+            {
+              "name": "ProcessID",
+              "type": "int32",
+              "attributes": {},
+              "state": "ready",
+              "value": 0
+            },
+            {
+              "name": "ApplicationName",
+              "type": "string",
+              "attributes": {},
+              "state": "ready",
+              "value": ""
+            }
+          ],
+          "children": [],
+          "instances": []
+        },
+        {
+          "objectInfo": {
+            "indexPath": "StorageService.LogicalVolume",
+            "keyPath": "StorageService.LogicalVolume",
+            "name": "Folder",
+            "key": "Folder",
+            "attributes": {
+              "template": true,
+              "persistent": true
+            },
+            "state": "ready",
+            "parameterCount": 3,
+            "childCount": 2,
+            "instanceCount": 0
+          },
+          "templateInfo": {
+            "maxInstances": 4294967295
+          },
+          "functions": [],
+          "parameters": [
+            {
+              "name": "Name",
+              "type": "string",
+              "attributes": {
+                "persistent": true
+              },
+              "state": "ready",
+              "value": ""
+            },
+            {
+              "name": "Enable",
+              "type": "bool",
+              "attributes": {
+                "persistent": true
+              },
+              "state": "ready",
+              "value": false
+            },
+            {
+              "name": "UserAccountAccess",
+              "type": "uint32",
+              "attributes": {
+                "persistent": true
+              },
+              "state": "ready",
+              "value": 1
+            }
+          ],
+          "children": [
+            {
+              "objectInfo": {
+                "indexPath": "StorageService.LogicalVolume.Folder",
+                "keyPath": "StorageService.LogicalVolume.Folder",
+                "name": "UserAccess",
+                "key": "UserAccess",
+                "attributes": {
+                  "template": true,
+                  "persistent": true
+                },
+                "state": "ready",
+                "parameterCount": 2,
+                "childCount": 0,
+                "instanceCount": 0
+              },
+              "templateInfo": {
+                "maxInstances": 4294967295
+              },
+              "functions": [],
+              "parameters": [
+                {
+                  "name": "UserReference",
+                  "type": "string",
+                  "attributes": {
+                    "persistent": true
+                  },
+                  "state": "ready",
+                  "value": ""
+                },
+                {
+                  "name": "Permissions",
+                  "type": "uint8",
+                  "attributes": {
+                    "persistent": true
+                  },
+                  "state": "ready",
+                  "value": 0
+                }
+              ],
+              "children": [],
+              "instances": []
+            },
+            {
+              "objectInfo": {
+                "indexPath": "StorageService.LogicalVolume.Folder",
+                "keyPath": "StorageService.LogicalVolume.Folder",
+                "name": "GroupAccess",
+                "key": "GroupAccess",
+                "attributes": {
+                  "template": true,
+                  "persistent": true
+                },
+                "state": "ready",
+                "parameterCount": 2,
+                "childCount": 0,
+                "instanceCount": 0
+              },
+              "templateInfo": {
+                "maxInstances": 4294967295
+              },
+              "functions": [],
+              "parameters": [
+                {
+                  "name": "GroupReference",
+                  "type": "string",
+                  "attributes": {
+                    "persistent": true
+                  },
+                  "state": "ready",
+                  "value": ""
+                },
+                {
+                  "name": "Permissions",
+                  "type": "uint8",
+                  "attributes": {
+                    "persistent": true
+                  },
+                  "state": "ready",
+                  "value": 0
+                }
+              ],
+              "children": [],
+              "instances": []
+            }
+          ],
+          "instances": []
+        }
+      ],
+      "instances": []
+    }
+  ],
+  "instances": []
+}

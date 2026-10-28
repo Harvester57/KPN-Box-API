@@ -1,0 +1,13 @@
+Widget:
+  Column:
+    styles:
+      backgroundColor: 0xFFDAF0DA
+      borderRadius: 4
+      padding: 16
+      width: 250
+      height: 58
+    children:
+      - Text:
+          text: r@kpn.success
+          styles:
+            textAlign: center

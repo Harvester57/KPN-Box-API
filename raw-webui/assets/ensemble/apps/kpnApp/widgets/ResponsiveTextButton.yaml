@@ -1,0 +1,39 @@
+Widget:
+  inputs:
+    - text
+    - buttonLabel
+    - buttonColor
+    - buttonLabelColor
+  events:
+    onButtonTap:
+      data:
+  body:
+    Flex:
+      direction: '${device.width > mobileBreakPoint ? "horizontal" : "vertical"}'
+      styles:
+        gap: 16
+        crossAxis: '${device.width > mobileBreakPoint ? "center" : "start"}'
+      children:
+        - Text:
+            text: ${text}
+            styles:
+              width: 240
+              textStyle:
+                fontWeight: bold
+            semantics: 
+              focusable: true
+              label: ${text}
+
+        - Button:
+            label: ${ buttonLabel }
+            styles:
+              backgroundColor: ${ buttonColor }
+              borderColor: ${ buttonColor }
+              borderRadius: 100
+              labelStyle:
+                color: ${ buttonLabelColor }
+                fontWeight: bold
+            onTap:
+              dispatchEvent:
+                onButtonTap:
+                  data:

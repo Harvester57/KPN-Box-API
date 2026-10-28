@@ -1,0 +1,400 @@
+{
+  "objectInfo": {
+    "indexPath": "",
+    "keyPath": "",
+    "name": "NMC",
+    "key": "NMC",
+    "attributes": {
+      "persistent": true
+    },
+    "state": "ready",
+    "parameterCount": 13,
+    "childCount": 27,
+    "instanceCount": 0
+  },
+  "functions": [
+    {
+      "name": "getWANStatus",
+      "type": "bool",
+      "attributes": {},
+      "arguments": [
+        {
+          "name": "LinkType",
+          "type": "string",
+          "attributes": {
+            "out": true
+          }
+        },
+        {
+          "name": "LinkState",
+          "type": "string",
+          "attributes": {
+            "out": true
+          }
+        },
+        {
+          "name": "MACAddress",
+          "type": "string",
+          "attributes": {
+            "out": true
+          }
+        },
+        {
+          "name": "Protocol",
+          "type": "string",
+          "attributes": {
+            "out": true
+          }
+        },
+        {
+          "name": "ConnectionState",
+          "type": "string",
+          "attributes": {
+            "out": true
+          }
+        },
+        {
+          "name": "LastConnectionError",
+          "type": "string",
+          "attributes": {
+            "out": true
+          }
+        },
+        {
+          "name": "IPAddress",
+          "type": "string",
+          "attributes": {
+            "out": true
+          }
+        },
+        {
+          "name": "RemoteGateway",
+          "type": "string",
+          "attributes": {
+            "out": true
+          }
+        },
+        {
+          "name": "DNSServers",
+          "type": "string",
+          "attributes": {
+            "out": true
+          }
+        },
+        {
+          "name": "IPv6Address",
+          "type": "string",
+          "attributes": {
+            "out": true
+          }
+        },
+        {
+          "name": "IPv6DelegatedPrefix",
+          "type": "string",
+          "attributes": {
+            "out": true
+          }
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "name": "WanMode",
+      "type": "string",
+      "attributes": {
+        "persistent": true
+      },
+      "state": "ready",
+      "value": ""
+    },
+    {
+      "name": "FactoryState",
+      "type": "bool",
+      "attributes": {
+        "read_only": true,
+        "persistent": true
+      },
+      "state": "ready",
+      "value": false
+    },
+    {
+      "name": "OnBoardingStatus",
+      "type": "string",
+      "attributes": {
+        "read_only": true,
+        "persistent": true
+      },
+      "state": "ready",
+      "value": "Done",
+      "validator": [
+        "Init",
+        "Done",
+        "Error"
+      ]
+    },
+    {
+      "name": "MQTTUSPClientStatus",
+      "type": "string",
+      "attributes": {
+        "read_only": true,
+        "persistent": true
+      },
+      "state": "ready",
+      "value": "Connected",
+      "validator": [
+        "Disabled",
+        "Connecting",
+        "Connected",
+        "Error_Misconfigured",
+        "Error_BrokerUnreachable",
+        "Error"
+      ]
+    },
+    {
+      "name": "NumberOfParam",
+      "type": "uint32",
+      "attributes": {
+        "read_only": true
+      },
+      "state": "ready",
+      "value": 10
+    }
+  ],
+  "children": [
+    {
+      "objectInfo": {
+        "indexPath": "NMC",
+        "keyPath": "NMC",
+        "name": "RestoreInfo",
+        "key": "RestoreInfo",
+        "attributes": {
+          "read_only": true,
+          "persistent": true
+        },
+        "state": "ready",
+        "parameterCount": 3,
+        "childCount": 0,
+        "instanceCount": 0
+      },
+      "functions": [],
+      "parameters": [
+        {
+          "name": "BackupVersion",
+          "type": "string",
+          "attributes": {
+            "read_only": true,
+            "persistent": true
+          },
+          "state": "ready",
+          "value": ""
+        },
+        {
+          "name": "BackupTimestamp",
+          "type": "string",
+          "attributes": {
+            "read_only": true,
+            "persistent": true
+          },
+          "state": "ready",
+          "value": ""
+        },
+        {
+          "name": "RestoreTimestamp",
+          "type": "string",
+          "attributes": {
+            "read_only": true,
+            "persistent": true
+          },
+          "state": "ready",
+          "value": ""
+        }
+      ],
+      "children": [],
+      "instances": []
+    },
+    {
+      "objectInfo": {
+        "indexPath": "NMC",
+        "keyPath": "NMC",
+        "name": "Devices",
+        "key": "Devices",
+        "attributes": {},
+        "state": "ready",
+        "parameterCount": 2,
+        "childCount": 0,
+        "instanceCount": 0
+      },
+      "functions": [
+        {
+          "name": "findSSW",
+          "type": "list",
+          "attributes": {},
+          "arguments": []
+        },
+        {
+          "name": "getDevice",
+          "type": "void",
+          "attributes": {},
+          "arguments": [
+            {
+              "name": "macaddress",
+              "type": "string",
+              "attributes": {}
+            },
+            {
+              "name": "flags",
+              "type": "string",
+              "attributes": {}
+            }
+          ]
+        },
+        {
+          "name": "setQoSPriority",
+          "type": "void",
+          "attributes": {},
+          "arguments": [
+            {
+              "name": "MACAddress",
+              "type": "string",
+              "attributes": {}
+            },
+            {
+              "name": "Priority",
+              "type": "string",
+              "attributes": {}
+            }
+          ]
+        },
+        {
+          "name": "getQoSPriority",
+          "type": "void",
+          "attributes": {},
+          "arguments": [
+            {
+              "name": "MACAddress",
+              "type": "string",
+              "attributes": {}
+            }
+          ]
+        },
+        {
+          "name": "resetQoSPriority",
+          "type": "void",
+          "attributes": {},
+          "arguments": []
+        },
+        {
+          "name": "startZTP",
+          "type": "void",
+          "attributes": {},
+          "arguments": [
+            {
+              "name": "MACAddress",
+              "type": "string",
+              "attributes": {}
+            }
+          ]
+        },
+        {
+          "name": "stopZTP",
+          "type": "void",
+          "attributes": {},
+          "arguments": [
+            {
+              "name": "MACAddress",
+              "type": "string",
+              "attributes": {}
+            }
+          ]
+        }
+      ],
+      "parameters": [
+        {
+          "name": "Status",
+          "type": "bool",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": true
+        },
+        {
+          "name": "NewDeviceDetected",
+          "type": "bool",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": false
+        }
+      ],
+      "children": [],
+      "instances": []
+    },
+    {
+      "objectInfo": {
+        "indexPath": "NMC",
+        "keyPath": "NMC",
+        "name": "GroupFunction",
+        "key": "GroupFunction",
+        "attributes": {
+          "persistent": true
+        },
+        "state": "ready",
+        "parameterCount": 0,
+        "childCount": 0,
+        "instanceCount": 0
+      },
+      "functions": [
+        {
+          "name": "ResetAdminPassword",
+          "type": "void",
+          "attributes": {},
+          "arguments": []
+        },
+        {
+          "name": "wififactoryReset",
+          "type": "void",
+          "attributes": {},
+          "arguments": []
+        },
+        {
+          "name": "factoryReset",
+          "type": "void",
+          "attributes": {},
+          "arguments": []
+        },
+        {
+          "name": "reboot",
+          "type": "void",
+          "attributes": {},
+          "arguments": []
+        }
+      ],
+      "parameters": [],
+      "children": [],
+      "instances": []
+    },
+    {
+      "objectInfo": {
+        "indexPath": "NMC",
+        "keyPath": "NMC",
+        "name": "Autodetect",
+        "key": "Autodetect",
+        "attributes": {
+          "persistent": true
+        },
+        "state": "ready",
+        "parameterCount": 1,
+        "childCount": 0,
+        "instanceCount": 0
+      },
+      "functions": [],
+      "parameters": [],
+      "children": [],
+      "instances": []
+    }
+  ],
+  "instances": []
+}

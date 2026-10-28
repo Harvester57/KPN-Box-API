@@ -1,0 +1,557 @@
+{
+  "objectInfo": {
+    "indexPath": "LEDs",
+    "keyPath": "LEDs",
+    "name": "LED",
+    "key": "LED",
+    "attributes": {
+      "read_only": true,
+      "template": true,
+      "persistent": true
+    },
+    "state": "ready",
+    "parameterCount": 5,
+    "childCount": 0,
+    "instanceCount": 7
+  },
+  "templateInfo": {
+    "maxInstances": 4294967295
+  },
+  "functions": [],
+  "parameters": [
+    {
+      "name": "CurrentColor",
+      "type": "string",
+      "attributes": {
+        "read_only": true
+      },
+      "state": "ready",
+      "value": "Off"
+    },
+    {
+      "name": "Brightness",
+      "type": "uint8",
+      "attributes": {
+        "persistent": true
+      },
+      "state": "ready",
+      "value": 255,
+      "validator": {
+        "max": "255"
+      }
+    },
+    {
+      "name": "BlinkPeriod",
+      "type": "uint32",
+      "attributes": {
+        "read_only": true
+      },
+      "state": "ready",
+      "value": 0
+    },
+    {
+      "name": "Path",
+      "type": "string",
+      "attributes": {
+        "read_only": true
+      },
+      "state": "ready",
+      "value": ""
+    },
+    {
+      "name": "CalibrationTable",
+      "type": "string",
+      "attributes": {
+        "read_only": true
+      },
+      "state": "ready",
+      "value": "0:0,128:128,255:255"
+    }
+  ],
+  "children": [],
+  "instances": [
+    {
+      "objectInfo": {
+        "indexPath": "LEDs.LED",
+        "keyPath": "LEDs.LED",
+        "name": "1",
+        "key": "PowerGreen",
+        "attributes": {
+          "instance": true,
+          "persistent": true
+        },
+        "state": "ready",
+        "parameterCount": 5,
+        "childCount": 0,
+        "instanceCount": 0
+      },
+      "functions": [],
+      "parameters": [
+        {
+          "name": "CurrentColor",
+          "type": "string",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": "PlainGreen"
+        },
+        {
+          "name": "Brightness",
+          "type": "uint8",
+          "attributes": {
+            "persistent": true
+          },
+          "state": "ready",
+          "value": 255,
+          "validator": {
+            "max": "255"
+          }
+        },
+        {
+          "name": "BlinkPeriod",
+          "type": "uint32",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": 0
+        },
+        {
+          "name": "Path",
+          "type": "string",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": "/var/dev/led/PowerGreen"
+        },
+        {
+          "name": "CalibrationTable",
+          "type": "string",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": "0:0,128:128,255:255"
+        }
+      ],
+      "children": [],
+      "instances": []
+    },
+    {
+      "objectInfo": {
+        "indexPath": "LEDs.LED",
+        "keyPath": "LEDs.LED",
+        "name": "2",
+        "key": "PowerRed",
+        "attributes": {
+          "instance": true,
+          "persistent": true
+        },
+        "state": "ready",
+        "parameterCount": 5,
+        "childCount": 0,
+        "instanceCount": 0
+      },
+      "functions": [],
+      "parameters": [
+        {
+          "name": "CurrentColor",
+          "type": "string",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": "Off"
+        },
+        {
+          "name": "Brightness",
+          "type": "uint8",
+          "attributes": {
+            "persistent": true
+          },
+          "state": "ready",
+          "value": 255,
+          "validator": {
+            "max": "255"
+          }
+        },
+        {
+          "name": "BlinkPeriod",
+          "type": "uint32",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": 0
+        },
+        {
+          "name": "Path",
+          "type": "string",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": "/var/dev/led/PowerRed"
+        },
+        {
+          "name": "CalibrationTable",
+          "type": "string",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": "0:0,128:128,255:255"
+        }
+      ],
+      "children": [],
+      "instances": []
+    },
+    {
+      "objectInfo": {
+        "indexPath": "LEDs.LED",
+        "keyPath": "LEDs.LED",
+        "name": "3",
+        "key": "WifiGreen",
+        "attributes": {
+          "instance": true,
+          "persistent": true
+        },
+        "state": "ready",
+        "parameterCount": 5,
+        "childCount": 0,
+        "instanceCount": 0
+      },
+      "functions": [],
+      "parameters": [
+        {
+          "name": "CurrentColor",
+          "type": "string",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": "PlainGreen"
+        },
+        {
+          "name": "Brightness",
+          "type": "uint8",
+          "attributes": {
+            "persistent": true
+          },
+          "state": "ready",
+          "value": 255,
+          "validator": {
+            "max": "255"
+          }
+        },
+        {
+          "name": "BlinkPeriod",
+          "type": "uint32",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": 0
+        },
+        {
+          "name": "Path",
+          "type": "string",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": "/var/dev/led/WifiGreen"
+        },
+        {
+          "name": "CalibrationTable",
+          "type": "string",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": "0:0,128:128,255:255"
+        }
+      ],
+      "children": [],
+      "instances": []
+    },
+    {
+      "objectInfo": {
+        "indexPath": "LEDs.LED",
+        "keyPath": "LEDs.LED",
+        "name": "4",
+        "key": "WifiRed",
+        "attributes": {
+          "instance": true,
+          "persistent": true
+        },
+        "state": "ready",
+        "parameterCount": 5,
+        "childCount": 0,
+        "instanceCount": 0
+      },
+      "functions": [],
+      "parameters": [
+        {
+          "name": "CurrentColor",
+          "type": "string",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": "Off"
+        },
+        {
+          "name": "Brightness",
+          "type": "uint8",
+          "attributes": {
+            "persistent": true
+          },
+          "state": "ready",
+          "value": 255,
+          "validator": {
+            "max": "255"
+          }
+        },
+        {
+          "name": "BlinkPeriod",
+          "type": "uint32",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": 0
+        },
+        {
+          "name": "Path",
+          "type": "string",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": "/var/dev/led/WifiRed"
+        },
+        {
+          "name": "CalibrationTable",
+          "type": "string",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": "0:0,128:128,255:255"
+        }
+      ],
+      "children": [],
+      "instances": []
+    },
+    {
+      "objectInfo": {
+        "indexPath": "LEDs.LED",
+        "keyPath": "LEDs.LED",
+        "name": "5",
+        "key": "InternetGreen",
+        "attributes": {
+          "instance": true,
+          "persistent": true
+        },
+        "state": "ready",
+        "parameterCount": 5,
+        "childCount": 0,
+        "instanceCount": 0
+      },
+      "functions": [],
+      "parameters": [
+        {
+          "name": "CurrentColor",
+          "type": "string",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": "PlainGreen"
+        },
+        {
+          "name": "Brightness",
+          "type": "uint8",
+          "attributes": {
+            "persistent": true
+          },
+          "state": "ready",
+          "value": 255,
+          "validator": {
+            "max": "255"
+          }
+        },
+        {
+          "name": "BlinkPeriod",
+          "type": "uint32",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": 0
+        },
+        {
+          "name": "Path",
+          "type": "string",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": "/var/dev/led/InternetGreen"
+        },
+        {
+          "name": "CalibrationTable",
+          "type": "string",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": "0:0,128:128,255:255"
+        }
+      ],
+      "children": [],
+      "instances": []
+    },
+    {
+      "objectInfo": {
+        "indexPath": "LEDs.LED",
+        "keyPath": "LEDs.LED",
+        "name": "6",
+        "key": "PhoneGreen",
+        "attributes": {
+          "instance": true,
+          "persistent": true
+        },
+        "state": "ready",
+        "parameterCount": 5,
+        "childCount": 0,
+        "instanceCount": 0
+      },
+      "functions": [],
+      "parameters": [
+        {
+          "name": "CurrentColor",
+          "type": "string",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": "Off"
+        },
+        {
+          "name": "Brightness",
+          "type": "uint8",
+          "attributes": {
+            "persistent": true
+          },
+          "state": "ready",
+          "value": 255,
+          "validator": {
+            "max": "255"
+          }
+        },
+        {
+          "name": "BlinkPeriod",
+          "type": "uint32",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": 0
+        },
+        {
+          "name": "Path",
+          "type": "string",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": "/var/dev/led/PhoneGreen"
+        },
+        {
+          "name": "CalibrationTable",
+          "type": "string",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": "0:0,128:128,255:255"
+        }
+      ],
+      "children": [],
+      "instances": []
+    },
+    {
+      "objectInfo": {
+        "indexPath": "LEDs.LED",
+        "keyPath": "LEDs.LED",
+        "name": "7",
+        "key": "TvGreen",
+        "attributes": {
+          "instance": true,
+          "persistent": true
+        },
+        "state": "ready",
+        "parameterCount": 5,
+        "childCount": 0,
+        "instanceCount": 0
+      },
+      "functions": [],
+      "parameters": [
+        {
+          "name": "CurrentColor",
+          "type": "string",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": "PlainGreen"
+        },
+        {
+          "name": "Brightness",
+          "type": "uint8",
+          "attributes": {
+            "persistent": true
+          },
+          "state": "ready",
+          "value": 255,
+          "validator": {
+            "max": "255"
+          }
+        },
+        {
+          "name": "BlinkPeriod",
+          "type": "uint32",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": 0
+        },
+        {
+          "name": "Path",
+          "type": "string",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": "/var/dev/led/TvGreen"
+        },
+        {
+          "name": "CalibrationTable",
+          "type": "string",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": "0:0,128:128,255:255"
+        }
+      ],
+      "children": [],
+      "instances": []
+    }
+  ]
+}

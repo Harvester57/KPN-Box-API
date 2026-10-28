@@ -1,0 +1,2246 @@
+Import:
+  - common
+  - mockData
+
+View:
+  onLoad:
+    executeActionGroup:
+      actions:
+        - startTimer:
+            id: timeoutTimer
+            options:
+              repeat: true
+              repeatInterval: 15  # repeat every 15 seconds
+            onTimer:
+              invokeAPI:
+                name: getTime
+                onResponse: |-
+                  if (!response.body.status) {
+                    // stop the timer and log out
+                    ensemble.stopTimer('timeoutTimer');
+                    ensemble.navigateScreen({
+                      'name': 'Logout',
+                      'options': {
+                        'clearAllScreens': true
+                      }
+                    });
+                  }
+  styles:
+    scrollableView: true
+  body:
+    Column:
+      children:
+        - PageHeader:
+            inputs:
+              title: r@kpn.nav.modem_settings
+              showConnectionWarning: ${ensemble.storage.internetConnected == false}
+              showSlaveDeviceWarning: ${ isMaster() == false }
+              showNoMqttWarning: ${ ensemble.storage.noMqttSession }
+        - Conditional:
+            conditions:
+              - if: ${ isMaster() }
+                TabBar:
+                  selectedIndex: ${tabIndex}
+                  items:
+                    - label: r@kpn.modem.information
+                      body: Informatie
+
+                    - label: r@kpn.modem.time_ntp
+                      body: NTP
+
+                    - label: r@kpn.modem.admin_password
+                      body: Admin
+
+                    - label: r@kpn.modem.system
+                      body: System
+
+                    - label: Logs
+                      body: Logs
+
+                    - label: r@kpn.modem.performance_charts
+                      body: PerformanceCharts
+
+              - else:
+                TabBar:
+                  selectedIndex: ${tabIndex}
+                  styles: { tabPadding: 0 16, color: 0xFF009900, tabBackgroundColor: 0xFFFFFFFF, tabFontWeight: bold, activeTabColor: 0xFF009900, indicatorColor: 0xFF009900, indicatorThickness: 4 }
+                  items:
+                    - label: r@kpn.modem.information
+                      body: Informatie
+                    - label: r@kpn.modem.time_ntp
+                      body: NTP
+                    - label: r@kpn.modem.system
+                      body: SystemSlave
+
+                    - label: Logs
+                      body: Logs
+
+                    - label: r@kpn.modem.performance_charts
+                      body: PerformanceCharts
+
+
+Logs:
+  onLoad:
+    startTimer:
+      options:
+        startAfter: 0
+        repeat: true
+        repeatInterval: 20
+        maxNumberOfTimes: 60
+      onTimer:
+        invokeAPI:
+          name: getUserSyslog
+  body:
+    Column:
+      styles:
+        padding: 16
+      children:
+        - Column:
+            styles:
+              backgroundColor: 0xFFFFFFFF
+              shadowColor: 0xFFDEDEDE
+              shadowRadius: 3
+              shadowOffset: [0, 0]
+              borderRadius: 10
+              padding: 16
+              gap: 12
+            children:
+              - Row:
+                  styles:
+                    mainAxis: spaceBetween
+                    crossAxis: center
+                  children:
+                    - ContentTitle:
+                        inputs:
+                          title: Logs
+                    - Button:
+                        label: r@kpn.modem.copy_logs_to_clipboard
+                        onTap:
+                          copyToClipboard:
+                            value: ${formatLogEntries(parseModemLogs(getUserSyslog.body))}
+                            onSuccess:
+                              showToast:
+                                message: r@kpn.copied
+                                options:
+                                  duration: 15
+                                  dismissable: true
+                                  alignment: topCenter
+              - Conditional:
+                  conditions:
+                    - if: ${ getUserSyslog.isLoading }
+                      widget:
+                        Row:
+                          styles:
+                            gap: 8
+                            crossAxis: center
+                          children:
+                            - Progress:
+                                size: 24
+                            - Text:
+                                text: r@kpn.modem.getting_logs
+                                styles:
+                                  textStyle:
+                                    fontSize: 13
+                                    color: grey
+                    - elseif: ${ getUserSyslog.isSuccess }
+                      widget:
+                        Row:
+                          styles:
+                            gap: 8
+                            crossAxis: center
+                          children:
+                            - Text:
+                                text: r@kpn.modem.logs_updated
+                                styles:
+                                  textStyle:
+                                    fontSize: 13
+                                    color: grey
+                      
+              - Column:
+                  itemTemplate:      
+                    data: ${parseModemLogs(getUserSyslog.body)}
+                    name: event
+                    template:
+                      Column:
+                        styles:
+                          padding: 8 0
+                          gap: 8
+                        children:
+                          - FlexRow:
+                              styles:
+                                gap: 8
+                              children:
+                                - Text:
+                                    text: ${event.timestamp}
+                                    selectable: true
+                                    styles:
+                                      flexMode: none
+                                      width: 120
+                                      textStyle:
+                                        fontSize: 14
+                                        color: grey
+                                - Text:
+                                    text: ${event.category}
+                                    selectable: true
+                                    styles:
+                                      flexMode: none
+                                      width: 120
+                                - Text:
+                                    text: ${event.service}
+                                    selectable: true
+                                    styles:
+                                      flexMode: none
+                                      width: 120
+                                - Text:
+                                    text: ${event.details}
+                                    selectable: true
+                                    style:
+                                      flexMode: expanded
+                                      expandable: true
+                                      maxLines: 2
+                          - Divider
+
+
+Informatie:
+  onLoad:
+    executeActionGroup:
+      actions:
+        - invokeAPI:
+            name: getDeviceInfo
+            onResponse:
+              invokeAPI:
+                name: getDeviceInfoHGW
+                inputs:
+                  mac: ${getDeviceInfo.body.status.BaseMAC.toUpperCase()}
+        - invokeAPI:
+            name: getUserSettings
+        - invokeAPI:
+            name: getDeviceSettings
+        - invokeAPI:
+            name: getDeviceInterfaces
+        - invokeAPI:
+            name: getNMC
+        - executeConditionalAction:
+            conditions:
+              - if: ${ ensemble.storage.appConfig.deviceType == "sw2" }
+                action:
+                  invokeAPI:
+                    name: getRole
+  body:
+    Column:
+      styles:
+        padding: 16
+      children:
+        - Column:
+            className: mainContent
+            children:
+              - ContentTitle:
+                  inputs:
+                    title: r@kpn.modem.information
+              - Spacer:
+                  styles: { size: 8 }
+        # - Column:
+        #     className: mainContent
+        #     children: 
+              - LabelValueRow:
+                  inputs:
+                    label: r@kpn.home.device_name
+                    value: ${getDeviceInfoHGW.body.status.Name}
+              
+              - Divider:
+
+              - LabelValueRow:
+                  inputs:
+                    label: r@kpn.modem.model_name
+                    value: ${getDeviceInfo.body.status.ModelName}
+              - Divider:
+
+              - Conditional:
+                  conditions:
+                    - if: ${ensemble.storage.appConfig.deviceType == "sw2" && 
+                            (getRole.body.status.CurrentRole == "Rent" || getRole.body.status.CurrentRole == "Package")}
+                      widget:
+                        Column:
+                          styles:
+                            gap: 12
+                          semantics:
+                            focusable: true
+                          children:
+                            - LabelValueRow:
+                                inputs:
+                                  label: r@kpn.type
+                                  value: r@kpn.typeRental
+                            - Divider:
+
+              - LabelValueRow:
+                  inputs:
+                    label: r@kpn.modem.login_password
+                    value: '${getUserSettings.body.status.PasswordState == 0 ? "r@kpn.custom" : "r@kpn.factory_default"}'
+              - Divider:
+
+              - LabelValueRow:
+                  inputs:
+                    label: r@kpn.modem.wifi_settings
+                    value: '${getDeviceSettings.body.status.WiFiFactoryState == false ? "r@kpn.custom" : "r@kpn.factory_default"}'
+              - Divider:
+
+              - LabelValueRow:
+                  inputs:
+                    label: r@kpn.modem.other_settings
+                    value: '${getDeviceSettings.body.status.FactoryState == false ? "r@kpn.custom" : "r@kpn.factory_default"}'
+              - Divider:
+
+              - LabelValueRow:
+                  inputs:
+                    label: r@kpn.modem.serial_number
+                    value: ${getDeviceInfo.body.status.SerialNumber}
+              - Divider:
+
+              - LabelValueRow:
+                  inputs:
+                    label: r@kpn.modem.hardware_version
+                    value: ${getDeviceInfo.body.status.HardwareVersion}
+              - Divider:
+
+              - LabelValueRow:
+                  inputs:
+                    label: r@kpn.modem.software_version
+                    value: ${getDeviceInfo.body.status.SoftwareVersion}
+              - Divider:
+
+              - LabelValueRow:
+                  inputs:
+                    label: r@kpn.modem.rescue_software_version
+                    value: ${getDeviceInfo.body.status.RescueVersion}
+              - Divider:
+
+              - LabelValueRow:
+                  inputs:
+                    label: r@kpn.modem.bootloader_version
+                    value: ${getDeviceInfo.body.status['X_SOFTATHOME-COM_AdditionalSoftwareVersions'].split(',Rescue')[0].split('=')[1]}
+              - Divider:
+
+              - LabelValueRow:
+                  inputs:
+                    label: r@kpn.modem.rescue_bootloader_version
+                    value: ${getDeviceInfo.body.status['X_SOFTATHOME-COM_AdditionalSoftwareVersions'].split('RescueBootloader=')[1]}
+              - Divider:
+
+              - LabelValueRow:
+                  inputs:
+                    label: r@kpn.modem.uptime
+                    value: ${getDeviceInfo.body.status.UpTime.prettyDuration()}
+              - Divider:
+
+              - LabelValueRow:
+                  inputs:
+                    label: r@kpn.modem.device_management
+                    value: ${getNMC.body.status.OnBoardingStatus}
+              - Divider:
+
+              - LabelValueRow:
+                  inputs:
+                    label: r@kpn.modem.session_management
+                    value: ${getNMC.body.status.MQTTUSPClientStatus}
+              - Divider:
+
+              - Spacer:
+                  styles:
+                    size: 8
+
+              - GreenSubtitle:
+                  inputs:
+                    title: r@kpn.mac_address
+
+              - LabelValueRow:
+                  inputs:
+                    label: r@kpn.modem.mac_base
+                    value: ${getDeviceInfo.body.status.BaseMAC.toUpperCase()}
+              - Divider:
+
+              - LabelValueRow:
+                  inputs:
+                    label: r@kpn.modem.mac_2g
+                    value: ${getDeviceInterfaces.body.interfaceMacs.vap2g0priv.toUpperCase()}
+              - Divider:
+
+              - LabelValueRow:
+                  inputs:
+                    label: r@kpn.modem.mac_extra_2g
+                    value: ${getDeviceInterfaces.body.interfaceMacs.vap2g0ext.toUpperCase()}
+              - Divider:
+
+              - LabelValueRow:
+                  inputs:
+                    label: r@kpn.modem.mac_guest_2g
+                    value: ${getDeviceInterfaces.body.interfaceMacs.vap2g0guest.toUpperCase()}
+              - Divider:
+
+              - LabelValueRow:
+                  inputs:
+                    label: r@kpn.modem.mac_5g
+                    value: ${getDeviceInterfaces.body.interfaceMacs.vap5g0priv.toUpperCase()}
+              - Divider:
+
+              - LabelValueRow:
+                  inputs:
+                    label: r@kpn.modem.mac_extra_5g
+                    value: ${getDeviceInterfaces.body.interfaceMacs.vap5g0ext.toUpperCase()}
+              - Divider:
+
+              - LabelValueRow:
+                  inputs:
+                    label: r@kpn.modem.mac_guest_5g
+                    value: ${getDeviceInterfaces.body.interfaceMacs.vap5g0guest.toUpperCase()}
+
+
+NTP:
+  onLoad:
+    invokeAPI:
+      name: getTime
+      onResponse:
+        invokeAPI:
+          name: getNtpServers
+
+  body:
+    Column:
+      styles:
+        padding: 16
+      children:
+        - Column:
+            className: mainContent
+            children:
+              - ContentTitle:
+                  inputs:
+                    title: r@kpn.modem.time_ntp
+
+              - Spacer:
+                  styles: {size: 8}
+
+              - FittedRow:
+                  semantics:
+                    label: r@kpn.modem.time_ntp
+                    hint: r@kpn.modem.current_date_time ${getTime.body.data.time}
+                  styles:
+                    childrenFits:
+                      - auto
+                      - 1
+
+                  children:
+                    - Text:
+                        text: r@kpn.modem.current_date_time
+                        styles:
+                          width: 200
+
+                    - Text:
+                        text: ${getTime.body.data.time}
+
+              - Divider:
+
+              - Form:
+                  styles:
+                    labelPosition: '${device.width > 768 ? "start" : "top"}'
+                    labelMaxWidth: 200
+                    gap: 16
+                  children:
+                    - TextInput:
+                        id: ntpServer1
+                        label: r@kpn.modem.ntpservers
+                        value: ${getNtpServers.body.data.servers["1"]}
+                        enabled: ${ensemble.storage.deviceMode == 'Master'}
+                        required: true
+                    - TextInput:
+                        id: ntpServer2
+                        value: ${getNtpServers.body.data.servers["2"]}
+                        enabled: ${ensemble.storage.deviceMode == 'Master'}
+
+                    - TextInput:
+                        id: ntpServer3
+                        value: ${getNtpServers.body.data.servers["3"]}
+                        enabled: ${ensemble.storage.deviceMode == 'Master'}
+
+                    - TextInput:
+                        id: ntpServer4
+                        value: ${getNtpServers.body.data.servers["4"]}
+                        enabled: ${ensemble.storage.deviceMode == 'Master'}
+
+                    - TextInput:
+                        id: ntpServer5
+                        value: ${getNtpServers.body.data.servers["5"]}
+                        enabled: ${ensemble.storage.deviceMode == 'Master'}
+
+                    - Spacer:
+                        styles:
+                          size: 16
+                    - Row:
+                        visible: ${ensemble.storage.deviceMode == 'Master'}
+                        styles: { mainAxis: end, crossAxis: center }
+                        # semantics:
+                        #   focusable: true
+                        children:
+                          - Button:
+                              label: r@kpn.restore
+                              className: secondaryButton
+                              onTap:
+                                invokeAPI:
+                                  name: getNtpServers
+                          - Button:
+                              label: r@kpn.save
+                              validateForm: true
+                              styles: { margin: 0 0 0 10 }
+                              onTap:
+                                invokeAPI:
+                                  name: setNtpServers
+                                  inputs:
+                                    ntpServer1: ${ntpServer1.value}
+                                    ntpServer2: ${ntpServer2.value}
+                                    ntpServer3: ${ntpServer3.value}
+                                    ntpServer4: ${ntpServer4.value}
+                                    ntpServer5: ${ntpServer5.value}
+                                  onResponse:
+                                    showToast:
+                                      message: r@kpn.success
+                                      styles:
+                                        padding: 0
+                                      options:
+                                        type: custom
+                                        duration: 15
+                                        dismissable: true
+                                        alignment: center
+                                  onError:
+                                    showToast:
+                                      message: r@kpn.error
+                                      options:
+                                        dismissable: true
+                                        type: error
+                                        duration: 15
+                                        alignment: center
+
+
+Admin:
+  onLoad:
+    invokeAPI:
+      name: getSessionTimeout
+  body:
+    Column:
+      styles:
+        padding: 16
+      children:
+        - Column:
+            className: mainContent
+            children:
+              - ContentTitle:
+                  inputs:
+                    title: r@kpn.modem.change_admin_password
+              - Text:
+                  text: r@kpn.modem.admin_password_description
+                  semantics:
+                    label: r@kpn.modem.change_admin_password 
+              - Divider
+
+              - Form:
+                  styles:
+                    labelPosition: '${device.width > 768 ? "start" : "top"}'
+                    gap: 16
+                  children:
+                    - PasswordInput:
+                        id: currentPassword
+                        label: r@kpn.modem.current_password
+                        obscureText: true
+                        obscureToggle: true
+                        required: true
+                    - PasswordInput:
+                        id: newPassword
+                        label: r@kpn.modem.new_password
+                        obscureText: true
+                        obscureToggle: true
+                        required: true
+                        validator:
+                          maxLength: 64
+                        onKeyPress: |
+                          //@code
+                          var flag = validateNewPassword(this.value, CharacterCountPass, CharacterCountFail, complexityPass,
+                          complexityFail, asciiPass, asciiFail, repeatingCharacterPass, repeatingCharacterFail)
+                            if (flag) {
+                              if (newPasswordConfirm.value === newPassword.value) {
+                                passwordChangeStatus.text = "";
+                                changePasswordBtn.enabled = true;
+                              } else {
+                                passwordChangeStatus.text = "r@kpn.modem.passwords_not_matching";
+                                changePasswordBtn.enabled = false;
+                              }
+                            } else {
+                              changePasswordBtn.enabled = false;
+                            }
+                          
+
+                    - PasswordInput:
+                        id: newPasswordConfirm
+                        label: r@kpn.modem.confirm_new_password
+                        obscureToggle: true
+                        showToggle: true
+                        required: true
+                        validator:
+                          maxLength: 64
+                        onKeyPress: |
+                          //@code
+                          var flag = validateConfirmPassword(this.value)
+                          if (flag) {
+                              if (newPasswordConfirm.value == newPassword.value) {
+                                passwordChangeStatus.text = "";
+                                changePasswordBtn.enabled = true;
+                              } else {
+                                passwordChangeStatus.text = "r@kpn.modem.passwords_not_matching";
+                                changePasswordBtn.enabled = false;
+                              }
+                          } else {
+                            passwordChangeStatus.text = "r@kpn.modem.passwords_not_matching";
+                            changePasswordBtn.enabled = false;
+                          }
+
+                    - Column:
+                        semantics:
+                          label: r@kpn.modem.password_requirements_title
+                          hint: r@kpn.modem.password_requirements_1 r@kpn.modem.password_requirements_2 r@kpn.modem.password_requirements_3 r@kpn.modem.password_requirements_4
+                        styles: { gap: 8, padding: 8 16, borderColor: grey }
+                        children:
+                          - Text:
+                              text: r@kpn.modem.password_requirements_title
+                          - Row:
+                              styles: { crossAxis: center }
+                              children:
+                                - Icon:
+                                    id: CharacterCountPass
+                                    name: 0xe91d
+                                    library: kpnUI
+                                    visible: false
+                                    styles: { color: 0xFF009900, size: 16 }
+                                - Icon:
+                                    id: CharacterCountFail
+                                    name: 0xe936
+                                    library: kpnUI
+                                    styles: { color: red, size: 16 }
+                                - Spacer:
+                                    styles: { size: 8 }
+                                - Text:
+                                    text: r@kpn.modem.password_requirements_1
+
+                          - Row:
+                              styles: { crossAxis: center }
+                              children:
+                                - Icon:
+                                    id: asciiPass
+                                    name: 0xe91d
+                                    library: kpnUI
+                                    visible: false
+                                    styles: { color: 0xFF009900, size: 16 }
+                                - Icon:
+                                    id: asciiFail
+                                    name: 0xe936
+                                    library: kpnUI
+                                    styles: { color: red, size: 16 }
+                                - Spacer:
+                                    styles: { size: 8 }
+                                - Text:
+                                    text: r@kpn.modem.password_requirements_2
+
+
+                          - Row:
+                              styles: { crossAxis: center }
+                              children:
+                                - Icon:
+                                    id: complexityPass
+                                    name: 0xe91d
+                                    visible: false
+                                    library: kpnUI
+                                    styles: { color: 0xFF009900, size: 16 }
+                                - Icon:
+                                    id: complexityFail
+                                    name: 0xe936
+                                    library: kpnUI
+                                    styles: { color: red, size: 16 }
+                                - Spacer:
+                                    styles: { size: 8 }
+                                - Text:
+                                    text: r@kpn.modem.password_requirements_3
+
+                          - Row:
+                              styles: { crossAxis: center }
+                              children:
+                                - Icon:
+                                    id: repeatingCharacterPass
+                                    name: 0xe91d
+                                    library: kpnUI
+                                    styles: { color: 0xFF009900, size: 16 }
+                                - Icon:
+                                    id: repeatingCharacterFail
+                                    name: 0xe936
+                                    visible: false
+                                    library: kpnUI
+                                    styles: { color: red, size: 16 }
+                                - Spacer:
+                                    styles: { size: 8 }
+                                - Text:
+                                    text: r@kpn.modem.password_requirements_4
+
+
+                    - Row:
+                        styles: { mainAxis: end, crossAxis: center, gap: 20 }
+                        children:
+                          - Text:
+                              id: passwordChangeStatus
+                          - Button:
+                              id: changePasswordBtn
+                              label: r@kpn.modify
+                              enabled: false
+                              validateForm: true
+                              semantics:
+                                focusable: true
+                              onTap:
+                                invokeAPI:
+                                  name: changePassword
+                                  inputs:
+                                    password: ${newPassword.value}
+                                    currentPassword: ${currentPassword.value}
+                                  onResponse: |
+                                    //@code
+                                    if (response.body.status == false) {
+                                      passwordChangeStatus.text = "r@kpn.modem.invalid_password";
+                                    } else {
+                                      ensemble.navigateScreen('Logout');
+                                    }
+
+              - Divider
+
+              - GreenSubtitle:
+                  inputs:
+                    title: r@kpn.modem.session_timeout 
+              - Text:
+                  text: r@kpn.modem.session_timeout_desc
+                  semantics:
+                    label: r@kpn.modem.session_timeout 
+              - Form:
+                  styles:
+                    labelPosition: '${device.width > 768 ? "start" : "top"}'
+                    gap: 16
+                  children:
+                    - Dropdown:
+                        id: timeoutInput
+                        label: r@kpn.modem.session_timeout
+                        required: true
+                        value: ${ getSessionTimeout.body.status.SessionTimeout.toString() }
+                        items:
+                          - { "label": "r@kpn.modem.session_timeout_5min", "value": "300" }
+                          - { "label": "r@kpn.modem.session_timeout_10min", "value": "600" }
+                          - { "label": "r@kpn.modem.session_timeout_15min", "value": "900" }
+                          - { "label": "r@kpn.modem.session_timeout_20min", "value": "1200" }
+                          - { "label": "r@kpn.modem.session_timeout_30min", "value": "1800" }
+                    - Row:
+                        styles: { mainAxis: end, crossAxis: center, gap: 20 }
+                        children:
+                          - Button:
+                              label: r@kpn.modify
+                              validateForm: true
+                              onTap:
+                                invokeAPI:
+                                  name: setSessionTimeout
+                                  inputs:
+                                    timeout: ${timeoutInput.value}
+                                  onResponse:
+                                    showToast:
+                                      message: r@kpn.success
+                                      styles:
+                                        padding: 0
+                                      options:
+                                        type: custom
+                                        duration: 15
+                                        dismissible: true
+                                        alignment: center
+                                  onError:
+                                    showToast:
+                                      message: r@kpn.error
+                                      options:
+                                        dismissible: true
+                                        type: error
+                                        duration: 15
+                                        alignment: center
+
+
+System:
+  onLoad:
+    invokeAPI:
+      name: getLatestVersion
+  body:
+    Column:
+      styles:
+        padding: 16
+      children:
+        - Column:
+            className: mainContent
+            children:
+              - ContentTitle:
+                  inputs:
+                    title: r@kpn.modem.system
+              - Text:
+                  text: r@kpn.modem.system_description
+                  semantics:
+                    focusable: true
+                    label: r@kpn.modem.system_description
+
+              - Divider:
+                  styles: { margin: 16 0 }
+
+              - ResponsiveTextButton:
+                  inputs:
+                    text: r@kpn.modem.system_reboot_description
+                    buttonLabel: r@kpn.modem.system_reboot
+                    buttonColor: 0xFF0077CC
+                    buttonLabelColor: white
+                  events:
+                    onButtonTap:
+                      showDialog:
+                        widget: ModemRebootDialog
+                        options:
+                          style: none
+
+              - ResponsiveTextButton:
+                  inputs:
+                    text: r@kpn.modem.system_reset_description
+                    buttonLabel: r@kpn.modem.system_reset
+                    buttonColor: 0xFFFF9000
+                    buttonLabelColor: black
+                  events:
+                    onButtonTap:
+                      showDialog:
+                        widget: FactoryResetDialog
+                        options:
+                          style: none
+
+              - Divider:
+                  styles: { margin: 16 0 }
+
+
+
+              - ResponsiveTextButton:
+                  inputs:
+                    text: r@kpn.wifi.wifi_reset
+                    buttonLabel: r@kpn.modem.wifi_reset
+                    buttonColor: 0xFFFF9000
+                    buttonLabelColor: black
+                  events:
+                    onButtonTap:
+                      showDialog:
+                        widget: WifiResetDialog
+                        options:
+                          style: none
+
+              - Divider:
+                  styles: { margin: 16 0 }
+
+
+              # group reboot and reset
+
+              - ResponsiveTextButton:
+                  inputs:
+                    text: r@kpn.modem.group_reboot
+                    buttonLabel: r@kpn.modem.system_reboot
+                    buttonColor: 0xFF0077CC
+                    buttonLabelColor: white
+                  events:
+                    onButtonTap:
+                      showDialog:
+                        widget: GroupRebootDialog
+                        options:
+                          style: none
+
+              - ResponsiveTextButton:
+                  inputs:
+                    text: r@kpn.modem.group_reset
+                    buttonLabel: r@kpn.modem.system_reset
+                    buttonColor: 0xFFFF9000
+                    buttonLabelColor: black
+                  events:
+                    onButtonTap:
+                      showDialog:
+                        widget: GroupFactoryResetDialog
+                        options:
+                          style: none
+
+              - Divider:
+                  styles: { margin: 16 0 }
+              # upgrade me now
+              - Flex:
+                  direction: '${device.width > mobileBreakPoint ? "horizontal" : "vertical"}'
+                  styles: 
+                    gap: 16
+                  children:
+                    - Text:
+                        text: r@kpn.modem.upgrade_modem
+                        selectable: true
+                        styles:
+                          width: 240
+                          textStyle:
+                            fontWeight: bold
+                        # semantics:
+                        #   focusable: true
+                    - Conditional:
+                        conditions:
+                          # API responds without errors & Update is available
+                          - if: ${ getLatestVersion.body.status && getLatestVersion.body.data.updateAvailable}
+                            widget:
+                              Column:
+                                
+                                children:
+                                  - Column:
+
+                                      styles: { backgroundColor: 0xFFDAECF8, borderRadius: 8, margin: 0 0 16 0 }
+                                      children:
+                                        - Divider:
+                                            styles: { color: 0xFF0078CD, thickness: 4 }
+                                        - Text:
+                                            styles:
+                                              padding: 12 16
+                                              overflow: wrap
+                                            text: '${"r@kpn.modem.available_upgrade_version " + getLatestVersion.body.data.newVersion }'
+                                            semantics:
+                                              focusable: true
+                                              label: '${"r@kpn.modem.available_upgrade_version " + getLatestVersion.body.data.newVersion }'
+                                  - Button:
+                                      label: r@kpn.modem.upgrade
+                                      onTap:
+                                        showDialog:
+                                          widget: UpgradeDialog
+                                          options:
+                                            style: none
+
+                          # API responds without errors & Update is NOT available
+                          - elseif: ${ getLatestVersion.body.status && getLatestVersion.body.data.updateAvailable == false}
+                            widget:
+                              Column:
+                                children:
+                                  - Column:
+                                      styles: { backgroundColor: 0xFFDAECF8, borderRadius: 8, margin: 0 0 16 0 }
+                                      children:
+                                        - Divider:
+                                            styles: { color: 0xFF0078CD, thickness: 4 }
+                                        - Text:
+                                            styles:
+                                              padding: 12 16
+                                              overflow: wrap
+                                            text: r@kpn.modem.upgrade_unavailable
+                                            semantics:
+                                              focusable: true
+                                              label: r@kpn.modem.upgrade_unavailable
+
+                          # API responds with errors
+                          - elseif: ${ getLatestVersion.body.status == false }
+                            widget:
+                              Column:
+                                children:
+                                  - Column:
+                                      styles: { backgroundColor: 0xFFDAECF8, borderRadius: 8, margin: 0 0 16 0 }
+                                      children:
+                                        - Divider:
+                                            styles: { color: 0xFF0078CD, thickness: 4 }
+                                        - Text:
+                                            styles:
+                                              padding: 12 16
+                                              overflow: wrap
+                                            text: r@kpn.modem.upgrade_cannot_be_verified
+                                            semantics: 
+                                              focusable: true
+                                              label: r@kpn.modem.upgrade_cannot_be_verified
+
+                          # loading
+                          - else:
+                            widget:
+                              Column:
+                                children:
+                                  - Column:
+                                      children:
+                                        - Progress
+
+SystemSlave:
+  onLoad:
+    invokeAPI:
+      name: getLatestVersion
+
+  Column:
+    styles:
+      padding: 16
+    children:
+      - Column:
+          styles:
+            backgroundColor: 0xFFFFFFFF
+            shadowColor: 0xFFDEDEDE
+            shadowRadius: 3
+            shadowOffset: [0, 0]
+            borderRadius: 10
+            padding: 16
+            gap: 16
+          children:
+            - ContentTitle:
+                inputs:
+                  title: r@kpn.modem.system
+            - Text:
+                text: r@kpn.modem.system_description
+                semantics:
+                  focusable: true
+                  label: r@kpn.modem.system_description
+
+            - Divider:
+                styles: { margin: 16 0 }
+
+            - Flex:
+                direction: '${device.width > 768 ? "horizontal" : "vertical"}'
+                styles: { gap: 20, crossAxis: center }
+                children:
+                  - Text:
+                      text: r@kpn.modem.system_reboot_description
+                      styles:
+                        width: 240
+                        textStyle:
+                          fontWeight: bold
+
+                  - Column:
+                      styles: { crossAxis: start, expanded: "${device.width > 768 ? true : false}"  }
+                      children:
+                        - Button:
+                            label: r@kpn.modem.system_reboot
+                            onTap:
+                              showDialog:
+                                widget: ModemRebootDialog
+                                options:
+                                  style: none
+
+            - Flex:
+                direction: '${device.width > 768 ? "horizontal" : "vertical"}'
+                styles: { gap: 20, crossAxis: center }
+                children:
+                  - Text:
+                      text: r@kpn.modem.system_reset_description
+                      styles:
+                        width: 240
+                        textStyle:
+                          fontWeight: bold
+
+
+                  - Column:
+                      styles: { expanded: "${device.width > 768 ? true : false}" }
+                      children:
+                        - Button:
+                            label: r@kpn.modem.system_reset
+                            onTap:
+                              showDialog:
+                                widget: FactoryResetDialog
+                                options:
+                                  style: none
+
+            - Divider:
+                styles: { margin: 16 0 }
+            # upgrade me now
+            - Conditional:
+                conditions:
+                  - if: ${ getLatestVersion.body.status }
+                    widget:
+                      Flex:
+                        direction: '${device.width > mobileBreakPoint ? "horizontal" : "vertical"}'
+                        styles: 
+                          gap: 16
+                        children:
+                          - Text:
+                              text: r@kpn.modem.upgrade_modem
+                              styles:
+                                width: 240
+                                textStyle:
+                                  fontWeight: bold
+                          - Column:
+                              children:
+                                - Column:
+                                    styles: { backgroundColor: 0xFFDAECF8, borderRadius: 8, margin: 0 0 16 0 }
+                                    children:
+                                      - Divider:
+                                          styles: { color: 0xFF0078CD, thickness: 4 }
+                                      - Text:
+                                          styles:
+                                            padding: 12 16
+                                            overflow: wrap
+                                          text: '${getLatestVersion.body.data.updateAvailable ? "r@kpn.modem.available_upgrade_version " + getLatestVersion.body.data.newVersion : "r@kpn.modem.upgrade_unavailable" }'
+                        
+                                - Button:
+                                    label: r@kpn.modem.upgrade
+                                    enabled: "${ false || (  getLatestVersion.body.status ? getLatestVersion.body.data.updateAvailable : false ) }"
+                                    onTap:
+                                      showDialog:
+                                        widget: UpgradeDialog
+                                        options:
+                                          style: none
+
+UpgradeDialog:
+  Column:
+    semantics:
+      label: r@kpn.modem.upgrade_modem_description
+    styles: { width: 420,  backgroundColor: white }
+    children:
+      # adjust reboot time
+      - Column:
+          id: progressIndicator
+          visible: false
+          children:
+            - Progress:
+                display: linear
+                countdown: 600
+                styles: { color: 0xFF009900, thickness: 8 }
+                onCountdownComplete: |
+                  //@code
+                  ensemble.navigateScreen('Login');
+
+            - Column:
+                styles: { padding: 24 }
+                children:
+                  - Markdown:
+                      id: upgradeDescription
+                      text: r@kpn.modem.upgrade_modem_description
+
+      - Column:
+          id: confirmForm
+          styles: { padding: 24, gap: 24 }
+          children:
+            - Markdown:
+                id: upgradeDescription
+                text: r@kpn.modem.upgrade_modem_description
+
+            - Row:
+                styles: { mainAxis: end, gap: 24 }
+                children:
+                  - Button:
+                      className: secondaryButton
+                      label: r@kpn.cancel
+                      onTap: closeAllDialogs
+                  - Button:
+                      label: r@kpn.confirm
+                      onTap:
+                        executeCode:
+                          body: |
+                            confirmForm.visible = false;
+                            upgradeError.visible = false;
+                            progressIndicator.visible = true;
+                          onComplete:
+                            invokeAPI:
+                              name: upgradeModem
+                              onError: |- 
+                                upgradeError.visible = true;
+                                confirmForm.visible = false;
+                                progressIndicator.visible = false;
+
+      - Column:
+          id: upgradeError
+          visible: false
+          styles: { padding: 24, gap: 24 }
+          children:
+            - Text:
+                id: r@kpn.error
+            - Row:
+                styles: { mainAxis: end, gap: 24 }
+                children:
+                  - Button:
+                      className: secondaryButton
+                      label: r@kpn.cancel
+                      onTap: closeAllDialogs
+
+GroupRebootDialog:
+  Column:
+    semantics:
+      label: r@kpn.modem.group_reboot_description
+    styles: { width: 420, backgroundColor: white }
+    children:
+      - Column:
+          id: progressIndicator
+          visible: false
+          children:
+            - Progress:
+                display: linear
+                countdown: 300
+                styles: { color: 0xFF009900, thickness: 8 }
+                onCountdownComplete: |
+                  //@code
+                  ensemble.navigateScreen('Login');
+
+      - Column:
+          styles: { padding: 24, gap: 24 }
+          children:
+            - Markdown:
+                text: r@kpn.modem.group_reboot_description
+            - Row:
+                id: confirmForm
+                styles: { mainAxis: end, crossAxis: center, gap: 24 }
+                children:
+                  - Button:
+                      className: secondaryButton
+                      label: r@kpn.cancel
+                      onTap: closeAllDialogs
+
+                  - Button:
+                      className: dangerButton
+                      label: r@kpn.confirm
+                      onTap:
+                        invokeAPI:
+                          name: rebootGroup
+                          onResponse: |-
+                            //@code
+                            progressIndicator.visible = true;
+                            confirmForm.visible = false;
+
+
+ModemRebootDialog:
+  Column:
+    semantics:
+      label: r@kpn.modem.device_reboot_dialog
+    styles: { width: 420, backgroundColor: white }
+    children:
+      - Column:
+          id: progressIndicator
+          visible: false
+          children:
+            - Progress:
+                display: linear
+                countdown: 300
+                styles: { color: 0xFF009900, thickness: 8 }
+                onCountdownComplete: |
+                  //@code
+                  ensemble.navigateScreen('Login');
+
+      - Column:
+          styles: { padding: 24, gap: 24 }
+          children:
+            - Markdown:
+                text: r@kpn.modem.device_reboot_dialog
+            - Row:
+                id: confirmForm
+                styles: { mainAxis: end, crossAxis: center, gap: 24 }
+                children:
+                  - Button:
+                      className: secondaryButton
+                      label: r@kpn.cancel
+                      onTap: closeAllDialogs
+
+                  - Button:
+                      className: dangerButton
+                      label: r@kpn.confirm
+                      onTap:
+                        invokeAPI:
+                          name: rebootGateway
+                          onResponse: |-
+                            //@code
+                            progressIndicator.visible = true;
+                            confirmForm.visible = false;
+
+
+GroupFactoryResetDialog:
+  Column:
+    semantics:
+      label: r@kpn.modem.group_reset_description
+    styles: { width: 420, backgroundColor: white }
+    children:
+      - Column:
+          id: progressIndicator
+          visible: false
+          children:
+            - Progress:
+                display: linear
+                countdown: 300
+                styles: { color: 0xFF009900, thickness: 8 }
+                onCountdownComplete: |
+                  //@code
+                  ensemble.navigateScreen('Login');
+      - Column:
+          styles: { padding: 24, gap: 24 }
+          children:
+            - Markdown:
+                text: r@kpn.modem.group_reset_description
+            - Row:
+                id: confirmForm
+                styles: { mainAxis: end, crossAxis: center, gap: 24 }
+                children:
+                  - Button:
+                      className: secondaryButton
+                      label: r@kpn.cancel
+                      onTap: closeAllDialogs
+
+                  - Button:
+                      className: dangerButton
+                      label: r@kpn.confirm
+                      onTap:
+                        invokeAPI:
+                          name: resetGroup
+                          onResponse: |-
+                            //@code
+                            progressIndicator.visible = true;
+                            confirmForm.visible = false;
+
+
+FactoryResetDialog:
+  Column:
+    styles: { width: 420, backgroundColor: white }
+    children:
+      - Column:
+          id: progressIndicator
+          visible: false
+          children:
+            - Progress:
+                display: linear
+                countdown: 300
+                styles: { color: 0xFF009900, thickness: 8 }
+                onCountdownComplete: |
+                  //@code
+                  ensemble.navigateScreen('Login');
+      - Column:
+          semantics:
+            label: r@kpn.modem.factory_reset_dialog
+          styles: { padding: 24, gap: 24 }
+          children:
+            - Markdown:
+                text: r@kpn.modem.factory_reset_dialog
+            - Row:
+                id: confirmForm
+                styles: { mainAxis: end, crossAxis: center, gap: 24 }
+                children:
+                  - Button:
+                      className: secondaryButton
+                      label: r@kpn.cancel
+                      onTap: closeAllDialogs
+                  
+                  - Button:
+                      className: dangerButton
+                      label: r@kpn.confirm
+                      onTap:
+                        invokeAPI:
+                          name: resetGateway
+                          onResponse: |-
+                            //@code
+                            progressIndicator.visible = true;
+                            confirmForm.visible = false;
+
+
+WifiResetDialog:
+  Column:
+    styles: { width: 420, backgroundColor: white }
+    children:
+      - Column:
+          id: progressIndicator
+          visible: false
+          children:
+            - Progress:
+                display: linear
+                countdown: 60
+                styles: { color: 0xFF009900, thickness: 8 }
+      - Column:
+          semantics:
+            label: r@kpn.wifi.wifi_reset_description
+          styles: { padding: 24, gap: 24 }
+          children:
+            - Markdown:
+                text: r@kpn.wifi.wifi_reset_description
+                id: resetTitle
+            - Row:
+                id: confirmForm
+                styles: { mainAxis: end, gap: 24, crossAxis: center }
+                children:
+                  - Button:
+                      className: secondaryButton
+                      label: r@kpn.cancel
+                      onTap: closeAllDialogs
+
+                  - Button:
+                      className: dangerButton
+                      label: r@kpn.reset
+                      onTap:
+                        executeCode:
+                          body: |
+                            //@code
+                            progressIndicator.visible = true;
+                            confirmForm.visible = false;
+                          onComplete:
+                            invokeAPI:
+                              name: wifiFactoryReset
+                              onResponse:
+                                invokeAPI:
+                                  name: getPrivWiFi
+                                  onResponse: |
+                                    postSubmitContent.visible = true;
+                                    progressIndicator.visible = false;
+                                    resetTitle.visible = false;
+                            onError:
+                              showToast:
+                                options:
+                                  dismissable: true
+                                  type: error
+                                  message: r@kpn.error
+                                  duration: 15
+                                  alignment: center
+
+            - Column:
+                semantics:
+                  label: r@kpn.wifi_confirmations.main_wifi_new
+                  hint: r@kpn.wifi_confirmations.main_wifi_new_description
+                id: postSubmitContent
+                visible: false
+                styles:
+                  gap: 16
+                  fontSize: 16
+                children:
+                  - Text:
+                      text: r@kpn.wifi_confirmations.main_wifi_new
+                      styles: { color: 0xFF009900, fontWeight: bold, fontSize: 20 }
+                  - Text:
+                      text: r@kpn.wifi_confirmations.main_wifi_new_description
+                  - Spacer:
+                      styles: { size: 1 }
+                  - Divider
+                  - Row:
+                      semantics:
+                        label: r@kpn.wifi.name_ssid
+                        hint: ${getPrivWiFi.body.status.wlanvap.vap2g0priv.SSID}
+                      children:
+                        - Text:
+                            text: r@kpn.wifi.name_ssid
+                            styles: { expanded: true }
+                        - Text:
+                            text: ${getPrivWiFi.body.status.wlanvap.vap2g0priv.SSID}
+                            styles: { expanded: true }
+
+                  - Divider
+                  - Row:
+                      semantics:
+                        label: r@kpn.wifi.password
+                        hint: ${getPrivWiFi.body.status.wlanvap.vap2g0priv.Security.KeyPassPhrase}
+                      children:
+                        - Text:
+                            text: r@kpn.wifi.password
+                            styles: { expanded: true }
+                        - Text:
+                            text: ${getPrivWiFi.body.status.wlanvap.vap2g0priv.Security.KeyPassPhrase}
+                            styles: { expanded: true }
+                  - Divider
+                  - Row:
+                      semantics:
+                        label: r@kpn.wifi.encryption_type
+                        hint: ${getPrivWiFi.body.status.wlanvap.vap2g0priv.Security.ModeEnabled}
+                      children:
+                        - Text:
+                            text: r@kpn.wifi.encryption_type
+                            styles: { expanded: true }
+                        - Text:
+                            text: ${getPrivWiFi.body.status.wlanvap.vap2g0priv.Security.ModeEnabled}
+                            styles: { expanded: true }
+                  - Divider
+                  - Spacer:
+                      styles: { size: 1 }
+                  - Row:
+                      styles: { mainAxis: center }
+                      children:
+                        - QRCode:
+                            value: ${getWifiQrCode(getPrivWiFi.body.status.wlanvap.vap2g0priv.SSID, getPrivWiFi.body.status.wlanvap.vap2g0priv.Security.KeyPassPhrase)}
+                            styles: { size: 200 }
+                  - Divider
+                  - Row:
+                      styles: { mainAxis: center }
+                      children:
+                        - Button:
+                            label: r@kpn.close
+                            className: secondaryButton
+                            onTap: closeAllDialogs
+
+
+PerformanceCharts:
+  onLoad:
+    invokeAPI:
+      name: getGatewayDevice
+      onResponse:
+        invokeAPI:
+          name: startEventing
+          inputs:
+            gatewayMac: ${getGatewayDevice.body.status[0].Key}
+          onResponse:
+            invokeAPI:
+              name: getEventsChannel
+              inputs:
+                gatewayMac: ${getGatewayDevice.body.status[0].Key}
+              onResponse:
+                startTimer:
+                  id: performanceChartsTimer
+                  options:
+                    repeat: true
+                    startAfter: 0
+                    repeatInterval: 5
+                    maxNumberOfTimes: 30
+                  onTimer:
+                    invokeAPI:
+                      name: getEvents
+                      inputs:
+                        channel: ${getEventsChannel.body.status.channelid}
+                      onResponse:
+                        executeCode:
+                          body: |
+                            //@code
+                            var cpuData = {};
+                            var memoryData = {};
+            
+                            if (response.body.status.events.length > 0) {
+                              response.body.status.events.map(function(e) {
+                                if (e.data.object.reason == 'cpu')
+                                  cpuData = e.data.object.attributes;
+                                else if (e.data.object.reason == 'sysinfo')
+                                  memoryData = e.data.object.attributes;
+                              });
+                            }
+            
+                            if (response.body.status.events.length > 0) {
+                              if ( numTimes % 5 != 0 ) {
+                                memoryChart.addLabels(['']);
+                                cpuChart.addLabels(['']);
+                              } else {
+                                var utcTimeArr = cpuData.path('$..cpu.Timestamp',function (match) { return match });
+                                var gmtTime = convertUtcToGmtPlus1TimeOnly(utcTimeArr[0]);
+                                cpuChart.addLabels([gmtTime]);
+                                memoryChart.addLabels([gmtTime]);
+                              }
+                              cpuChart.addData(0,cpuData.path('$..Total',function (match) {match}));
+                              cpuChart.update();
+                              var totalRam = memoryData.path('$..totalram',null)[0];
+                              var freeRam = memoryData.path('$..freeram',null)[0];
+                              var bufferRam = memoryData.path('$..bufferram',null)[0];
+                              var cachedRam = memoryData.path('$..cachedram',null)[0];
+                              var mem = ((totalRam - freeRam - bufferRam - cachedRam)/totalRam) * 100;
+            
+                              memoryChart.addData(0,[mem.toFixed(3)]);
+                              memoryChart.update();
+                              incrementIndex();
+                            }
+
+  body:
+    Column:
+      styles:
+        padding: 16
+      children:
+        - Column:
+            className: mainContent
+            children:
+              - ChartJs:
+                  id: cpuChart
+                  styles: { width: 780, height: 400 }
+                  config: |
+                    {
+                      type: "line",
+                      data: {
+                        labels: [],
+                        datasets: [{
+                          label: "CPU",
+                          backgroundColor: ['rgba(255, 99, 132, 0.2)'],
+                          borderColor: ['rgb(255, 99, 132)'],
+                          borderWidth: 0.5,
+                          data: [],
+                          fill: 'start'
+                        }]
+                      },
+                      options: {
+                        scales: {
+                          y: {
+                            min: 0,
+                            max: 100
+                          }
+                        },
+                      }
+                    }
+
+              - ChartJs:
+                  id: memoryChart
+                  styles: { width: 780, height: 400 }
+                  config: |
+                    {
+                      type: "line",
+                      data: {
+                        labels: [],
+                        datasets: [{
+                          label: "Memory",
+                          backgroundColor: ['rgba(75, 192, 192, 0.2)'],
+                          borderColor: ['rgb(75, 192, 192)'],
+                          borderWidth: 0.5,
+                          data: [],
+                          fill: 'start'
+                        }]
+                      },
+                      options: {
+                        scales: {
+                          y: {
+                            min: 0,
+                            max: 100
+                          }
+                        },
+                      }
+                    }
+
+
+API:
+
+  getDeviceInfo:
+    uri: ${app.baseUrl}/ws/NeMo/Intf/lan:getMIBs
+    method: 'POST'
+    mockResponse:
+      body: ${ getDeviceInfoMockData(env.mockDataDevice) }
+    headers:
+      'Content-Type': 'application/x-sah-ws-4-call+json'
+      'Authorization': 'X-Sah ${ensemble.storage.get("contextId")}'
+      'X-Context': '${ensemble.storage.get("contextId")}'
+      'Cookie': '${ensemble.storage.get("cookie")}'
+    body:
+      "service": "DeviceInfo"
+      "method": "get"
+      "parameters": ""
+      
+  getDeviceInfoHGW:
+    inputs:
+      - mac
+    uri: ${app.baseUrl}/ws/NeMo/Intf/lan:getMIBs
+    method: 'POST'
+    mockResponse: 
+      body: ${ mock_getDeviceInfoHGW }
+    headers:
+      'Content-Type': 'application/x-sah-ws-4-call+json'
+      'Authorization': 'X-Sah ${ensemble.storage.get("contextId")}'
+      'X-Context': '${ensemble.storage.get("contextId")}'
+      'Cookie': '${ensemble.storage.get("cookie")}'
+    body:
+      "service": "Devices.Device.${mac}"
+      "method": "get"
+      "parameters": { }
+
+  getUserSettings:
+    uri: ${app.baseUrl}/ws/NeMo/Intf/lan:getMIBs
+    method: 'POST'
+    mockResponse: 
+      body: ${ mock_getUserSettings }
+    headers:
+      'Content-Type': 'application/x-sah-ws-4-call+json'
+      'Authorization': 'X-Sah ${ensemble.storage.get("contextId")}'
+      'X-Context': '${ensemble.storage.get("contextId")}'
+      'Cookie': '${ensemble.storage.get("cookie")}'
+    body:
+      "service": "UserManagement.User.admin"
+      "method": "get"
+      "parameters": ""
+
+  getDeviceSettings:
+    uri: ${app.baseUrl}/ws/NeMo/Intf/lan:getMIBs
+    method: 'POST'
+    mockResponse: 
+      body: ${ mock_getDeviceSettings }
+    headers:
+      'Content-Type': 'application/x-sah-ws-4-call+json'
+      'Authorization': 'X-Sah ${ensemble.storage.get("contextId")}'
+      'X-Context': '${ensemble.storage.get("contextId")}'
+      'Cookie': '${ensemble.storage.get("cookie")}'
+    body:
+      "service": "NMC"
+      "method": "get"
+      "parameters": ""
+
+  getTime:
+    uri: ${app.baseUrl}/ws/NeMo/Intf/lan:getMIBs
+    method: 'POST'
+    mockResponse: 
+      body: ${ mock_getTime }
+    headers:
+      'Content-Type': 'application/x-sah-ws-4-call+json'
+      'Authorization': 'X-Sah ${ensemble.storage.get("contextId")}'
+      'X-Context': '${ensemble.storage.get("contextId")}'
+      'Cookie': '${ensemble.storage.get("cookie")}'
+      'X-Sah-Request-Type': 'idle'
+    body:
+      "service": "Time"
+      "method": "getTime"
+      "parameters": ""
+
+  getNtpServers:
+    uri: ${app.baseUrl}/ws/NeMo/Intf/lan:getMIBs
+    method: 'POST'
+    mockResponse: 
+      body: ${ mock_getNtpServers }
+    headers:
+      'Content-Type': 'application/x-sah-ws-4-call+json'
+      'Authorization': 'X-Sah ${ensemble.storage.get("contextId")}'
+      'X-Context': '${ensemble.storage.get("contextId")}'
+      'Cookie': '${ensemble.storage.get("cookie")}'
+    body:
+      "service": "Time"
+      "method": "getNTPServers"
+      "parameters": ""
+
+
+  setNtpServers:
+    inputs: [ntpServer1, ntpServer2, ntpServer3, ntpServer4, ntpServer5]
+    uri: ${app.baseUrl}/ws/NeMo/Intf/lan:getMIBs
+    method: 'POST'
+    headers:
+      'Content-Type': 'application/x-sah-ws-4-call+json'
+      'Authorization': 'X-Sah ${ensemble.storage.get("contextId")}'
+      'X-Context': '${ensemble.storage.get("contextId")}'
+      'Cookie': '${ensemble.storage.get("cookie")}'
+    body:
+      "service": "Time"
+      "method": "setNTPServers"
+      "parameters":
+        "servers":
+          "1": "${ntpServer1}"
+          "2": "${ntpServer2}"
+          "3": "${ntpServer3}"
+          "4": "${ntpServer4}"
+          "5": "${ntpServer5}"
+
+
+  changePassword:
+    inputs: [ currentPassword, password ]
+    uri: ${app.baseUrl}/ws/NeMo/Intf/lan:getMIBs
+    method: 'POST'
+    headers:
+      'Content-Type': 'application/x-sah-ws-4-call+json'
+      'Authorization': 'X-Sah ${ensemble.storage.get("contextId")}'
+      'X-Context': '${ensemble.storage.get("contextId")}'
+      'Cookie': '${ensemble.storage.get("cookie")}'
+    body:
+      "service": "UserManagement"
+      "method": "changePasswordSec"
+      "parameters": {
+        "name": "admin",
+        "password": "${password}",
+        "old_password": "${currentPassword}"
+      }
+
+
+  rebootGateway:
+    uri: ${app.baseUrl}/ws/NeMo/Intf/lan:getMIBs
+    method: 'POST'
+    headers:
+      'Content-Type': 'application/x-sah-ws-4-call+json'
+      'Authorization': 'X-Sah ${ensemble.storage.get("contextId")}'
+      'X-Context': '${ensemble.storage.get("contextId")}'
+      'Cookie': '${ensemble.storage.get("cookie")}'
+    body:
+      "service": "NMC"
+      "method": "reboot"
+      "parameters":
+        "reason": "WebUI reboot"
+
+  rebootGroup:
+    uri: ${app.baseUrl}/ws/NeMo/Intf/lan:getMIBs
+    method: 'POST'
+    headers:
+      'Content-Type': 'application/x-sah-ws-4-call+json'
+      'Authorization': 'X-Sah ${ensemble.storage.get("contextId")}'
+      'X-Context': '${ensemble.storage.get("contextId")}'
+      'Cookie': '${ensemble.storage.get("cookie")}'
+    body:
+      "service": "NMC.GroupFunction"
+      "method": "reboot"
+      "parameters":
+        "reason": "WebUI reboot"
+
+  resetGateway:
+    uri: ${app.baseUrl}/ws/NeMo/Intf/lan:getMIBs
+    method: 'POST'
+    headers:
+      'Content-Type': 'application/x-sah-ws-4-call+json'
+      'Authorization': 'X-Sah ${ensemble.storage.get("contextId")}'
+      'X-Context': '${ensemble.storage.get("contextId")}'
+      'Cookie': '${ensemble.storage.get("cookie")}'
+    body:
+      "service": "NMC"
+      "method": "reset"
+      "parameters":
+        "reason": "WebUI reset"
+
+  resetGroup:
+    uri: ${app.baseUrl}/ws/NeMo/Intf/lan:getMIBs
+    method: 'POST'
+    headers:
+      'Content-Type': 'application/x-sah-ws-4-call+json'
+      'Authorization': 'X-Sah ${ensemble.storage.get("contextId")}'
+      'X-Context': '${ensemble.storage.get("contextId")}'
+      'Cookie': '${ensemble.storage.get("cookie")}'
+    body:
+      "service": "NMC.GroupFunction"
+      "method": "factoryReset"
+      "parameters":
+        "reason": "WebUI reset"
+  
+
+  getEvents:
+    inputs: [ channel ]
+    uri: ${app.baseUrl}/ws/NeMo/Intf/lan:getMIBs
+    method: 'POST'
+    mockResponse: 
+      body: ${ mock_getEvents }
+    headers:
+      'Content-Type': 'application/x-sah-ws-4-call+json'
+      'Authorization': 'X-Sah ${ensemble.storage.get("contextId")}'
+      'X-Context': '${ensemble.storage.get("contextId")}'
+      'Cookie': '${ensemble.storage.get("cookie")}'
+    body:
+      "service": "eventmanager"
+      "method": "get_events"
+      "parameters": {
+        "channelid": "${channel}"
+      }
+
+  startEventing:
+    inputs: [ gatewayMac ]
+    uri: ${app.baseUrl}/ws/NeMo/Intf/lan:getMIBs
+    method: 'POST'
+    mockResponse: 
+      body: ${ mock_startEventing }
+    headers:
+      'Content-Type': 'application/x-sah-ws-4-call+json'
+      'Authorization': 'X-Sah ${ensemble.storage.get("contextId")}'
+      'X-Context': '${ensemble.storage.get("contextId")}'
+      'Cookie': '${ensemble.storage.get("cookie")}'
+    body:
+      "service": "Devices.Device.${gatewayMac}"
+      "method": "startEventing"
+      "parameters": {
+        "name": "sah-systemInformation",
+        "types": "cpu sysinfo network"
+      }
+
+
+  getEventsChannel:
+    inputs: [ gatewayMac ]
+    uri: ${app.baseUrl}/ws/NeMo/Intf/lan:getMIBs
+    method: 'POST'
+    mockResponse: 
+      body: ${ mock_getEventsChannel }
+    headers:
+      'Content-Type': 'application/x-sah-ws-4-call+json'
+      'Authorization': 'X-Sah ${ensemble.storage.get("contextId")}'
+      'X-Context': '${ensemble.storage.get("contextId")}'
+      'Cookie': '${ensemble.storage.get("cookie")}'
+    body:
+      "service": "eventmanager"
+      "method": "get_events"
+      "parameters": {
+        "events": [
+          {
+            "service": "Devices.Device.${gatewayMac}",
+            "event": "cpu"
+          },
+          {
+            "service": "Devices.Device.${gatewayMac}",
+            "event": "sysinfo",
+            "data": {
+              "types": "sysinfo"
+            }
+          },
+          {
+            "service": "Devices.Device.LAN",
+            "event": "network",
+            "data": {
+              "types": "network"
+            }
+          }
+        ],
+        "channelid": 0
+      }
+
+  getGatewayDevice:
+    uri: ${app.baseUrl}/ws/NeMo/Intf/lan:getMIBs
+    method: 'POST'
+    mockResponse: 
+      body: ${ mock_getGatewayDevice }
+    headers:
+      'Content-Type': 'application/x-sah-ws-4-call+json'
+      'Authorization': 'X-Sah ${ensemble.storage.get("contextId")}'
+      'X-Context': '${ensemble.storage.get("contextId")}'
+      'Cookie': '${ensemble.storage.get("cookie")}'
+    body:
+      "service": "Devices"
+      "method": "get"
+      "parameters": {
+        "expression": "self && wan && hgw",
+        "flags": ""
+      }
+
+
+  getPrivWiFi:
+    uri: ${app.baseUrl}/ws/NeMo/Intf/lan:getMIBs
+    method: 'POST'
+    mockResponse: 
+      body: ${ mock_getPrivWiFi }
+    headers:
+      'Content-Type': 'application/x-sah-ws-4-call+json'
+      'Authorization': 'X-Sah ${ensemble.storage.get("contextId")}'
+      'X-Context': '${ensemble.storage.get("contextId")}'
+      'Cookie': '${ensemble.storage.get("cookie")}'
+    body:
+      "service": "NeMo.Intf.lan"
+      "method": "getMIBs"
+      "parameters": {
+        "mibs": "wlanvap",
+        "flag": "!backhaul"
+      }
+
+
+  wifiFactoryReset:
+    uri: ${app.baseUrl}/ws/NeMo/Intf/lan:getMIBs
+    method: 'POST'
+    headers:
+      'Content-Type': 'application/x-sah-ws-4-call+json'
+      'Authorization': 'X-Sah ${ensemble.storage.get("contextId")}'
+      'X-Context': '${ensemble.storage.get("contextId")}'
+      'Cookie': '${ensemble.storage.get("cookie")}'
+    body:
+      "service": "NMC.Wifi"
+      "method": "wififactoryReset"
+      "parameters": {}
+
+  upgradeModem:
+    uri: ${app.baseUrl}/ws/NeMo/Intf/lan:getMIBs
+    method: 'POST'
+    headers:
+      'Content-Type': 'application/x-sah-ws-4-call+json'
+      'Authorization': 'X-Sah ${ensemble.storage.get("contextId")}'
+      'X-Context': '${ensemble.storage.get("contextId")}'
+      'Cookie': '${ensemble.storage.get("cookie")}'
+    body:
+      "service": "WebuiupgradeService"
+      "method": "upgrade"
+      "parameters": {}
+
+  getLatestVersion:
+    uri: ${app.baseUrl}/ws/NeMo/Intf/lan:getMIBs
+    method: 'POST'
+    mockResponse: 
+      body: ${ mock_getLatestVersion }
+    headers:
+      'Content-Type': 'application/x-sah-ws-4-call+json'
+      'Authorization': 'X-Sah ${ensemble.storage.get("contextId")}'
+      'X-Context': '${ensemble.storage.get("contextId")}'
+      'Cookie': '${ensemble.storage.get("cookie")}'
+    body:
+      "service": "WebuiupgradeService"
+      "method": "getLatestVersion"
+      "parameters": {}
+      
+
+  getDeviceInterfaces:
+    uri: ${app.baseUrl}/ws/NeMo/Intf/lan:getMIBs
+    method: 'POST'
+    mockResponse: 
+      body: ${ mock_getDeviceInterfaces }
+    headers:
+      'Content-Type': 'application/x-sah-ws-4-call+json'
+      'Authorization': 'X-Sah ${ensemble.storage.get("contextId")}'
+      'X-Context': '${ensemble.storage.get("contextId")}'
+      'Cookie': '${ensemble.storage.get("cookie")}'
+    body:
+      "service": "Devices"
+      "method": "get"
+      "parameters":
+        "expression": "self and interface and not logical"
+        "flags": "no_recurse|no_actions"
+    onResponse: |
+      var interfaceMacs = {
+        "vap2g0priv": "",
+        "vap5g0priv": "",
+        "guest": "",
+        "vap2g0guest": "",
+        "vap5g0guest": "",
+        "vap2g0ext": "",
+        "vap5g0ext": ""
+      }
+
+      response.body.status.map(function (interface) {
+        if (interface.Key == 'vap2g0priv') {
+          interfaceMacs.vap2g0priv = interface.BSSID;
+        } else if (interface.Key == 'vap5g0priv') {
+          interfaceMacs.vap5g0priv = interface.BSSID;
+        } else if (interface.Key == 'vap2g0guest') {
+          interfaceMacs.vap2g0guest = interface.BSSID;
+        } else if (interface.Key == 'vap5g0guest') {
+          interfaceMacs.vap5g0guest = interface.BSSID;
+        } else if (interface.Key == 'vap2g0ext') {
+          interfaceMacs.vap2g0ext = interface.BSSID;
+        } else if (interface.Key == 'vap5g0ext') {
+          interfaceMacs.vap5g0ext = interface.BSSID;
+        }
+      })
+
+      response.body.interfaceMacs = interfaceMacs;
+
+  getSessionTimeout:
+    uri: ${app.baseUrl}/ws/NeMo/Intf/lan:getMIBs
+    method: 'POST'
+    headers:
+      'Content-Type': 'application/x-sah-ws-4-call+json'
+      'Authorization': 'X-Sah ${ensemble.storage.get("contextId")}'
+      'X-Context': '${ensemble.storage.get("contextId")}'
+      'Cookie': '${ensemble.storage.get("cookie")}'
+    body:
+      "service": "HTTPService"
+      "method": "get"
+      "parameters": {}
+
+  setSessionTimeout:
+    inputs: [ timeout ]
+    uri: ${app.baseUrl}/ws/NeMo/Intf/lan:getMIBs
+    method: 'POST'
+    headers:
+      'Content-Type': 'application/x-sah-ws-4-call+json'
+      'Authorization': 'X-Sah ${ensemble.storage.get("contextId")}'
+      'X-Context': '${ensemble.storage.get("contextId")}'
+      'Cookie': '${ensemble.storage.get("cookie")}'
+    body:
+      "service": "HTTPService"
+      "method": "setSessionTimeout"
+      "parameters":
+        "timeout": ${timeout}
+
+  getRole:
+    uri: ${app.baseUrl}/ws/NeMo/Intf/lan:getMIBs
+    method: 'POST'
+    headers:
+      'Content-Type': 'application/x-sah-ws-4-call+json'
+      'Authorization': 'X-Sah ${ensemble.storage.get("contextId")}'
+      'X-Context': '${ensemble.storage.get("contextId")}'
+      'Cookie': '${ensemble.storage.get("cookie")}'
+    body:
+      "service": "NMC.Role"
+      "method": "get"
+      "parameters": ""
+
+  getNMC:
+    uri: ${app.baseUrl}/ws/NeMo/Intf/lan:getMIBs
+    method: 'POST'
+    headers:
+      'Content-Type': 'application/x-sah-ws-4-call+json'
+      'Authorization': 'X-Sah ${ensemble.storage.get("contextId")}'
+      'X-Context': '${ensemble.storage.get("contextId")}'
+      'Cookie': '${ensemble.storage.get("cookie")}'
+    body:
+      "service": "NMC"
+      "method": "get"
+      "parameters": {}
+
+  getUserSyslog:
+    uri: ${app.baseUrl}/ws/NeMo/Intf/lan:getMIBs
+    method: 'POST'
+    headers:
+      'Content-Type': 'application/x-sah-ws-4-call+json'
+      'Authorization': 'X-Sah ${ensemble.storage.get("contextId")}'
+      'X-Context': '${ensemble.storage.get("contextId")}'
+      'Cookie': '${ensemble.storage.get("cookie")}'
+    mockResponse: 
+      body: ${ mock_getUserSyslog }
+    body:
+      "service": "Syslog"
+      "method": "getUserSyslog"
+      "parameters": {}
+
+Global: |
+  //@code
+  var passwordConditionsMet = 0
+  var index = 1;
+  var numTimes = 0;
+
+  function incrementIndex() {
+    numTimes++;
+    index++;
+    index = index % 3;
+    if ( index == 0 ) {
+      index = 3;
+    }
+  }
+
+
+  function parseModemLogs(apiResponse) {
+    var rawLogs = (apiResponse && apiResponse.status) ? apiResponse.status : "";
+
+    // Split the large string on literal "\n"
+    var lines = rawLogs.split("\\n");
+
+    // We'll accumulate parsed results here
+    var events = [];
+
+    // Iterate over each line
+    var i;
+    for (i = 0; i < lines.length; i++) {
+      var line = lines[i].trim();
+      if (!line) {
+        continue; // skip empty lines
+      }
+
+      // Split into tokens by whitespace
+      var tokens = splitByWhitespace(line);
+
+      // We expect at least 7 tokens for a typical line format
+      // 0 => "Jan" / 1 => "8" / 2 => "20:31:30" / 3 => "mijnmodem"
+      // 4 => "nemo-core[2217]:" / 5 => "[USER][INTERNET]" / 6 => "-" / 7.. => rest
+      if (tokens.length < 8) {
+        // Not enough tokens to parse fully
+        continue;
+      }
+
+      // 1) Date/time
+      var timestamp = tokens[0] + " " + tokens[1] + " " + tokens[2]; // e.g. "Jan 8 20:31:30"
+
+      // 2) Hostname (tokens[3]) — you can store it if you need
+
+      // 3) Service + PID
+      var servicePidInfo = parseServiceAndPID(tokens[4]);
+      var service = servicePidInfo.service;
+      var processId = servicePidInfo.pid;
+
+      // 4) Category
+      var category = getCategory(tokens[5]);
+
+      // 5) The dash (tokens[6]) typically is just "-"
+      // 6) The details => everything from tokens[7] onward.
+      //    The first chunk might start with "[i]" or "[x]"
+      var detailsArr = [];
+      // We'll handle token[7] specially (could have bracket prefix)
+      var firstDetail = stripBracketPrefix(tokens[7]);
+      detailsArr.push(firstDetail);
+
+      for (j = 8; j < tokens.length; j++) {
+        detailsArr.push(tokens[j]);
+      }
+
+      // Join details back together
+      var details = detailsArr.join(" ");
+
+      // Build our event object
+      events.push({
+        timestamp: timestamp,
+        category: category,
+        service: service,
+        processId: processId,
+        details: details
+      });
+    }
+
+    events = events.reverse();
+
+    return events;
+  }
+
+  // Helper: manually split a string by whitespace (no regex), using a `for` loop
+  function splitByWhitespace(str) {
+    var result = [];
+    var current = "";
+    for (var i = 0; i < str.length; i++) {
+      var ch = str.charAt(i);
+      // If ch is a space or tab, we end the current token (if any)
+      if (ch === " " || ch === "\t") {
+        if (current.length > 0) {
+          result.push(current);
+          current = "";
+        }
+      } else {
+        // Otherwise, accumulate the character
+        current += ch;
+      }
+    }
+    // If something remains at the end, push it
+    if (current.length > 0) {
+      result.push(current);
+    }
+
+    return result;
+  }
+
+
+  // Helper: extract the category from something like "[USER][INTERNET]"
+  // If it can't, return "SYSTEM" by default.
+  function getCategory(token) {
+    // Known categories; default to "SYSTEM" if not in this list
+    var knownCategories = ["INTERNET", "SYSTEM", "HOME_LAN", "TELEPHONY", "WIFI"];
+    // 1) Find where "[USER][" occurs
+    var userIndex = token.indexOf("[USER][");
+    if (userIndex === -1) {
+      return "SYSTEM";
+    }
+
+    // 2) Skip past "[USER][" (that's 6 characters) PLUS 1 more char to skip the `[` of "[SOMETHING]"
+    //    e.g. if token == "[USER][INTERNET] - [i]", 
+    //         then remainder will be "INTERNET] - [i]"
+    var remainder = token.substring(userIndex + 7);
+    
+    // 3) Look for the closing bracket in "INTERNET] - [i]"
+    var bracketIndex = remainder.indexOf("]");
+    if (bracketIndex === -1) {
+      return "SYSTEM";
+    }
+    
+    // 4) That slice is the category string (in uppercase)
+    //    e.g. remainder.substring(0, bracketIndex) => "INTERNET"
+    var cat = "";
+    cat = remainder.substr(0, bracketIndex);
+    
+    // 5) If it's not in knownCategories, default to "SYSTEM"
+    if (!knownCategories.includes(cat)) {
+      cat = "SYSTEM";
+    }
+    
+    return cat;
+  }
+
+  // Helper: parse the service plus PID from something like "nemo-core[2217]:" or "dhcp[3969]:"
+  function parseServiceAndPID(token) {
+    // Remove trailing ":" if present
+    if (token.charAt(token.length - 1) === ":") {
+      token = token.substring(0, token.length - 1);
+    }
+    // e.g. now token == "nemo-core[2217]"
+    // Let's find the last "[" and the closing "]"
+    var openBracket = token.lastIndexOf("[");
+    var closeBracket = token.lastIndexOf("]");
+    if (openBracket !== -1 && closeBracket !== -1 && closeBracket > openBracket) {
+      var service = token.substring(0, openBracket); // "nemo-core"
+      var pid = token.substring(openBracket + 1, closeBracket); // "2217"
+      return {
+        service: service,
+        pid: pid
+      };
+    }
+    // fallback if no brackets found
+    return {
+      service: token,
+      pid: ""
+    };
+  }
+
+  // Helper: remove a prefix bracket like "[i]" or "[x]" from a string
+  function stripBracketPrefix(str) {
+      // If it starts with "[", find the matching "]"
+      if (str.length >= 3 && str.charAt(0) === "[") {
+        var pos = str.indexOf("]");
+        if (pos > 0) {
+          // Cut everything before + including "]"
+          return str.substring(pos + 1).trim();
+        }
+      }
+      return str;
+    }
+
+  function formatLogEntries(entries) {
+    var lines = [];
+    for (var i = 0; i < entries.length; i++) {
+      var e = entries[i];
+      var line = 
+        e.timestamp +
+        ' | ' + e.category +
+        ' | ' + e.service +
+        ' | ' + e.processId +
+        ' | ' + e.details;
+      lines.push(line);
+    }
+    return lines.join('\n');
+  }

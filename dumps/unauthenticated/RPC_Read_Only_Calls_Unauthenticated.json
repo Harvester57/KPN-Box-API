@@ -1,0 +1,1510 @@
+{
+  "DeviceInfo:get({})": {
+    "service": "DeviceInfo",
+    "method": "get",
+    "parameters": {},
+    "http_status": 200,
+    "response": {
+      "status": {
+        "ProductClass": "F5359s",
+        "SerialNumber": "SN0000000000001",
+        "SoftwareVersion": "V12.C.26.04.02",
+        "AdditionalSoftwareVersion": "",
+        "BaseMAC": "02:00:00:00:01:00"
+      }
+    }
+  },
+  "DeviceInfo:getPairingInfo({})": {
+    "service": "DeviceInfo",
+    "method": "getPairingInfo",
+    "parameters": {},
+    "http_status": 200,
+    "response": {
+      "status": {
+        "Manufacturer": "Sagemcom",
+        "ModelName": "SagemcomFast5359_KPN",
+        "SerialNumber": "SN0000000000001",
+        "ClientCertificate": "",
+        "SoftwareVersion": "V12.C.26.04.02",
+        "HardwareVersion": "1.0",
+        "BaseMAC": "02:00:00:00:01:00"
+      }
+    }
+  },
+  "NMC:get({})": {
+    "service": "NMC",
+    "method": "get",
+    "parameters": {},
+    "http_status": 200,
+    "response": {
+      "status": null,
+      "errors": [
+        {
+          "error": 13,
+          "description": "Permission denied",
+          "info": "NMC"
+        }
+      ]
+    }
+  },
+  "NMC:getWANStatus({})": {
+    "service": "NMC",
+    "method": "getWANStatus",
+    "parameters": {},
+    "http_status": 200,
+    "response": {
+      "status": true,
+      "data": {
+        "LinkType": "ethernet",
+        "LinkState": "up",
+        "MACAddress": "02:00:00:00:01:00",
+        "Protocol": "ppp",
+        "ConnectionState": "Connected",
+        "LastConnectionError": "RenewTimeout",
+        "IPAddress": "203.0.113.250",
+        "RemoteGateway": "198.51.100.1",
+        "DNSServers": "195.121.1.34,195.121.1.66,2a02:a47f:e000::53,2a02:a47f:e000::54",
+        "IPv6Address": "2001:db8:1234::b",
+        "IPv6DelegatedPrefix": "2001:db8:1234::/48"
+      }
+    }
+  },
+  "NMC:getWanModeList({})": {
+    "service": "NMC",
+    "method": "getWanModeList",
+    "parameters": {},
+    "http_status": 200,
+    "response": {
+      "status": "Ethernet_PPP;VDSL_PPP;ADSL_PPPOA;Ethernet_DHCP"
+    }
+  },
+  "NMC.Wifi:get({})": {
+    "service": "NMC.Wifi",
+    "method": "get",
+    "parameters": {},
+    "http_status": 200,
+    "response": {
+      "status": null,
+      "errors": [
+        {
+          "error": 13,
+          "description": "Permission denied",
+          "info": "NMC.Wifi"
+        }
+      ]
+    }
+  },
+  "NMC.Guest:get({})": {
+    "service": "NMC.Guest",
+    "method": "get",
+    "parameters": {},
+    "http_status": 200,
+    "response": {
+      "status": null,
+      "errors": [
+        {
+          "error": 13,
+          "description": "Permission denied",
+          "info": "NMC.Guest"
+        }
+      ]
+    }
+  },
+  "NMC.Role:get({})": {
+    "service": "NMC.Role",
+    "method": "get",
+    "parameters": {},
+    "http_status": 200,
+    "response": {
+      "status": null,
+      "errors": [
+        {
+          "error": 196618,
+          "description": "Object or parameter not found",
+          "info": "NMC.Role"
+        }
+      ]
+    }
+  },
+  "NMC.WlanTimer:getActivationTimer({\"InterfaceName\": \"Wifi\"})": {
+    "service": "NMC.WlanTimer",
+    "method": "getActivationTimer",
+    "parameters": {
+      "InterfaceName": "Wifi"
+    },
+    "http_status": 200,
+    "response": {
+      "status": null,
+      "errors": [
+        {
+          "error": 13,
+          "description": "Permission denied",
+          "info": "NMC.WlanTimer"
+        }
+      ]
+    }
+  },
+  "MSS:get({})": {
+    "service": "MSS",
+    "method": "get",
+    "parameters": {},
+    "http_status": 200,
+    "response": {
+      "status": {
+        "Enable": true,
+        "Mode": "Master",
+        "PreviousMode": "None",
+        "Status": "Master",
+        "NetworkId": "kpn",
+        "BlacklistExpression": "",
+        "WhitelistExpression": ""
+      }
+    }
+  },
+  "MSS.Config:get({})": {
+    "service": "MSS.Config",
+    "method": "get",
+    "parameters": {},
+    "http_status": 200,
+    "response": {
+      "status": {
+        "AdvertisedName": "instellen",
+        "MasterElectionTimeout": 10,
+        "SlaveElectionTimeout": 180,
+        "DefaultElectionTimeout": 60,
+        "ConnectionTimeout": 20,
+        "AllowMasterNoUplink": true,
+        "AllowMasterOnWiFi": false,
+        "StartPairingImmediately": false,
+        "AutoPairingEnable": true,
+        "EnableReelection": false,
+        "MasterIPAddress": "127.0.0.1",
+        "MasterDNSSDName": "",
+        "ConnectPort": 8883,
+        "Interface": "bridge",
+        "EnableNetworkIdCheck": true
+      }
+    }
+  },
+  "HTTPService:get({})": {
+    "service": "HTTPService",
+    "method": "get",
+    "parameters": {},
+    "http_status": 200,
+    "response": {
+      "status": {}
+    }
+  },
+  "HTTPService:getCurrentUser({})": {
+    "service": "HTTPService",
+    "method": "getCurrentUser",
+    "parameters": {},
+    "http_status": 200,
+    "response": {
+      "status": {
+        "user": "anonymous",
+        "groups": []
+      }
+    }
+  },
+  "HTTPService:getAuthenticationModes({})": {
+    "service": "HTTPService",
+    "method": "getAuthenticationModes",
+    "parameters": {},
+    "http_status": 200,
+    "response": {
+      "status": {
+        "PasswordAuthentication": true,
+        "OneTimePasswordAuthentication": false
+      }
+    }
+  },
+  "UserInterface:getLanguage({})": {
+    "service": "UserInterface",
+    "method": "getLanguage",
+    "parameters": {},
+    "http_status": 200,
+    "response": {
+      "status": null,
+      "errors": [
+        {
+          "error": 13,
+          "description": "Permission denied",
+          "info": "UserInterface"
+        }
+      ]
+    }
+  },
+  "UserInterface:getState({})": {
+    "service": "UserInterface",
+    "method": "getState",
+    "parameters": {},
+    "http_status": 200,
+    "response": {
+      "status": null,
+      "errors": [
+        {
+          "error": 13,
+          "description": "Permission denied",
+          "info": "UserInterface"
+        }
+      ]
+    }
+  },
+  "UserInterface:getDebugInformation({})": {
+    "service": "UserInterface",
+    "method": "getDebugInformation",
+    "parameters": {},
+    "http_status": 200,
+    "response": {
+      "status": null,
+      "errors": [
+        {
+          "error": 13,
+          "description": "Permission denied",
+          "info": "UserInterface"
+        }
+      ]
+    }
+  },
+  "UserManagement:getUsers({})": {
+    "service": "UserManagement",
+    "method": "getUsers",
+    "parameters": {},
+    "http_status": 200,
+    "response": {
+      "status": null,
+      "errors": [
+        {
+          "error": 13,
+          "description": "Permission denied",
+          "info": "UserManagement"
+        }
+      ]
+    }
+  },
+  "UserManagement.User.admin:get({})": {
+    "service": "UserManagement.User.admin",
+    "method": "get",
+    "parameters": {},
+    "http_status": 200,
+    "response": {
+      "status": null,
+      "errors": [
+        {
+          "error": 13,
+          "description": "Permission denied",
+          "info": "UserManagement.User.admin"
+        }
+      ]
+    }
+  },
+  "PasswordRecovery:getStatus({})": {
+    "service": "PasswordRecovery",
+    "method": "getStatus",
+    "parameters": {},
+    "http_status": 200,
+    "response": {
+      "status": [
+        true,
+        "Enabled"
+      ]
+    }
+  },
+  "Time:get({})": {
+    "service": "Time",
+    "method": "get",
+    "parameters": {},
+    "http_status": 200,
+    "response": {
+      "status": null,
+      "errors": [
+        {
+          "error": 13,
+          "description": "Permission denied",
+          "info": "Time"
+        }
+      ]
+    }
+  },
+  "Time:getTime({})": {
+    "service": "Time",
+    "method": "getTime",
+    "parameters": {},
+    "http_status": 200,
+    "response": {
+      "status": null,
+      "errors": [
+        {
+          "error": 13,
+          "description": "Permission denied",
+          "info": "Time"
+        }
+      ]
+    }
+  },
+  "Time:getUTCTime({})": {
+    "service": "Time",
+    "method": "getUTCTime",
+    "parameters": {},
+    "http_status": 200,
+    "response": {
+      "status": null,
+      "errors": [
+        {
+          "error": 13,
+          "description": "Permission denied",
+          "info": "Time"
+        }
+      ]
+    }
+  },
+  "Time:getStatus({})": {
+    "service": "Time",
+    "method": "getStatus",
+    "parameters": {},
+    "http_status": 200,
+    "response": {
+      "status": null,
+      "errors": [
+        {
+          "error": 13,
+          "description": "Permission denied",
+          "info": "Time"
+        }
+      ]
+    }
+  },
+  "Time:getNTPServers({})": {
+    "service": "Time",
+    "method": "getNTPServers",
+    "parameters": {},
+    "http_status": 200,
+    "response": {
+      "status": null,
+      "errors": [
+        {
+          "error": 13,
+          "description": "Permission denied",
+          "info": "Time"
+        }
+      ]
+    }
+  },
+  "Time:getLocalTimeZoneName({})": {
+    "service": "Time",
+    "method": "getLocalTimeZoneName",
+    "parameters": {},
+    "http_status": 200,
+    "response": {
+      "status": null,
+      "errors": [
+        {
+          "error": 13,
+          "description": "Permission denied",
+          "info": "Time"
+        }
+      ]
+    }
+  },
+  "DNS:get({})": {
+    "service": "DNS",
+    "method": "get",
+    "parameters": {},
+    "http_status": 200,
+    "response": {
+      "status": null,
+      "errors": [
+        {
+          "error": 13,
+          "description": "Permission denied",
+          "info": "DNS"
+        }
+      ]
+    }
+  },
+  "DNS.Server:getServers({})": {
+    "service": "DNS.Server",
+    "method": "getServers",
+    "parameters": {},
+    "http_status": 200,
+    "response": {
+      "status": null,
+      "errors": [
+        {
+          "error": 13,
+          "description": "Permission denied",
+          "info": "DNS.Server"
+        }
+      ]
+    }
+  },
+  "DNS.Server.Route:get({})": {
+    "service": "DNS.Server.Route",
+    "method": "get",
+    "parameters": {},
+    "http_status": 200,
+    "response": {
+      "status": null,
+      "errors": [
+        {
+          "error": 13,
+          "description": "Permission denied",
+          "info": "DNS.Server.Route"
+        }
+      ]
+    }
+  },
+  "DHCPv4.Server:getDHCPServerPool({\"id\": \"default\"})": {
+    "service": "DHCPv4.Server",
+    "method": "getDHCPServerPool",
+    "parameters": {
+      "id": "default"
+    },
+    "http_status": 200,
+    "response": {
+      "status": null,
+      "errors": [
+        {
+          "error": 13,
+          "description": "Permission denied",
+          "info": "DHCPv4.Server"
+        }
+      ]
+    }
+  },
+  "DHCPv4.Server:getDHCPServerPool({\"id\": \"guest\"})": {
+    "service": "DHCPv4.Server",
+    "method": "getDHCPServerPool",
+    "parameters": {
+      "id": "guest"
+    },
+    "http_status": 200,
+    "response": {
+      "status": null,
+      "errors": [
+        {
+          "error": 13,
+          "description": "Permission denied",
+          "info": "DHCPv4.Server"
+        }
+      ]
+    }
+  },
+  "DHCPv4.Server.Pool.default:getStaticLeases({})": {
+    "service": "DHCPv4.Server.Pool.default",
+    "method": "getStaticLeases",
+    "parameters": {},
+    "http_status": 200,
+    "response": {
+      "status": null,
+      "errors": [
+        {
+          "error": 13,
+          "description": "Permission denied",
+          "info": "DHCPv4.Server.Pool.default"
+        }
+      ]
+    }
+  },
+  "DHCPv4.Server.Pool.default:getLeases({})": {
+    "service": "DHCPv4.Server.Pool.default",
+    "method": "getLeases",
+    "parameters": {},
+    "http_status": 200,
+    "response": {
+      "status": null,
+      "errors": [
+        {
+          "error": 13,
+          "description": "Permission denied",
+          "info": "DHCPv4.Server.Pool.default"
+        }
+      ]
+    }
+  },
+  "DHCPv4.Server.Pool.guest:getLeases({})": {
+    "service": "DHCPv4.Server.Pool.guest",
+    "method": "getLeases",
+    "parameters": {},
+    "http_status": 200,
+    "response": {
+      "status": null,
+      "errors": [
+        {
+          "error": 13,
+          "description": "Permission denied",
+          "info": "DHCPv4.Server.Pool.guest"
+        }
+      ]
+    }
+  },
+  "DHCPv6.Server:getDHCPv6ServerPool({})": {
+    "service": "DHCPv6.Server",
+    "method": "getDHCPv6ServerPool",
+    "parameters": {},
+    "http_status": 200,
+    "response": {
+      "status": null,
+      "errors": [
+        {
+          "error": 13,
+          "description": "Permission denied",
+          "info": "DHCPv6.Server"
+        }
+      ]
+    }
+  },
+  "NetMaster:get({})": {
+    "service": "NetMaster",
+    "method": "get",
+    "parameters": {},
+    "http_status": 200,
+    "response": {
+      "status": null,
+      "errors": [
+        {
+          "error": 13,
+          "description": "Permission denied",
+          "info": "NetMaster"
+        }
+      ]
+    }
+  },
+  "NetMaster:getWANMode({})": {
+    "service": "NetMaster",
+    "method": "getWANMode",
+    "parameters": {},
+    "http_status": 200,
+    "response": {
+      "status": null,
+      "errors": [
+        {
+          "error": 13,
+          "description": "Permission denied",
+          "info": "NetMaster"
+        }
+      ]
+    }
+  },
+  "NetMaster:getWANModeList({})": {
+    "service": "NetMaster",
+    "method": "getWANModeList",
+    "parameters": {},
+    "http_status": 200,
+    "response": {
+      "status": null,
+      "errors": [
+        {
+          "error": 13,
+          "description": "Permission denied",
+          "info": "NetMaster"
+        }
+      ]
+    }
+  },
+  "NetMaster.LAN.default.Bridge.lan:getIPv4({})": {
+    "service": "NetMaster.LAN.default.Bridge.lan",
+    "method": "getIPv4",
+    "parameters": {},
+    "http_status": 200,
+    "response": {
+      "status": null,
+      "errors": [
+        {
+          "error": 13,
+          "description": "Permission denied",
+          "info": "NetMaster.LAN.default.Bridge.lan"
+        }
+      ]
+    }
+  },
+  "NetMaster.LAN.default.Bridge.lan:getIPv6Configuration({})": {
+    "service": "NetMaster.LAN.default.Bridge.lan",
+    "method": "getIPv6Configuration",
+    "parameters": {},
+    "http_status": 200,
+    "response": {
+      "status": null,
+      "errors": [
+        {
+          "error": 13,
+          "description": "Permission denied",
+          "info": "NetMaster.LAN.default.Bridge.lan"
+        }
+      ]
+    }
+  },
+  "NetMaster.LAN.default.Bridge.lan.DHCPv4:get({})": {
+    "service": "NetMaster.LAN.default.Bridge.lan.DHCPv4",
+    "method": "get",
+    "parameters": {},
+    "http_status": 200,
+    "response": {
+      "status": null,
+      "errors": [
+        {
+          "error": 13,
+          "description": "Permission denied",
+          "info": "NetMaster.LAN.default.Bridge.lan.DHCPv4"
+        }
+      ]
+    }
+  },
+  "NetMaster.LAN.default.Bridge.lan.HostName:get({})": {
+    "service": "NetMaster.LAN.default.Bridge.lan.HostName",
+    "method": "get",
+    "parameters": {},
+    "http_status": 200,
+    "response": {
+      "status": null,
+      "errors": [
+        {
+          "error": 13,
+          "description": "Permission denied",
+          "info": "NetMaster.LAN.default.Bridge.lan.HostName"
+        }
+      ]
+    }
+  },
+  "Firewall:get({})": {
+    "service": "Firewall",
+    "method": "get",
+    "parameters": {},
+    "http_status": 200,
+    "response": {
+      "status": null,
+      "errors": [
+        {
+          "error": 13,
+          "description": "Permission denied",
+          "info": "Firewall"
+        }
+      ]
+    }
+  },
+  "Firewall:getFirewallLevel({})": {
+    "service": "Firewall",
+    "method": "getFirewallLevel",
+    "parameters": {},
+    "http_status": 200,
+    "response": {
+      "status": null,
+      "errors": [
+        {
+          "error": 13,
+          "description": "Permission denied",
+          "info": "Firewall"
+        }
+      ]
+    }
+  },
+  "Firewall:getDMZ({})": {
+    "service": "Firewall",
+    "method": "getDMZ",
+    "parameters": {},
+    "http_status": 200,
+    "response": {
+      "status": null,
+      "errors": [
+        {
+          "error": 13,
+          "description": "Permission denied",
+          "info": "Firewall"
+        }
+      ]
+    }
+  },
+  "Firewall:getPortForwarding({})": {
+    "service": "Firewall",
+    "method": "getPortForwarding",
+    "parameters": {},
+    "http_status": 200,
+    "response": {
+      "status": null,
+      "errors": [
+        {
+          "error": 13,
+          "description": "Permission denied",
+          "info": "Firewall"
+        }
+      ]
+    }
+  },
+  "Firewall:getPinhole({})": {
+    "service": "Firewall",
+    "method": "getPinhole",
+    "parameters": {},
+    "http_status": 200,
+    "response": {
+      "status": null,
+      "errors": [
+        {
+          "error": 13,
+          "description": "Permission denied",
+          "info": "Firewall"
+        }
+      ]
+    }
+  },
+  "Firewall:getCustomRule({})": {
+    "service": "Firewall",
+    "method": "getCustomRule",
+    "parameters": {},
+    "http_status": 200,
+    "response": {
+      "status": null,
+      "errors": [
+        {
+          "error": 13,
+          "description": "Permission denied",
+          "info": "Firewall"
+        }
+      ]
+    }
+  },
+  "Firewall:getRedirect({})": {
+    "service": "Firewall",
+    "method": "getRedirect",
+    "parameters": {},
+    "http_status": 200,
+    "response": {
+      "status": null,
+      "errors": [
+        {
+          "error": 13,
+          "description": "Permission denied",
+          "info": "Firewall"
+        }
+      ]
+    }
+  },
+  "Firewall:getProtocolForwarding({})": {
+    "service": "Firewall",
+    "method": "getProtocolForwarding",
+    "parameters": {},
+    "http_status": 200,
+    "response": {
+      "status": null,
+      "errors": [
+        {
+          "error": 13,
+          "description": "Permission denied",
+          "info": "Firewall"
+        }
+      ]
+    }
+  },
+  "Firewall:getRespondToPing({\"sourceInterface\": \"data\"})": {
+    "service": "Firewall",
+    "method": "getRespondToPing",
+    "parameters": {
+      "sourceInterface": "data"
+    },
+    "http_status": 200,
+    "response": {
+      "status": null,
+      "errors": [
+        {
+          "error": 13,
+          "description": "Permission denied",
+          "info": "Firewall"
+        }
+      ]
+    }
+  },
+  "Firewall.ConnectionTracking.SIP:get({})": {
+    "service": "Firewall.ConnectionTracking.SIP",
+    "method": "get",
+    "parameters": {},
+    "http_status": 200,
+    "response": {
+      "status": null,
+      "errors": [
+        {
+          "error": 13,
+          "description": "Permission denied",
+          "info": "Firewall.ConnectionTracking.SIP"
+        }
+      ]
+    }
+  },
+  "UPnP-IGD:get({})": {
+    "service": "UPnP-IGD",
+    "method": "get",
+    "parameters": {},
+    "http_status": 200,
+    "response": {
+      "status": null,
+      "errors": [
+        {
+          "error": 13,
+          "description": "Permission denied",
+          "info": "UPnP-IGD"
+        }
+      ]
+    }
+  },
+  "DynDNS:getServices({})": {
+    "service": "DynDNS",
+    "method": "getServices",
+    "parameters": {},
+    "http_status": 200,
+    "response": {
+      "status": null,
+      "errors": [
+        {
+          "error": 13,
+          "description": "Permission denied",
+          "info": "DynDNS"
+        }
+      ]
+    }
+  },
+  "DynDNS:getHosts({})": {
+    "service": "DynDNS",
+    "method": "getHosts",
+    "parameters": {},
+    "http_status": 200,
+    "response": {
+      "status": null,
+      "errors": [
+        {
+          "error": 13,
+          "description": "Permission denied",
+          "info": "DynDNS"
+        }
+      ]
+    }
+  },
+  "DynDNS:getGlobalEnable({})": {
+    "service": "DynDNS",
+    "method": "getGlobalEnable",
+    "parameters": {},
+    "http_status": 200,
+    "response": {
+      "status": null,
+      "errors": [
+        {
+          "error": 13,
+          "description": "Permission denied",
+          "info": "DynDNS"
+        }
+      ]
+    }
+  },
+  "DynDNS:getEnableOnCgnat({})": {
+    "service": "DynDNS",
+    "method": "getEnableOnCgnat",
+    "parameters": {},
+    "http_status": 200,
+    "response": {
+      "status": null,
+      "errors": [
+        {
+          "error": 13,
+          "description": "Permission denied",
+          "info": "DynDNS"
+        }
+      ]
+    }
+  },
+  "Devices:get({})": {
+    "service": "Devices",
+    "method": "get",
+    "parameters": {},
+    "http_status": 200,
+    "response": {
+      "status": null,
+      "errors": [
+        {
+          "error": 13,
+          "description": "Permission denied",
+          "info": "Devices"
+        }
+      ]
+    }
+  },
+  "Devices.Device.HGW:get({})": {
+    "service": "Devices.Device.HGW",
+    "method": "get",
+    "parameters": {},
+    "http_status": 200,
+    "response": {
+      "status": null,
+      "errors": [
+        {
+          "error": 13,
+          "description": "Permission denied",
+          "info": "Devices.Device.HGW"
+        }
+      ]
+    }
+  },
+  "Devices.Device.HGW:topology({})": {
+    "service": "Devices.Device.HGW",
+    "method": "topology",
+    "parameters": {},
+    "http_status": 200,
+    "response": {
+      "status": null,
+      "errors": [
+        {
+          "error": 13,
+          "description": "Permission denied",
+          "info": "Devices.Device.HGW"
+        }
+      ]
+    }
+  },
+  "Devices.Device.lan:topology({})": {
+    "service": "Devices.Device.lan",
+    "method": "topology",
+    "parameters": {},
+    "http_status": 200,
+    "response": {
+      "status": null,
+      "errors": [
+        {
+          "error": 13,
+          "description": "Permission denied",
+          "info": "Devices.Device.lan"
+        }
+      ]
+    }
+  },
+  "Devices.Device.guest:topology({})": {
+    "service": "Devices.Device.guest",
+    "method": "topology",
+    "parameters": {},
+    "http_status": 200,
+    "response": {
+      "status": null,
+      "errors": [
+        {
+          "error": 13,
+          "description": "Permission denied",
+          "info": "Devices.Device.guest"
+        }
+      ]
+    }
+  },
+  "SSW.Steering.MasterConfig:get({})": {
+    "service": "SSW.Steering.MasterConfig",
+    "method": "get",
+    "parameters": {},
+    "http_status": 200,
+    "response": {
+      "status": null,
+      "errors": [
+        {
+          "error": 13,
+          "description": "Permission denied",
+          "info": "SSW.Steering.MasterConfig"
+        }
+      ]
+    }
+  },
+  "SAHPairing:get({})": {
+    "service": "SAHPairing",
+    "method": "get",
+    "parameters": {},
+    "http_status": 200,
+    "response": {
+      "status": null,
+      "errors": [
+        {
+          "error": 13,
+          "description": "Permission denied",
+          "info": "SAHPairing"
+        }
+      ]
+    }
+  },
+  "WLanManager.AccessPoint:get({})": {
+    "service": "WLanManager.AccessPoint",
+    "method": "get",
+    "parameters": {},
+    "http_status": 200,
+    "response": {
+      "status": null,
+      "errors": [
+        {
+          "error": 13,
+          "description": "Permission denied",
+          "info": "WLanManager.AccessPoint"
+        }
+      ]
+    }
+  },
+  "WLanManager.Repeater:get({})": {
+    "service": "WLanManager.Repeater",
+    "method": "get",
+    "parameters": {},
+    "http_status": 200,
+    "response": {
+      "status": null,
+      "errors": [
+        {
+          "error": 13,
+          "description": "Permission denied",
+          "info": "WLanManager.Repeater"
+        }
+      ]
+    }
+  },
+  "Scheduler:getCompleteSchedules({})": {
+    "service": "Scheduler",
+    "method": "getCompleteSchedules",
+    "parameters": {},
+    "http_status": 200,
+    "response": {
+      "status": null,
+      "errors": [
+        {
+          "error": 13,
+          "description": "Permission denied",
+          "info": "Scheduler"
+        }
+      ]
+    }
+  },
+  "Scheduler:getScheduleTypes({})": {
+    "service": "Scheduler",
+    "method": "getScheduleTypes",
+    "parameters": {},
+    "http_status": 200,
+    "response": {
+      "status": null,
+      "errors": [
+        {
+          "error": 13,
+          "description": "Permission denied",
+          "info": "Scheduler"
+        }
+      ]
+    }
+  },
+  "ToD:listMST({})": {
+    "service": "ToD",
+    "method": "listMST",
+    "parameters": {},
+    "http_status": 200,
+    "response": {
+      "status": null,
+      "errors": [
+        {
+          "error": 13,
+          "description": "Permission denied",
+          "info": "ToD"
+        }
+      ]
+    }
+  },
+  "VoiceService.VoiceApplication:get({})": {
+    "service": "VoiceService.VoiceApplication",
+    "method": "get",
+    "parameters": {},
+    "http_status": 200,
+    "response": {
+      "status": null,
+      "errors": [
+        {
+          "error": 13,
+          "description": "Permission denied",
+          "info": "VoiceService.VoiceApplication"
+        }
+      ]
+    }
+  },
+  "VoiceService.VoiceApplication:listTrunks({})": {
+    "service": "VoiceService.VoiceApplication",
+    "method": "listTrunks",
+    "parameters": {},
+    "http_status": 200,
+    "response": {
+      "status": null,
+      "errors": [
+        {
+          "error": 13,
+          "description": "Permission denied",
+          "info": "VoiceService.VoiceApplication"
+        }
+      ]
+    }
+  },
+  "VoiceService.VoiceApplication:listHandsets({})": {
+    "service": "VoiceService.VoiceApplication",
+    "method": "listHandsets",
+    "parameters": {},
+    "http_status": 200,
+    "response": {
+      "status": null,
+      "errors": [
+        {
+          "error": 13,
+          "description": "Permission denied",
+          "info": "VoiceService.VoiceApplication"
+        }
+      ]
+    }
+  },
+  "VoiceService.VoiceApplication:listGroups({})": {
+    "service": "VoiceService.VoiceApplication",
+    "method": "listGroups",
+    "parameters": {},
+    "http_status": 200,
+    "response": {
+      "status": null,
+      "errors": [
+        {
+          "error": 13,
+          "description": "Permission denied",
+          "info": "VoiceService.VoiceApplication"
+        }
+      ]
+    }
+  },
+  "VoiceService.VoiceApplication:getCallList({})": {
+    "service": "VoiceService.VoiceApplication",
+    "method": "getCallList",
+    "parameters": {},
+    "http_status": 200,
+    "response": {
+      "status": null,
+      "errors": [
+        {
+          "error": 13,
+          "description": "Permission denied",
+          "info": "VoiceService.VoiceApplication"
+        }
+      ]
+    }
+  },
+  "VoiceService.VoiceApplication.VoiceProfile:get({})": {
+    "service": "VoiceService.VoiceApplication.VoiceProfile",
+    "method": "get",
+    "parameters": {},
+    "http_status": 200,
+    "response": {
+      "status": null,
+      "errors": [
+        {
+          "error": 13,
+          "description": "Permission denied",
+          "info": "VoiceService.VoiceApplication.VoiceProfile"
+        }
+      ]
+    }
+  },
+  "LEDs:getRootLEDs({})": {
+    "service": "LEDs",
+    "method": "getRootLEDs",
+    "parameters": {},
+    "http_status": 200,
+    "response": {
+      "status": {
+        "PowerGreen": {
+          "CurrentColor": "PlainGreen",
+          "Brightness": 255,
+          "BlinkPeriod": 0,
+          "Path": "/var/dev/led/PowerGreen",
+          "CalibrationTable": "0:0,128:128,255:255"
+        },
+        "PowerRed": {
+          "CurrentColor": "Off",
+          "Brightness": 255,
+          "BlinkPeriod": 0,
+          "Path": "/var/dev/led/PowerRed",
+          "CalibrationTable": "0:0,128:128,255:255"
+        },
+        "WifiGreen": {
+          "CurrentColor": "PlainGreen",
+          "Brightness": 255,
+          "BlinkPeriod": 0,
+          "Path": "/var/dev/led/WifiGreen",
+          "CalibrationTable": "0:0,128:128,255:255"
+        },
+        "WifiRed": {
+          "CurrentColor": "Off",
+          "Brightness": 255,
+          "BlinkPeriod": 0,
+          "Path": "/var/dev/led/WifiRed",
+          "CalibrationTable": "0:0,128:128,255:255"
+        },
+        "InternetGreen": {
+          "CurrentColor": "PlainGreen",
+          "Brightness": 255,
+          "BlinkPeriod": 0,
+          "Path": "/var/dev/led/InternetGreen",
+          "CalibrationTable": "0:0,128:128,255:255"
+        },
+        "PhoneGreen": {
+          "CurrentColor": "Off",
+          "Brightness": 255,
+          "BlinkPeriod": 0,
+          "Path": "/var/dev/led/PhoneGreen",
+          "CalibrationTable": "0:0,128:128,255:255"
+        },
+        "TvGreen": {
+          "CurrentColor": "PlainGreen",
+          "Brightness": 255,
+          "BlinkPeriod": 0,
+          "Path": "/var/dev/led/TvGreen",
+          "CalibrationTable": "0:0,128:128,255:255"
+        }
+      }
+    }
+  },
+  "LEDs.LED:get({})": {
+    "service": "LEDs.LED",
+    "method": "get",
+    "parameters": {},
+    "http_status": 200,
+    "response": {
+      "status": {
+        "PowerGreen": {
+          "CurrentColor": "PlainGreen",
+          "Brightness": 255,
+          "BlinkPeriod": 0,
+          "Path": "/var/dev/led/PowerGreen",
+          "CalibrationTable": "0:0,128:128,255:255"
+        },
+        "PowerRed": {
+          "CurrentColor": "Off",
+          "Brightness": 255,
+          "BlinkPeriod": 0,
+          "Path": "/var/dev/led/PowerRed",
+          "CalibrationTable": "0:0,128:128,255:255"
+        },
+        "WifiGreen": {
+          "CurrentColor": "PlainGreen",
+          "Brightness": 255,
+          "BlinkPeriod": 0,
+          "Path": "/var/dev/led/WifiGreen",
+          "CalibrationTable": "0:0,128:128,255:255"
+        },
+        "WifiRed": {
+          "CurrentColor": "Off",
+          "Brightness": 255,
+          "BlinkPeriod": 0,
+          "Path": "/var/dev/led/WifiRed",
+          "CalibrationTable": "0:0,128:128,255:255"
+        },
+        "InternetGreen": {
+          "CurrentColor": "PlainGreen",
+          "Brightness": 255,
+          "BlinkPeriod": 0,
+          "Path": "/var/dev/led/InternetGreen",
+          "CalibrationTable": "0:0,128:128,255:255"
+        },
+        "PhoneGreen": {
+          "CurrentColor": "Off",
+          "Brightness": 255,
+          "BlinkPeriod": 0,
+          "Path": "/var/dev/led/PhoneGreen",
+          "CalibrationTable": "0:0,128:128,255:255"
+        },
+        "TvGreen": {
+          "CurrentColor": "PlainGreen",
+          "Brightness": 255,
+          "BlinkPeriod": 0,
+          "Path": "/var/dev/led/TvGreen",
+          "CalibrationTable": "0:0,128:128,255:255"
+        }
+      }
+    }
+  },
+  "LEDs.LED.Root:get({})": {
+    "service": "LEDs.LED.Root",
+    "method": "get",
+    "parameters": {},
+    "http_status": 200,
+    "response": {
+      "status": null,
+      "errors": [
+        {
+          "error": 196618,
+          "description": "Object or parameter not found",
+          "info": "LEDs.LED.Root"
+        }
+      ]
+    }
+  },
+  "USBHosts:getDevices({})": {
+    "service": "USBHosts",
+    "method": "getDevices",
+    "parameters": {},
+    "http_status": 200,
+    "response": {
+      "status": null,
+      "errors": [
+        {
+          "error": 13,
+          "description": "Permission denied",
+          "info": "USBHosts"
+        }
+      ]
+    }
+  },
+  "USBHosts:getTopology({})": {
+    "service": "USBHosts",
+    "method": "getTopology",
+    "parameters": {},
+    "http_status": 200,
+    "response": {
+      "status": null,
+      "errors": [
+        {
+          "error": 13,
+          "description": "Permission denied",
+          "info": "USBHosts"
+        }
+      ]
+    }
+  },
+  "StorageService:getPhysicalMediums({})": {
+    "service": "StorageService",
+    "method": "getPhysicalMediums",
+    "parameters": {},
+    "http_status": 200,
+    "response": {
+      "status": null,
+      "errors": [
+        {
+          "error": 13,
+          "description": "Permission denied",
+          "info": "StorageService"
+        }
+      ]
+    }
+  },
+  "StorageService:getLogicalVolumes({})": {
+    "service": "StorageService",
+    "method": "getLogicalVolumes",
+    "parameters": {},
+    "http_status": 200,
+    "response": {
+      "status": null,
+      "errors": [
+        {
+          "error": 13,
+          "description": "Permission denied",
+          "info": "StorageService"
+        }
+      ]
+    }
+  },
+  "VPN:listServers({})": {
+    "service": "VPN",
+    "method": "listServers",
+    "parameters": {},
+    "http_status": 200,
+    "response": {
+      "status": null,
+      "errors": [
+        {
+          "error": 13,
+          "description": "Permission denied",
+          "info": "VPN"
+        }
+      ]
+    }
+  },
+  "VPN:listServerClients({})": {
+    "service": "VPN",
+    "method": "listServerClients",
+    "parameters": {},
+    "http_status": 200,
+    "response": {
+      "status": null,
+      "errors": [
+        {
+          "error": 13,
+          "description": "Permission denied",
+          "info": "VPN"
+        }
+      ]
+    }
+  },
+  "WebuiupgradeService:get({})": {
+    "service": "WebuiupgradeService",
+    "method": "get",
+    "parameters": {},
+    "http_status": 200,
+    "response": {
+      "status": null,
+      "errors": [
+        {
+          "error": 13,
+          "description": "Permission denied",
+          "info": "WebuiupgradeService"
+        }
+      ]
+    }
+  },
+  "Syslog:get({})": {
+    "service": "Syslog",
+    "method": "get",
+    "parameters": {},
+    "http_status": 200,
+    "response": {
+      "status": null,
+      "errors": [
+        {
+          "error": 13,
+          "description": "Permission denied",
+          "info": "Syslog"
+        }
+      ]
+    }
+  },
+  "Probe:get({})": {
+    "service": "Probe",
+    "method": "get",
+    "parameters": {},
+    "http_status": 200,
+    "response": {
+      "status": null,
+      "errors": [
+        {
+          "error": 13,
+          "description": "Permission denied",
+          "info": "Probe"
+        }
+      ]
+    }
+  },
+  "Tessares:get({})": {
+    "service": "Tessares",
+    "method": "get",
+    "parameters": {},
+    "http_status": 200,
+    "response": {
+      "status": null,
+      "errors": [
+        {
+          "error": 13,
+          "description": "Permission denied",
+          "info": "Tessares"
+        }
+      ]
+    }
+  },
+  "eventmanager:get({})": {
+    "service": "eventmanager",
+    "method": "get",
+    "parameters": {},
+    "http_status": 200,
+    "response": {
+      "status": {
+        "longpolling_timeout": 30000,
+        "channelinactivity_timeout": 10000,
+        "dosprotection_timeout": 5000,
+        "dosprotection_maxchannels": 15,
+        "max_subscriptions": 1000,
+        "message_servers": "default"
+      }
+    }
+  }
+}

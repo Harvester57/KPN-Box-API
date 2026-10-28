@@ -1,0 +1,93 @@
+View:
+  onLoad:
+    executeActionGroup:
+      executeInOrder: true
+      actions:
+        - invokeAPI:
+            name: releaseContext
+        - executeCode:
+            body: |
+              // session context
+              ensemble.storage.set('contextId', null);
+              ensemble.storage.set('cookie', null);
+
+              ensemble.storage.set('appConfig', null);
+              ensemble.storage.set('noMqttSession', null);
+              ensemble.storage.set('showHybridAccessWarning', null);
+              ensemble.storage.set('forcePasswordReset', null);
+              ensemble.storage.set('internetConnected', null);
+              ensemble.storage.set('masterIp', null);
+              ensemble.storage.set('deviceMode', null);
+              ensemble.storage.set('alternative_devices_macs', null);
+              ensemble.storage.set('portSpeed', null);
+              ensemble.storage.set('filteredDevicesMac', null);
+              ensemble.storage.set('extenderFaultFlag', null);
+              ensemble.storage.set('extendersMacs', null);
+              ensemble.storage.set('dialogOptionSelected', null);
+              ensemble.storage.set('mainWifiStatus', null);
+              ensemble.storage.set('mainWifi', null);
+              ensemble.storage.set('guestWifiStatus', null);
+              ensemble.storage.set('guestWifi', null);
+              ensemble.storage.set('vap2g0extStatus', null);
+              ensemble.storage.set('vap2g0ext', null);
+              ensemble.storage.set('vap5g0extStatus', null);
+              ensemble.storage.set('vap5g0ext', null);
+              ensemble.storage.set('vap2g0guest', null);
+              ensemble.storage.set('vap2g0priv', null);
+              ensemble.storage.set('vap2g0privStatus', null);
+              ensemble.storage.set('vap5g0guest', null);
+              ensemble.storage.set('vap5g0priv', null);
+              ensemble.storage.set('vap5g0privStatus', null);
+              ensemble.storage.set('devicesWithParentalControlCount', null);
+              ensemble.storage.set('deviceIpv6Items', null);
+              ensemble.storage.set('totalActiveDeviceCount', null);
+              ensemble.storage.set('extenderCount', null);
+              ensemble.storage.set('customFirewallMode', null);
+              ensemble.storage.set('ethPorts', null);
+              ensemble.storage.set('portData', null);
+              ensemble.storage.set('customWifiFlag', null);
+              ensemble.storage.set('devicesWithParentalControl', null);
+              ensemble.storage.set('extenders', null);
+              ensemble.storage.set('olderWifiFlag', null);
+              ensemble.storage.set('portResponseCount', null);
+              ensemble.storage.set('wifi5WifiFlag', null);
+              ensemble.storage.set('wifi6WifiFlag', null);
+              ensemble.storage.set('_useMockResponse', null);
+
+        - navigateScreen:
+            name: Landing
+            options:
+              clearAllScreens: true
+
+  body:
+    Column:
+      styles: { padding: 16, backgroundColor: 0xffeaeaea, mainAxis: center }
+      children:
+        - Row:
+            id: loadingState
+            styles:
+              crossAxis: center
+              gap: 16
+            children:
+              - Spacer
+              - Progress:
+                  styles: { size: 50 }
+              - Text:
+                  text: r@kpn.logging_out
+              - Spacer
+
+
+API:
+  releaseContext:
+    uri: ${app.baseUrl}/ws/NeMo/Intf/lan:getMIBs
+    method: 'POST'
+    headers:
+      'Content-Type': 'application/x-sah-ws-4-call+json'
+      'Authorization': 'X-Sah-Logout ${ensemble.storage.get("contextId")}'
+      'X-Context': '${ensemble.storage.get("contextId")}'
+      'Cookie': '${ensemble.storage.get("cookie")}'
+    body:
+      "service": "sah.Device.Information"
+      "method": "releaseContext"
+      "parameters":
+        "applicationName": "webui"

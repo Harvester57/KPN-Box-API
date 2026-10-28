@@ -1,0 +1,323 @@
+{
+  "objectInfo": {
+    "indexPath": "",
+    "keyPath": "",
+    "name": "UPnP-IGD",
+    "key": "UPnP-IGD",
+    "attributes": {
+      "persistent": true
+    },
+    "state": "ready",
+    "parameterCount": 8,
+    "childCount": 2,
+    "instanceCount": 0
+  },
+  "functions": [
+    {
+      "name": "get",
+      "type": "variant",
+      "attributes": {},
+      "arguments": []
+    },
+    {
+      "name": "set",
+      "type": "bool",
+      "attributes": {},
+      "arguments": [
+        {
+          "name": "parameters",
+          "type": "variant",
+          "attributes": {}
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "name": "Enable",
+      "type": "bool",
+      "attributes": {
+        "persistent": true
+      },
+      "state": "ready",
+      "value": true
+    },
+    {
+      "name": "WANAccessProvider",
+      "type": "string",
+      "attributes": {
+        "persistent": true
+      },
+      "state": "ready",
+      "value": "KPN"
+    },
+    {
+      "name": "ModelNumber",
+      "type": "string",
+      "attributes": {
+        "persistent": true
+      },
+      "state": "ready",
+      "value": "1.0"
+    },
+    {
+      "name": "ModelName",
+      "type": "string",
+      "attributes": {
+        "persistent": true
+      },
+      "state": "ready",
+      "value": "B12"
+    },
+    {
+      "name": "FriendlyName",
+      "type": "string",
+      "attributes": {
+        "persistent": true
+      },
+      "state": "ready",
+      "value": "InternetBox"
+    },
+    {
+      "name": "AllowedHostHeader",
+      "type": "string",
+      "attributes": {
+        "persistent": true
+      },
+      "state": "ready",
+      "value": "mijnmodem.kpn, mijnmodem.kpn.home, mijnmodem, mijnmodem.home, lan, lan.home, mijnmodem.local, instellen.local"
+    },
+    {
+      "name": "AlwaysStartIgdDaemon",
+      "type": "bool",
+      "attributes": {
+        "persistent": true
+      },
+      "state": "ready",
+      "value": true
+    },
+    {
+      "name": "TR064ServiceURL",
+      "type": "string",
+      "attributes": {},
+      "state": "ready",
+      "value": ""
+    }
+  ],
+  "children": [
+    {
+      "objectInfo": {
+        "indexPath": "UPnP-IGD",
+        "keyPath": "UPnP-IGD",
+        "name": "PnP-X",
+        "key": "PnP-X",
+        "attributes": {
+          "persistent": true
+        },
+        "state": "ready",
+        "parameterCount": 4,
+        "childCount": 0,
+        "instanceCount": 0
+      },
+      "functions": [],
+      "parameters": [
+        {
+          "name": "HardwareId-VID",
+          "type": "string",
+          "attributes": {
+            "persistent": true
+          },
+          "state": "ready",
+          "value": "0000"
+        },
+        {
+          "name": "HardwareId-DID",
+          "type": "string",
+          "attributes": {
+            "persistent": true
+          },
+          "state": "ready",
+          "value": "0000"
+        },
+        {
+          "name": "HardwareId-SID",
+          "type": "string",
+          "attributes": {
+            "persistent": true
+          },
+          "state": "ready",
+          "value": "00"
+        },
+        {
+          "name": "HardwareId-RID",
+          "type": "string",
+          "attributes": {
+            "persistent": true
+          },
+          "state": "ready",
+          "value": "000000"
+        }
+      ],
+      "children": [],
+      "instances": []
+    },
+    {
+      "objectInfo": {
+        "indexPath": "UPnP-IGD",
+        "keyPath": "UPnP-IGD",
+        "name": "UDN",
+        "key": "UDN",
+        "attributes": {
+          "read_only": true,
+          "template": true
+        },
+        "state": "ready",
+        "parameterCount": 2,
+        "childCount": 0,
+        "instanceCount": 3
+      },
+      "templateInfo": {
+        "maxInstances": 4294967295
+      },
+      "functions": [],
+      "parameters": [
+        {
+          "name": "Id",
+          "type": "string",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": ""
+        },
+        {
+          "name": "Value",
+          "type": "string",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": ""
+        }
+      ],
+      "children": [],
+      "instances": [
+        {
+          "objectInfo": {
+            "indexPath": "UPnP-IGD.UDN",
+            "keyPath": "UPnP-IGD.UDN",
+            "name": "1",
+            "key": "InternetGatewayDevice",
+            "attributes": {
+              "instance": true
+            },
+            "state": "ready",
+            "parameterCount": 2,
+            "childCount": 0,
+            "instanceCount": 0
+          },
+          "functions": [],
+          "parameters": [
+            {
+              "name": "Id",
+              "type": "string",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": "InternetGatewayDevice"
+            },
+            {
+              "name": "Value",
+              "type": "string",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": "uuid:a4ea66ff-e582-3d19-861b-67ae9fca7ef9"
+            }
+          ],
+          "children": [],
+          "instances": []
+        },
+        {
+          "objectInfo": {
+            "indexPath": "UPnP-IGD.UDN",
+            "keyPath": "UPnP-IGD.UDN",
+            "name": "2",
+            "key": "WANDevice",
+            "attributes": {
+              "instance": true
+            },
+            "state": "ready",
+            "parameterCount": 2,
+            "childCount": 0,
+            "instanceCount": 0
+          },
+          "functions": [],
+          "parameters": [
+            {
+              "name": "Id",
+              "type": "string",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": "WANDevice"
+            },
+            {
+              "name": "Value",
+              "type": "string",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": "uuid:9df7627f-e14a-328d-9470-4dd38270b158"
+            }
+          ],
+          "children": [],
+          "instances": []
+        },
+        {
+          "objectInfo": {
+            "indexPath": "UPnP-IGD.UDN",
+            "keyPath": "UPnP-IGD.UDN",
+            "name": "3",
+            "key": "WANConnectionDevice",
+            "attributes": {
+              "instance": true
+            },
+            "state": "ready",
+            "parameterCount": 2,
+            "childCount": 0,
+            "instanceCount": 0
+          },
+          "functions": [],
+          "parameters": [
+            {
+              "name": "Id",
+              "type": "string",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": "WANConnectionDevice"
+            },
+            {
+              "name": "Value",
+              "type": "string",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": "uuid:5c3171c6-7e1c-31ca-8633-3bef9c6c775e"
+            }
+          ],
+          "children": [],
+          "instances": []
+        }
+      ]
+    }
+  ],
+  "instances": []
+}

@@ -1,0 +1,323 @@
+{
+  "objectInfo": {
+    "indexPath": "",
+    "keyPath": "",
+    "name": "Scheduler",
+    "key": "Scheduler",
+    "attributes": {},
+    "state": "ready",
+    "parameterCount": 1,
+    "childCount": 1,
+    "instanceCount": 0
+  },
+  "functions": [
+    {
+      "name": "addSchedule",
+      "type": "bool",
+      "attributes": {},
+      "arguments": [
+        {
+          "name": "type",
+          "type": "string",
+          "attributes": {
+            "mandatory": true
+          }
+        },
+        {
+          "name": "info",
+          "type": "schedule_t",
+          "attributes": {
+            "mandatory": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "updateScheduleEntries",
+      "type": "bool",
+      "attributes": {},
+      "arguments": [
+        {
+          "name": "type",
+          "type": "string",
+          "attributes": {
+            "mandatory": true
+          }
+        },
+        {
+          "name": "ID",
+          "type": "string",
+          "attributes": {
+            "mandatory": true
+          }
+        },
+        {
+          "name": "entries",
+          "type": "list",
+          "attributes": {
+            "mandatory": true
+          }
+        },
+        {
+          "name": "device",
+          "type": "string",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "name": "enableSchedule",
+      "type": "bool",
+      "attributes": {},
+      "arguments": [
+        {
+          "name": "type",
+          "type": "string",
+          "attributes": {
+            "mandatory": true
+          }
+        },
+        {
+          "name": "ID",
+          "type": "string",
+          "attributes": {
+            "mandatory": true
+          }
+        },
+        {
+          "name": "enable",
+          "type": "bool",
+          "attributes": {}
+        },
+        {
+          "name": "device",
+          "type": "string",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "name": "enableAllSchedule",
+      "type": "bool",
+      "attributes": {},
+      "arguments": [
+        {
+          "name": "type",
+          "type": "string",
+          "attributes": {
+            "mandatory": true
+          }
+        },
+        {
+          "name": "enable",
+          "type": "bool",
+          "attributes": {
+            "mandatory": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "overrideSchedule",
+      "type": "bool",
+      "attributes": {},
+      "arguments": [
+        {
+          "name": "type",
+          "type": "string",
+          "attributes": {
+            "mandatory": true
+          }
+        },
+        {
+          "name": "ID",
+          "type": "string",
+          "attributes": {
+            "mandatory": true
+          }
+        },
+        {
+          "name": "override",
+          "type": "string",
+          "attributes": {
+            "mandatory": true
+          }
+        },
+        {
+          "name": "device",
+          "type": "string",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "name": "overrideState",
+      "type": "bool",
+      "attributes": {},
+      "arguments": [
+        {
+          "name": "type",
+          "type": "string",
+          "attributes": {
+            "mandatory": true
+          }
+        },
+        {
+          "name": "ID",
+          "type": "string",
+          "attributes": {
+            "mandatory": true
+          }
+        },
+        {
+          "name": "state",
+          "type": "string",
+          "attributes": {
+            "mandatory": true
+          }
+        },
+        {
+          "name": "device",
+          "type": "string",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "name": "removeSchedules",
+      "type": "bool",
+      "attributes": {},
+      "arguments": [
+        {
+          "name": "type",
+          "type": "string",
+          "attributes": {
+            "mandatory": true
+          }
+        },
+        {
+          "name": "ID",
+          "type": "list",
+          "attributes": {}
+        },
+        {
+          "name": "device",
+          "type": "list",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "name": "getScheduleTypes",
+      "type": "bool",
+      "attributes": {},
+      "arguments": [
+        {
+          "name": "types",
+          "type": "list",
+          "attributes": {
+            "out": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "getSchedules",
+      "type": "bool",
+      "attributes": {},
+      "arguments": [
+        {
+          "name": "type",
+          "type": "string",
+          "attributes": {
+            "mandatory": true
+          }
+        },
+        {
+          "name": "scheduleInfo",
+          "type": "list",
+          "attributes": {
+            "out": true
+          }
+        },
+        {
+          "name": "target",
+          "type": "list",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "name": "getCompleteSchedules",
+      "type": "bool",
+      "attributes": {},
+      "arguments": [
+        {
+          "name": "type",
+          "type": "string",
+          "attributes": {
+            "mandatory": true
+          }
+        },
+        {
+          "name": "scheduleInfo",
+          "type": "list",
+          "attributes": {
+            "out": true
+          }
+        },
+        {
+          "name": "target",
+          "type": "list",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "name": "getSchedule",
+      "type": "bool",
+      "attributes": {},
+      "arguments": [
+        {
+          "name": "type",
+          "type": "string",
+          "attributes": {
+            "mandatory": true
+          }
+        },
+        {
+          "name": "ID",
+          "type": "string",
+          "attributes": {
+            "mandatory": true
+          }
+        },
+        {
+          "name": "info",
+          "type": "schedule_t",
+          "attributes": {
+            "out": true
+          }
+        },
+        {
+          "name": "device",
+          "type": "string",
+          "attributes": {}
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "name": "TypesNumberOfEntries",
+      "type": "uint32",
+      "attributes": {
+        "read_only": true
+      },
+      "state": "ready",
+      "value": 2
+    }
+  ],
+  "children": [],
+  "instances": []
+}

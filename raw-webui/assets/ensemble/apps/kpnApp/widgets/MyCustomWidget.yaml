@@ -1,0 +1,8 @@
+Widget:
+  inputs:
+    - title
+  Text:
+    text: ${title}
+    semantics:
+      focusable: true
+      label: ${title}

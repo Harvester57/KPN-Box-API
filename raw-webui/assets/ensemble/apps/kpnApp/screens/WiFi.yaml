@@ -1,0 +1,4805 @@
+Import:
+  - common
+  - wifiUtils
+  - mockData
+
+View:
+
+  styles:
+    scrollableView: true
+  onLoad:
+    executeActionGroup:
+      actions:
+        - invokeAPI:
+            name: getWifiStatus
+        - startTimer:
+            id: timeoutTimer
+            options:
+              repeat: true
+              repeatInterval: 15  # repeat every 15 seconds
+            onTimer:
+              invokeAPI:
+                name: getTime
+                onResponse: |-
+                  if (!response.body.status) {
+                    // stop the timer and log out
+                    ensemble.stopTimer('timeoutTimer');
+                    ensemble.navigateScreen({
+                      'name': 'Logout',
+                      'options': {
+                        'clearAllScreens': true
+                      }
+                    });
+                  }
+        
+  body:
+    Column:
+      children:
+        - PageHeader:
+            inputs:
+              title: r@kpn.nav.wifi
+              showConnectionWarning: ${ensemble.storage.internetConnected == false}
+              showSlaveDeviceWarning: ${ isMaster() == false }
+              showNoMqttWarning: ${ ensemble.storage.noMqttSession }
+        - TabBar:
+            id: wifiTabs
+            selectedIndex: ${wifiPageTabIndex}
+            items:
+              - label: r@kpn.wifi.main
+                body: Hoofd
+
+              - label: r@kpn.wifi.guest_wifi
+                body: GuestWiFi
+
+              - label: r@kpn.wifi.extra_wifi
+                body: ExtraWiFi
+
+              - label: r@kpn.wifi.radio
+                body: Radio
+
+              - label: r@kpn.wifi.schema
+                body: Schema
+
+              - label: r@kpn.wifi.spectrum
+                body: Spectrum
+
+
+
+Hoofd:
+  onLoad:
+    invokeAPI:
+      name: getPrivWiFi
+      onResponse: |
+        mainWifiQrCode.value = getWifiQrCode(getPrivWiFi.body.status.wlanvap.vap2g0priv.SSID, getPrivWiFi.body.status.wlanvap.vap2g0priv.Security.KeyPassPhrase);
+        mainWifiQrCodeLoading.visible = false;
+
+  Column:
+    styles:
+      padding: 16
+    children:
+      - Column:
+          styles:
+            backgroundColor: 0xFFFFFFFF
+            shadowColor: 0xFFDEDEDE
+            shadowRadius: 3
+            shadowOffset: [0, 0]
+            borderRadius: 10
+            padding: 16 16 40 16
+            gap: 12
+          children:
+            - ContentTitle:
+                inputs:
+                  title: r@kpn.wifi.main
+
+            # barcode
+            - Flex:
+                direction: '${device.width > 768 ? "horizontal" : "vertical"}'
+                styles: { crossAxis: center, gap: 40 }
+                semantics:
+                  label: r@kpn.wifi.main
+                  hint:  r@kpn.wifi.settings_description
+                children:
+                  - Text:
+                      styles:
+                        expanded: "${device.width >= 768 ? true : false}"
+                        textStyle:
+                          overflow: wrap
+                      text: r@kpn.wifi.settings_description
+                      
+                  - Stack:
+                      alignment: center
+                      children:
+                        - QRCode:
+                            id: mainWifiQrCode
+                            value: "placeholder"
+                            styles: { size: 250 }
+                        - Column:
+                            id: mainWifiQrCodeLoading
+                            styles: { crossAxis: center, mainAxis: spaceAround, backgroundColor: 0xCCFFFFFF, padding: 100 }
+                            children:
+                              - Progress:
+                                  styles: { size: 50 }
+                                  display: circular
+
+            # form
+            - Text:
+                text: r@kpn.wifi.main_wifi
+                styles: 
+                  textStyle:
+                    fontWeight: bold
+            - Form:
+                styles:
+                  labelPosition: '${device.width > 768 ? "start" : "top"}'
+                  gap: 16
+                children:
+                  - Checkbox:
+                      id: privWiFiVisibility
+                      label: r@kpn.wifi.visibility
+                      value: ${getPrivWiFi.body.status.wlanvap.vap2g0priv.SSIDAdvertisementEnabled}
+                      enabled: ${ isMaster() }
+                      onChange:
+                        invokeAPI:
+                          name: setPrivWiFiVisibility
+                          inputs:
+                            visibility: ${this.value}
+                          onResponse:
+                            showToast:
+                              message: r@kpn.success
+                              options:
+                                type: success
+                                duration: 15
+                                dismissable: true
+                                alignment: topCenter
+                          onError:
+                            showToast:
+                              message: r@kpn.error
+                              options:
+                                dismissable: true
+                                type: error
+                                duration: 15
+                                alignment: topCenter
+
+            - Divider:
+                styles:
+                  margin: 16 0
+            - Form:
+                styles:
+                  labelPosition: '${device.width > 768 ? "start" : "top"}'
+                  gap: 16
+                children:
+                  - TextInput:
+                      id: privWiFiSsid
+                      label: r@kpn.wifi.name_ssid
+                      value: ${getPrivWiFi.body.status.wlanvap.vap2g0priv.SSID}
+                      required: true
+                      enabled: ${ensemble.storage.deviceMode == 'Master'}
+                  - PasswordInput:
+                      id: privWiFiPassword
+                      label: r@kpn.wifi.password
+                      readOnly: ${ensemble.storage.deviceMode != 'Master'}
+                      selectable: true
+                      obscureToggle: true
+                      value: ${getPrivWiFi.body.status.wlanvap.vap2g0priv.Security.KeyPassPhrase}
+                      required: true
+                      validator:
+                        minLength: 8
+                        maxLength: 63
+
+                  - Dropdown:
+                      id: privWiFiSecurity
+                      label: r@kpn.wifi.encryption_type
+                      items: ${filterWifiSecurityModes(getPrivWiFi.body.status.wlanvap.vap2g0priv.Security.ModesAvailable)}
+                      value: ${getPrivWiFi.body.status.wlanvap.vap2g0priv.Security.ModeEnabled}
+                      enabled: ${ensemble.storage.deviceMode == 'Master'}
+                      onChange: 
+                        executeCode:
+                          body: |
+                            if (deviceSupportsWpa3(getPrivWiFi.body.status.wlanvap.vap2g0priv.Security.ModesAvailable)) {
+                              privWiFiPMF.items = setWifiPmfItems(this.value);
+                              privWiFiPMF.value = setWifiPmfValue(this.value);
+                            }
+
+                  - Dropdown:
+                      id: privWiFiPMF
+                      visible: ${ deviceSupportsWpa3(getPrivWiFi.body.status.wlanvap.vap2g0priv.Security.ModesAvailable) }
+                      ## Remove after bug is fixed
+                      label: '${ deviceSupportsWpa3(getPrivWiFi.body.status.wlanvap.vap2g0priv.Security.ModesAvailable) ? "r@kpn.wifi.PMF" : "" } '
+                      enabled: ${privWiFiSecurity.value != 'WPA3-Personal'}
+                      items: ${ setWifiPmfItems(getPrivWiFi.body.status.wlanvap.vap2g0priv.Security.ModesAvailable) }
+                      value: ${ getPrivWiFi.body.status.wlanvap.vap2g0priv.Security.MFPConfig }
+
+            - Row:
+                visible: ${ensemble.storage.deviceMode == "Master" }
+                styles: { gap: 10, mainAxis: end, crossAxis: center }
+                children:
+                  - Text:
+                      id: privWifiUpdateStatus
+                  - Button:
+                      label: r@kpn.restore
+                      className: secondaryButton
+                      onTap:
+                        invokeAPI:
+                          name: getPrivWiFi
+                  - Button:
+                      label: r@kpn.save
+                      validateForm: true
+                      onTap:
+                        showDialog:
+                          widget: MainWifiUpdateConfirmation
+                          options:
+                            style: none
+
+            - Divider:
+                styles:
+                  margin: 16 0
+
+            - Form:
+                styles:
+                  labelPosition: '${device.width > 768 ? "start" : "top"}'
+                  gap: 16
+                children:
+                  - Checkbox:
+                      id: extra2gWiFiWPS
+                      label: r@kpn.wifi.wps_toggle
+                      value: ${getPrivWiFi.body.status.wlanvap.vap2g0priv.WPS.Enable}
+                      enabled: ${getPrivWiFi.body.status.wlanvap.vap2g0priv.Security.ModeEnabled != "WPA3-Personal" && ensemble.storage.deviceMode == 'Master'  }
+                      onChange:
+                        executeActionGroup:
+                          actions:
+                            - invokeAPI:
+                                name: setWiFiWPS
+                                inputs:
+                                  enable: ${this.value}
+                                  service: "NeMo.Intf.vap2g0priv.WPS"
+                            - invokeAPI:
+                                name: setWiFiWPS
+                                inputs:
+                                  enable: ${this.value}
+                                  service: "NeMo.Intf.vap5g0priv.WPS"
+                                onResponse:
+                                  showToast:
+                                    message: r@kpn.success
+                                    options:
+                                      duration: 15
+                                      dismissable: true
+                                      alignment: topCenter
+                                onError:
+                                  showToast:
+                                    message: r@kpn.error
+                                    options:
+                                      dismissable: true
+                                      duration: 15
+                                      alignment: topCenter
+
+
+MainWifiUpdateConfirmation:
+  Column:
+    semantics:
+      focusable: true
+    styles:
+      width: 720
+      backgroundColor: white
+    children:
+
+      # pre submit content
+      - Column:
+          id: preSubmitContent
+          styles:
+            gap: 16
+            fontSize: 16
+            padding: 16
+          children:
+            - Row:
+                styles: { mainAxis: spaceBetween }
+                children:
+                  - GreenTitle:
+                      inputs:
+                        title: r@kpn.wifi_confirmations.main_wifi
+                  - CloseDialogIcon
+            - Text:
+                semantics:
+                  focusable: true
+                  label: r@kpn.wifi_confirmations.main_wifi_description
+                text: r@kpn.wifi_confirmations.main_wifi_description
+            - Spacer:
+                styles: { size: 1 }
+            - Divider
+            - Row:
+                semantics:
+                  label: r@kpn.wifi.name_ssid
+                  hint: ${privWiFiSsid.value}
+                children:
+                  - Text:
+                      text: r@kpn.wifi.name_ssid
+                      styles: { expanded: true }
+                  - Text:
+                      text: ${privWiFiSsid.value}
+                      styles: { expanded: true }
+            - Divider
+            - Row:
+                semantics:
+                  label: r@kpn.wifi.password
+                  hint: ${privWiFiPassword.value}
+                children:
+                  - Text:
+                      text: r@kpn.wifi.password
+                      styles: { expanded: true }
+                  - Text:
+                      text: ${privWiFiPassword.value}
+                      styles: { expanded: true }
+            - Divider
+            - Row:
+                semantics:
+                  label: r@kpn.wifi.encryption_type
+                  hint: ${privWiFiSecurity.value}
+                children:
+                  - Text:
+                      text: r@kpn.wifi.encryption_type
+                      styles: { expanded: true }
+                  - Text:
+                      text: ${privWiFiSecurity.value}
+                      styles: { expanded: true }
+            - Divider
+            - Conditional:
+                conditions:
+                  - if: ${ deviceSupportsWpa3(getPrivWiFi.body.status.wlanvap.vap2g0priv.Security.ModesAvailable) }
+                    widget:
+                      Column:
+                        styles:
+                          gap: 16
+                        children:
+                          - Row:
+                              semantics:
+                                label: r@kpn.wifi.PMF
+                                hint: ${privWiFiPMF.value}
+                              children:
+                                - Text:
+                                    text: r@kpn.wifi.PMF
+                                    styles: { expanded: true }
+                                - Text:
+                                    text: ${privWiFiPMF.value}
+                                    styles: { expanded: true }
+                          - Divider
+            - Spacer:
+                styles: { size: 1 }
+
+            # warning
+            - Column:
+                semantics:
+                  label: r@kpn.wifi_confirmations.main_wifi_warning
+                styles: { backgroundColor: 0xFFFAECDC, borderRadius: 12 }
+                children:
+                  - Divider:
+                      styles: { color: 0xFFEE7700, thickness: 4 }
+                  - Row:
+                      styles: { padding: 16, gap: 12 }
+                      children:
+                        - Icon:
+                            name: 0xe9b9
+                            library: kpnUI
+                            styles: { color: 0xFFEE7700 }
+                        - Text:
+                            styles: { expanded: true }
+                            text: r@kpn.wifi_confirmations.main_wifi_warning
+            - Divider:
+                styles: { margin: 8 0 }
+
+            - Row:
+                styles: { mainAxis: end, gap: 16 }
+                children:
+                  - Button:
+                      label: r@kpn.cancel
+                      className: secondaryButton
+                      onTap: closeAllDialogs
+                  - Button:
+                      label: r@kpn.save
+                      onTap:
+                        executeCode:
+                          body: |
+                            preSubmitContent.visible = false;
+                            loading.visible = true;
+                          onComplete:
+                            executeActionGroup:
+                              actions:
+                                - startTimer:
+                                    options:
+                                      startAfter: 30
+                                      repeat: false
+                                    onTimer:
+                                      executeCode:
+                                        body: |
+                                          loading.visible = false;
+                                          timeoutError.visible = true;
+                                - invokeAPI:
+                                    name: setPrivWiFi
+                                    inputs:
+                                      ssid: ${privWiFiSsid.value}
+                                      password: ${privWiFiPassword.value}
+                                      security: ${privWiFiSecurity.value}
+                                      PMF: ${privWiFiPMF.value}
+                                    onResponse:
+                                      invokeAPI:
+                                        name: getPrivWiFi
+                                        onResponse: |
+                                          //@code
+                                          mainWifiQrCode.value = getWifiQrCode(getPrivWiFi.body.status.wlanvap.vap2g0priv.SSID, getPrivWiFi.body.status.wlanvap.vap2g0priv.Security.KeyPassPhrase);
+                                          loading.visible = false;
+                                          postSubmitContent.visible = true;
+                                          ensemble.storage.set('mainWifi',getPrivWiFi.body.status.wlanvap.vap2g0priv.SSID);
+                                          ensemble.storage.set('vap2g0priv',getPrivWiFi.body.status.wlanvap.vap2g0priv.SSID);
+                                          ensemble.storage.set('vap5g0priv',getPrivWiFi.body.status.wlanvap.vap5g0priv.SSID);
+                                          ensemble.storage.set('vap2g0ext',getPrivWiFi.body.status.wlanvap.vap2g0ext.SSID);
+                                          ensemble.storage.set('vap5g0ext',getPrivWiFi.body.status.wlanvap.vap5g0ext.SSID);
+                                    onError:
+                                      showToast:
+                                        message: r@kpn.error
+                                        options:
+                                          dismissable: true
+                                          duration: 15
+                                          alignment: topCenter
+
+      # loading
+      - Column:
+          semantics:
+            label:  r@kpn.wifi.updating_in_progress
+          id: loading
+          visible: false
+          styles:
+            crossAxis: stretch
+            height: 500
+            gap: 16
+          children:
+            - Progress:
+                display: linear
+                styles: { color: 0xFF009900, thickness: 8 }
+            - Spacer
+            - Row:
+                styles: { mainAxis: center }
+                children:
+                  - Icon:
+                      name: 0xE99B
+                      library: kpnSI
+                      styles:
+                        size: 40
+                        color: grey
+            - Text:
+                text: r@kpn.wifi.updating_in_progress
+                styles:
+                  textAlign: center
+            - Spacer
+    
+      # timeout error
+      - Column:
+          semantics:
+            label: r@kpn.wifi.update_wifi_error
+          id: timeoutError
+          visible: false
+          styles:
+            crossAxis: stretch
+            height: 500
+            padding: 16
+            gap: 16
+          children:
+            - Spacer
+            - Row:
+                styles: { mainAxis: center }
+                children:
+                  - Icon:
+                      name: 0xE9C5
+                      library: kpnSI
+                      styles:
+                        size: 40
+                        color: orange
+            - Text:
+                text: r@kpn.wifi.update_wifi_error
+                styles:
+                  textAlign: center
+            - Spacer
+    
+      # post submit
+      - Column:
+          semantics:
+            focusable: true
+          id: postSubmitContent
+          visible: false
+          styles:
+            gap: 16
+            fontSize: 16
+            padding: 16
+          children:
+            - Row:
+                styles: { mainAxis: spaceBetween }
+                children:
+                  - GreenTitle:
+                      inputs:
+                        title: r@kpn.wifi_confirmations.main_wifi_new
+                  - Icon:
+                      name: 0xe993
+                      library: kpnUI
+                      styles: { color: grey }
+                      onTap: closeAllDialogs
+            - Text:
+                text: r@kpn.wifi_confirmations.main_wifi_new_description
+            - Spacer:
+                styles: { size: 1 }
+            - Divider
+            - Row:
+                semantics:
+                  label: r@kpn.wifi.name_ssid
+                  hint: ${getPrivWiFi.body.status.wlanvap.vap2g0priv.SSID}
+                children:
+                  - Text:
+                      text: r@kpn.wifi.name_ssid
+                      styles: { expanded: true }
+                  - Text:
+                      text: ${getPrivWiFi.body.status.wlanvap.vap2g0priv.SSID}
+                      styles: { expanded: true }
+
+            - Divider
+            - Row:
+                semantics:
+                  label: r@kpn.wifi.password
+                  hint: ${getPrivWiFi.body.status.wlanvap.vap2g0priv.Security.KeyPassPhrase}
+                children:
+                  - Text:
+                      text: r@kpn.wifi.password
+                      styles: { expanded: true }
+                  - Text:
+                      text: ${getPrivWiFi.body.status.wlanvap.vap2g0priv.Security.KeyPassPhrase}
+                      styles: { expanded: true }
+            - Divider
+            - Row:
+                semantics:
+                  label: r@kpn.wifi.encryption_type
+                  hint: ${getPrivWiFi.body.status.wlanvap.vap2g0priv.Security.ModeEnabled}
+                children:
+                  - Text:
+                      text: r@kpn.wifi.encryption_type
+                      styles: { expanded: true }
+                  - Text:
+                      text: ${getPrivWiFi.body.status.wlanvap.vap2g0priv.Security.ModeEnabled}
+                      styles: { expanded: true }
+            - Divider
+            - Conditional:
+                conditions:
+                  - if: ${ deviceSupportsWpa3(getPrivWiFi.body.status.wlanvap.vap2g0priv.Security.ModesAvailable) }
+                    widget:
+                      Column:
+                        styles:
+                          gap: 16
+                        children:
+                          - Row:
+                              semantics:
+                                label: r@kpn.wifi.PMF
+                                hint: ${getPrivWiFi.body.status.wlanvap.vap2g0priv.Security.MFPConfig}
+                              children:
+                                - Text:
+                                    text: r@kpn.wifi.PMF
+                                    styles: { expanded: true }
+                                - Text:
+                                    text: ${getPrivWiFi.body.status.wlanvap.vap2g0priv.Security.MFPConfig}
+                                    styles: { expanded: true }
+                          - Divider
+            - Spacer:
+                styles: { size: 1 }
+            - Row:
+                styles: { mainAxis: center }
+                children:
+                  - QRCode:
+                      value: ${getWifiQrCode(getPrivWiFi.body.status.wlanvap.vap2g0priv.SSID, getPrivWiFi.body.status.wlanvap.vap2g0priv.Security.KeyPassPhrase)};
+                      styles: { size: 200 }
+            - Divider
+            - Row:
+                styles: { mainAxis: center }
+                children:
+                  - Button:
+                      label: r@kpn.close
+                      className: secondaryButton
+                      onTap: closeAllDialogs
+
+
+Radio:
+  onLoad:
+    invokeAPI:
+      name: getWifiStatus
+      onResponse:
+        invokeAPI:
+          name: get2gRadio
+          onResponse:
+            invokeAPI:
+              name: get5gRadio
+              onResponse: 
+                startTimer:
+                  options:
+                    startAfter: 1
+                    repeat: false
+                  onTimer:
+                    executeCode:
+                      body: |
+                        if (get2gRadio.body.status.AutoChannelEnable)
+                          radio2gChannel.value = 'Auto';
+                        else
+                          radio2gChannel.value = ''+get2gRadio.body.status.Channel;
+
+                        if (response.body.status.AutoChannelEnable)
+                          radio5gChannel.value = 'Auto';
+                        else
+                          radio5gChannel.value = ''+response.body.status.Channel;
+
+                        updateWifiRadioFlags(get2gRadio.body,get5gRadio.body);
+  body:
+    Column:
+      styles:
+        padding: 16
+      children:
+        - Column:
+            styles:
+              backgroundColor: 0xFFFFFFFF
+              shadowColor: 0xFFDEDEDE
+              shadowRadius: 3
+              shadowOffset: [0, 0]
+              borderRadius: 10
+              padding: 16
+              gap: 12
+            children:
+              - ContentTitle:
+                  inputs:
+                    title: r@kpn.wifi.radio
+              - Text:
+                  text: r@kpn.wifi.radio_description
+                  semantics:
+                    focusable: true
+                    label: r@kpn.wifi.radio_description
+              - Divider:
+                  styles: { margin: 8 0 }
+
+
+              - Conditional:
+                  conditions:
+                    - if: ${ ensemble.storage.appConfig.deviceType != "sw2" }
+                      Column:
+                        styles:
+                          gap: 12
+                        children:
+                          # use a hidden switch to control enabled flag of the second form
+                          - Column:
+                              styles:
+                                height: 0
+                              children:
+                                - Switch:
+                                    id: wifiStatus
+                                    label: r@kpn.wifi.radio_on_off
+                                    value: "${ getWifiStatus.body.status.Enable == false ? false : (getWifiStatus.body.status.DisableLocalWiFi == true ? false : true ) }"
+                                    enabled: ${ensemble.storage.deviceMode == 'Master'}
+
+                          # switch wifi radio
+                          - FittedRow:
+                              styles:
+                                crossAxis: center
+                                childrenFits:
+                                  - auto
+                                  - auto
+                                  - auto
+                                  - 1
+                              children:
+                                - Text:
+                                    text: r@kpn.wifi.radio_on_off
+                                    styles:
+                                      width: 200
+                                - Row:
+                                    testId: wifiSwitch
+                                    onTap: 
+                                      executeConditionalAction:
+                                        conditions:
+                                          - if: ${ ensemble.storage.deviceMode == 'Master' }
+                                            action:
+                                              executeConditionalAction:
+                                                conditions:
+                                                  - if: ${ wifiStatus.value }
+                                                    action:
+                                                      executeConditionalAction:
+                                                        conditions:
+                                                          - if: ${ Object.keys(ensemble.storage.extendersMacs).length > 0 }
+                                                            action: 
+                                                              showDialog:
+                                                                widget: 
+                                                                  WifiOffConfirmation:
+                                                                options:
+                                                                  style: none
+                                                                onDialogDismiss: |
+                                                                  if ( ensemble.storage.dialogOptionSelected ) {
+                                                                    wifiStatus.value = false;
+                                                                    wifiStatusSwitchSpacer.size = 0;
+                                                                    this.backgroundColor = 0xFFD3D3D3;
+                                                                    wifiRadioIcon.backgroundColor = 'black';
+                                                                  }
+                                                          - else:
+                                                            action: 
+                                                              executeCode:
+                                                                body: | 
+                                                                  wifiStatus.value = false;
+                                                                  wifiStatusSwitchSpacer.size = 0;
+                                                                  ensemble.invokeAPI("setLocalWifiStatus", {
+                                                                    "DisableLocalWiFi": true
+                                                                  });
+                                                                  this.backgroundColor = 0xFFD3D3D3;
+                                                                  wifiRadioIcon.backgroundColor = 'black';
+
+                                                  - else:
+                                                    action: 
+                                                      executeConditionalAction:
+                                                        conditions:
+                                                          - if: ${ getWifiStatus.body.status.DisableLocalWiFi == true }
+                                                            action:
+                                                              executeCode:
+                                                                body: | 
+                                                                  wifiStatus.value = true;
+                                                                  wifiStatusSwitchSpacer.size = 24;
+                                                                  ensemble.invokeAPI("setLocalWifiStatus", {
+                                                                    "DisableLocalWiFi": false
+                                                                  });
+                                                                  this.backgroundColor = 0x44009900;
+                                                                  wifiRadioIcon.backgroundColor = 'white';
+                                                          - else:
+                                                            action:
+                                                              executeCode:
+                                                                body: | 
+                                                                  wifiStatus.value = true;
+                                                                  wifiStatusSwitchSpacer.size = 24;
+                                                                  ensemble.invokeAPI("setWifiStatus", {
+                                                                    "status": true,
+                                                                    "DisableLocalWiFi": false
+                                                                  });
+                                                                  this.backgroundColor = 0x44009900;
+                                                                  wifiRadioIcon.backgroundColor = 'white';
+
+                                    styles:
+                                      borderRadius: 100
+                                      padding: 3
+                                      width: 58
+                                      height: 32
+                                      backgroundColor: "${ getWifiStatus.body.status.Enable == false ? 0xFFD3D3D3 : (getWifiStatus.body.status.DisableLocalWiFi == true ? 0xFFD3D3D3 : 0x44009900 ) }"
+                                  
+                                    children:
+                                      - Spacer:
+                                          id: wifiStatusSwitchSpacer
+                                          styles:
+                                            size: "${ getWifiStatus.body.status.Enable == false ? 0 : (getWifiStatus.body.status.DisableLocalWiFi == true ? 0 : 24 ) }"
+                                            
+                                      - Icon:
+                                          id: wifiRadioIcon
+                                          name: 0xe9be
+                                          library: kpnUI
+                                          styles:
+                                            color: "${ getWifiStatus.body.status.Enable == false ? 'black' : (getWifiStatus.body.status.DisableLocalWiFi == true ? 'black' : 'white' ) }"
+                                            size: 18
+                                            borderRadius: 100
+                                            padding: 4
+                                            backgroundColor: "${ getWifiStatus.body.status.Enable == false ? 'white' : (getWifiStatus.body.status.DisableLocalWiFi == true ? 'white' : 0xFF009900 ) }"
+
+                          - Divider:
+                              styles: { margin: 8 0 }
+              - Flow:
+                  visible: ${ensemble.storage.deviceMode == "Master" }
+                  styles: { margin: 16 0, crossAxis: center, gap: 8 }
+                  children:
+                    - Text:
+                        semantics:
+                          focusable: true
+                          label: r@kpn.wifi.set_up_label
+                        text: r@kpn.wifi.set_up_label
+                        styles:
+                          width: 200
+                    - Button:
+                        label: r@kpn.wifi.set_up_for_older_wifi_equipment
+                        className: 'toggleButton_off ${ ensemble.storage.olderWifiFlag ? "toggleButton_on" : "toggleButton_off"}'
+                        onTap: 
+                          executeActionGroup:
+                            actions:
+                              - showDialog:
+                                  widget: 
+                                    RadioConfirmation:
+                                      inputs:
+                                        radio2gWirelessModeValue: "b,g,n"
+                                        radio2gBandwidthValue:  "20MHz"
+                                        radio2gChannelValue: "Auto"
+                                        radio5gWirelessModeValue: "a,n,ac"
+                                        radio5gBandwidthValue: "40MHz"
+                                        radio5gChannelValue:  "Auto"
+                                  options:
+                                    style: none
+                    - Button:
+                        label: r@kpn.wifi.set_up_to_wifi_5_compatability
+                        className: 'toggleButton_off ${ensemble.storage.wifi5WifiFlag ? "toggleButton_on" : "toggleButton_off"}'
+                        onTap: 
+                          executeActionGroup:
+                            actions:
+                              - showDialog:
+                                  widget: 
+                                    RadioConfirmation:
+                                      inputs:
+                                        radio2gWirelessModeValue: "g,n"
+                                        radio2gBandwidthValue:  "20MHz"
+                                        radio2gChannelValue: "Auto"
+                                        radio5gWirelessModeValue: "a,n,ac"
+                                        radio5gBandwidthValue: "80MHz"
+                                        radio5gChannelValue:  "Auto"
+                                  options:
+                                    style: none
+                    - Button:
+                        label: r@kpn.wifi.set_up_to_wifi_6_compatability
+                        className: 'toggleButton_off ${ensemble.storage.wifi6WifiFlag ? "toggleButton_on" : "toggleButton_off"}'
+                        visible: ${ensemble.storage.appConfig.deviceType == "v12" || ensemble.storage.appConfig.deviceType == "v14" || ensemble.storage.appConfig.deviceType == "sw2"}
+                        onTap: 
+                          executeActionGroup:
+                            actions:
+                              - showDialog:
+                                  widget: 
+                                    RadioConfirmation:
+                                      inputs:
+                                        radio2gWirelessModeValue: "g,n,ax"
+                                        radio2gBandwidthValue:  "20MHz"
+                                        radio2gChannelValue: "Auto"
+                                        radio5gWirelessModeValue: "a,n,ac,ax"
+                                        radio5gBandwidthValue: "160MHz"
+                                        radio5gChannelValue:  "Auto"
+                                  options:
+                                    style: none
+                    - Button:
+                        label: r@kpn.wifi.set_up_custom_wifi
+                        className: 'toggleButton_off ${ensemble.storage.customWifiFlag ? "toggleButton_on" : "toggleButton_off"}'
+                        onTap: |
+                          ensemble.storage.olderWifiFlag = false;
+                          ensemble.storage.wifi5WifiFlag = false;
+                          ensemble.storage.wifi6WifiFlag = false;
+                          ensemble.storage.customWifiFlag = true
+
+              - Form:
+                  styles:
+                    labelPosition: '${device.width > 768 ? "start" : "top"}'
+                    gap: 16
+                    labelMaxWidth: 200
+                  children:
+                    - Dropdown:
+                        id: radio2gWirelessMode
+                        label: r@kpn.wifi.wireless_mode_2g
+                        value: ${get2gRadio.body.status.OperatingStandards}
+                        enabled: ${ ensemble.storage.customWifiFlag && isMaster() && wifiStatus.value }
+                        items: ${ getRadioStandardsDropdownItems(ensemble.storage.appConfig.deviceType, "r2.4") }
+                    - Dropdown:
+                        id: radio2gBandwidth
+                        label: r@kpn.wifi.bandwidth_2g
+                        value: ${get2gRadio.body.status.CurrentOperatingChannelBandwidth}
+                        enabled: ${  ensemble.storage.customWifiFlag && isMaster() && wifiStatus.value }
+                        items: ${ getRadioBandwidthDropdownItems(get2gRadio.body.status.MaxChannelBandwidth) }
+                    - Dropdown:
+                        id: radio2gChannel
+                        label: r@kpn.wifi.channel_2g
+                        enabled: ${ isMaster() && wifiStatus.value && ensemble.storage.customWifiFlag}
+                        itemsFromString: ${ 'Auto,'+get2gRadio.body.status.PossibleChannels }
+                    - Dropdown:
+                        id: radio5gWirelessMode
+                        label: r@kpn.wifi.wireless_mode_5g
+                        value: ${get5gRadio.body.status.OperatingStandards}
+                        enabled: ${ isMaster() && wifiStatus.value && ensemble.storage.customWifiFlag}
+                        items: ${ getRadioStandardsDropdownItems(ensemble.storage.appConfig.deviceType, "r5.0") }
+                    - Dropdown:
+                        id: radio5gBandwidth  
+                        label: r@kpn.wifi.bandwidth_5g
+                        value: ${get5gRadio.body.status.CurrentOperatingChannelBandwidth}
+                        enabled: ${ isMaster() && wifiStatus.value && ensemble.storage.customWifiFlag}
+                        items: ${ getRadioBandwidthDropdownItems(get5gRadio.body.status.MaxChannelBandwidth) }
+                    - Dropdown:
+                        id: radio5gChannel
+                        label: r@kpn.wifi.channel_5g
+                        enabled: ${ isMaster() && wifiStatus.value && ensemble.storage.customWifiFlag}
+                        itemsFromString: ${ 'Auto,'+get5gRadio.body.status.PossibleChannels }
+                    - Row:
+                        visible: ${ensemble.storage.deviceMode == "Master" && ensemble.storage.customWifiFlag}
+                        styles: { margin: 16 0, mainAxis: end, crossAxis: center }
+                        children:
+                          - Text:
+                              id: radioUpdateStatus
+                          - Button:
+                              label: r@kpn.restore
+                              className: secondaryButton
+                              onTap:
+                                invokeAPI:
+                                  name: getWifiStatus
+                                  onResponse:
+                                    invokeAPI:
+                                      name: get2gRadio
+                                      onResponse:
+                                        invokeAPI:
+                                          name: get5gRadio
+                          - Button:
+                              label: r@kpn.save
+                              validateForm: true
+                              styles:
+                                margin: 0 0 0 10
+                              onTap:
+                                showDialog:
+                                  widget: 
+                                    RadioConfirmation:
+                                      inputs:
+                                        radio2gWirelessModeValue: ${radio2gWirelessMode.value}
+                                        radio2gBandwidthValue:  ${radio2gBandwidth.value}
+                                        radio2gChannelValue: ${radio2gChannel.value}
+                                        radio5gWirelessModeValue: ${radio5gWirelessMode.value}
+                                        radio5gBandwidthValue: ${radio5gBandwidth.value}
+                                        radio5gChannelValue:  ${radio5gChannel.value}
+                                  options:
+                                    style: none
+
+WifiOffConfirmation:
+  onLoad: |
+    ensemble.storage.dialogOptionSelected = false;
+  Column:
+    styles:
+      width: 500
+      padding: 16
+      gap: 16
+      backgroundColor: white
+    children:
+      - Row:
+          styles: { mainAxis: spaceBetween }
+          children:
+            - GreenTitle:
+                inputs:
+                  title: r@kpn.wifi.radio_wifi_off_title
+            - CloseDialogIcon
+      - Column:
+          id: preSubmitContent
+          styles:
+            gap: 26
+            fontSize: 16    
+          children:
+            - Text:
+                text: r@kpn.wifi.radio_wifi_off_description
+            - Row:
+                styles:
+                  mainAxis: spaceBetween
+                children:
+                  - Button:
+                      label: r@kpn.wifi.radio_wifi_off_option1
+                      onTap: |
+                        ensemble.storage.dialogOptionSelected = true;
+                        ensemble.invokeAPI("setLocalWifiStatus", {
+                          "DisableLocalWiFi": true
+                        });
+                        ensemble.closeAllDialogs();
+
+                  - Button:
+                      label: r@kpn.wifi.radio_wifi_off_option2
+                      className: secondaryButton
+                      onTap: |
+                        ensemble.storage.dialogOptionSelected = true;
+                        ensemble.invokeAPI("setOverAllWifiStatus", {
+                          "status": false
+                        });
+                        ensemble.closeAllDialogs();
+
+RadioConfirmation:
+  inputs:
+    - radio2gWirelessModeValue
+    - radio2gBandwidthValue
+    - radio2gChannelValue
+    - radio5gWirelessModeValue
+    - radio5gBandwidthValue
+    - radio5gChannelValue
+  Column:
+    styles:
+      width: 720
+      backgroundColor: white
+    children:
+
+      # pre submit content
+      - Column:
+          semantics:
+            label: r@kpn.radio_confirmations.wifi_signal
+          id: preSubmitContent
+          styles:
+            gap: 16
+            fontSize: 16
+            padding: 16
+          children:
+            - Row:
+                styles: { mainAxis: spaceBetween }
+                children:
+                  - GreenTitle:
+                      inputs:
+                        title: r@kpn.radio_confirmations.wifi_signal
+                  - CloseDialogIcon
+            - Text:
+                semantics:
+                  focusable: true
+                  label: r@kpn.radio_confirmations.wifi_signal_description
+                text: r@kpn.radio_confirmations.wifi_signal_description
+            - Spacer:
+                styles: { size: 1 }
+            - Divider
+            - Row:
+                semantics:
+                  label: r@kpn.wifi.wireless_mode_2g
+                  hint: ${radio2gWirelessModeValue}
+                children:
+                  - Text:
+                      text: r@kpn.wifi.wireless_mode_2g
+                      styles: { expanded: true }
+                  - Text:
+                      text: ${radio2gWirelessModeValue}
+                      styles: { expanded: true }
+            - Divider
+            - Row:
+                semantics:
+                  label: r@kpn.wifi.bandwidth_2g
+                  hint: ${radio2gBandwidthValue}
+                children:
+                  - Text:
+                      text: r@kpn.wifi.bandwidth_2g
+                      styles: { expanded: true }
+                  - Text:
+                      text: ${radio2gBandwidthValue}
+                      styles: { expanded: true }
+            - Divider
+            - Row:
+                semantics:
+                  label: r@kpn.wifi.channel_2g
+                  hint: ${radio2gChannelValue}
+                children:
+                  - Text:
+                      text: r@kpn.wifi.channel_2g
+                      styles: { expanded: true }
+                  - Text:
+                      text: ${radio2gChannelValue}
+                      styles: { expanded: true }
+            - Divider
+            - Row:
+                semantics:
+                  label: r@kpn.wifi.wireless_mode_5g 
+                  hint: ${radio5gWirelessModeValue}
+                children:
+                  - Text:
+                      text: r@kpn.wifi.wireless_mode_5g
+                      styles: { expanded: true }
+                  - Text:
+                      text: ${radio5gWirelessModeValue}
+                      styles: { expanded: true }
+            - Divider
+            - Row:
+                semantics:
+                  label: r@kpn.wifi.bandwidth_5g
+                  hint: ${radio5gBandwidthValue}          
+                children:
+                  - Text:
+                      text: r@kpn.wifi.bandwidth_5g
+                      styles: { expanded: true }
+                  - Text:
+                      text: ${radio5gBandwidthValue}
+                      styles: { expanded: true }
+            - Divider
+            - Row:
+                semantics:
+                  label: r@kpn.wifi.channel_5g
+                  hint: ${radio5gChannelValue}
+                children:
+                  - Text:
+                      text: r@kpn.wifi.channel_5g
+                      styles: { expanded: true }
+                  - Text:
+                      text: ${radio5gChannelValue}
+                      styles: { expanded: true }
+            - Divider
+            - Spacer:
+                styles: { size: 1 }
+
+            # warning
+            - Column:
+                styles: { backgroundColor: 0xFFFAECDC, borderRadius: 12 }
+                children:
+                  - Divider:
+                      styles: { color: 0xFFEE7700, thickness: 4 }
+                  - Row:
+                      semantics:
+                        label: r@kpn.radio_confirmations.wifi_signal_warning
+                      styles: { padding: 16, gap: 12 }
+                      children:
+                        - Icon:
+                            name: 0xe9b9
+                            library: kpnUI
+                            styles: { color: 0xFFEE7700 }
+                        - Text:
+                            styles: { expanded: true }
+                            text: r@kpn.radio_confirmations.wifi_signal_warning
+            - Divider:
+                styles: { margin: 8 0 }
+
+            - Row:
+                styles: { mainAxis: end, gap: 16 }
+                children:
+                  - Button:
+                      label: r@kpn.cancel
+                      className: secondaryButton
+                      onTap: closeAllDialogs
+                  - Button:
+                      label: r@kpn.save
+                      onTap:
+                        executeCode:
+                          body: |
+                            preSubmitContent.visible = false;
+                            loading.visible = true;
+                          onComplete:
+                            executeActionGroup:
+                              actions:
+                                # first, make API calls to make changes
+                                - executeCode:
+                                    body: |
+                                      if (radio2gChannelValue == 'Auto') {
+                                        ensemble.invokeAPI('set2gRadioAutoChannel', {
+                                          'bandwidth': radio2gBandwidthValue,
+                                          'standard': radio2gWirelessModeValue
+                                        });
+                                      } else {
+                                        ensemble.invokeAPI('set2gRadioStaticChannel', {
+                                          'channel': radio2gChannelValue,
+                                          'bandwidth': radio2gBandwidthValue,
+                                          'standard': radio2gWirelessModeValue
+                                        });
+                                      }
+                                      if (radio5gChannelValue == 'Auto') {
+                                        ensemble.invokeAPI('set5gRadioAutoChannel', {
+                                          'bandwidth': radio5gBandwidthValue,
+                                          'standard': radio5gWirelessModeValue
+                                        });
+                                      } else {
+                                        ensemble.invokeAPI('set5gRadioStaticChannel', {
+                                          'channel': radio5gChannelValue,
+                                          'bandwidth': radio5gBandwidthValue,
+                                          'standard': radio5gWirelessModeValue
+                                        });
+                                      }
+                                    
+                                      // setOperationalDataTransmitRates based on wireless mode B selected
+                                      ensemble.invokeAPI('setOperationalDataTransmitRates', {
+                                        'bSelected': radio2gWirelessModeValue.split(",").includes("b")
+                                      });
+
+                                
+                                # Since we make 2 calls, we start a time to monitor if both are completed
+                                - startTimer:
+                                    id: gwRadioUpdateTimer
+                                    options:
+                                      startAfter: 1
+                                      repeatInterval: 1
+                                      maxNumberOfTimes: 60
+                                      repeat: true
+                                    onTimer:
+                                      executeCode:
+                                        body: |
+                                          var doneLoading2g = false;
+                                          var doneLoading5g = false;
+                                          // 2g
+                                          if (radio2gChannelValue == 'Auto' && set2gRadioAutoChannel.isSuccess)
+                                            doneLoading2g = true;
+                                          if (radio2gChannelValue != 'Auto' && set2gRadioStaticChannel.isSuccess)
+                                            doneLoading2g = true;
+                                          
+                                          // 5g
+                                          if (radio5gChannelValue == 'Auto' && set5gRadioAutoChannel.isSuccess)
+                                            doneLoading5g = true;
+                                          if (radio5gChannelValue != 'Auto' && set5gRadioStaticChannel.isSuccess)
+                                            doneLoading5g = true;
+
+                                          if (doneLoading2g && doneLoading5g) {
+                                            // Get new values
+                                            ensemble.invokeAPI('get2gRadio');
+                                            ensemble.invokeAPI('get5gRadio');
+                                            // update the UI
+                                            loading.visible = false;
+                                            postSubmitContent.visible = true;
+                                            // stop the timer
+                                            ensemble.stopTimer('gwRadioUpdateTimer');
+                                          }
+                                    
+                                    onTimerComplete: |
+                                      // this will always be triggered
+                                      // check if we should show the timeout error
+
+                                      var doneLoading2g = false;
+                                      var doneLoading5g = false;
+
+                                      // 2g
+                                      if (radio2gChannelValue == 'Auto' && set2gRadioAutoChannel.isSuccess)
+                                        doneLoading2g = true;
+                                      if (radio2gChannelValue != 'Auto' && set2gRadioStaticChannel.isSuccess)
+                                        doneLoading2g = true;
+                                      
+                                      // 5g
+                                      if (radio5gChannelValue == 'Auto' && set5gRadioAutoChannel.isSuccess)
+                                        doneLoading5g = true;
+                                      if (radio5gChannelValue != 'Auto' && set5gRadioStaticChannel.isSuccess)
+                                        doneLoading5g = true;
+                                      
+                                      if (doneLoading2g == false || doneLoading5g == false) {
+                                        loading.visible = false;
+                                        timeoutError.visible = true;
+                                      }
+
+
+
+      # loading
+      - Column:
+          semantics:
+            label:  r@kpn.wifi.updating_in_progress
+          id: loading
+          visible: false
+          styles:
+            crossAxis: stretch
+            height: 500
+            gap: 16
+          children:
+            - Progress:
+                display: linear
+                styles: { color: 0xFF009900, thickness: 8 }
+            - Spacer
+            - Row:
+                styles: { mainAxis: center }
+                children:
+                  - Icon:
+                      name: 0xE99B
+                      library: kpnSI
+                      styles:
+                        size: 40
+                        color: grey
+            - Text:
+                text: r@kpn.wifi.updating_in_progress
+                styles:
+                  textAlign: center
+            - Spacer
+    
+      # timeout error
+      - Column:
+          id: timeoutError
+          visible: false
+          styles:
+            crossAxis: stretch
+            height: 500
+            padding: 16
+            gap: 16
+          children:
+            - Spacer
+            - Row:
+                semantics:
+                  label: r@kpn.wifi.update_wifi_error
+                styles: { mainAxis: center }
+                children:
+                  - Icon:
+                      name: 0xE9C5
+                      library: kpnSI
+                      styles:
+                        size: 40
+                        color: orange
+            - Text:
+                text: r@kpn.wifi.update_wifi_error
+                styles:
+                  textAlign: center
+            - Spacer
+
+
+      # post submit
+      - Column:
+          id: postSubmitContent
+          visible: false
+          children:
+            - RadioSubmitConfirmationContent
+
+
+RadioSubmitConfirmationContent:
+  body:
+    Column:
+      styles:
+        gap: 16
+        padding: 16
+      children:
+        - Row:
+            styles: { mainAxis: spaceBetween }
+            children:
+              - GreenTitle:
+                  inputs:
+                    title: r@kpn.radio_confirmations.wifi_signal_new
+              - Icon:
+                  name: 0xe993
+                  library: kpnUI
+                  styles: { color: grey }
+                  onTap: closeAllDialogs
+        - Text:
+            semantics:
+              focusable: true
+              label: r@kpn.radio_confirmations.wifi_signal_description
+            text: r@kpn.radio_confirmations.wifi_signal_description
+        - Spacer:
+            styles: { size: 1 }
+        - Divider
+        - Column:
+            id: radioSubmitInfo
+            visible: ${get5gRadio.isLoading == false}
+            styles:
+              gap: 16
+            children:
+              - Row:
+                  semantics:
+                    label: r@kpn.wifi.wireless_mode_2g
+                    hint: ${get2gRadio.body.status.OperatingStandards}
+                  children:
+                    - Text:
+                        text: r@kpn.wifi.wireless_mode_2g
+                        styles: { expanded: true }
+                    - Text:
+                        text: ${get2gRadio.body.status.OperatingStandards}
+                        styles: { expanded: true }
+              - Divider
+              - Row:
+                  semantics:
+                    label: r@kpn.wifi.bandwidth_2g
+                    hint: ${get2gRadio.body.status.CurrentOperatingChannelBandwidth}
+                  children:
+                    - Text:
+                        text: r@kpn.wifi.bandwidth_2g
+                        styles: { expanded: true }
+                    - Text:
+                        text: ${get2gRadio.body.status.CurrentOperatingChannelBandwidth}
+                        styles: { expanded: true }
+              - Divider
+              - Row:
+                  semantics:
+                    label: r@kpn.wifi.channel_2g
+                    hint: '${get2gRadio.body.status.AutoChannelEnable ? "Auto" : get2gRadio.body.status.Channel}'
+                  children:
+                    - Text:
+                        text: r@kpn.wifi.channel_2g
+                        styles: { expanded: true }
+                    - Text:
+                        text: '${get2gRadio.body.status.AutoChannelEnable ? "Auto" : get2gRadio.body.status.Channel}'
+                        styles: { expanded: true }
+              - Divider
+              - Row:
+                  semantics:
+                    label: r@kpn.wifi.wireless_mode_5g
+                    hint: ${get5gRadio.body.status.OperatingStandards}
+                  children:
+                    - Text:
+                        text: r@kpn.wifi.wireless_mode_5g
+                        styles: { expanded: true }
+                    - Text:
+                        text: ${get5gRadio.body.status.OperatingStandards}
+                        styles: { expanded: true }
+              - Divider
+              - Row:
+                  semantics:
+                    label: r@kpn.wifi.bandwidth_5g
+                    hint: ${get5gRadio.body.status.CurrentOperatingChannelBandwidth}
+                  children:
+                    - Text:
+                        text: r@kpn.wifi.bandwidth_5g
+                        styles: { expanded: true }
+                    - Text:
+                        text: ${get5gRadio.body.status.CurrentOperatingChannelBandwidth}
+                        styles: { expanded: true }
+              - Divider
+              - Row:
+                  semantics:
+                    label: r@kpn.wifi.channel_5g
+                    hint: '${get5gRadio.body.status.AutoChannelEnable ? "Auto" : get5gRadio.body.status.Channel}'
+                  children:
+                    - Text:
+                        text: r@kpn.wifi.channel_5g
+                        styles: { expanded: true }
+                    - Text:
+                        text: '${get5gRadio.body.status.AutoChannelEnable ? "Auto" : get5gRadio.body.status.Channel}'
+                        styles: { expanded: true }
+              - Divider
+              - Row:
+                  styles: { mainAxis: center }
+                  children:
+                    - Button:
+                        label: r@kpn.close
+                        className: secondaryButton
+                        onTap: closeAllDialogs
+
+
+
+GuestWiFi:
+  onLoad:
+    invokeAPI:
+      name: getWLanManager
+      onResponse:
+        invokeAPI:
+          name: getGuestWiFiStatus
+          onResponse:
+            invokeAPI:
+              name: getGuestWiFiInfo
+              onResponse:
+                invokeAPI:
+                  name: getGuestWiFiTimer
+                  onResponse: |
+                    //@code
+                    guestWifiQrCode.value = getWifiQrCode(getGuestWiFiInfo.body.status.wlanvap.vap5g0guest.SSID, getGuestWiFiInfo.body.status.wlanvap.vap5g0guest.Security.KeyPassPhrase);
+                    guestWifiBarcodeLoading.visible = false;
+
+
+  Column:
+    styles:
+      padding: 16
+    children:
+      - Column:
+          styles:
+            backgroundColor: 0xFFFFFFFF
+            shadowColor: 0xFFDEDEDE
+            shadowRadius: 3
+            shadowOffset: [0, 0]
+            borderRadius: 10
+            padding: 16
+            gap: 12
+          children:
+            - ContentTitle:
+                inputs:
+                  title: r@kpn.wifi.guest_wifi
+
+            - Row:
+                styles:
+                  crossAxis: center
+                children:
+                  - Form:
+                      styles:
+                        width: 72
+                      children:
+                        - Switch:
+                            id: guestWifiStatus
+                            value: ${ getWLanManager.body.status.vap2g0guest.Status } 
+                            enabled: ${ getWifiStatus.body.status.DisableLocalWiFi == false && getWifiStatus.body.status.Enable == true && ensemble.storage.deviceMode == 'Master'}
+                            onChange:
+                              invokeAPI:
+                                name: setGuestWiFiStatus
+                                inputs:
+                                  status: ${ this.value }
+                                onResponse: |
+                                  ensemble.invokeAPI("setWLanManager", {
+                                    "service": "vap2g0guest",
+                                    "status": guestWifiStatus.value
+                                  });
+                                  ensemble.invokeAPI("setWLanManager", {
+                                    "service": "vap5g0guest",
+                                    "status": guestWifiStatus.value
+                                  });
+
+                                  ensemble.invokeAPI("getGuestWiFiStatus");
+                                  ensemble.invokeAPI("getGuestWiFiTimer");
+
+                                  var widget = "SuccessToast";
+                                  var styles = { padding: 0 };
+                                  var options = {
+                                    type: 'custom',
+                                    duration: 15,
+                                    dismissible: true,
+                                    alignment: 'center'
+                                  };
+                                  var message = "r@kpn.wifi.guest_wifi_switch " + (guestWifiStatus.value ? "r@kpn.wifi.is_on" : "r@kpn.wifi.is_off" )
+                                  var payload = {
+                                    message:  message,
+                                    styles: styles,
+                                    options: options
+                                  };
+                                  ensemble.showToast(payload);
+
+                                  guestNetworkStatus.text = "r@kpn.wifi.guest_wifi_switch " + (this.value ? "r@kpn.wifi.is_on" : "r@kpn.wifi.is_off" );
+
+                  - Text:
+                      id: guestNetworkStatus
+                      text: 'r@kpn.wifi.guest_wifi_switch ${ getWLanManager.body.status.vap2g0guest.Status ? "r@kpn.wifi.is_on" : "r@kpn.wifi.is_off"}'
+                      semantics:
+                        focusable: true
+                        label: 'r@kpn.wifi.guest_wifi_switch ${ getWLanManager.body.status.vap2g0guest.Status ? "r@kpn.wifi.is_on" : "r@kpn.wifi.is_off"}'
+            - Conditional:
+                conditions:
+                  - if: ${ getWifiStatus.body.status.DisableLocalWiFi == true || getWifiStatus.body.status.Enable == false }
+                    widget:
+                      Column:
+                        children:
+                          - Column:
+                              styles: { backgroundColor: 0xFFDAECF8, borderRadius: 8, margin: 0 0 16 0 }
+                              children:
+                                - Divider:
+                                    styles: { color: 0xFF0078CD, thickness: 4 }
+                                - Text:
+                                    styles:
+                                      padding: 12 16
+                                      overflow: wrap
+                                    text: r@kpn.wifi.wifi_toggle_disabled_description
+                                    semantics:
+                                      focusable: true
+                                      label: r@kpn.wifi.wifi_toggle_disabled_description
+                                - Button:
+                                    label: r@kpn.wifi.radio
+                                    className: secondaryButton
+                                    styles:
+                                      margin: 12 16
+                                    onTap: |
+                                      wifiTabs.changeTabItem(3);
+            # barcode
+            - Flex:
+                direction: '${device.width > 768 ? "horizontal" : "vertical"}'
+                styles: { crossAxis: center, gap: 40 }
+                children:
+                  - Text:
+                      styles:
+                        expanded: "${device.width > 768 ? true : false}"
+                        textStyle:
+                          overflow: wrap
+                      text: r@kpn.wifi.guest_wifi_description
+                  - Stack:
+                      alignment: topCenter
+                      children:
+                        - QRCode:
+                            id: guestWifiQrCode
+                            value: "placeholder"
+                            styles: { size: 250 }
+                        - Column:
+                            id: guestWifiBarcodeLoading
+                            styles: { crossAxis: center, mainAxis: spaceAround, backgroundColor: 0xCCFFFFFF, padding: 100 }
+                            children:
+                              - Progress:
+                                  styles: { size: 50 }
+                                  display: circular
+
+
+            - Form:
+                styles:
+                  labelPosition: '${device.width > 768 ? "start" : "top"}'
+                  gap: 16
+                children:
+                  - Dropdown:
+                      id: guestWifiTimeLimit
+                      label: r@kpn.wifi.guest_client_timebox
+                      hintText: Selecteer activatietijd
+                      enabled: ${ensemble.storage.deviceMode == 'Master'}
+                      items: [
+                        {label: 'Ongelimiteerd', value: 0},
+                        {label: '1 uur', value: 1},
+                        {label: '2 uur', value: 2},
+                        {label: '4 uur', value: 4},
+                        {label: '24 uur', value: 24},
+                        {label: '48 uur', value: 48}
+                      ]
+                      onChange:
+                        showDialog:
+                          widget: GuestWifiTimeLimitWarning
+
+                  - Text:
+                      semantics:
+                        label: Resterende Wifi duur
+                      text: "${getGuestWiFiTimer.body.status == 0 ? 'Ongelimiteerd' : getGuestWiFiTimer.body.status.prettyDuration()}"
+                      label: Resterende Wifi duur
+
+                  - Checkbox:
+                      id: guestWifiVisibility
+                      label: r@kpn.wifi.visibility
+                      value: ${getGuestWiFiInfo.body.status.wlanvap.vap5g0guest.SSIDAdvertisementEnabled}
+                      enabled: ${ensemble.storage.deviceMode == 'Master'}
+                      onChange:
+                        invokeAPI:
+                          name: setGuestWiFiVisibility
+                          inputs:
+                            visibility: ${this.value}
+                          onResponse:
+                            showToast:
+                              message: r@kpn.success
+                              options:
+                                duration: 15
+                                dismissable: true
+                                alignment: topCenter
+                          onError:
+                            showToast:
+                              message: r@kpn.error
+                              options:
+                                dismissable: true
+                                duration: 15
+                                alignment: topCenter
+
+            - Divider:
+                styles: { margin: 16 0 }
+
+            - Form:
+                styles:
+                  labelPosition: '${device.width > 768 ? "start" : "top"}'
+                  gap: 16
+                children:
+
+                  - TextInput:
+                      id: guestWifiSsid
+                      label: r@kpn.wifi.name_ssid
+                      value: ${getGuestWiFiInfo.body.status.wlanvap.vap5g0guest.SSID}
+                      required: true
+                      enabled: ${ensemble.storage.deviceMode == 'Master'}
+                  - TextInput:
+                      id: guestWifiPassword
+                      obscureText: true
+                      obscureToggle: true
+                      label: r@kpn.wifi.password
+                      value: ${getGuestWiFiInfo.body.status.wlanvap.vap5g0guest.Security.KeyPassPhrase}
+                      required: true
+                      readOnly: ${ensemble.storage.deviceMode != 'Master'}
+                      selectable: true
+                  - Dropdown:
+                      id: guestWifiSecurity
+                      label: r@kpn.wifi.encryption_type
+                      items: ${filterWifiSecurityModes(getGuestWiFiInfo.body.status.wlanvap.vap2g0guest.Security.ModesAvailable)}
+                      value: ${getGuestWiFiInfo.body.status.wlanvap.vap5g0guest.Security.ModeEnabled}
+                      enabled: ${ensemble.storage.deviceMode == 'Master'}
+                      onChange: 
+                        executeCode:
+                          body: |
+                            if (deviceSupportsWpa3(getGuestWiFiInfo.body.status.wlanvap.vap5g0guest.Security.ModesAvailable)) {
+                              guestWiFiPMF.items = setWifiPmfItems(this.value);
+                              guestWiFiPMF.value = setWifiPmfValue(this.value);
+                            }
+                  - Dropdown:
+                      visible: ${ isMaster && ensemble.storage.appConfig.deviceType != "sw2"}
+                      id: guestWifiBandwidthLimit
+                      label: r@kpn.wifi.airtime_percentage
+                      value: ${getGuestWiFiStatus.body.status.BandwidthLimitation+''}
+                      items: [
+                        {label: 'Ongelimiteerd', value: '0'},
+                        {label: '10 Mbps', value: '10000'},
+                        {label: '20 Mbps', value: '20000'},
+                        {label: '30 Mbps', value: '30000'},
+                        {label: '40 Mbps', value: '40000'},
+                        {label: '50 Mbps', value: '50000'}
+                      ]
+
+                  - Dropdown:
+                      id: guestWiFiPMF
+                      visible: ${ deviceSupportsWpa3(getGuestWiFiInfo.body.status.wlanvap.vap5g0guest.Security.ModesAvailable) }
+                      label: '${ deviceSupportsWpa3(getGuestWiFiInfo.body.status.wlanvap.vap5g0guest.Security.ModesAvailable) ? "r@kpn.wifi.PMF" : "" } '
+                      enabled: ${guestWifiSecurity.value != 'WPA3-Personal'}
+                      items: ${ setWifiPmfItems(getGuestWiFiInfo.body.status.wlanvap.vap5g0guest.Security.ModesAvailable) }
+                      value: ${ getGuestWiFiInfo.body.status.wlanvap.vap5g0guest.Security.MFPConfig }
+
+                  - Spacer:
+                      styles: {size: 20}
+                  - Row:
+                      visible: ${ensemble.storage.deviceMode == "Master" }
+                      styles: { mainAxis: end, crossAxis: center }
+                      children:
+                        - Text:
+                            id: guestWifiUpdateStatus
+                        - Button:
+                            label: r@kpn.restore
+                            className: secondaryButton
+                            onTap:
+                              invokeAPI:
+                                name: getGuestWiFiStatus
+                                onResponse:
+                                  invokeAPI:
+                                    name: getGuestWiFiInfo
+                        - Button:
+                            label: r@kpn.save
+                            validateForm: true
+                            styles: { margin: 0 0 0 10 }
+                            onTap:
+                              showDialog:
+                                widget: GuestWifiUpdateConfirmation
+                                options:
+                                  style: none
+
+
+GuestWifiTimeLimitWarning:
+  Column:
+    styles:
+      gap: 8
+      width: 600
+    children:
+      - Text:
+          text: r@kpn.wifi.guest_client_timebox_warning
+      # loading
+      - Column:
+          id: loading
+          visible: false
+          styles:
+            mainAxis: center
+            crossAxis: center
+            gap: 16
+          children:
+            - Row:
+                styles: { mainAxis: center }
+                children:
+                  - Icon:
+                      name: 0xE99B
+                      library: kpnSI
+                      styles:
+                        size: 40
+                        color: grey
+            - Text:
+                text: r@kpn.wifi.updating_in_progress
+                styles:
+                  textAlign: center
+      - Row:
+          id: buttons
+          styles: { gap: 10, mainAxis: end, crossAxis: center }
+          children:
+            - Button:
+                label: r@kpn.cancel
+                className: secondaryButton
+                onTap: closeAllDialogs
+            - Button:
+                label: r@kpn.save
+                onTap:
+                  executeCode:
+                    body: |
+                      //@code
+                      loading.visible = true;
+                      buttons.visible = false;
+                      if (guestWifiTimeLimit.value == 0) {
+                        ensemble.invokeAPI('disabledGuestWiFiTimer'); 
+                      } else {
+                        ensemble.invokeAPI('setGuestWiFiTimeLimit', {"duration": guestWifiTimeLimit.value});
+                      }
+                    onComplete:
+                      startTimer:
+                        options:
+                          startAfter: 5
+                        onTimer:
+                          invokeAPI:
+                            name: setWLanManager
+                            inputs:
+                              service: "vap2g0guest"
+                              status: true
+                            onResponse:
+                              invokeAPI:
+                                name: setWLanManager
+                                inputs:
+                                  service: "vap5g0guest"
+                                  status: true
+                                onResponse:
+                                  invokeAPI:
+                                    name: getGuestWiFiStatus
+                                    onResponse:
+                                      invokeAPI:
+                                        name: getGuestWiFiTimer
+                                        onResponse: closeAllDialogs
+
+
+GuestWifiUpdateConfirmation:
+  Column:
+    styles:
+      width: 720
+      backgroundColor: white
+    children:
+
+      # pre submit content
+      - Column:
+          id: preSubmitContent
+          styles:
+            gap: 16
+            fontSize: 16
+            padding: 16
+          children:
+            - Row:
+                styles: { mainAxis: spaceBetween }
+                children:
+                  - GreenTitle:
+                      inputs:
+                        title: r@kpn.wifi_confirmations.guest_wifi
+                  - Icon:
+                      name: 0xe993
+                      library: kpnUI
+                      styles: { color: grey }
+                      onTap: closeAllDialogs
+            - Text:
+                semantics:
+                  focusable: true
+                  label: r@kpn.wifi_confirmations.guest_wifi_description
+                text: r@kpn.wifi_confirmations.guest_wifi_description
+            - Spacer:
+                styles: { size: 1 }
+            - Divider
+            - Row:
+                semantics:
+                  label: r@kpn.wifi.name_ssid
+                  hint: ${guestWifiSsid.value}
+                children:
+                  - Text:
+                      text: r@kpn.wifi.name_ssid
+                      styles: { expanded: true }
+                  - Text:
+                      text: ${guestWifiSsid.value}
+                      styles: { expanded: true }
+            - Divider
+            - Row:
+                semantics:
+                  label: r@kpn.wifi.password
+                  hint: ${guestWifiPassword.value}
+                children:
+                  - Text:
+                      text: r@kpn.wifi.password
+                      styles: { expanded: true }
+                  - Text:
+                      text: ${guestWifiPassword.value}
+                      styles: { expanded: true }
+            - Divider
+            - Row:
+                semantics:
+                  label: r@kpn.wifi.encryption_type
+                  hint: ${guestWifiSecurity.value}
+                children:
+                  - Text:
+                      text: r@kpn.wifi.encryption_type
+                      styles: { expanded: true }
+                  - Text:
+                      text: ${guestWifiSecurity.value}
+                      styles: { expanded: true }
+            - Divider
+            - Conditional:
+                conditions:
+                  - if: ${ deviceSupportsWpa3(getGuestWiFiInfo.body.status.wlanvap.vap5g0guest.Security.ModesAvailable) }
+                    widget:
+                      Column:
+                        styles:
+                          gap: 16
+                        children:
+                          - Row:
+                              semantics:
+                                label: r@kpn.wifi.PMF
+                                hint: ${guestWiFiPMF.value}
+                              children:
+                                - Text:
+                                    text: r@kpn.wifi.PMF
+                                    styles: { expanded: true }
+                                - Text:
+                                    text: ${guestWiFiPMF.value}
+                                    styles: { expanded: true }
+                          - Divider
+            - Spacer:
+                styles: { size: 1 }
+
+            # warning
+            - Column:
+                styles: { backgroundColor: 0xFFFAECDC, borderRadius: 12 }
+                children:
+                  - Divider:
+                      styles: { color: 0xFFEE7700, thickness: 4 }
+                  - Row:
+                      semantics:
+                        label: r@kpn.wifi_confirmations.guest_wifi_warning
+                      styles: { padding: 16, gap: 12 }
+                      children:
+                        - Icon:
+                            name: 0xe9b9
+                            library: kpnUI
+                            styles: { color: 0xFFEE7700 }
+                        - Text:
+                            styles: { expanded: true }
+                            text: r@kpn.wifi_confirmations.guest_wifi_warning
+            - Divider:
+                styles: { margin: 8 0 }
+
+            - Row:
+                styles: { mainAxis: end, gap: 16 }
+                children:
+                  - Button:
+                      label: r@kpn.cancel
+                      className: secondaryButton
+                      onTap: closeAllDialogs
+                  - Button:
+                      label: r@kpn.save
+                      onTap:
+                        executeCode:
+                          body: |
+                            //@code
+                            preSubmitContent.visible = false;
+                            loading.visible = true;
+                          onComplete:
+                            invokeAPI:
+                              name: setGuestWiFi
+                              inputs:
+                                status: ${ guestWifiStatus.value }
+                                ssid: ${guestWifiSsid.value}
+                                password: ${guestWifiPassword.value}
+                                security: ${guestWifiSecurity.value}
+                                PMF: ${guestWiFiPMF.value}
+                              onResponse:
+                                invokeAPI:
+                                  name: setGuestWiFiBandwidth
+                                  inputs:
+                                    bandwidth: ${guestWifiBandwidthLimit.value}
+                                  onResponse:
+                                    invokeAPI:
+                                      name: getGuestWiFiStatus
+                                      onResponse:
+                                        invokeAPI:
+                                          name: getGuestWiFiInfo
+                                          onResponse: |
+                                            //@code
+                                            var qrCodeString = getWifiQrCode(getGuestWiFiInfo.body.status.wlanvap.vap5g0guest.SSID, getGuestWiFiInfo.body.status.wlanvap.vap5g0guest.Security.KeyPassPhrase);
+                                            guestWifiQrCode.value = qrCodeString;
+                                            loading.visible = false;
+                                            postSubmitContent.visible = true;
+                                            
+                                            ensemble.storage.set('guestWifi',getGuestWiFiInfo.body.status.wlanvap.vap5g0guest.SSID);
+                                            ensemble.storage.set('vap2g0guest',getGuestWiFiInfo.body.status.wlanvap.vap2g0guest.SSID);
+                                            ensemble.storage.set('vap5g0guest',getGuestWiFiInfo.body.status.wlanvap.vap5g0guest.SSID);
+                              onError:
+                                showToast:
+                                  message: r@kpn.error
+                                  options:
+                                    dismissable: true
+                                    type: error
+                                    duration: 15
+                                    alignment: topCenter
+
+
+      # loading
+      - Column:
+          semantics:
+            label: r@kpn.wifi.updating_in_progress
+          id: loading
+          visible: false
+          styles:
+            crossAxis: stretch
+            height: 500
+            gap: 16
+          children:
+            - Progress:
+                display: linear
+                styles: { color: 0xFF009900, thickness: 8 }
+            - Spacer
+            - Row:
+                styles: { mainAxis: center }
+                children:
+                  - Icon:
+                      name: 0xE99B
+                      library: kpnSI
+                      styles:
+                        size: 40
+                        color: grey
+            - Text:
+                text: r@kpn.wifi.updating_in_progress
+                styles:
+                  textAlign: center
+            - Spacer
+
+      # post submit
+      - Column:
+          id: postSubmitContent
+          visible: false
+          styles:
+            gap: 16
+            fontSize: 16
+            padding: 16
+          children:
+            - Row:
+                styles: { mainAxis: spaceBetween }
+                children:
+                  - GreenTitle:
+                      inputs:
+                        title: r@kpn.wifi_confirmations.guest_wifi_new
+
+                  - Icon:
+                      name: 0xe993
+                      library: kpnUI
+                      styles: { color: grey }
+                      onTap: closeAllDialogs
+            - Text:
+                semantics:
+                  focusable: true
+                  label: r@kpn.wifi_confirmations.guest_wifi_new_description
+                text: r@kpn.wifi_confirmations.guest_wifi_new_description
+            - Spacer:
+                styles: { size: 1 }
+            - Divider
+            - Row:
+                semantics:
+                  label: r@kpn.wifi.name_ssid
+                  hint: ${getGuestWiFiInfo.body.status.wlanvap.vap5g0guest.SSID}
+                children:
+                  - Text:
+                      text: r@kpn.wifi.name_ssid
+                      styles: { expanded: true }
+                  - Text:
+                      text: ${getGuestWiFiInfo.body.status.wlanvap.vap5g0guest.SSID}
+                      styles: { expanded: true }
+
+            - Divider
+            - Row:
+                semantics:
+                  label: r@kpn.wifi.password
+                  hint: ${getGuestWiFiInfo.body.status.wlanvap.vap5g0guest.Security.KeyPassPhrase}
+                children:
+                  - Text:
+                      text: r@kpn.wifi.password
+                      styles: { expanded: true }
+                  - Text:
+                      text: ${getGuestWiFiInfo.body.status.wlanvap.vap5g0guest.Security.KeyPassPhrase}
+                      styles: { expanded: true }
+            - Divider
+            - Row:
+                semantics:
+                  label: r@kpn.wifi.encryption_type
+                  hint: ${getGuestWiFiInfo.body.status.wlanvap.vap5g0guest.Security.ModeEnabled}
+                children:
+                  - Text:
+                      text: r@kpn.wifi.encryption_type
+                      styles: { expanded: true }
+                  - Text:
+                      text: ${getGuestWiFiInfo.body.status.wlanvap.vap5g0guest.Security.ModeEnabled}
+                      styles: { expanded: true }
+            - Divider
+            - Conditional:
+                conditions:
+                  - if: ${ deviceSupportsWpa3(getGuestWiFiInfo.body.status.wlanvap.vap5g0guest.Security.ModesAvailable) }
+                    widget:
+                      Column:
+                        styles:
+                          gap: 16
+                        children:
+                          - Row:
+                              semantics:
+                                label: r@kpn.wifi.PMF
+                                hint: ${getGuestWiFiInfo.body.status.wlanvap.vap5g0guest.Security.MFPConfig}
+                              children:
+                                - Text:
+                                    text: r@kpn.wifi.PMF
+                                    styles: { expanded: true }
+                                - Text:
+                                    text: ${getGuestWiFiInfo.body.status.wlanvap.vap5g0guest.Security.MFPConfig}
+                                    styles: { expanded: true }
+                          - Divider
+            - Spacer:
+                styles: { size: 1 }
+            - Row:
+                styles: { mainAxis: center }
+                children:
+                  - QRCode:
+                      value: ${getWifiQrCode(getGuestWiFiInfo.body.status.wlanvap.vap5g0guest.SSID, getGuestWiFiInfo.body.status.wlanvap.vap5g0guest.Security.KeyPassPhrase)}
+                      styles: { size: 200 }
+            - Divider
+            
+            - Row:
+                styles: { mainAxis: center }
+                children:
+                  - Button:
+                      label: r@kpn.close
+                      className: secondaryButton
+                      onTap: closeAllDialogs
+
+
+ExtraWiFi:
+  Column:
+    styles:
+      padding: 16
+    children:
+      - Column:
+          styles:
+            backgroundColor: 0xFFFFFFFF
+            shadowColor: 0xFFDEDEDE
+            shadowRadius: 3
+            shadowOffset: [ 0, 0 ]
+            borderRadius: 10
+            padding: 16
+            gap: 12
+          children:
+            - ContentTitle:
+                inputs:
+                  title: r@kpn.wifi.extra_wifi
+            - Text:
+                text: r@kpn.wifi.extra_wifi_description
+                semantics:
+                  focusable: true
+                  label: r@kpn.wifi.extra_wifi_description
+
+            - Spacer:
+                styles:
+                  size: 8
+
+            - TabBar:
+                styles:
+                  indicatorSize: tab
+                  tabPadding: 4 32
+                  indicatorThickness: 4
+                  borderRadius: 8
+                  indicatorColor: 0xFF009900
+                  activeTabColor: 0xFF009900
+                  inactiveTabColor: 0xFF535353
+                  activeTabBackgroundColor: 0xFF009900
+                  tabBackgroundColor: 0xFFF3F3F3
+                  tabFontSize: 15
+                  tabFontWeight: bold
+                selectedIndex: ${extraWifiTab}
+                items:
+                  - label: r@kpn.wifi_2g
+                    body: ExtraWifi2g
+
+                  - label: r@kpn.wifi_5g
+                    body: ExtraWifi5g
+
+
+
+ExtraWifi2g:
+  onLoad:
+    invokeAPI:
+      name: getWLanManager
+      onResponse:
+        invokeAPI:
+          name: getPrivWiFi
+          onResponse: |
+            // extra 2g Qr Code
+            extra2gWifiQrCode.value = getWifiQrCode(getPrivWiFi.body.status.wlanvap.vap2g0ext.SSID, getPrivWiFi.body.status.wlanvap.vap2g0ext.Security.KeyPassPhrase);
+            extra2gWifiQrCodeLoading.visible = false;
+
+  body:
+    Column:
+      styles:
+        padding: 16 0
+        gap: 16
+      children:
+        - Row:
+            styles:
+              crossAxis: center
+            children:
+              - Form:
+                  styles:
+                    width: 72
+                  children:
+                    - Switch:
+                        id: extra2gWiFiStatus
+                        value: ${getWLanManager.body.status.vap2g0ext.Status}
+                        enabled: ${ getWifiStatus.body.status.DisableLocalWiFi == false && getWifiStatus.body.status.Enable == true && ensemble.storage.deviceMode == 'Master'}
+                        onChange:
+                          invokeAPI:
+                            name: setWLanManager
+                            inputs:
+                              service: "vap2g0ext"
+                              status: ${this.value}
+                            onResponse:
+                              executeActionGroup:
+                                actions:
+                                  - showToast:
+                                      message: r@kpn.success
+                                      styles:
+                                        padding: 0
+                                      options:
+                                        type: success
+                                        duration: 15
+                                        dismissable: true
+                                        alignment: topCenter
+                                  - executeCode:
+                                      body: |
+                                        extraWifi2gStatus.text = "r@kpn.wifi.extra_wifi_2g " + (this.value ? "r@kpn.wifi.is_on" : "r@kpn.wifi.is_off" );
+
+                            onError:
+                              showToast:
+                                message: r@kpn.error
+                                options:
+                                  dismissable: true
+                                  type: error
+                                  duration: 15
+                                  alignment: topCenter
+              - Text:
+                  id: extraWifi2gStatus
+                  text: 'r@kpn.wifi.extra_wifi_2g ${ getWLanManager.body.status.vap2g0ext.Status ? "r@kpn.wifi.is_on" : "r@kpn.wifi.is_off"}'
+                  semantics:
+                    focusable: true
+                    label: 'r@kpn.wifi.extra_wifi_2g ${ getWLanManager.body.status.vap2g0ext.Status ? "r@kpn.wifi.is_on" : "r@kpn.wifi.is_off"}'
+
+        - Conditional:
+            conditions:
+              - if: ${ getWifiStatus.body.status.DisableLocalWiFi == true || getWifiStatus.body.status.Enable == false }
+                widget:
+                  Column:
+                    children:
+                      - Column:
+                          styles: { backgroundColor: 0xFFDAECF8, borderRadius: 8, margin: 0 0 16 0 }
+                          children:
+                            - Divider:
+                                styles: { color: 0xFF0078CD, thickness: 4 }
+                            - Text:
+                                styles:
+                                  padding: 12 16
+                                  overflow: wrap
+                                text: r@kpn.wifi.wifi_toggle_disabled_description
+                                semantics:
+                                  focusable: true
+                                  label: r@kpn.wifi.wifi_toggle_disabled_description
+                            - Button:
+                                label: r@kpn.wifi.radio
+                                className: secondaryButton
+                                styles:
+                                  margin: 12 16
+                                onTap: |
+                                  wifiTabs.changeTabItem(3);
+        - Flex:
+            direction: '${device.width > 768 ? "horizontal" : "vertical"}'
+            styles: { crossAxis: center, gap: 40 }
+            children:
+              - Text:
+                  styles:
+                    expanded: '${device.width > 768 ? true : false}'
+                    textStyle:
+                      overflow: wrap
+                  text: r@kpn.wifi.extra_wifi_description_2g
+              - Stack:
+                  alignment: center
+                  children:
+                    - QRCode:
+                        value: placeholder
+                        id: extra2gWifiQrCode
+                        styles: { size: 250 }
+                    - Column:
+                        id: extra2gWifiQrCodeLoading
+                        visible: false
+                        styles: { crossAxis: center, mainAxis: spaceAround, backgroundColor: 0xCCFFFFFF, padding: 100 }
+                        children:
+                          - Progress:
+                              styles: { size: 50 }
+                              display: circular
+
+        - Form:
+            styles:
+              labelPosition: '${device.width > 768 ? "start" : "top"}'
+              gap: 16
+            children:
+              - Checkbox:
+                  id: extra2gWiFiVisibility
+                  label: r@kpn.wifi.visibility
+                  value: ${getPrivWiFi.body.status.wlanvap.vap2g0ext.SSIDAdvertisementEnabled}
+                  enabled: ${ensemble.storage.deviceMode == 'Master'}
+                  onChange:
+                    invokeAPI:
+                      name: setExtra2gWiFiVisibility
+                      inputs:
+                        visibility: ${this.value}
+                      onResponse:
+                        showToast:
+                          message: r@kpn.success
+                          styles:
+                            padding: 0
+                          options:
+                            type: success
+                            duration: 15
+                            dismissable: true
+                            alignment: topCenter
+                      onError:
+                        showToast:
+                          message: r@kpn.error
+                          options:
+                            dismissable: true
+                            type: error
+                            duration: 15
+                            alignment: topCenter
+
+        - Divider:
+            styles: { margin: 16 0 }
+        - Form:
+            styles:
+              labelPosition: '${device.width > 768 ? "start" : "top"}'
+              gap: 16
+            children:
+              - TextInput:
+                  id: extra2gWiFiSsid
+                  label: r@kpn.wifi.name_ssid
+                  value: ${getPrivWiFi.body.status.wlanvap.vap2g0ext.SSID}
+                  required: true
+                  enabled: ${ensemble.storage.deviceMode == 'Master'}
+              - TextInput:
+                  id: extra2gWiFiPassword
+                  label: r@kpn.wifi.password
+                  obscureText: true
+                  obscureToggle: true
+                  value: ${getPrivWiFi.body.status.wlanvap.vap2g0ext.Security.KeyPassPhrase}
+                  required: true
+                  readOnly: ${ensemble.storage.deviceMode != 'Master'}
+                  selectable: true
+
+              - Dropdown:
+                  id: extra2gWiFiSecurity
+                  label: r@kpn.wifi.encryption_type
+                  items: ${filterWifiSecurityModes(getPrivWiFi.body.status.wlanvap.vap2g0ext.Security.ModesAvailable)}
+                  value: ${getPrivWiFi.body.status.wlanvap.vap2g0ext.Security.ModeEnabled}
+                  enabled: ${ensemble.storage.deviceMode == 'Master'}
+                  onChange: 
+                    executeCode:
+                      body: |
+                        if (deviceSupportsWpa3(getPrivWiFi.body.status.wlanvap.vap2g0ext.Security.ModesAvailable)) {
+                          extra2gWiFiPMF.items = setWifiPmfItems(this.value);
+                          extra2gWiFiPMF.value = setWifiPmfValue(this.value);
+                        }
+
+              - Dropdown:
+                  id: extra2gWiFiPMF
+                  visible: ${ deviceSupportsWpa3(getPrivWiFi.body.status.wlanvap.vap2g0ext.Security.ModesAvailable) }
+                  label: '${ deviceSupportsWpa3(getPrivWiFi.body.status.wlanvap.vap2g0ext.Security.ModesAvailable) ? "r@kpn.wifi.PMF" : "" } '
+                  enabled: ${extra2gWiFiSecurity.value != 'WPA3-Personal'}
+                  items: ${ setWifiPmfItems(getPrivWiFi.body.status.wlanvap.vap2g0ext.Security.ModesAvailable) }
+                  value: ${ getPrivWiFi.body.status.wlanvap.vap2g0ext.Security.MFPConfig }
+
+              - Row:
+                  visible: ${ensemble.storage.deviceMode == "Master" }
+                  styles: { mainAxis: end, crossAxis: center }
+                  children:
+                    - Text:
+                        id: extra2gWifiUpdateStatus
+                    - Button:
+                        label: r@kpn.restore
+                        className: secondaryButton
+                        onTap:
+                          invokeAPI:
+                            name: getPrivWiFi
+                    - Button:
+                        label: r@kpn.save
+                        validateForm: true
+                        styles: { margin: 0 0 0 10 }
+                        onTap:
+                          showDialog:
+                            widget: ExtraWifi2gUpdateConfirmation
+                            options:
+                              style: none
+
+              - Spacer:
+                  styles: { size: 16 }
+
+
+ExtraWifi5g:
+  onLoad:
+    invokeAPI:
+      name: getWLanManager
+      onResponse:
+        invokeAPI:
+          name: getPrivWiFi
+          onResponse: |
+            // extra 5g Qr Code
+            extra5gWifiQrCode.value = getWifiQrCode(getPrivWiFi.body.status.wlanvap.vap5g0ext.SSID, getPrivWiFi.body.status.wlanvap.vap5g0ext.Security.KeyPassPhrase);
+            extra5gWifiQrCodeLoading.visible = false;
+
+  body:
+    Column:
+      styles:
+        padding: 16 0
+        gap: 16
+      children:
+        - Row:
+            styles:
+              crossAxis: center
+            children:
+              - Form:
+                  styles:
+                    width: 72
+                  children:
+                    - Switch:
+                        id: extra5gWiFiStatus
+                        value: ${getWLanManager.body.status.vap5g0ext.Status}
+                        enabled: ${ getWifiStatus.body.status.DisableLocalWiFi == false && getWifiStatus.body.status.Enable == true && ensemble.storage.deviceMode == 'Master'}
+                        onChange:
+                          invokeAPI:
+                            name: setWLanManager
+                            inputs:
+                              service: "vap5g0ext"
+                              status: ${this.value}
+                            onResponse:
+                              executeActionGroup:
+                                actions:
+                                  - showToast:
+                                      message: r@kpn.success
+                                      styles:
+                                        padding: 0
+                                      options:
+                                        type: success
+                                        duration: 15
+                                        dismissable: true
+                                        alignment: topCenter
+                                  - executeCode:
+                                      body: |
+                                        extraWifi5gStatus.text = "r@kpn.wifi.extra_wifi_5g " + (this.value ? "r@kpn.wifi.is_on" : "r@kpn.wifi.is_off" );
+
+                            onError:
+                              showToast:
+                                message: r@kpn.error
+                                options:
+                                  dismissable: true
+                                  type: error
+                                  duration: 15
+                                  alignment: topCenter
+              - Text:
+                  id: extraWifi5gStatus
+                  text: 'r@kpn.wifi.extra_wifi_5g ${ getWLanManager.body.status.vap5g0ext.Status ? "r@kpn.wifi.is_on" : "r@kpn.wifi.is_off"}'
+                  semantics:
+                    focusable: true
+                    label: 'r@kpn.wifi.extra_wifi_5g ${ getWLanManager.body.status.vap5g0ext.Status ? "r@kpn.wifi.is_on" : "r@kpn.wifi.is_off"}'
+
+        - Conditional:
+            conditions:
+              - if: ${ getWifiStatus.body.status.DisableLocalWiFi == true || getWifiStatus.body.status.Enable == false }
+                widget:
+                  Column:
+                    children:
+                      - Column:
+                          styles: { backgroundColor: 0xFFDAECF8, borderRadius: 8, margin: 0 0 16 0 }
+                          children:
+                            - Divider:
+                                styles: { color: 0xFF0078CD, thickness: 4 }
+                            - Text:
+                                styles:
+                                  padding: 12 16
+                                  overflow: wrap
+                                text: r@kpn.wifi.wifi_toggle_disabled_description
+                                semantics:
+                                  focusable: true
+                                  label: r@kpn.wifi.wifi_toggle_disabled_description
+                            - Button:
+                                label: r@kpn.wifi.radio
+                                className: secondaryButton
+                                styles:
+                                  margin: 12 16
+                                onTap: |
+                                  wifiTabs.changeTabItem(3);
+        - Flex:
+            direction: '${device.width > 768 ? "horizontal" : "vertical"}'
+            styles: { crossAxis: center, gap: 40 }
+            children:
+              - Text:
+                  styles:
+                    expanded: '${device.width > 768 ? true : false}'
+                    textStyle:
+                      overflow: wrap
+                  text: r@kpn.wifi.extra_wifi_description_5g
+              - Stack:
+                  alignment: topCenter
+                  children:
+                    - QRCode:
+                        value: placeholder
+                        id: extra5gWifiQrCode
+                        styles: { size: 250 }
+                    - Column:
+                        id: extra5gWifiQrCodeLoading
+                        visible: false
+                        styles: { crossAxis: center, mainAxis: spaceAround, backgroundColor: 0xCCFFFFFF, padding: 100 }
+                        children:
+                          - Progress:
+                              styles: { size: 50 }
+                              display: circular
+
+        - Form:
+            styles:
+              labelPosition: '${device.width > 768 ? "start" : "top"}'
+              gap: 16
+            children:
+
+              - Checkbox:
+                  id: extra5gWiFiVisibility
+                  label: r@kpn.wifi.visibility
+                  value: ${getPrivWiFi.body.status.wlanvap.vap5g0ext.SSIDAdvertisementEnabled}
+                  enabled: ${ensemble.storage.deviceMode == 'Master'}
+                  onChange:
+                    invokeAPI:
+                      name: setExtra5gWiFiVisibility
+                      inputs:
+                        visibility: ${this.value}
+                      onResponse:
+                        showToast:
+                          message: r@kpn.success
+                          styles:
+                            padding: 0
+                          options:
+                            type: success
+                            duration: 15
+                            dismissable: true
+                            alignment: topCenter
+                      onError:
+                        showToast:
+                          message: r@kpn.error
+                          options:
+                            dismissable: true
+                            type: error
+                            duration: 15
+                            alignment: topCenter
+
+        - Divider:
+            styles: { margin: 16 0 }
+
+        - Form:
+            styles:
+              labelPosition: '${device.width > 768 ? "start" : "top"}'
+              gap: 16
+            children:
+              - TextInput:
+                  id: extra5gWiFiSsid
+                  label: r@kpn.wifi.name_ssid
+                  value: ${getPrivWiFi.body.status.wlanvap.vap5g0ext.SSID}
+                  required: true
+                  enabled: ${ensemble.storage.deviceMode == 'Master'}
+
+              - TextInput:
+                  id: extra5gWiFiPassword
+                  label: r@kpn.wifi.password
+                  obscureText: true
+                  obscureToggle: true
+                  value: ${getPrivWiFi.body.status.wlanvap.vap5g0ext.Security.KeyPassPhrase}
+                  required: true
+                  readOnly: ${ensemble.storage.deviceMode != 'Master'}
+                  selectable: true
+
+              - Dropdown:
+                  label: r@kpn.wifi.encryption_type
+                  id: extra5gWiFiSecurity
+                  items: ${filterWifiSecurityModes(getPrivWiFi.body.status.wlanvap.vap5g0ext.Security.ModesAvailable)}
+                  value: ${getPrivWiFi.body.status.wlanvap.vap5g0ext.Security.ModeEnabled}
+                  enabled: ${ensemble.storage.deviceMode == 'Master'}
+
+                  onChange: 
+                    executeCode:
+                      body: |
+                        if (deviceSupportsWpa3(getPrivWiFi.body.status.wlanvap.vap5g0ext.Security.ModesAvailable)) {
+                          extra5gWiFiPMF.items = setWifiPmfItems(this.value);
+                          extra5gWiFiPMF.value = setWifiPmfValue(this.value);
+                        }
+
+              - Dropdown:
+                  id: extra5gWiFiPMF
+                  visible: ${ deviceSupportsWpa3(getPrivWiFi.body.status.wlanvap.vap5g0ext.Security.ModesAvailable) }
+                  label: '${ deviceSupportsWpa3(getPrivWiFi.body.status.wlanvap.vap5g0ext.Security.ModesAvailable) ? "r@kpn.wifi.PMF" : "" } '
+                  enabled: ${extra5gWiFiSecurity.value != 'WPA3-Personal'}
+                  items: ${ setWifiPmfItems(getPrivWiFi.body.status.wlanvap.vap5g0ext.Security.ModesAvailable) }
+                  value: ${ getPrivWiFi.body.status.wlanvap.vap5g0ext.Security.MFPConfig }
+
+              - Row:
+                  visible: ${ensemble.storage.deviceMode == "Master" }
+                  styles: { mainAxis: end, crossAxis: center }
+                  children:
+                    - Text:
+                        id: extra5gWifiUpdateStatus
+                    - Button:
+                        label: r@kpn.restore
+                        className: secondaryButton
+                        onTap:
+                          invokeAPI:
+                            name: getPrivWiFi
+                    - Button:
+                        label: r@kpn.save
+                        validateForm: true
+                        styles: { margin: 0 0 0 10 }
+                        onTap:
+                          showDialog:
+                            widget: ExtraWifi5gUpdateConfirmation
+                            options:
+                              style: none
+
+              - Spacer:
+                  styles: { size: 16 }
+
+
+ExtraWifi2gUpdateConfirmation:
+  Column:
+    semantics:
+      label: r@kpn.wifi_confirmations.extra_2g_wifi
+    styles:
+      width: 720
+      backgroundColor: white
+    children:
+      # pre submit content
+      - Column:
+          id: preSubmitContent
+          styles:
+            gap: 16
+            fontSize: 16
+            padding: 16
+          children:
+            - Row:
+                styles: { mainAxis: spaceBetween }
+                children:
+                  - GreenTitle:
+                      inputs:
+                        title: r@kpn.wifi_confirmations.extra_2g_wifi
+                  - Icon:
+                      name: 0xe993
+                      library: kpnUI
+                      styles: { color: grey }
+                      onTap: closeAllDialogs
+            - Text:
+                text: r@kpn.wifi_confirmations.extra_2g_wifi_description
+                semantics:
+                  focusable: true
+                  label: r@kpn.wifi_confirmations.extra_2g_wifi_description
+            - Spacer:
+                styles: { size: 1 }
+            - Divider
+            - Row:
+                semantics:
+                  label: r@kpn.wifi.name_ssid
+                  hint: ${extra2gWiFiSsid.value}
+                children:
+                  - Text:
+                      text: r@kpn.wifi.name_ssid
+                      styles: { expanded: true }
+                  - Text:
+                      text: ${extra2gWiFiSsid.value}
+                      styles: { expanded: true }
+            - Divider
+            - Row:
+                semantics:
+                  label: r@kpn.wifi.password
+                  hint: ${extra2gWiFiPassword.value}
+                children:
+                  - Text:
+                      text: r@kpn.wifi.password
+                      styles: { expanded: true }
+                  - Text:
+                      text: ${extra2gWiFiPassword.value}
+                      styles: { expanded: true }
+            - Divider
+            - Row:
+                semantics:
+                  label: r@kpn.wifi.encryption_type
+                  hint: ${extra2gWiFiSecurity.value}
+                children:
+                  - Text:
+                      text: r@kpn.wifi.encryption_type
+                      styles: { expanded: true }
+                  - Text:
+                      text: ${extra2gWiFiSecurity.value}
+                      styles: { expanded: true }
+            - Divider
+            - Conditional:
+                conditions:
+                  - if: ${ deviceSupportsWpa3(getPrivWiFi.body.status.wlanvap.vap2g0ext.Security.ModesAvailable) }
+                    widget:
+                      Column:
+                        styles:
+                          gap: 16
+                        children:
+                          - Row:
+                              semantics:
+                                label: r@kpn.wifi.PMF
+                                hint: ${extra2gWiFiPMF.value}
+                              children:
+                                - Text:
+                                    text: r@kpn.wifi.PMF
+                                    styles: { expanded: true }
+                                - Text:
+                                    text: ${extra2gWiFiPMF.value}
+                                    styles: { expanded: true }
+                          - Divider
+            - Spacer:
+                styles: { size: 1 }
+
+            # warning
+            - Column:
+                styles: { backgroundColor: 0xFFFAECDC, borderRadius: 12 }
+                children:
+                  - Divider:
+                      styles: { color: 0xFFEE7700, thickness: 4 }
+                  - Row:
+                      semantics:
+                        label: r@kpn.wifi_confirmations.extra_2g_wifi_warning
+                      styles: { padding: 16, gap: 12 }
+                      children:
+                        - Icon:
+                            name: 0xe9b9
+                            library: kpnUI
+                            styles: { color: 0xFFEE7700 }
+                        - Text:
+                            styles: { expanded: true }
+                            text: r@kpn.wifi_confirmations.extra_2g_wifi_warning
+            - Divider:
+                styles: { margin: 8 0 }
+
+            - Row:
+                styles: { mainAxis: end, gap: 16 }
+                children:
+                  - Button:
+                      label: r@kpn.cancel
+                      className: secondaryButton
+                      onTap: closeAllDialogs
+                  - Button:
+                      label: r@kpn.save
+                      onTap:
+                        executeCode:
+                          body: |
+                            //@code
+                            preSubmitContent.visible = false;
+                            loading.visible = true;
+                          onComplete:
+                            invokeAPI:
+                              name: setExtra2gWiFi
+                              inputs:
+                                ssid: ${extra2gWiFiSsid.value}
+                                password: ${extra2gWiFiPassword.value}
+                                security: ${extra2gWiFiSecurity.value}
+                                PMF: ${extra2gWiFiPMF.value}
+                              onResponse:
+                                invokeAPI:
+                                  name: getPrivWiFi
+                                  onResponse: |
+                                      //@code
+                                      extra2gWifiQrCode.value = getWifiQrCode(getPrivWiFi.body.status.wlanvap.vap2g0ext.SSID, getPrivWiFi.body.status.wlanvap.vap2g0ext.Security.KeyPassPhrase);
+                                      extra2gWifiQrCodeLoading.visible = false;
+                                      loading.visible = false;
+                                      postSubmitContent.visible = true;
+                                  onError:
+                                    showToast:
+                                      message: r@kpn.wifi.update_wifi_error
+                                      options:
+                                        dismissable: true
+                                        type: error
+                                        duration: 15
+                                        alignment: topCenter
+                              onError:
+                                showToast:
+                                  message: r@kpn.error
+                                  options:
+                                    dismissable: true
+                                    type: error
+                                    duration: 15
+                                    alignment: topCenter
+
+      # loading
+      - Column:
+          semantics:
+            label: r@kpn.wifi.updating_in_progress
+          id: loading
+          visible: false
+          styles:
+            crossAxis: stretch
+            height: 500
+            gap: 16
+          children:
+            - Progress:
+                display: linear
+                styles: { color: 0xFF009900, thickness: 8 }
+            - Spacer
+            - Row:
+                styles: { mainAxis: center }
+                children:
+                  - Icon:
+                      name: 0xE99B
+                      library: kpnSI
+                      styles:
+                        size: 40
+                        color: grey
+            - Text:
+                text: r@kpn.wifi.updating_in_progress
+                styles:
+                  textAlign: center
+            - Spacer
+      # post submit
+      - Column:
+          id: postSubmitContent
+          visible: false
+          styles:
+            gap: 16
+            fontSize: 16
+            padding: 16
+          children:
+            - Row:
+                semantics: 
+                  label: r@kpn.wifi_confirmations.extra_2g_wifi_new
+                styles: { mainAxis: spaceBetween }
+                children:
+                  - GreenTitle:
+                      inputs:
+                        title: r@kpn.wifi_confirmations.extra_2g_wifi_new
+
+                  - Icon:
+                      name: 0xe993
+                      library: kpnUI
+                      styles: { color: grey }
+                      onTap: closeAllDialogs
+            - Text:
+                semantics:
+                  focusable: true
+                  label: r@kpn.wifi_confirmations.extra_2g_wifi_new_description
+                text: r@kpn.wifi_confirmations.extra_2g_wifi_new_description
+            - Spacer:
+                styles: { size: 1 }
+            - Divider
+            - Row:
+                semantics:
+                  label: r@kpn.wifi.name_ssid
+                  hint: ${getPrivWiFi.body.status.wlanvap.vap2g0ext.SSID}
+                children:
+                  - Text:
+                      text: r@kpn.wifi.name_ssid
+                      styles: { expanded: true }
+                  - Text:
+                      text: ${getPrivWiFi.body.status.wlanvap.vap2g0ext.SSID}
+                      styles: { expanded: true }
+
+            - Divider
+            - Row:
+                semantics:
+                  label: r@kpn.wifi.password
+                  hint: ${getPrivWiFi.body.status.wlanvap.vap2g0ext.Security.KeyPassPhrase}
+                children:
+                  - Text:
+                      text: r@kpn.wifi.password
+                      styles: { expanded: true }
+                  - Text:
+                      text: ${getPrivWiFi.body.status.wlanvap.vap2g0ext.Security.KeyPassPhrase}
+                      styles: { expanded: true }
+            - Divider
+            - Row:
+                semantics:
+                  label: r@kpn.wifi.encryption_type
+                  hint: ${getPrivWiFi.body.status.wlanvap.vap2g0ext.Security.ModeEnabled}
+                children:
+                  - Text:
+                      text: r@kpn.wifi.encryption_type
+                      styles: { expanded: true }
+                  - Text:
+                      text: ${getPrivWiFi.body.status.wlanvap.vap2g0ext.Security.ModeEnabled}
+                      styles: { expanded: true }
+            - Divider
+            - Conditional:
+                conditions:
+                  - if: ${ deviceSupportsWpa3(getPrivWiFi.body.status.wlanvap.vap2g0ext.Security.ModesAvailable) }
+                    widget:
+                      Column:
+                        styles:
+                          gap: 16
+                        children:
+                          - Row:
+                              semantics:
+                                label: r@kpn.wifi.PMF
+                                hint: ${getPrivWiFi.body.status.wlanvap.vap2g0ext.Security.MFPConfig}
+                              children:
+                                - Text:
+                                    text: r@kpn.wifi.PMF
+                                    styles: { expanded: true }
+                                - Text:
+                                    text: ${getPrivWiFi.body.status.wlanvap.vap2g0ext.Security.MFPConfig}
+                                    styles: { expanded: true }
+                          - Divider
+            - Spacer:
+                styles: { size: 1 }
+            - Row:
+                styles: { mainAxis: center }
+                children:
+                  - QRCode:
+                      value: ${getWifiQrCode(getPrivWiFi.body.status.wlanvap.vap2g0ext.SSID, getPrivWiFi.body.status.wlanvap.vap2g0ext.Security.KeyPassPhrase)}
+                      styles: { size: 200 }
+            - Divider
+            - Row:
+                styles: { mainAxis: center }
+                children:
+                  - Button:
+                      label: r@kpn.close
+                      className: secondaryButton
+                      onTap: closeAllDialogs
+
+
+ExtraWifi5gUpdateConfirmation:
+  Column:
+    styles:
+      width: 720
+      backgroundColor: white
+    children:
+      # pre submit content
+      - Column:
+          semantics:
+            label: r@kpn.wifi_confirmations.extra_5g_wifi
+          id: preSubmitContent
+          styles:
+            gap: 16
+            fontSize: 16
+            padding: 16
+          children:
+            - Row:
+                styles: { mainAxis: spaceBetween }
+                children:
+                  - GreenTitle:
+                      inputs:
+                        title: r@kpn.wifi_confirmations.extra_5g_wifi
+
+                  - Icon:
+                      name: 0xe993
+                      library: kpnUI
+                      styles: { color: grey }
+                      onTap: closeAllDialogs
+            - Text:
+                semantics:
+                  focusable: true
+                  label: r@kpn.wifi_confirmations.extra_5g_wifi_description
+                text: r@kpn.wifi_confirmations.extra_5g_wifi_description
+            - Spacer:
+                styles: { size: 1 }
+            - Divider
+            - Row:
+                semantics:
+                  label: r@kpn.wifi.name_ssid
+                  hint: ${extra5gWiFiSsid.value}
+                children:
+                  - Text:
+                      text: r@kpn.wifi.name_ssid
+                      styles: { expanded: true }
+                  - Text:
+                      text: ${extra5gWiFiSsid.value}
+                      styles: { expanded: true }
+            - Divider
+            - Row:
+                semantics:
+                  label: r@kpn.wifi.password
+                  hint: ${extra5gWiFiPassword.value} 
+                children:
+                  - Text:
+                      text: r@kpn.wifi.password
+                      styles: { expanded: true }
+                  - Text:
+                      text: ${extra5gWiFiPassword.value}
+                      styles: { expanded: true }
+            - Divider
+            - Row:
+                semantics:
+                  label: r@kpn.wifi.encryption_type
+                  hint: ${extra5gWiFiSecurity.value}
+                children:
+                  - Text:
+                      text: r@kpn.wifi.encryption_type
+                      styles: { expanded: true }
+                  - Text:
+                      text: ${extra5gWiFiSecurity.value}
+                      styles: { expanded: true }
+            - Divider
+            - Conditional:
+                conditions:
+                  - if: ${ deviceSupportsWpa3(getPrivWiFi.body.status.wlanvap.vap5g0ext.Security.ModesAvailable) }
+                    widget:
+                      Column:
+                        styles:
+                          gap: 16
+                        children:
+                          - Row:
+                              semantics:
+                                label: r@kpn.wifi.PMF
+                                hint: ${extra5gWiFiPMF.value}
+                              children:
+                                - Text:
+                                    text: r@kpn.wifi.PMF
+                                    styles: { expanded: true }
+                                - Text:
+                                    text: ${extra5gWiFiPMF.value}
+                                    styles: { expanded: true }
+                          - Divider
+            - Spacer:
+                styles: { size: 1 }
+
+            # warning
+            - Column:
+                styles: { backgroundColor: 0xFFFAECDC, borderRadius: 12 }
+                children:
+                  - Divider:
+                      styles: { color: 0xFFEE7700, thickness: 4 }
+                  - Row:
+                      semantics:
+                        label: r@kpn.wifi_confirmations.extra_5g_wifi_warning
+                      styles: { padding: 16, gap: 12 }
+                      children:
+                        - Icon:
+                            name: 0xe9b9
+                            library: kpnUI
+                            styles: { color: 0xFFEE7700 }
+                        - Text:
+                            styles: { expanded: true }
+                            text: r@kpn.wifi_confirmations.extra_5g_wifi_warning
+            - Divider:
+                styles: { margin: 8 0 }
+
+            - Row:
+                styles: { mainAxis: end, gap: 16 }
+                children:
+                  - Button:
+                      label: r@kpn.cancel
+                      className: secondaryButton
+                      onTap: closeAllDialogs
+                  - Button:
+                      label: r@kpn.save
+                      onTap:
+                        executeCode:
+                          body: |
+                            //@code
+                            preSubmitContent.visible = false;
+                            loading.visible = true;
+                          onComplete:
+                            invokeAPI:
+                              name: setExtra5gWiFi
+                              inputs:
+                                ssid: ${extra5gWiFiSsid.value}
+                                password: ${extra5gWiFiPassword.value}
+                                security: ${extra5gWiFiSecurity.value}
+                                PMF: ${extra5gWiFiPMF.value}
+                              onResponse:
+                                invokeAPI:
+                                  name: getPrivWiFi
+                                  onResponse: |
+                                    //@code
+                                    extra5gWifiQrCode.value = getWifiQrCode(getPrivWiFi.body.status.wlanvap.vap5g0ext.SSID, getPrivWiFi.body.status.wlanvap.vap5g0ext.Security.KeyPassPhrase);
+                                    extra5gWifiQrCodeLoading.visible = false;
+                                    loading.visible = false;
+                                    postSubmitContent.visible = true;
+                                  onError:
+                                    showToast:
+                                      message: r@kpn.wifi.update_wifi_error
+                                      options:
+                                        dismissable: true
+                                        type: error
+                                        duration: 15
+                                        alignment: topCenter
+                              onError:
+                                showToast:
+                                  message: r@kpn.error
+                                  options:
+                                    dismissable: true
+                                    type: error
+                                    duration: 15
+                                    alignment: topCenter
+      # loading
+      - Column:
+          semantics:
+            label: r@kpn.wifi.updating_in_progress
+          id: loading
+          visible: false
+          styles:
+            crossAxis: stretch
+            height: 500
+            gap: 16
+          children:
+            - Progress:
+                display: linear
+                styles: { color: 0xFF009900, thickness: 8 }
+            - Spacer
+            - Row:
+                styles: { mainAxis: center }
+                children:
+                  - Icon:
+                      name: 0xE99B
+                      library: kpnSI
+                      styles:
+                        size: 40
+                        color: grey
+            - Text:
+                text: r@kpn.wifi.updating_in_progress
+                styles:
+                  textAlign: center
+            - Spacer
+      # post submit
+      - Column:
+          id: postSubmitContent
+          visible: false
+          styles:
+            gap: 16
+            fontSize: 16
+            padding: 16
+          children:
+            - Row:
+                semantics:
+                  label: r@kpn.wifi_confirmations.extra_5g_wifi_new
+                styles: { mainAxis: spaceBetween }
+                children:
+                  - GreenTitle:
+                      inputs:
+                        title: r@kpn.wifi_confirmations.extra_5g_wifi_new
+
+                  - Icon:
+                      name: 0xe993
+                      library: kpnUI
+                      styles: { color: grey }
+                      onTap: closeAllDialogs
+            - Text:
+                semantics:
+                  focusable: true
+                  label: r@kpn.wifi_confirmations.extra_5g_wifi_new_description
+                text: r@kpn.wifi_confirmations.extra_5g_wifi_new_description
+            - Spacer:
+                styles: { size: 1 }
+            - Divider
+            - Row:
+                semantics:
+                  label: r@kpn.wifi.name_ssid
+                  hint: ${getPrivWiFi.body.status.wlanvap.vap5g0ext.SSID}
+                children:
+                  - Text:
+                      text: r@kpn.wifi.name_ssid
+                      styles: { expanded: true }
+                  - Text:
+                      text: ${getPrivWiFi.body.status.wlanvap.vap5g0ext.SSID}
+                      styles: { expanded: true }
+
+            - Divider
+            - Row:
+                semantics:
+                  label: r@kpn.wifi.password
+                  hint: ${getPrivWiFi.body.status.wlanvap.vap5g0ext.Security.KeyPassPhrase}
+                children:
+                  - Text:
+                      text: r@kpn.wifi.password
+                      styles: { expanded: true }
+                  - Text:
+                      text: ${getPrivWiFi.body.status.wlanvap.vap5g0ext.Security.KeyPassPhrase}
+                      styles: { expanded: true }
+            - Divider
+            - Row:
+                semantics:
+                  label: r@kpn.wifi.encryption_type
+                  hint: ${getPrivWiFi.body.status.wlanvap.vap5g0ext.Security.ModeEnabled}
+                children:
+                  - Text:
+                      text: r@kpn.wifi.encryption_type
+                      styles: { expanded: true }
+                  - Text:
+                      text: ${getPrivWiFi.body.status.wlanvap.vap5g0ext.Security.ModeEnabled}
+                      styles: { expanded: true }
+            - Divider
+            - Conditional:
+                conditions:
+                  - if: ${ deviceSupportsWpa3(getPrivWiFi.body.status.wlanvap.vap5g0ext.Security.ModesAvailable) }
+                    widget:
+                      Column:
+                        styles:
+                          gap: 16
+                        children:
+                          - Row:
+                            semantics:
+                              label: r@kpn.wifi.PMF
+                              hint: ${getPrivWiFi.body.status.wlanvap.vap5g0ext.Security.MFPConfig}
+                              children:
+                                - Text:
+                                    text: r@kpn.wifi.PMF
+                                    styles: { expanded: true }
+                                - Text:
+                                    text: ${getPrivWiFi.body.status.wlanvap.vap5g0ext.Security.MFPConfig}
+                                    styles: { expanded: true }
+                          - Divider
+            - Spacer:
+                styles: { size: 1 }
+            - Row:
+                styles: { mainAxis: center }
+                children:
+                  - QRCode:
+                      value: ${getWifiQrCode(getPrivWiFi.body.status.wlanvap.vap5g0ext.SSID, getPrivWiFi.body.status.wlanvap.vap5g0ext.Security.KeyPassPhrase)}
+                      styles: { size: 200 }
+            - Divider
+            - Row:
+                styles: { mainAxis: center }
+                children:
+                  - Button:
+                      label: r@kpn.close
+                      className: secondaryButton
+                      onTap: closeAllDialogs
+
+
+Spectrum:
+  onLoad:
+    invokeAPI:
+      name: get2gRadio
+      onResponse:
+        invokeAPI:
+          name: get2gSpectrum
+          onResponse:
+            invokeAPI:
+              name: get5gRadio
+              onResponse:
+                invokeAPI:
+                  name: get5gSpectrum
+                  onResponse:
+                    invokeAPI:
+                      name: get2gScanResult
+                      onResponse:
+                        invokeAPI:
+                          name: get5gScanResult
+                          onResponse: |
+                            var current2gChannel = get2gRadio.body.status.Channel;
+                            var current5gChannel = get5gRadio.body.status.Channel;
+                            Availability2g.config = setAvailability2gChart(current2gChannel, get2gSpectrum.body);
+                            Availability5g.config = setAvailability5gChart(current5gChannel, get5gSpectrum.body);
+            
+                            signalGraph2g.config = setSignal2gChart(get2gScanResult.body.status);
+                            signalGraph5g.config = setSignal5gChart(get5gScanResult.body.status);
+
+  Column:
+    styles:
+      padding: 16
+    children:
+      - Column:
+          className: mainContent
+          children:
+            - ContentTitle:
+                  title: r@kpn.wifi.spectrum
+            - Text:
+                text: r@kpn.wifi.spectrum_description
+                semantics:
+                  focusable: true
+                  label: r@kpn.wifi.spectrum_description
+            - Divider
+            - Row:
+                styles: { gap: 16, crossAxis: center }
+                children:
+                  - Text:
+                      styles:
+                        overflow: wrap
+                        textStyle:
+                          width: "${device.width <= 768 ? 110 : ''}"
+                      text: r@kpn.reload_analysis
+                  - Button:
+                      label: r@kpn.reload
+                      onTap:
+                        executeCode:
+                          body: |
+                            //@code
+                            reloadingChartIndicator.visible = true;
+                          onComplete:
+                            invokeAPI:
+                              name: get2gRadio
+                              onResponse:
+                                invokeAPI:
+                                  name: get2gSpectrum
+                                  onResponse:
+                                    invokeAPI:
+                                      name: get5gRadio
+                                      onResponse:
+                                        invokeAPI:
+                                          name: get5gSpectrum
+                                          onResponse:
+                                            invokeAPI:
+                                              name: get2gScanResult
+                                              onResponse:
+                                                invokeAPI:
+                                                  name: get5gScanResult
+                                                  onResponse: |
+                                                    //@code
+                                                    reloadingChartIndicator.visible = false;
+              
+                                                    var current2gChannel = get2gRadio.body.status.Channel;
+                                                    var current5gChannel = get5gRadio.body.status.Channel;
+                                                    Availability2g.config = setAvailability2gChart(current2gChannel, get2gSpectrum.body);
+                                                    Availability5g.config = setAvailability5gChart(current5gChannel, get5gSpectrum.body);
+              
+                                                    signalGraph2g.config = setSignal2gChart(get2gScanResult.body.status);
+                                                    signalGraph5g.config = setSignal5gChart(get5gScanResult.body.status);
+      
+
+                  - Row:
+                      visible: false
+                      id: reloadingChartIndicator
+                      styles: { gap: 8, crossAxis: center }
+                      children:
+                        - Progress:
+                            styles:
+                              size: 32
+                        - Text:
+                            text: r@kpn.reloading
+
+            - Divider
+            - Column:
+                styles: { gap: 16 }
+                children:
+                  - GreenSubtitle:
+                      inputs:
+                        title: r@kpn.wifi.availability_2g
+                  - Text:
+                        text: r@kpn.wifi.current_channel ${get2gRadio.body.status.Channel}
+                  - ChartJs:
+                      styles: { width: 860, height: 440 }
+                      id: Availability2g
+                  - Divider
+                  - GreenSubtitle:
+                      inputs:
+                        title: r@kpn.wifi.availability_5g
+                  - Text:
+                      text: r@kpn.wifi.current_channel ${get5gRadio.body.status.Channel}
+                  - ChartJs:
+                      styles: { width: 860, height: 440 }
+                      id: Availability5g
+
+                  - Divider
+
+                  - GreenSubtitle:
+                      inputs:
+                        title: r@kpn.wifi.signal_2g
+                  - Text:
+                      text: r@kpn.wifi.current_channel ${get2gRadio.body.status.Channel}
+                  - ChartJs:
+                      id: signalGraph2g
+                      styles: { width: 860, height: 430 }
+                  - Divider
+                  - GreenSubtitle:
+                      inputs:
+                        title: r@kpn.wifi.signal_5g
+                  - Text:
+                      text: r@kpn.wifi.current_channel ${get5gRadio.body.status.Channel}
+                  - ChartJs:
+                      id: signalGraph5g
+                      styles: { width: 860, height: 430 }
+
+
+Schema:
+  onLoad:
+    invokeAPI:
+      name: getTime
+      onResponse:
+        invokeAPI:
+          name: getSchedule
+          onResponse: |
+            //@code
+            response.body.data.scheduleInfo[0].schedule.map(function(range) {
+              wifiScheduler.addSelectedRange(range.begin, range.end);
+            });
+            wifiScheduler.refresh();
+  body:
+    Column:
+      styles:
+        padding: 16
+        backgroundColor: 0xffeaeaea
+      children:
+        - Column:
+            styles:
+              backgroundColor: 0xFFFFFFFF
+              shadowColor: 0xFFDEDEDE
+              shadowRadius: 3
+              shadowOffset: [0, 0]
+              borderRadius: 10
+              padding: 16
+              gap: 12
+            children:
+              - ContentTitle:
+                  inputs:
+                    title: r@kpn.wifi.wifi_schema
+              - Text:
+                  text: r@kpn.wifi.wifi_schema_description
+                  semantics:
+                    focusable: true
+                    label: r@kpn.wifi.wifi_schema_description
+
+              - Divider
+
+              - Form:
+                  styles:
+                    labelPosition: '${device.width > 768 ? "start" : "top"}'
+                    gap: 16
+                  children:
+                    - Switch:
+                        testId: wifiScheduleSwitch
+                        label: r@kpn.wifi.wifi_schema_enable
+                        value: "${getSchedule.body.data.scheduleInfo[0].enable}"
+                        enabled: ${ensemble.storage.deviceMode == 'Master'}
+                        onChange:
+                          invokeAPI:
+                            name: setWifiScheduleStatus
+                            inputs:
+                              status: ${this.value}
+                            onResponse:
+                              showToast:
+                                message: r@kpn.success
+                                styles:
+                                  padding: 0
+                                options:
+                                  type: success
+                                  duration: 15
+                                  dismissable: true
+                                  alignment: topCenter
+                            onError:
+                              showToast:
+                                message: r@kpn.error
+                                options:
+                                  dismissable: true
+                                  type: error
+                                  duration: 15
+                                  alignment: topCenter
+
+              - Divider
+
+              - Spacer:
+                  styles: { size: 20 }
+
+              - Row:
+                  children:
+                    - Text:
+                        text: r@kpn.modem.current_date_time
+                        styles: { expanded: true }
+                    - Text:
+                        text: ${getTime.body.data.time}
+                        styles: { expanded: true }
+
+              - Spacer:
+                  styles: { size: 20 }
+
+              - Column:
+                  styles: { gap: 8 }
+                  children:
+                    - Row:
+                        styles: { margin: 0 0 0 25 }
+                        children:
+                          - Row: { styles: { width: 74 }, children: [Text: { text: 0 }]}
+                          - Row: { styles: { width: 76 }, children: [Text: { text: 2 }]}
+                          - Row: { styles: { width: 74 }, children: [Text: { text: 4 }]}
+                          - Row: { styles: { width: 76 }, children: [Text: { text: 6 }]}
+                          - Row: { styles: { width: 74 }, children: [Text: { text: 8 }]}
+                          - Row: { styles: { width: 76 }, children: [Text: { text: 10 }]}
+                          - Row: { styles: { width: 74 }, children: [Text: { text: 12 }]}
+                          - Row: { styles: { width: 76 }, children: [Text: { text: 14 }]}
+                          - Row: { styles: { width: 74 }, children: [Text: { text: 16 }]}
+                          - Row: { styles: { width: 76 }, children: [Text: { text: 18 }]}
+                          - Row: { styles: { width: 74 }, children: [ Text: { text: 20 }]}
+                          - Row: { styles: { width: 76 }, children: [ Text: { text: 22 }]}
+                    - WeeklyScheduler:
+                        id: wifiScheduler
+                        slotInMinutes: 30
+                        slotWidth: 16
+                        slotHeight: 16
+                        dayLabels: [ 'M','D','W','D','V','Z','Z' ]
+                        selectedColor: blue
+                        unselectedColor: green
+                        paddingBetweenDays: 14
+                        gapBetweenSlots: 2
+                        dayLabelBoxWidth: 25
+                        dayLabelBoxHeight: 18
+                        displayDayLabels: true
+                        dayLabelStyles: {  fontWeight: bold, color: 0xFF444444, fontSize: 14 }
+                        verticalDividerIndices: [4,8,12,16,20,24]
+                        verticalDividerLabels: ['4h','8h','12h','16h','20h','24h']
+                        gapToLeaveForDivider: 8
+
+              # buttons
+              - Row:
+                  visible: ${ensemble.storage.deviceMode == "Master" }
+                  styles: { mainAxis: end, gap: 20, margin: 24 0 40 0 }
+                  children:
+                    - Button:
+                        id: restore
+                        label: r@kpn.restore
+                        className: secondaryButton
+                        onTap:
+                          invokeAPI:
+                            name: getDhcpSettings
+                    - Button:
+                        label: r@kpn.apply
+                        validateForm: true
+                        onTap:
+                          executeCode:
+                            body: |
+                              //@code
+                              var selectedRanges = wifiScheduler.getSelectedRanges();
+                              var schedule = [];
+                              selectedRanges.map(function(range) {
+                                schedule.push({
+                                  "state": "Disable",
+                                  "begin": range.startTime,
+                                  "end": range.endTime
+                                });
+                              });
+                              ensemble.invokeAPI('addSchedule',{"schedule": schedule});
+                            onComplete:
+                              showToast:
+                                message: r@kpn.success
+                                options:
+                                  dismissable: true
+                                  type: success
+                                  duration: 15
+                                  alignment: topCenter
+
+API:
+  getTime:
+    uri: ${app.baseUrl}/ws/NeMo/Intf/lan:getMIBs
+    method: 'POST'
+    mockResponse: 
+      body: ${ mock_getTime }
+    headers:
+      'Content-Type': 'application/x-sah-ws-4-call+json'
+      'Authorization': 'X-Sah ${ensemble.storage.get("contextId")}'
+      'X-Context': '${ensemble.storage.get("contextId")}'
+      'Cookie': '${ensemble.storage.get("cookie")}'
+      'X-Sah-Request-Type': 'idle'
+    body:
+      "service": "Time"
+      "method": "getTime"
+      "parameters": ""
+
+  getDeviceInfo:
+    uri: ${app.baseUrl}/ws/NeMo/Intf/lan:getMIBs
+    method: 'POST'
+    mockResponse: 
+      body: ${ mock_getDeviceInfo }
+    headers:
+      'Content-Type': 'application/x-sah-ws-4-call+json'
+      'Authorization': 'X-Sah ${ensemble.storage.get("contextId")}'
+      'X-Context': '${ensemble.storage.get("contextId")}'
+      'Cookie': '${ensemble.storage.get("cookie")}'
+    body:
+      "service": "DeviceInfo"
+      "method": "get"
+      "parameters": ""
+
+
+  getPrivWiFi:
+    uri: ${app.baseUrl}/ws/NeMo/Intf/lan:getMIBs
+    method: 'POST'
+    mockResponse: 
+      body: ${ mock_getPrivWiFi }
+    headers:
+      'Content-Type': 'application/x-sah-ws-4-call+json'
+      'Authorization': 'X-Sah ${ensemble.storage.get("contextId")}'
+      'X-Context': '${ensemble.storage.get("contextId")}'
+      'Cookie': '${ensemble.storage.get("cookie")}'
+    body:
+      "service": "NeMo.Intf.lan"
+      "method": "getMIBs"
+      "parameters":
+        "mibs": "wlanvap"
+        "flag": "!backhaul"
+
+  setPrivWiFiVisibility:
+    inputs: [ visibility ]
+    uri: ${app.baseUrl}/ws/NeMo/Intf/lan:getMIBs
+    method: 'POST'
+    headers:
+      'Content-Type': 'application/x-sah-ws-4-call+json'
+      'Authorization': 'X-Sah ${ensemble.storage.get("contextId")}'
+      'X-Context': '${ensemble.storage.get("contextId")}'
+      'Cookie': '${ensemble.storage.get("cookie")}'
+    body:
+      "service": "NeMo.Intf.lan"
+      "method": "setWLANConfig"
+      "parameters":
+        "mibs":
+          "wlanvap":
+            "vap2g0priv":
+              "SSIDAdvertisementEnabled": "${visibility}"
+            "vap5g0priv":
+              "SSIDAdvertisementEnabled": "${visibility}"
+
+  setPrivWiFi:
+    inputs: [ssid, password, security, PMF]
+    uri: ${app.baseUrl}/ws/NeMo/Intf/lan:getMIBs
+    method: 'POST'
+    headers:
+      'Content-Type': 'application/x-sah-ws-4-call+json'
+      'Authorization': 'X-Sah ${ensemble.storage.get("contextId")}'
+      'X-Context': '${ensemble.storage.get("contextId")}'
+      'Cookie': '${ensemble.storage.get("cookie")}'
+    body:
+      "service": "NeMo.Intf.lan"
+      "method": "setWLANConfig"
+      "parameters":
+        "mibs":
+          "wlanvap":
+            "vap2g0priv":
+              "SSID": "${ssid}"
+              "Security":
+                "ModeEnabled": "${security}"
+                "KeyPassPhrase": "${password}"
+                "MFPConfig": "${PMF}"
+            "vap5g0priv":
+              "SSID": "${ssid}"
+              "Security":
+                "ModeEnabled": "${security}"
+                "KeyPassPhrase": "${password}"
+                "MFPConfig": "${PMF}"
+
+  # extra wifi
+  setExtra2gWiFiStatus:
+    inputs: [ status ]
+    uri: ${app.baseUrl}/ws/NeMo/Intf/lan:getMIBs
+    method: 'POST'
+    headers:
+      'Content-Type': 'application/x-sah-ws-4-call+json'
+      'Authorization': 'X-Sah ${ensemble.storage.get("contextId")}'
+      'X-Context': '${ensemble.storage.get("contextId")}'
+      'Cookie': '${ensemble.storage.get("cookie")}'
+    body:
+      "service": "NeMo.Intf.lan"
+      "method": "setWLANConfig"
+      "parameters":
+        "mibs":
+          "penable":
+            "vap2g0ext":
+              "Enable": "${status}"
+              "PersistentEnable": "${status}"
+              "Status": "${status}"
+
+  setExtra2gWiFiVisibility:
+    inputs: [ visibility ]
+    uri: ${app.baseUrl}/ws/NeMo/Intf/lan:getMIBs
+    method: 'POST'
+    headers:
+      'Content-Type': 'application/x-sah-ws-4-call+json'
+      'Authorization': 'X-Sah ${ensemble.storage.get("contextId")}'
+      'X-Context': '${ensemble.storage.get("contextId")}'
+      'Cookie': '${ensemble.storage.get("cookie")}'
+    body:
+      "service": "NeMo.Intf.lan"
+      "method": "setWLANConfig"
+      "parameters":
+        "mibs":
+          "wlanvap":
+            "vap2g0ext":
+              "SSIDAdvertisementEnabled": "${visibility}"
+
+
+  setExtra2gWiFi:
+    inputs: [ ssid, password, security, PMF ]
+    uri: ${app.baseUrl}/ws/NeMo/Intf/lan:getMIBs
+    method: 'POST'
+    headers:
+      'Content-Type': 'application/x-sah-ws-4-call+json'
+      'Authorization': 'X-Sah ${ensemble.storage.get("contextId")}'
+      'X-Context': '${ensemble.storage.get("contextId")}'
+      'Cookie': '${ensemble.storage.get("cookie")}'
+    body:
+      "service": "NeMo.Intf.lan"
+      "method": "setWLANConfig"
+      "parameters":
+        "mibs":
+          "wlanvap":
+            "vap2g0ext":
+              "SSID": "${ssid}"
+              "Security": 
+                "ModeEnabled": "${security}"
+                "KeyPassPhrase": "${password}"
+                "MFPConfig": "${PMF}"
+
+  setExtra5gWiFiStatus:
+    inputs: [ status ]
+    uri: ${app.baseUrl}/ws/NeMo/Intf/lan:getMIBs
+    method: 'POST'
+    headers:
+      'Content-Type': 'application/x-sah-ws-4-call+json'
+      'Authorization': 'X-Sah ${ensemble.storage.get("contextId")}'
+      'X-Context': '${ensemble.storage.get("contextId")}'
+      'Cookie': '${ensemble.storage.get("cookie")}'
+    body:
+      "service": "NeMo.Intf.lan"
+      "method": "setWLANConfig"
+      "parameters":
+        "mibs":
+          "penable":
+            "vap5g0ext":
+              "Enable": "${status}"
+              "PersistentEnable": "${status}"
+              "Status": "${status}"
+
+  setWiFiWPS:
+    inputs: [ enable, service ]
+    uri: ${app.baseUrl}/ws/NeMo/Intf/lan:getMIBs
+    method: 'POST'
+    headers:
+      'Content-Type': 'application/x-sah-ws-4-call+json'
+      'Authorization': 'X-Sah ${ensemble.storage.get("contextId")}'
+      'X-Context': '${ensemble.storage.get("contextId")}'
+      'Cookie': '${ensemble.storage.get("cookie")}'
+    body:
+      "service": "${service}"
+      "method": "set"
+      "parameters":
+        "Enable": "${enable}"
+              
+  setExtra5gWiFiVisibility:
+    inputs: [ visibility ]
+    uri: ${app.baseUrl}/ws/NeMo/Intf/lan:getMIBs
+    method: 'POST'
+    headers:
+      'Content-Type': 'application/x-sah-ws-4-call+json'
+      'Authorization': 'X-Sah ${ensemble.storage.get("contextId")}'
+      'X-Context': '${ensemble.storage.get("contextId")}'
+      'Cookie': '${ensemble.storage.get("cookie")}'
+    body:
+      "service": "NeMo.Intf.lan"
+      "method": "setWLANConfig"
+      "parameters":
+        "mibs":
+          "wlanvap":
+            "vap5g0ext":
+              "SSIDAdvertisementEnabled": "${visibility}"
+
+  setExtra5gWiFi:
+    inputs: [ ssid, password, security, PMF ]
+    uri: ${app.baseUrl}/ws/NeMo/Intf/lan:getMIBs
+    method: 'POST'
+    headers:
+      'Content-Type': 'application/x-sah-ws-4-call+json'
+      'Authorization': 'X-Sah ${ensemble.storage.get("contextId")}'
+      'X-Context': '${ensemble.storage.get("contextId")}'
+      'Cookie': '${ensemble.storage.get("cookie")}'
+    body:
+      "service": "NeMo.Intf.lan"
+      "method": "setWLANConfig"
+      "parameters":
+        "mibs":
+          "wlanvap":
+            "vap5g0ext":
+              "SSID": "${ssid}"
+              "Security":
+                "ModeEnabled": "${security}"
+                "KeyPassPhrase": "${password}"
+                "MFPConfig": "${PMF}"
+
+  # Radio
+
+  getWifiStatus:
+    uri: ${app.baseUrl}/ws/NeMo/Intf/lan:getMIBs
+    method: 'POST'
+    mockResponse: 
+      body: ${ mock_getWifiStatus }
+    headers:
+      'Content-Type': 'application/x-sah-ws-4-call+json'
+      'Authorization': 'X-Sah ${ensemble.storage.get("contextId")}'
+      'X-Context': '${ensemble.storage.get("contextId")}'
+      'Cookie': '${ensemble.storage.get("cookie")}'
+    body:
+      "service": "NMC.Wifi"
+      "method": "get"
+      "parameters": {}
+
+  setLocalWifiStatus:
+    inputs: [DisableLocalWiFi]
+    uri: ${app.baseUrl}/ws/NeMo/Intf/lan:getMIBs
+    method: 'POST'
+    headers:
+      'Content-Type': 'application/x-sah-ws-4-call+json'
+      'Authorization': 'X-Sah ${ensemble.storage.get("contextId")}'
+      'X-Context': '${ensemble.storage.get("contextId")}'
+      'Cookie': '${ensemble.storage.get("cookie")}'
+    body:
+      "service": "NMC.Wifi"
+      "method": "set"
+      "parameters":
+        "DisableLocalWiFi": "${DisableLocalWiFi}"
+    onResponse:
+      executeCode:
+        body: |
+          // set 2g and 5g radio
+          ensemble.invokeAPI("setWifiStatus2g", { "status": !DisableLocalWiFi });
+          ensemble.invokeAPI("setWifiStatus5g", { "status": !DisableLocalWiFi });
+
+          WifiSwitchshowToast( !DisableLocalWiFi );
+        onComplete:
+          startTimer:
+            options:
+              startAfter: 30
+            onTimer:
+              invokeAPI:
+                name: getWifiStatus
+
+
+  setOverAllWifiStatus:
+    inputs: [status]
+    uri: ${app.baseUrl}/ws/NeMo/Intf/lan:getMIBs
+    method: 'POST'
+    headers:
+      'Content-Type': 'application/x-sah-ws-4-call+json'
+      'Authorization': 'X-Sah ${ensemble.storage.get("contextId")}'
+      'X-Context': '${ensemble.storage.get("contextId")}'
+      'Cookie': '${ensemble.storage.get("cookie")}'
+    body:
+      "service": "NMC.Wifi"
+      "method": "set"
+      "parameters":
+        "Enable": "${status}"
+    onResponse:
+      executeCode:
+        body: |
+          // set 2g and 5g radio
+          ensemble.invokeAPI("setWifiStatus2g", { "status": status });
+          ensemble.invokeAPI("setWifiStatus5g", { "status": status });
+
+          WifiSwitchshowToast( status );
+        onComplete:
+          startTimer:
+            options:
+              startAfter: 30
+            onTimer:
+              invokeAPI:
+                name: getWifiStatus
+  setWifiStatus:
+    inputs: [status,DisableLocalWiFi]
+    uri: ${app.baseUrl}/ws/NeMo/Intf/lan:getMIBs
+    method: 'POST'
+    headers:
+      'Content-Type': 'application/x-sah-ws-4-call+json'
+      'Authorization': 'X-Sah ${ensemble.storage.get("contextId")}'
+      'X-Context': '${ensemble.storage.get("contextId")}'
+      'Cookie': '${ensemble.storage.get("cookie")}'
+    body:
+      "service": "NMC.Wifi"
+      "method": "set"
+      "parameters":
+        "Enable": "${status}"
+        "DisableLocalWiFi": "${DisableLocalWiFi}"
+    onResponse:
+      executeCode:
+        body: |
+          // set 2g and 5g radio
+          ensemble.invokeAPI("setWifiStatus2g", { "status": status });
+          ensemble.invokeAPI("setWifiStatus5g", { "status": status });
+
+          WifiSwitchshowToast( status );
+        onComplete:
+          startTimer:
+            options:
+              startAfter: 30
+            onTimer:
+              invokeAPI:
+                name: getWifiStatus
+
+  setWifiStatus2g:
+    inputs: [status]
+    uri: ${app.baseUrl}/ws/NeMo/Intf/lan:getMIBs
+    method: 'POST'
+    headers:
+      'Content-Type': 'application/x-sah-ws-4-call+json'
+      'Authorization': 'X-Sah ${ensemble.storage.get("contextId")}'
+      'X-Context': '${ensemble.storage.get("contextId")}'
+      'Cookie': '${ensemble.storage.get("cookie")}'
+    body:
+      "service": "NeMo.Intf.rad2g0"
+      "method": "set"
+      "parameters":
+        "Enable": "${status}"
+    onResponse:
+      executeConditionalAction:
+        conditions:
+          - if: ${status}
+            action:
+              invokeAPI:
+                name: setWLanManager
+                inputs:
+                  service: vap2g0priv
+                  status: true
+
+  setWifiStatus5g:
+    inputs: [status]
+    uri: ${app.baseUrl}/ws/NeMo/Intf/lan:getMIBs
+    method: 'POST'
+    headers:
+      'Content-Type': 'application/x-sah-ws-4-call+json'
+      'Authorization': 'X-Sah ${ensemble.storage.get("contextId")}'
+      'X-Context': '${ensemble.storage.get("contextId")}'
+      'Cookie': '${ensemble.storage.get("cookie")}'
+    body:
+      "service": "NeMo.Intf.rad5g0"
+      "method": "set"
+      "parameters":
+        "Enable": "${status}"
+    onResponse:
+      executeConditionalAction:
+        conditions:
+          - if: ${status}
+            action:
+              invokeAPI:
+                name: setWLanManager
+                inputs:
+                  service: vap5g0priv
+                  status: true
+
+
+  get2gRadio:
+    uri: ${app.baseUrl}/ws/NeMo/Intf/lan:getMIBs
+    method: 'POST'
+    mockResponse: 
+      body: ${ mock_get2gRadio }
+    headers:
+      'Content-Type': 'application/x-sah-ws-4-call+json'
+      'Authorization': 'X-Sah ${ensemble.storage.get("contextId")}'
+      'X-Context': '${ensemble.storage.get("contextId")}'
+      'Cookie': '${ensemble.storage.get("cookie")}'
+    body:
+      "service": "NeMo.Intf.rad2g0"
+      "method": "get"
+      "parameters": ""
+
+  get5gRadio:
+    uri: ${app.baseUrl}/ws/NeMo/Intf/lan:getMIBs
+    method: 'POST'
+    mockResponse: 
+      body: ${ mock_get5gRadio }
+    headers:
+      'Content-Type': 'application/x-sah-ws-4-call+json'
+      'Authorization': 'X-Sah ${ensemble.storage.get("contextId")}'
+      'X-Context': '${ensemble.storage.get("contextId")}'
+      'Cookie': '${ensemble.storage.get("cookie")}'
+    body:
+      "service": "NeMo.Intf.rad5g0"
+      "method": "get"
+      "parameters": ""
+    onResponse: |
+      updateWifiRadioFlags(get2gRadio.body,get5gRadio.body);
+
+  set2gRadioAutoChannel:
+    inputs: [bandwidth, standard]
+    uri: ${app.baseUrl}/ws/NeMo/Intf/lan:getMIBs
+    method: 'POST'
+    headers:
+      'Content-Type': 'application/x-sah-ws-4-call+json'
+      'Authorization': 'X-Sah ${ensemble.storage.get("contextId")}'
+      'X-Context': '${ensemble.storage.get("contextId")}'
+      'Cookie': '${ensemble.storage.get("cookie")}'
+    body:
+      "service": "NeMo.Intf.rad2g0"
+      "method": "setWLANConfig"
+      "parameters":
+        "mibs":
+          "wlanradio":
+            "rad2g0":
+              "AutoChannelEnable": true
+              "OperatingChannelBandwidth": "${bandwidth}"
+              "OperatingStandards": "${standard}"
+
+  set2gRadioStaticChannel:
+    inputs: [channel, bandwidth, standard]
+    uri: ${app.baseUrl}/ws/NeMo/Intf/lan:getMIBs
+    method: 'POST'
+    headers:
+      'Content-Type': 'application/x-sah-ws-4-call+json'
+      'Authorization': 'X-Sah ${ensemble.storage.get("contextId")}'
+      'X-Context': '${ensemble.storage.get("contextId")}'
+      'Cookie': '${ensemble.storage.get("cookie")}'
+    body:
+      "service": "NeMo.Intf.rad2g0"
+      "method": "setWLANConfig"
+      "parameters":
+        "mibs":
+          "wlanradio":
+            "rad2g0":
+              "AutoChannelEnable": false
+              "Channel": "${channel}"
+              "OperatingChannelBandwidth": "${bandwidth}"
+              "OperatingStandards": "${standard}"
+
+  set5gRadioAutoChannel:
+    inputs: [bandwidth, standard]
+    uri: ${app.baseUrl}/ws/NeMo/Intf/lan:getMIBs
+    method: 'POST'
+    headers:
+      'Content-Type': 'application/x-sah-ws-4-call+json'
+      'Authorization': 'X-Sah ${ensemble.storage.get("contextId")}'
+      'X-Context': '${ensemble.storage.get("contextId")}'
+      'Cookie': '${ensemble.storage.get("cookie")}'
+    body:
+      "service": "NeMo.Intf.rad5g0"
+      "method": "setWLANConfig"
+      "parameters":
+        "mibs":
+          "wlanradio":
+            "rad5g0":
+              "AutoChannelEnable": true
+              "OperatingChannelBandwidth": "${bandwidth}"
+              "OperatingStandards": "${standard}"
+
+  set5gRadioStaticChannel:
+    inputs: [channel, bandwidth, standard]
+    uri: ${app.baseUrl}/ws/NeMo/Intf/lan:getMIBs
+    method: 'POST'
+    headers:
+      'Content-Type': 'application/x-sah-ws-4-call+json'
+      'Authorization': 'X-Sah ${ensemble.storage.get("contextId")}'
+      'X-Context': '${ensemble.storage.get("contextId")}'
+      'Cookie': '${ensemble.storage.get("cookie")}'
+    body:
+      "service": "NeMo.Intf.rad5g0"
+      "method": "setWLANConfig"
+      "parameters":
+        "mibs":
+          "wlanradio":
+            "rad5g0":
+              "AutoChannelEnable": false
+              "Channel": "${channel}"
+              "OperatingChannelBandwidth": "${bandwidth}"
+              "OperatingStandards": "${standard}"
+
+  # Guest WiFi
+
+  getGuestWiFiStatus:
+    uri: ${app.baseUrl}/ws/NeMo/Intf/lan:getMIBs
+    method: 'POST'
+    mockResponse: 
+      body: ${ mock_getGuestWiFiStatus }
+    headers:
+      'Content-Type': 'application/x-sah-ws-4-call+json'
+      'Authorization': 'X-Sah ${ensemble.storage.get("contextId")}'
+      'X-Context': '${ensemble.storage.get("contextId")}'
+      'Cookie': '${ensemble.storage.get("cookie")}'
+    body:
+      "service": "NMC.Guest"
+      "method": "get"
+      "parameters": ""
+
+
+  setGuestWiFiBandwidth:
+    inputs: [bandwidth]
+    uri: ${app.baseUrl}/ws/NeMo/Intf/lan:getMIBs
+    method: 'POST'
+    headers:
+      'Content-Type': 'application/x-sah-ws-4-call+json'
+      'Authorization': 'X-Sah ${ensemble.storage.get("contextId")}'
+      'X-Context': '${ensemble.storage.get("contextId")}'
+      'Cookie': '${ensemble.storage.get("cookie")}'
+    body:
+      "service": "NMC.Guest"
+      "method": "set"
+      "parameters":
+        "BandwidthLimitation": "${bandwidth}"
+
+  setGuestWiFiTimeLimit:
+    inputs: [duration]
+    uri: ${app.baseUrl}/ws/NeMo/Intf/lan:getMIBs
+    method: 'POST'
+    headers:
+      'Content-Type': 'application/x-sah-ws-4-call+json'
+      'Authorization': 'X-Sah ${ensemble.storage.get("contextId")}'
+      'X-Context': '${ensemble.storage.get("contextId")}'
+      'Cookie': '${ensemble.storage.get("cookie")}'
+    body:
+      "service": "NMC.WlanTimer"
+      "method": "setActivationTimer"
+      "parameters":
+        "Timeout": "${duration}"
+        "InterfaceName": "guest"
+
+  setGuestWiFiStatus:
+    inputs: [ status ]
+    uri: ${app.baseUrl}/ws/NeMo/Intf/lan:getMIBs
+    method: 'POST'
+    headers:
+      'Content-Type': 'application/x-sah-ws-4-call+json'
+      'Authorization': 'X-Sah ${ensemble.storage.get("contextId")}'
+      'X-Context': '${ensemble.storage.get("contextId")}'
+      'Cookie': '${ensemble.storage.get("cookie")}'
+    body:
+      "service": "NeMo.Intf.lan"
+      "method": "setWLANConfig"
+      "parameters":
+        "mibs":
+          "penable":
+            "vap5g0guest":
+              "Enable": "${status}"
+              "PersistentEnable": "${status}"
+              "Status": "${status}"
+            "vap2g0guest":
+              "Enable": "${status}"
+              "PersistentEnable": "${status}"
+              "Status": "${status}"
+
+  setGuestWiFiVisibility:
+    inputs: [ visibility ]
+    uri: ${app.baseUrl}/ws/NeMo/Intf/lan:getMIBs
+    method: 'POST'
+    headers:
+      'Content-Type': 'application/x-sah-ws-4-call+json'
+      'Authorization': 'X-Sah ${ensemble.storage.get("contextId")}'
+      'X-Context': '${ensemble.storage.get("contextId")}'
+      'Cookie': '${ensemble.storage.get("cookie")}'
+    body:
+      "service": "NeMo.Intf.lan"
+      "method": "setWLANConfig"
+      "parameters":
+        "mibs":
+          "wlanvap":
+            "vap5g0guest":
+              "SSIDAdvertisementEnabled": "${visibility}"
+            "vap2g0guest":
+              "SSIDAdvertisementEnabled": "${visibility}"
+
+  setGuestWiFi:
+    inputs: [status, ssid, password, security, PMF]
+    uri: ${app.baseUrl}/ws/NeMo/Intf/lan:getMIBs
+    method: 'POST'
+    headers:
+      'Content-Type': 'application/x-sah-ws-4-call+json'
+      'Authorization': 'X-Sah ${ensemble.storage.get("contextId")}'
+      'X-Context': '${ensemble.storage.get("contextId")}'
+      'Cookie': '${ensemble.storage.get("cookie")}'
+    body:
+      "service": "NeMo.Intf.lan"
+      "method": "setWLANConfig"
+      "parameters":
+        "mibs":
+          "penable":
+            "vap5g0guest":
+              "Enable": "${status}"
+              "PersistentEnable": "${status}"
+              "Status": "${status}"
+            "vap2g0guest":
+              "Enable": "${status}"
+              "PersistentEnable": "${status}"
+              "Status": "${status}"
+          "wlanvap":
+            "vap5g0guest":
+              "SSID": "${ssid}"
+              "Security":
+                "ModeEnabled": "${security}"
+                "KeyPassPhrase": "${password}"
+                "MFPConfig": "${PMF}"
+            "vap2g0guest":
+              "SSID": "${ssid}"
+              "Security":
+                "ModeEnabled": "${security}"
+                "KeyPassPhrase": "${password}"
+                "MFPConfig": "${PMF}"
+
+  getGuestWiFiInfo:
+    uri: ${app.baseUrl}/ws/NeMo/Intf/lan:getMIBs
+    method: 'POST'
+    mockResponse: 
+      body: ${ mock_getGuestWiFiInfo }
+    headers:
+      'Content-Type': 'application/x-sah-ws-4-call+json'
+      'Authorization': 'X-Sah ${ensemble.storage.get("contextId")}'
+      'X-Context': '${ensemble.storage.get("contextId")}'
+      'Cookie': '${ensemble.storage.get("cookie")}'
+    body:
+      "service": "NeMo.Intf.brguest"
+      "method": "getMIBs"
+      "parameters": {mibs: "wlanvap", flag: "!backhaul", traverse: "one level down"}
+
+  setGuestWiFiTimer:
+    inputs: [ guestTimer ]
+    uri: ${app.baseUrl}/ws/NeMo/Intf/lan:getMIBs
+    method: 'POST'
+    headers:
+      'Content-Type': 'application/x-sah-ws-4-call+json'
+      'Authorization': 'X-Sah ${ensemble.storage.get("contextId")}'
+      'X-Context': '${ensemble.storage.get("contextId")}'
+      'Cookie': '${ensemble.storage.get("cookie")}'
+    body:
+      "service": "NMC.WlanTimer"
+      "method": "setActivationTimer"
+      "parameters":
+        "Timeout": "${guestTimer}"
+        "InterfaceName": "guest"
+
+  disabledGuestWiFiTimer:
+    uri: ${app.baseUrl}/ws/NeMo/Intf/lan:getMIBs
+    method: 'POST'
+    headers:
+      'Content-Type': 'application/x-sah-ws-4-call+json'
+      'Authorization': 'X-Sah ${ensemble.storage.get("contextId")}'
+      'X-Context': '${ensemble.storage.get("contextId")}'
+      'Cookie': '${ensemble.storage.get("cookie")}'
+    body:
+      "service": "NMC.WlanTimer"
+      "method": "disableActivationTimer"
+      "parameters":
+        "InterfaceName": "guest"
+
+  getGuestWiFiTimer:
+    uri: ${app.baseUrl}/ws/NeMo/Intf/lan:getMIBs
+    method: 'POST'
+    mockResponse: 
+      body: ${ mock_getGuestWiFiTimer }
+    headers:
+      'Content-Type': 'application/x-sah-ws-4-call+json'
+      'Authorization': 'X-Sah ${ensemble.storage.get("contextId")}'
+      'X-Context': '${ensemble.storage.get("contextId")}'
+      'Cookie': '${ensemble.storage.get("cookie")}'
+    body:
+      "service": "NMC.WlanTimer"
+      "method": "getActivationTimer"
+      "parameters":
+        "InterfaceName": "guest"
+
+  getLanInfo:
+    uri: ${app.baseUrl}/ws/NeMo/Intf/lan:getMIBs
+    method: 'POST'
+    mockResponse: 
+      body: ${ mock_getPrivWiFi }
+    headers:
+      'Content-Type': 'application/x-sah-ws-4-call+json'
+      'Authorization': 'X-Sah ${ensemble.storage.get("contextId")}'
+      'X-Context': '${ensemble.storage.get("contextId")}'
+      'Cookie': '${ensemble.storage.get("cookie")}'
+    body:
+      "service": "NeMo.Intf.lan"
+      "method": "getMIBs"
+      "parameters": 
+        mibs: "wlanvap"
+        flag: "!backhaul"
+
+
+  # Extra wifi
+
+  getExtra2gWifi:
+    uri: ${app.baseUrl}/ws/NeMo/Intf/lan:getMIBs
+    method: 'POST'
+    headers:
+      'Content-Type': 'application/x-sah-ws-4-call+json'
+      'Authorization': 'X-Sah ${ensemble.storage.get("contextId")}'
+      'X-Context': '${ensemble.storage.get("contextId")}'
+      'Cookie': '${ensemble.storage.get("cookie")}'
+    body:
+      "service": "NeMo.Intf.vap2g0ext"
+      "method": "get"
+      "parameters": {}
+
+  getExtra5gWifi:
+    uri: ${app.baseUrl}/ws/NeMo/Intf/lan:getMIBs
+    method: 'POST'
+    headers:
+      'Content-Type': 'application/x-sah-ws-4-call+json'
+      'Authorization': 'X-Sah ${ensemble.storage.get("contextId")}'
+      'X-Context': '${ensemble.storage.get("contextId")}'
+      'Cookie': '${ensemble.storage.get("cookie")}'
+    body:
+      "service": "NeMo.Intf.vap5g0ext"
+      "method": "get"
+      "parameters": { }
+
+  setSeparateWifi:
+    inputs: [mode]
+    uri: ${app.baseUrl}/ws/NeMo/Intf/lan:getMIBs
+    method: 'POST'
+    headers:
+      'Content-Type': 'application/x-sah-ws-4-call+json'
+      'Authorization': 'X-Sah ${ensemble.storage.get("contextId")}'
+      'X-Context': '${ensemble.storage.get("contextId")}'
+      'Cookie': '${ensemble.storage.get("cookie")}'
+    body:
+      "service": "NMC.Wifi"
+      "method": "set"
+      "parameters":
+        "ConfigurationMode": "${mode}"
+
+  get2gSpectrum:
+    uri: ${app.baseUrl}/ws/NeMo/Intf/lan:getMIBs
+    method: 'POST'
+    mockResponse: 
+      body: ${ mock_get2gSpectrum }
+    headers:
+      'Content-Type': 'application/x-sah-ws-4-call+json'
+      'Authorization': 'X-Sah ${ensemble.storage.get("contextId")}'
+      'X-Context': '${ensemble.storage.get("contextId")}'
+      'Cookie': '${ensemble.storage.get("cookie")}'
+    body:
+      "service": "NeMo.Intf.rad2g0"
+      "method": "getSpectrumInfo"
+      "parameters":
+        "update": true
+
+  get5gSpectrum:
+    uri: ${app.baseUrl}/ws/NeMo/Intf/lan:getMIBs
+    method: 'POST'
+    mockResponse: 
+      body: ${ mock_get5gSpectrum }
+    headers:
+      'Content-Type': 'application/x-sah-ws-4-call+json'
+      'Authorization': 'X-Sah ${ensemble.storage.get("contextId")}'
+      'X-Context': '${ensemble.storage.get("contextId")}'
+      'Cookie': '${ensemble.storage.get("cookie")}'
+    body:
+      "service": "NeMo.Intf.rad5g0"
+      "method": "getSpectrumInfo"
+      "parameters":
+        "update": true
+
+  # wifi spectrum chart - 2g
+  get2gScanResult:
+    uri: ${app.baseUrl}/ws/NeMo/Intf/lan:getMIBs
+    method: 'POST'
+    mockResponse: 
+      body: ${ mock_get2gScanResult }
+    headers:
+      'Content-Type': 'application/x-sah-ws-4-call+json'
+      'Authorization': 'X-Sah ${ensemble.storage.get("contextId")}'
+      'X-Context': '${ensemble.storage.get("contextId")}'
+      'Cookie': '${ensemble.storage.get("cookie")}'
+    body:
+      "service": "NeMo.Intf.rad2g0"
+      "method": "getScanResults"
+      "parameters": { }
+
+  get5gScanResult:
+    uri: ${app.baseUrl}/ws/NeMo/Intf/lan:getMIBs
+    method: 'POST'
+    mockResponse: 
+      body: ${ mock_get5gScanResult }
+    headers:
+      'Content-Type': 'application/x-sah-ws-4-call+json'
+      'Authorization': 'X-Sah ${ensemble.storage.get("contextId")}'
+      'X-Context': '${ensemble.storage.get("contextId")}'
+      'Cookie': '${ensemble.storage.get("cookie")}'
+    body:
+      "service": "NeMo.Intf.rad5g0"
+      "method": "getScanResults"
+      "parameters": { }
+
+  getWifiSignal:
+    uri: ${app.baseUrl}/ws/NeMo/Intf/lan:getMIBs
+    method: 'POST'
+    headers:
+      'Content-Type': 'application/x-sah-ws-4-call+json'
+      'Authorization': 'X-Sah ${ensemble.storage.get("contextId")}'
+      'X-Context': '${ensemble.storage.get("contextId")}'
+      'Cookie': '${ensemble.storage.get("cookie")}'
+    body:
+      "service": "NeMo.Intf.lan"
+      "method": "getMIBs"
+      "parameters":
+        "mibs": "wlanradio"
+
+
+  getPairingEventChannel:
+    uri: ${app.baseUrl}/ws/NeMo/Intf/lan:getMIBs
+    method: 'POST'
+    headers:
+      'Content-Type': 'application/x-sah-ws-4-call+json'
+      'Authorization': 'X-Sah ${ensemble.storage.get("contextId")}'
+      'X-Context': '${ensemble.storage.get("contextId")}'
+      'Cookie': '${ensemble.storage.get("cookie")}'
+    body:
+      "events": [
+        "NMC",
+        "Scheduler",
+        "PnP",
+        "ZWave",
+        "Devices.Device",
+        "VoiceService.VoiceApplication.VoiceProfile.SIP-Trunk.Line.LINE1.Session.1.X_SOFTATHOME-COM_Conn",
+        "RuleEngine",
+        "NeMo.Intf.vap2g0priv.WPS",
+        "NeMo.Intf.vap5g0priv.WPS"
+      ]
+
+
+  getTopology:
+    uri: ${app.baseUrl}/ws/NeMo/Intf/lan:getMIBs
+    method: 'POST'
+    headers:
+      'Content-Type': 'application/x-sah-ws-4-call+json'
+      'Authorization': 'X-Sah ${ensemble.storage.get("contextId")}'
+      'X-Context': '${ensemble.storage.get("contextId")}'
+      'Cookie': '${ensemble.storage.get("cookie")}'
+    body:
+      "service": "Devices.Device.HGW"
+      "method": "topology"
+      "parameters": "HGW"
+
+  getSchedule:
+    uri: ${app.baseUrl}/ws/NeMo/Intf/lan:getMIBs
+    method: 'POST'
+    mockResponse: 
+      body: ${ mock_getSchedule }
+    headers:
+      'Content-Type': 'application/x-sah-ws-4-call+json'
+      'Authorization': 'X-Sah ${ensemble.storage.get("contextId")}'
+      'X-Context': '${ensemble.storage.get("contextId")}'
+      'Cookie': '${ensemble.storage.get("cookie")}'
+    body:
+      "service": "Scheduler"
+      "method": "getCompleteSchedules"
+      "parameters": 
+        "type": "WLAN"
+
+
+  setWifiScheduleStatus:
+    inputs:  [ status ]
+    uri: ${app.baseUrl}/ws/NeMo/Intf/lan:getMIBs
+    method: 'POST'
+    headers:
+      'Content-Type': 'application/x-sah-ws-4-call+json'
+      'Authorization': 'X-Sah ${ensemble.storage.get("contextId")}'
+      'X-Context': '${ensemble.storage.get("contextId")}'
+      'Cookie': '${ensemble.storage.get("cookie")}'
+    body:
+      "service": "Scheduler"
+      "method": "enableSchedule"
+      "parameters":
+        "type": "WLAN"
+        "ID": "wl0"
+        "enable": "${status}"
+
+  addSchedule:
+    inputs: [ schedule ]
+    uri: ${app.baseUrl}/ws/NeMo/Intf/lan:getMIBs
+    method: 'POST'
+    headers:
+      'Content-Type': 'application/x-sah-ws-4-call+json'
+      'Authorization': 'X-Sah ${ensemble.storage.get("contextId")}'
+      'X-Context': '${ensemble.storage.get("contextId")}'
+      'Cookie': '${ensemble.storage.get("cookie")}'
+    body:
+      "service": "Scheduler"
+      "method": "addSchedule"
+      "parameters":
+        "type": "WLAN"
+        "info":
+          "base": "Weekly"
+          "def": "Enable"
+          "ID": "wl0"
+          "schedule": "${schedule}"
+          "enable": true
+          "override": ""
+
+  getDevices:
+    uri: ${app.baseUrl}/ws/NeMo/Intf/lan:getMIBs
+    method: 'POST'
+    headers:
+      'Content-Type': 'application/x-sah-ws-4-call+json'
+      'Authorization': 'X-Sah ${ensemble.storage.get("contextId")}'
+      'X-Context': '${ensemble.storage.get("contextId")}'
+      'Cookie': '${ensemble.storage.get("cookie")}'
+    body:
+      "service": "Devices"
+      "method": "get"
+      "parameters": {}
+
+  setDeviceName:
+    inputs: [mac, name]
+    uri: ${app.baseUrl}/ws/NeMo/Intf/lan:getMIBs
+    method: 'POST'
+    headers:
+      'Content-Type': 'application/x-sah-ws-4-call+json'
+      'Authorization': 'X-Sah ${ensemble.storage.get("contextId")}'
+      'X-Context': '${ensemble.storage.get("contextId")}'
+      'Cookie': '${ensemble.storage.get("cookie")}'
+    body:
+      "service": "Devices.Device.${mac}"
+      "method": "setName"
+      "parameters":
+        "name": "${name}"
+
+  setLedBrightness:
+    inputs: [device, brightness]
+    uri: ${app.baseUrl}/ws/NeMo/Intf/lan:getMIBs
+    method: 'POST'
+    headers:
+      'Content-Type': 'application/x-sah-ws-4-call+json'
+      'Authorization': 'X-Sah ${ensemble.storage.get("contextId")}'
+      'X-Context': '${ensemble.storage.get("contextId")}'
+      'Cookie': '${ensemble.storage.get("cookie")}'
+    body:
+      "service": "LEDs.LED.WifiGreen"
+      "method": "set"
+      "parameters":
+        "Brightness": "${brightness}"
+
+  getWLanManager:
+    uri: ${app.baseUrl}/ws/NeMo/Intf/lan:getMIBs
+    method: 'POST'
+    mockResponse: 
+      body: ${ mock_getWLanManager }
+    headers:
+      'Content-Type': 'application/x-sah-ws-4-call+json'
+      'Authorization': 'X-Sah ${ensemble.storage.get("contextId")}'
+      'X-Context': '${ensemble.storage.get("contextId")}'
+      'Cookie': '${ensemble.storage.get("cookie")}'
+    body:
+      "service": "WLanManager.AccessPoint"
+      "method": "get"
+      "parameters": {}
+
+  setWLanManager:
+    inputs: [service, status]
+    uri: ${app.baseUrl}/ws/NeMo/Intf/lan:getMIBs
+    method: 'POST'
+    headers:
+      'Content-Type': 'application/x-sah-ws-4-call+json'
+      'Authorization': 'X-Sah ${ensemble.storage.get("contextId")}'
+      'X-Context': '${ensemble.storage.get("contextId")}'
+      'Cookie': '${ensemble.storage.get("cookie")}'
+    body:
+      "service": "NeMo.Intf.${service}"
+      "method": "set"
+      "parameters":
+        "PersistentEnable": ${status}
+
+
+  getSswSteeringMaster:
+    uri: ${app.baseUrl}/ws/NeMo/Intf/lan:getMIBs
+    method: 'POST'
+    mockResponse: 
+      body: ${ mock_getSswSteeringMaster }
+    headers:
+      'Content-Type': 'application/x-sah-ws-4-call+json'
+      'Authorization': 'X-Sah ${ensemble.storage.get("contextId")}'
+      'X-Context': '${ensemble.storage.get("contextId")}'
+      'Cookie': '${ensemble.storage.get("cookie")}'
+    body:
+      "service": "SSW.Steering.MasterConfig"
+      "method": "get"
+      "parameters": {}
+
+
+  setSswSteeringMaster:
+    inputs: [ status ]
+    uri: ${app.baseUrl}/ws/NeMo/Intf/lan:getMIBs
+    method: 'POST'
+    headers:
+      'Content-Type': 'application/x-sah-ws-4-call+json'
+      'Authorization': 'X-Sah ${ensemble.storage.get("contextId")}'
+      'X-Context': '${ensemble.storage.get("contextId")}'
+      'Cookie': '${ensemble.storage.get("cookie")}'
+    body:
+      "service": "SSW.Steering.MasterConfig"
+      "method": "set"
+      "parameters":
+        "SyncEnableField": "${status}"
+
+  setOperationalDataTransmitRates:
+    inputs:
+      - bSelected
+    uri: ${app.baseUrl}/ws/NeMo/Intf/lan:getMIBs
+    method: 'POST'
+    headers:
+      'Content-Type': 'application/x-sah-ws-4-call+json'
+      'Authorization': 'X-Sah ${ensemble.storage.get("contextId")}'
+      'X-Context': '${ensemble.storage.get("contextId")}'
+      'Cookie': '${ensemble.storage.get("cookie")}'
+    body:
+      "service": "NeMo.Intf.rad2g0"
+      "method": "set"
+      "parameters":
+        "OperationalDataTransmitRates": "${ bSelected ? '1,2,5.5,6,9,11,12,18,24,36,48,54' : '6,9,12,18,24,36,48,54'}"
+
+
+
+Global: |-
+  
+  function setAvailability2gChart(currentChannel, response) {
+    var labels =  response.path('$..channel', function(match) {return match+'';});
+    var data = [];
+    var bgColors = [];
+    var borderColors = [];
+  
+    response.status.map(function(item) {
+      data.push(item);
+      
+      if (item.channel == currentChannel) {
+        bgColors.push('#009900');
+      } else {
+        bgColors.push('#EFEFEF');
+      }
+    });
+  
+    return({
+      "type": "bar",
+      "data": {
+        "labels": labels,
+        "datasets": [{
+          "label": labels,
+          "backgroundColor": bgColors,
+          "borderColor": '#009900',
+          "data": data,
+          "parsing": {
+            "xAxisKey": "channel",
+            "yAxisKey": "availability"
+          }
+        }]
+      },
+      "options": {
+        "plugins": {
+          "tooltip": {
+            "displayColors": false,
+            "callbacks": {
+              "title": function customTooltip(tooltipItems) {
+                return("Channel: " + tooltipItems[0].dataset.data[tooltipItems[0].dataIndex].channel);
+              },
+              "label": function customTooltip (tooltipItem) {
+                return("");
+              },
+              "footer": function customTooltip (tooltipItems) {
+                var item = tooltipItems[0].dataset.data[tooltipItems[0].dataIndex];
+                return([
+                  "Bandwidth: " + item.bandwidth + " MHz",
+                  "Noise level: " + item.noiselevel + " dBm",
+                  "Availability: " + item.availability,
+                  "Access points: " + item.accesspoints
+                ]);
+              }
+            }
+          },
+          "legend": {
+            "display": false
+          }
+        }
+      }
+    });
+  }
+  
+  
+  
+  function setAvailability5gChart(currentChannel, response) {
+    var labels =  response.path('$..channel', function(match) { return match+'';});
+    var data = [];
+    var bgColors = [];
+    var borderColors = [];
+  
+    response.status.map(function(item) {
+      data.push(item);
+      if (item.channel == currentChannel)
+        bgColors.push('#009900');
+      else
+        bgColors.push('#DFDFDF');
+    });
+
+    return({
+      "type": "bar",
+      "data": {
+        "labels": labels,
+        "datasets": [{
+          "label": labels,
+          "backgroundColor": bgColors,
+          "borderColor": borderColors,
+          "data": data,
+          "parsing": {
+            "xAxisKey": "channel",
+            "yAxisKey": "availability"
+          }
+        }]
+      },
+      "options": {
+        "plugins": {
+          "tooltip": {
+            "displayColors": false,
+            "labelTextColor": "green",
+            "callbacks": {
+              "title": function customTooltip(tooltipItems) {
+                return("Channel: " + tooltipItems[0].dataset.data[tooltipItems[0].dataIndex].channel);
+              },
+              "label": function customTooltip (tooltipItem) {
+                return("");
+              },
+              "footer": function customTooltip (tooltipItems) {
+                var item = tooltipItems[0].dataset.data[tooltipItems[0].dataIndex];
+                return([
+                  "Bandwidth: " + item.bandwidth + " MHz",
+                  "Noise level: " + item.noiselevel + " dBm",
+                  "Availability: " + item.availability,
+                  "Access points: " + item.accesspoints
+                ]);
+              }
+            }
+          },
+          "legend": {
+            "display": false
+          }
+        }
+      }
+    });
+  }
+  
+  function setSignal2gChart(data2g) {
+    var colors = ["#E67B4D", "#6EDE97", "#A04CE6", "#4C56E6", "#E64C7C", "#4C9EE6"];
+    var bgColors = ["rgb(230,123,77,.1)","rgb(110,222,151,.1)","rgb(160,76,230,.1)","rgb(76,86,230,.1)","rgb(230,76,124,.1)","rgb(76,158,230,.1)"];
+    var colorCounter = 0;
+    var chartData2g = [];
+
+    data2g.map(function (d) {
+      var modifider = d.Bandwidth / 20;
+      chartData2g.push({
+        "label": d.BSSID,
+        "data": [
+          {"x": d.Channel - modifider, "y": -100, "bandwidth": d.Bandwidth, "mac": d.BSSID, "device": d.SSID },
+          {"x": d.Channel, "y": d.RSSI, "bandwidth": d.Bandwidth, "mac": d.BSSID, "device": d.SSID },
+          {"x": d.Channel + modifider, "y": -100, "bandwidth": d.Bandwidth, "mac": d.BSSID, "device": d.SSID }
+        ],
+        "borderColor": colors[colorCounter % 6],
+        "backgroundColor": bgColors[colorCounter % 6],
+        "fill": "start"
+      });
+      colorCounter++;
+    });
+
+    return ({
+      "type": "line",
+      "data": {
+        "labels": [-1,0,1,2,3,4,5,6,7,8,9,10,11,12,13],
+        "datasets": chartData2g
+      },
+      "options": {
+        "scales": {
+          "x": {
+            "min": 1
+          }
+        },
+        "plugins": {
+          "tooltip": {
+            "filter": function customTooltip (tooltipItem) {
+              return tooltipItem.formattedValue != "-100";
+            },
+            "callbacks": {
+              "title": function customTooltip(tooltipItems) {
+                return("Channel: " + tooltipItems[0].dataset.data[tooltipItems[0].dataIndex].x);
+              },
+              "label": function customTooltip (tooltipItem) {
+                return(tooltipItem.dataset.data[tooltipItem.dataIndex].device);
+              },
+              "footer": function customTooltip (tooltipItems) {
+                var item = tooltipItems[0].dataset.data[tooltipItems[0].dataIndex];
+                return([
+                  "Bandwidth: " + item.bandwidth + " MHz",
+                  "MAC Address: " + item.mac,
+                  "Signal: " + item.y + " dBm",
+                ]);
+              }
+            }
+          },
+          "legend": {
+            "display": false
+          },
+          "filler": {
+            "propagate": false,
+          },
+        },
+        "interaction": {
+          "intersect": true,
+        },
+        "tension": 0.4
+      }
+    });
+  }
+
+
+  function setSignal5gChart(data5g) {
+    var colors = ["#E67B4D", "#6EDE97", "#A04CE6", "#4C56E6", "#E64C7C", "#4C9EE6"];
+    var bgColors = ["rgb(230,123,77,.1)","rgb(110,222,151,.1)","rgb(160,76,230,.1)","rgb(76,86,230,.1)","rgb(230,76,124,.1)","rgb(76,158,230,.1)"]
+    var colorCounter = 0;
+    var chartData5g = [];
+
+
+    data5g.map(function (d) {
+      var modifider = d.Bandwidth / 20;
+      chartData5g.push({
+        "label": d.BSSID,
+        "data": [
+          {"x": d.Channel - modifider, "y": -100, "bandwidth": d.Bandwidth, "mac": d.BSSID, "device": d.SSID },
+          {"x": d.Channel, "y": d.RSSI, "bandwidth": d.Bandwidth, "mac": d.BSSID, "device": d.SSID },
+          {"x": d.Channel + modifider, "y": -100, "bandwidth": d.Bandwidth, "mac": d.BSSID, "device": d.SSID }
+        ],
+        "borderColor": colors[colorCounter % 6],
+        "backgroundColor": bgColors[colorCounter % 6],
+        "fill": "start"
+      });
+      colorCounter++;
+    });
+
+    return ({
+      "type": "line",
+      "data": {
+        "labels": [20,22,24,26,28,30,32,34,36,38,40,42,44,46,48,50,52,54,56,58,60,62,64,66,68,70,72,74,76,78,80,82,84,86,88,90,92,94,96,98,100,102,104,106,108,110,112,114,116,118,120,122,124,126,128,130,132,134,136],
+        "datasets": chartData5g
+      },
+      "options": {
+         "scales": {
+           "x": {
+             "min": 36
+           }
+        },
+        "plugins": {
+          "tooltip": {
+            "filter": function customTooltip (tooltipItem) {
+              return tooltipItem.formattedValue != "-100";
+            },
+            "callbacks": {
+              "title": function customTooltip(tooltipItems) {
+                return("Channel: " + tooltipItems[0].dataset.data[tooltipItems[0].dataIndex].x);
+              },
+              "label": function customTooltip (tooltipItem) {
+                return(tooltipItem.dataset.data[tooltipItem.dataIndex].device);
+              },
+              "footer": function customTooltip (tooltipItems) {
+                var item = tooltipItems[0].dataset.data[tooltipItems[0].dataIndex];
+                return([
+                  "Bandwidth: " + item.bandwidth + " MHz",
+                  "MAC Address: " + item.mac,
+                  "Signal: " + item.y + " dBm",
+                ]);
+              }
+            }
+          },
+          "legend": {
+            "display": false
+          },
+          "filler": {
+            "propagate": false,
+          },
+        },
+        "interaction": {
+          "intersect": true,
+        },
+        "tension": 0.4
+      }
+    });
+  }
+  

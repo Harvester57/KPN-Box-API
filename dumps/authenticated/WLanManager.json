@@ -1,0 +1,4137 @@
+{
+  "objectInfo": {
+    "indexPath": "",
+    "keyPath": "",
+    "name": "WLanManager",
+    "key": "WLanManager",
+    "attributes": {
+      "persistent": true
+    },
+    "state": "ready",
+    "parameterCount": 0,
+    "childCount": 10,
+    "instanceCount": 0
+  },
+  "functions": [
+    {
+      "name": "import",
+      "type": "void",
+      "attributes": {},
+      "arguments": [
+        {
+          "name": "data",
+          "type": "variant",
+          "attributes": {
+            "mandatory": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "export",
+      "type": "void",
+      "attributes": {},
+      "arguments": [
+        {
+          "name": "usersetting",
+          "type": "bool",
+          "attributes": {}
+        },
+        {
+          "name": "changed",
+          "type": "bool",
+          "attributes": {}
+        },
+        {
+          "name": "data",
+          "type": "variant",
+          "attributes": {
+            "out": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "configBart",
+      "type": "void",
+      "attributes": {},
+      "arguments": [
+        {
+          "name": "configuration",
+          "type": "variant",
+          "attributes": {
+            "mandatory": true
+          }
+        }
+      ]
+    }
+  ],
+  "parameters": [],
+  "children": [
+    {
+      "objectInfo": {
+        "indexPath": "WLanManager",
+        "keyPath": "WLanManager",
+        "name": "AccessPoint",
+        "key": "AccessPoint",
+        "attributes": {
+          "template": true,
+          "persistent": true
+        },
+        "state": "ready",
+        "parameterCount": 12,
+        "childCount": 1,
+        "instanceCount": 8
+      },
+      "templateInfo": {
+        "maxInstances": 4294967295
+      },
+      "functions": [
+        {
+          "name": "setEnabled",
+          "type": "bool",
+          "attributes": {},
+          "arguments": [
+            {
+              "name": "enabled",
+              "type": "bool",
+              "attributes": {
+                "mandatory": true
+              }
+            },
+            {
+              "name": "reason",
+              "type": "string",
+              "attributes": {
+                "mandatory": true
+              }
+            }
+          ]
+        },
+        {
+          "name": "setPersistentEnabled",
+          "type": "bool",
+          "attributes": {},
+          "arguments": [
+            {
+              "name": "enabled",
+              "type": "bool",
+              "attributes": {
+                "mandatory": true
+              }
+            },
+            {
+              "name": "reason",
+              "type": "string",
+              "attributes": {
+                "mandatory": true
+              }
+            }
+          ]
+        }
+      ],
+      "parameters": [
+        {
+          "name": "Name",
+          "type": "string",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": ""
+        },
+        {
+          "name": "NetDevName",
+          "type": "string",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": ""
+        },
+        {
+          "name": "Path",
+          "type": "string",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": ""
+        },
+        {
+          "name": "Enabled",
+          "type": "bool",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": false
+        },
+        {
+          "name": "PersistentEnabled",
+          "type": "bool",
+          "attributes": {
+            "read_only": true,
+            "persistent": true
+          },
+          "state": "ready",
+          "value": false
+        },
+        {
+          "name": "Status",
+          "type": "bool",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": false
+        },
+        {
+          "name": "TargetEnabled",
+          "type": "bool",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": false
+        },
+        {
+          "name": "TargetEnabledInfo",
+          "type": "string",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": ""
+        },
+        {
+          "name": "Bridge",
+          "type": "string",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": ""
+        },
+        {
+          "name": "IsBridged",
+          "type": "bool",
+          "attributes": {
+            "read_only": true,
+            "persistent": true
+          },
+          "state": "ready",
+          "value": true
+        },
+        {
+          "name": "Radio",
+          "type": "string",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": ""
+        },
+        {
+          "name": "LastEnableTime",
+          "type": "date_time",
+          "attributes": {
+            "read_only": true,
+            "persistent": true
+          },
+          "state": "ready",
+          "value": "0001-01-01T00:00:00Z"
+        }
+      ],
+      "children": [
+        {
+          "objectInfo": {
+            "indexPath": "WLanManager.AccessPoint",
+            "keyPath": "WLanManager.AccessPoint",
+            "name": "WPS",
+            "key": "WPS",
+            "attributes": {
+              "read_only": true
+            },
+            "state": "ready",
+            "parameterCount": 2,
+            "childCount": 0,
+            "instanceCount": 0
+          },
+          "functions": [],
+          "parameters": [
+            {
+              "name": "Enabled",
+              "type": "bool",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": false
+            },
+            {
+              "name": "PairingInProgress",
+              "type": "bool",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": false
+            }
+          ],
+          "children": [],
+          "instances": []
+        }
+      ],
+      "instances": [
+        {
+          "objectInfo": {
+            "indexPath": "WLanManager.AccessPoint",
+            "keyPath": "WLanManager.AccessPoint",
+            "name": "1",
+            "key": "vap2g0priv",
+            "attributes": {
+              "instance": true,
+              "persistent": true
+            },
+            "state": "ready",
+            "parameterCount": 12,
+            "childCount": 1,
+            "instanceCount": 0
+          },
+          "functions": [
+            {
+              "name": "setEnabled",
+              "type": "bool",
+              "attributes": {},
+              "arguments": [
+                {
+                  "name": "enabled",
+                  "type": "bool",
+                  "attributes": {
+                    "mandatory": true
+                  }
+                },
+                {
+                  "name": "reason",
+                  "type": "string",
+                  "attributes": {
+                    "mandatory": true
+                  }
+                }
+              ]
+            },
+            {
+              "name": "setPersistentEnabled",
+              "type": "bool",
+              "attributes": {},
+              "arguments": [
+                {
+                  "name": "enabled",
+                  "type": "bool",
+                  "attributes": {
+                    "mandatory": true
+                  }
+                },
+                {
+                  "name": "reason",
+                  "type": "string",
+                  "attributes": {
+                    "mandatory": true
+                  }
+                }
+              ]
+            }
+          ],
+          "parameters": [
+            {
+              "name": "Name",
+              "type": "string",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": "vap2g0priv"
+            },
+            {
+              "name": "NetDevName",
+              "type": "string",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": ""
+            },
+            {
+              "name": "Path",
+              "type": "string",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": "NeMo.Intf.vap2g0priv"
+            },
+            {
+              "name": "Enabled",
+              "type": "bool",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": true
+            },
+            {
+              "name": "PersistentEnabled",
+              "type": "bool",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": true
+            },
+            {
+              "name": "Status",
+              "type": "bool",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": true
+            },
+            {
+              "name": "TargetEnabled",
+              "type": "bool",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": true
+            },
+            {
+              "name": "TargetEnabledInfo",
+              "type": "string",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": ""
+            },
+            {
+              "name": "Bridge",
+              "type": "string",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": "bridge"
+            },
+            {
+              "name": "IsBridged",
+              "type": "bool",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": true
+            },
+            {
+              "name": "Radio",
+              "type": "string",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": "rad2g0"
+            },
+            {
+              "name": "LastEnableTime",
+              "type": "date_time",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "2026-07-24T13:49:44Z"
+            }
+          ],
+          "children": [
+            {
+              "objectInfo": {
+                "indexPath": "WLanManager.AccessPoint.1",
+                "keyPath": "WLanManager.AccessPoint.vap2g0priv",
+                "name": "WPS",
+                "key": "WPS",
+                "attributes": {
+                  "read_only": true
+                },
+                "state": "ready",
+                "parameterCount": 2,
+                "childCount": 0,
+                "instanceCount": 0
+              },
+              "functions": [],
+              "parameters": [
+                {
+                  "name": "Enabled",
+                  "type": "bool",
+                  "attributes": {
+                    "read_only": true
+                  },
+                  "state": "ready",
+                  "value": true
+                },
+                {
+                  "name": "PairingInProgress",
+                  "type": "bool",
+                  "attributes": {
+                    "read_only": true
+                  },
+                  "state": "ready",
+                  "value": false
+                }
+              ],
+              "children": [],
+              "instances": []
+            }
+          ],
+          "instances": []
+        },
+        {
+          "objectInfo": {
+            "indexPath": "WLanManager.AccessPoint",
+            "keyPath": "WLanManager.AccessPoint",
+            "name": "2",
+            "key": "vap5g0priv",
+            "attributes": {
+              "instance": true,
+              "persistent": true
+            },
+            "state": "ready",
+            "parameterCount": 12,
+            "childCount": 1,
+            "instanceCount": 0
+          },
+          "functions": [
+            {
+              "name": "setEnabled",
+              "type": "bool",
+              "attributes": {},
+              "arguments": [
+                {
+                  "name": "enabled",
+                  "type": "bool",
+                  "attributes": {
+                    "mandatory": true
+                  }
+                },
+                {
+                  "name": "reason",
+                  "type": "string",
+                  "attributes": {
+                    "mandatory": true
+                  }
+                }
+              ]
+            },
+            {
+              "name": "setPersistentEnabled",
+              "type": "bool",
+              "attributes": {},
+              "arguments": [
+                {
+                  "name": "enabled",
+                  "type": "bool",
+                  "attributes": {
+                    "mandatory": true
+                  }
+                },
+                {
+                  "name": "reason",
+                  "type": "string",
+                  "attributes": {
+                    "mandatory": true
+                  }
+                }
+              ]
+            }
+          ],
+          "parameters": [
+            {
+              "name": "Name",
+              "type": "string",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": "vap5g0priv"
+            },
+            {
+              "name": "NetDevName",
+              "type": "string",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": ""
+            },
+            {
+              "name": "Path",
+              "type": "string",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": "NeMo.Intf.vap5g0priv"
+            },
+            {
+              "name": "Enabled",
+              "type": "bool",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": true
+            },
+            {
+              "name": "PersistentEnabled",
+              "type": "bool",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": true
+            },
+            {
+              "name": "Status",
+              "type": "bool",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": true
+            },
+            {
+              "name": "TargetEnabled",
+              "type": "bool",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": true
+            },
+            {
+              "name": "TargetEnabledInfo",
+              "type": "string",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": ""
+            },
+            {
+              "name": "Bridge",
+              "type": "string",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": "bridge"
+            },
+            {
+              "name": "IsBridged",
+              "type": "bool",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": true
+            },
+            {
+              "name": "Radio",
+              "type": "string",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": "rad5g0"
+            },
+            {
+              "name": "LastEnableTime",
+              "type": "date_time",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "2026-07-24T13:49:43Z"
+            }
+          ],
+          "children": [
+            {
+              "objectInfo": {
+                "indexPath": "WLanManager.AccessPoint.2",
+                "keyPath": "WLanManager.AccessPoint.vap5g0priv",
+                "name": "WPS",
+                "key": "WPS",
+                "attributes": {
+                  "read_only": true
+                },
+                "state": "ready",
+                "parameterCount": 2,
+                "childCount": 0,
+                "instanceCount": 0
+              },
+              "functions": [],
+              "parameters": [
+                {
+                  "name": "Enabled",
+                  "type": "bool",
+                  "attributes": {
+                    "read_only": true
+                  },
+                  "state": "ready",
+                  "value": true
+                },
+                {
+                  "name": "PairingInProgress",
+                  "type": "bool",
+                  "attributes": {
+                    "read_only": true
+                  },
+                  "state": "ready",
+                  "value": false
+                }
+              ],
+              "children": [],
+              "instances": []
+            }
+          ],
+          "instances": []
+        },
+        {
+          "objectInfo": {
+            "indexPath": "WLanManager.AccessPoint",
+            "keyPath": "WLanManager.AccessPoint",
+            "name": "3",
+            "key": "vap2g0ext",
+            "attributes": {
+              "instance": true,
+              "persistent": true
+            },
+            "state": "ready",
+            "parameterCount": 12,
+            "childCount": 1,
+            "instanceCount": 0
+          },
+          "functions": [
+            {
+              "name": "setEnabled",
+              "type": "bool",
+              "attributes": {},
+              "arguments": [
+                {
+                  "name": "enabled",
+                  "type": "bool",
+                  "attributes": {
+                    "mandatory": true
+                  }
+                },
+                {
+                  "name": "reason",
+                  "type": "string",
+                  "attributes": {
+                    "mandatory": true
+                  }
+                }
+              ]
+            },
+            {
+              "name": "setPersistentEnabled",
+              "type": "bool",
+              "attributes": {},
+              "arguments": [
+                {
+                  "name": "enabled",
+                  "type": "bool",
+                  "attributes": {
+                    "mandatory": true
+                  }
+                },
+                {
+                  "name": "reason",
+                  "type": "string",
+                  "attributes": {
+                    "mandatory": true
+                  }
+                }
+              ]
+            }
+          ],
+          "parameters": [
+            {
+              "name": "Name",
+              "type": "string",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": "vap2g0ext"
+            },
+            {
+              "name": "NetDevName",
+              "type": "string",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": ""
+            },
+            {
+              "name": "Path",
+              "type": "string",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": "NeMo.Intf.vap2g0ext"
+            },
+            {
+              "name": "Enabled",
+              "type": "bool",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": true
+            },
+            {
+              "name": "PersistentEnabled",
+              "type": "bool",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": true
+            },
+            {
+              "name": "Status",
+              "type": "bool",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": false
+            },
+            {
+              "name": "TargetEnabled",
+              "type": "bool",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": false
+            },
+            {
+              "name": "TargetEnabledInfo",
+              "type": "string",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": "useVapProxyPersistence is configured to be on while VAP is persistently disabled in proxy"
+            },
+            {
+              "name": "Bridge",
+              "type": "string",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": "bridge"
+            },
+            {
+              "name": "IsBridged",
+              "type": "bool",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": true
+            },
+            {
+              "name": "Radio",
+              "type": "string",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": "rad2g0"
+            },
+            {
+              "name": "LastEnableTime",
+              "type": "date_time",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "0001-01-01T00:00:00Z"
+            }
+          ],
+          "children": [
+            {
+              "objectInfo": {
+                "indexPath": "WLanManager.AccessPoint.3",
+                "keyPath": "WLanManager.AccessPoint.vap2g0ext",
+                "name": "WPS",
+                "key": "WPS",
+                "attributes": {
+                  "read_only": true
+                },
+                "state": "ready",
+                "parameterCount": 2,
+                "childCount": 0,
+                "instanceCount": 0
+              },
+              "functions": [],
+              "parameters": [
+                {
+                  "name": "Enabled",
+                  "type": "bool",
+                  "attributes": {
+                    "read_only": true
+                  },
+                  "state": "ready",
+                  "value": false
+                },
+                {
+                  "name": "PairingInProgress",
+                  "type": "bool",
+                  "attributes": {
+                    "read_only": true
+                  },
+                  "state": "ready",
+                  "value": false
+                }
+              ],
+              "children": [],
+              "instances": []
+            }
+          ],
+          "instances": []
+        },
+        {
+          "objectInfo": {
+            "indexPath": "WLanManager.AccessPoint",
+            "keyPath": "WLanManager.AccessPoint",
+            "name": "4",
+            "key": "vap5g0ext",
+            "attributes": {
+              "instance": true,
+              "persistent": true
+            },
+            "state": "ready",
+            "parameterCount": 12,
+            "childCount": 1,
+            "instanceCount": 0
+          },
+          "functions": [
+            {
+              "name": "setEnabled",
+              "type": "bool",
+              "attributes": {},
+              "arguments": [
+                {
+                  "name": "enabled",
+                  "type": "bool",
+                  "attributes": {
+                    "mandatory": true
+                  }
+                },
+                {
+                  "name": "reason",
+                  "type": "string",
+                  "attributes": {
+                    "mandatory": true
+                  }
+                }
+              ]
+            },
+            {
+              "name": "setPersistentEnabled",
+              "type": "bool",
+              "attributes": {},
+              "arguments": [
+                {
+                  "name": "enabled",
+                  "type": "bool",
+                  "attributes": {
+                    "mandatory": true
+                  }
+                },
+                {
+                  "name": "reason",
+                  "type": "string",
+                  "attributes": {
+                    "mandatory": true
+                  }
+                }
+              ]
+            }
+          ],
+          "parameters": [
+            {
+              "name": "Name",
+              "type": "string",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": "vap5g0ext"
+            },
+            {
+              "name": "NetDevName",
+              "type": "string",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": ""
+            },
+            {
+              "name": "Path",
+              "type": "string",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": "NeMo.Intf.vap5g0ext"
+            },
+            {
+              "name": "Enabled",
+              "type": "bool",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": true
+            },
+            {
+              "name": "PersistentEnabled",
+              "type": "bool",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": true
+            },
+            {
+              "name": "Status",
+              "type": "bool",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": false
+            },
+            {
+              "name": "TargetEnabled",
+              "type": "bool",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": false
+            },
+            {
+              "name": "TargetEnabledInfo",
+              "type": "string",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": "useVapProxyPersistence is configured to be on while VAP is persistently disabled in proxy"
+            },
+            {
+              "name": "Bridge",
+              "type": "string",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": "bridge"
+            },
+            {
+              "name": "IsBridged",
+              "type": "bool",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": true
+            },
+            {
+              "name": "Radio",
+              "type": "string",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": "rad5g0"
+            },
+            {
+              "name": "LastEnableTime",
+              "type": "date_time",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "0001-01-01T00:00:00Z"
+            }
+          ],
+          "children": [
+            {
+              "objectInfo": {
+                "indexPath": "WLanManager.AccessPoint.4",
+                "keyPath": "WLanManager.AccessPoint.vap5g0ext",
+                "name": "WPS",
+                "key": "WPS",
+                "attributes": {
+                  "read_only": true
+                },
+                "state": "ready",
+                "parameterCount": 2,
+                "childCount": 0,
+                "instanceCount": 0
+              },
+              "functions": [],
+              "parameters": [
+                {
+                  "name": "Enabled",
+                  "type": "bool",
+                  "attributes": {
+                    "read_only": true
+                  },
+                  "state": "ready",
+                  "value": false
+                },
+                {
+                  "name": "PairingInProgress",
+                  "type": "bool",
+                  "attributes": {
+                    "read_only": true
+                  },
+                  "state": "ready",
+                  "value": false
+                }
+              ],
+              "children": [],
+              "instances": []
+            }
+          ],
+          "instances": []
+        },
+        {
+          "objectInfo": {
+            "indexPath": "WLanManager.AccessPoint",
+            "keyPath": "WLanManager.AccessPoint",
+            "name": "5",
+            "key": "vap2g0backhaul",
+            "attributes": {
+              "instance": true,
+              "persistent": true
+            },
+            "state": "ready",
+            "parameterCount": 12,
+            "childCount": 1,
+            "instanceCount": 0
+          },
+          "functions": [
+            {
+              "name": "setEnabled",
+              "type": "bool",
+              "attributes": {},
+              "arguments": [
+                {
+                  "name": "enabled",
+                  "type": "bool",
+                  "attributes": {
+                    "mandatory": true
+                  }
+                },
+                {
+                  "name": "reason",
+                  "type": "string",
+                  "attributes": {
+                    "mandatory": true
+                  }
+                }
+              ]
+            },
+            {
+              "name": "setPersistentEnabled",
+              "type": "bool",
+              "attributes": {},
+              "arguments": [
+                {
+                  "name": "enabled",
+                  "type": "bool",
+                  "attributes": {
+                    "mandatory": true
+                  }
+                },
+                {
+                  "name": "reason",
+                  "type": "string",
+                  "attributes": {
+                    "mandatory": true
+                  }
+                }
+              ]
+            }
+          ],
+          "parameters": [
+            {
+              "name": "Name",
+              "type": "string",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": "vap2g0backhaul"
+            },
+            {
+              "name": "NetDevName",
+              "type": "string",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": ""
+            },
+            {
+              "name": "Path",
+              "type": "string",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": "NeMo.Intf.vap2g0backhaul"
+            },
+            {
+              "name": "Enabled",
+              "type": "bool",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": false
+            },
+            {
+              "name": "PersistentEnabled",
+              "type": "bool",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": false
+            },
+            {
+              "name": "Status",
+              "type": "bool",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": false
+            },
+            {
+              "name": "TargetEnabled",
+              "type": "bool",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": false
+            },
+            {
+              "name": "TargetEnabledInfo",
+              "type": "string",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": "VAP itself configured to be disabled"
+            },
+            {
+              "name": "Bridge",
+              "type": "string",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": "bridge"
+            },
+            {
+              "name": "IsBridged",
+              "type": "bool",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": true
+            },
+            {
+              "name": "Radio",
+              "type": "string",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": "rad2g0"
+            },
+            {
+              "name": "LastEnableTime",
+              "type": "date_time",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "0001-01-01T00:00:00Z"
+            }
+          ],
+          "children": [
+            {
+              "objectInfo": {
+                "indexPath": "WLanManager.AccessPoint.5",
+                "keyPath": "WLanManager.AccessPoint.vap2g0backhaul",
+                "name": "WPS",
+                "key": "WPS",
+                "attributes": {
+                  "read_only": true
+                },
+                "state": "ready",
+                "parameterCount": 2,
+                "childCount": 0,
+                "instanceCount": 0
+              },
+              "functions": [],
+              "parameters": [
+                {
+                  "name": "Enabled",
+                  "type": "bool",
+                  "attributes": {
+                    "read_only": true
+                  },
+                  "state": "ready",
+                  "value": false
+                },
+                {
+                  "name": "PairingInProgress",
+                  "type": "bool",
+                  "attributes": {
+                    "read_only": true
+                  },
+                  "state": "ready",
+                  "value": false
+                }
+              ],
+              "children": [],
+              "instances": []
+            }
+          ],
+          "instances": []
+        },
+        {
+          "objectInfo": {
+            "indexPath": "WLanManager.AccessPoint",
+            "keyPath": "WLanManager.AccessPoint",
+            "name": "6",
+            "key": "vap5g0backhaul",
+            "attributes": {
+              "instance": true,
+              "persistent": true
+            },
+            "state": "ready",
+            "parameterCount": 12,
+            "childCount": 1,
+            "instanceCount": 0
+          },
+          "functions": [
+            {
+              "name": "setEnabled",
+              "type": "bool",
+              "attributes": {},
+              "arguments": [
+                {
+                  "name": "enabled",
+                  "type": "bool",
+                  "attributes": {
+                    "mandatory": true
+                  }
+                },
+                {
+                  "name": "reason",
+                  "type": "string",
+                  "attributes": {
+                    "mandatory": true
+                  }
+                }
+              ]
+            },
+            {
+              "name": "setPersistentEnabled",
+              "type": "bool",
+              "attributes": {},
+              "arguments": [
+                {
+                  "name": "enabled",
+                  "type": "bool",
+                  "attributes": {
+                    "mandatory": true
+                  }
+                },
+                {
+                  "name": "reason",
+                  "type": "string",
+                  "attributes": {
+                    "mandatory": true
+                  }
+                }
+              ]
+            }
+          ],
+          "parameters": [
+            {
+              "name": "Name",
+              "type": "string",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": "vap5g0backhaul"
+            },
+            {
+              "name": "NetDevName",
+              "type": "string",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": ""
+            },
+            {
+              "name": "Path",
+              "type": "string",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": "NeMo.Intf.vap5g0backhaul"
+            },
+            {
+              "name": "Enabled",
+              "type": "bool",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": false
+            },
+            {
+              "name": "PersistentEnabled",
+              "type": "bool",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": false
+            },
+            {
+              "name": "Status",
+              "type": "bool",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": false
+            },
+            {
+              "name": "TargetEnabled",
+              "type": "bool",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": false
+            },
+            {
+              "name": "TargetEnabledInfo",
+              "type": "string",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": "VAP itself configured to be disabled"
+            },
+            {
+              "name": "Bridge",
+              "type": "string",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": "bridge"
+            },
+            {
+              "name": "IsBridged",
+              "type": "bool",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": true
+            },
+            {
+              "name": "Radio",
+              "type": "string",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": "rad5g0"
+            },
+            {
+              "name": "LastEnableTime",
+              "type": "date_time",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "0001-01-01T00:00:00Z"
+            }
+          ],
+          "children": [
+            {
+              "objectInfo": {
+                "indexPath": "WLanManager.AccessPoint.6",
+                "keyPath": "WLanManager.AccessPoint.vap5g0backhaul",
+                "name": "WPS",
+                "key": "WPS",
+                "attributes": {
+                  "read_only": true
+                },
+                "state": "ready",
+                "parameterCount": 2,
+                "childCount": 0,
+                "instanceCount": 0
+              },
+              "functions": [],
+              "parameters": [
+                {
+                  "name": "Enabled",
+                  "type": "bool",
+                  "attributes": {
+                    "read_only": true
+                  },
+                  "state": "ready",
+                  "value": false
+                },
+                {
+                  "name": "PairingInProgress",
+                  "type": "bool",
+                  "attributes": {
+                    "read_only": true
+                  },
+                  "state": "ready",
+                  "value": false
+                }
+              ],
+              "children": [],
+              "instances": []
+            }
+          ],
+          "instances": []
+        },
+        {
+          "objectInfo": {
+            "indexPath": "WLanManager.AccessPoint",
+            "keyPath": "WLanManager.AccessPoint",
+            "name": "7",
+            "key": "vap2g0guest",
+            "attributes": {
+              "instance": true,
+              "persistent": true
+            },
+            "state": "ready",
+            "parameterCount": 12,
+            "childCount": 1,
+            "instanceCount": 0
+          },
+          "functions": [
+            {
+              "name": "setEnabled",
+              "type": "bool",
+              "attributes": {},
+              "arguments": [
+                {
+                  "name": "enabled",
+                  "type": "bool",
+                  "attributes": {
+                    "mandatory": true
+                  }
+                },
+                {
+                  "name": "reason",
+                  "type": "string",
+                  "attributes": {
+                    "mandatory": true
+                  }
+                }
+              ]
+            },
+            {
+              "name": "setPersistentEnabled",
+              "type": "bool",
+              "attributes": {},
+              "arguments": [
+                {
+                  "name": "enabled",
+                  "type": "bool",
+                  "attributes": {
+                    "mandatory": true
+                  }
+                },
+                {
+                  "name": "reason",
+                  "type": "string",
+                  "attributes": {
+                    "mandatory": true
+                  }
+                }
+              ]
+            }
+          ],
+          "parameters": [
+            {
+              "name": "Name",
+              "type": "string",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": "vap2g0guest"
+            },
+            {
+              "name": "NetDevName",
+              "type": "string",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": ""
+            },
+            {
+              "name": "Path",
+              "type": "string",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": "NeMo.Intf.vap2g0guest"
+            },
+            {
+              "name": "Enabled",
+              "type": "bool",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": true
+            },
+            {
+              "name": "PersistentEnabled",
+              "type": "bool",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": true
+            },
+            {
+              "name": "Status",
+              "type": "bool",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": false
+            },
+            {
+              "name": "TargetEnabled",
+              "type": "bool",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": false
+            },
+            {
+              "name": "TargetEnabledInfo",
+              "type": "string",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": "useVapProxyPersistence is configured to be on while VAP is persistently disabled in proxy"
+            },
+            {
+              "name": "Bridge",
+              "type": "string",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": "brguest"
+            },
+            {
+              "name": "IsBridged",
+              "type": "bool",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": true
+            },
+            {
+              "name": "Radio",
+              "type": "string",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": "rad2g0"
+            },
+            {
+              "name": "LastEnableTime",
+              "type": "date_time",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "0001-01-01T00:00:00Z"
+            }
+          ],
+          "children": [
+            {
+              "objectInfo": {
+                "indexPath": "WLanManager.AccessPoint.7",
+                "keyPath": "WLanManager.AccessPoint.vap2g0guest",
+                "name": "WPS",
+                "key": "WPS",
+                "attributes": {
+                  "read_only": true
+                },
+                "state": "ready",
+                "parameterCount": 2,
+                "childCount": 0,
+                "instanceCount": 0
+              },
+              "functions": [],
+              "parameters": [
+                {
+                  "name": "Enabled",
+                  "type": "bool",
+                  "attributes": {
+                    "read_only": true
+                  },
+                  "state": "ready",
+                  "value": false
+                },
+                {
+                  "name": "PairingInProgress",
+                  "type": "bool",
+                  "attributes": {
+                    "read_only": true
+                  },
+                  "state": "ready",
+                  "value": false
+                }
+              ],
+              "children": [],
+              "instances": []
+            }
+          ],
+          "instances": []
+        },
+        {
+          "objectInfo": {
+            "indexPath": "WLanManager.AccessPoint",
+            "keyPath": "WLanManager.AccessPoint",
+            "name": "8",
+            "key": "vap5g0guest",
+            "attributes": {
+              "instance": true,
+              "persistent": true
+            },
+            "state": "ready",
+            "parameterCount": 12,
+            "childCount": 1,
+            "instanceCount": 0
+          },
+          "functions": [
+            {
+              "name": "setEnabled",
+              "type": "bool",
+              "attributes": {},
+              "arguments": [
+                {
+                  "name": "enabled",
+                  "type": "bool",
+                  "attributes": {
+                    "mandatory": true
+                  }
+                },
+                {
+                  "name": "reason",
+                  "type": "string",
+                  "attributes": {
+                    "mandatory": true
+                  }
+                }
+              ]
+            },
+            {
+              "name": "setPersistentEnabled",
+              "type": "bool",
+              "attributes": {},
+              "arguments": [
+                {
+                  "name": "enabled",
+                  "type": "bool",
+                  "attributes": {
+                    "mandatory": true
+                  }
+                },
+                {
+                  "name": "reason",
+                  "type": "string",
+                  "attributes": {
+                    "mandatory": true
+                  }
+                }
+              ]
+            }
+          ],
+          "parameters": [
+            {
+              "name": "Name",
+              "type": "string",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": "vap5g0guest"
+            },
+            {
+              "name": "NetDevName",
+              "type": "string",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": ""
+            },
+            {
+              "name": "Path",
+              "type": "string",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": "NeMo.Intf.vap5g0guest"
+            },
+            {
+              "name": "Enabled",
+              "type": "bool",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": true
+            },
+            {
+              "name": "PersistentEnabled",
+              "type": "bool",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": true
+            },
+            {
+              "name": "Status",
+              "type": "bool",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": false
+            },
+            {
+              "name": "TargetEnabled",
+              "type": "bool",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": false
+            },
+            {
+              "name": "TargetEnabledInfo",
+              "type": "string",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": "useVapProxyPersistence is configured to be on while VAP is persistently disabled in proxy"
+            },
+            {
+              "name": "Bridge",
+              "type": "string",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": "brguest"
+            },
+            {
+              "name": "IsBridged",
+              "type": "bool",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": true
+            },
+            {
+              "name": "Radio",
+              "type": "string",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": "rad5g0"
+            },
+            {
+              "name": "LastEnableTime",
+              "type": "date_time",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "0001-01-01T00:00:00Z"
+            }
+          ],
+          "children": [
+            {
+              "objectInfo": {
+                "indexPath": "WLanManager.AccessPoint.8",
+                "keyPath": "WLanManager.AccessPoint.vap5g0guest",
+                "name": "WPS",
+                "key": "WPS",
+                "attributes": {
+                  "read_only": true
+                },
+                "state": "ready",
+                "parameterCount": 2,
+                "childCount": 0,
+                "instanceCount": 0
+              },
+              "functions": [],
+              "parameters": [
+                {
+                  "name": "Enabled",
+                  "type": "bool",
+                  "attributes": {
+                    "read_only": true
+                  },
+                  "state": "ready",
+                  "value": false
+                },
+                {
+                  "name": "PairingInProgress",
+                  "type": "bool",
+                  "attributes": {
+                    "read_only": true
+                  },
+                  "state": "ready",
+                  "value": false
+                }
+              ],
+              "children": [],
+              "instances": []
+            }
+          ],
+          "instances": []
+        }
+      ]
+    },
+    {
+      "objectInfo": {
+        "indexPath": "WLanManager",
+        "keyPath": "WLanManager",
+        "name": "Bridge",
+        "key": "Bridge",
+        "attributes": {
+          "template": true,
+          "persistent": true
+        },
+        "state": "ready",
+        "parameterCount": 5,
+        "childCount": 1,
+        "instanceCount": 3
+      },
+      "templateInfo": {
+        "maxInstances": 4294967295
+      },
+      "functions": [
+        {
+          "name": "setEnabled",
+          "type": "bool",
+          "attributes": {},
+          "arguments": [
+            {
+              "name": "enabled",
+              "type": "bool",
+              "attributes": {
+                "mandatory": true
+              }
+            },
+            {
+              "name": "reason",
+              "type": "string",
+              "attributes": {
+                "mandatory": true
+              }
+            }
+          ]
+        },
+        {
+          "name": "setPersistentEnabled",
+          "type": "bool",
+          "attributes": {},
+          "arguments": [
+            {
+              "name": "enabled",
+              "type": "bool",
+              "attributes": {
+                "mandatory": true
+              }
+            },
+            {
+              "name": "reason",
+              "type": "string",
+              "attributes": {
+                "mandatory": true
+              }
+            }
+          ]
+        },
+        {
+          "name": "debug",
+          "type": "void",
+          "attributes": {},
+          "arguments": []
+        }
+      ],
+      "parameters": [
+        {
+          "name": "Name",
+          "type": "string",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": ""
+        },
+        {
+          "name": "Enabled",
+          "type": "bool",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": false
+        },
+        {
+          "name": "PersistentEnabled",
+          "type": "bool",
+          "attributes": {
+            "read_only": true,
+            "persistent": true
+          },
+          "state": "ready",
+          "value": false
+        },
+        {
+          "name": "Status",
+          "type": "bool",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": false
+        },
+        {
+          "name": "UseVapProxyPersistence",
+          "type": "bool",
+          "attributes": {
+            "persistent": true
+          },
+          "state": "ready",
+          "value": false
+        }
+      ],
+      "children": [
+        {
+          "objectInfo": {
+            "indexPath": "WLanManager.Bridge",
+            "keyPath": "WLanManager.Bridge",
+            "name": "WPS",
+            "key": "WPS",
+            "attributes": {
+              "persistent": true
+            },
+            "state": "ready",
+            "parameterCount": 7,
+            "childCount": 0,
+            "instanceCount": 0
+          },
+          "functions": [
+            {
+              "name": "startPairing",
+              "type": "uint32",
+              "attributes": {},
+              "arguments": [
+                {
+                  "name": "pin",
+                  "type": "string",
+                  "attributes": {}
+                }
+              ]
+            },
+            {
+              "name": "stopPairing",
+              "type": "void",
+              "attributes": {},
+              "arguments": []
+            },
+            {
+              "name": "setVAPWPSEnable",
+              "type": "void",
+              "attributes": {},
+              "arguments": [
+                {
+                  "name": "enable",
+                  "type": "bool",
+                  "attributes": {}
+                }
+              ]
+            }
+          ],
+          "parameters": [
+            {
+              "name": "CurrentState",
+              "type": "bool",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": false
+            },
+            {
+              "name": "Enabled",
+              "type": "bool",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": false
+            },
+            {
+              "name": "PairingInProgress",
+              "type": "bool",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": false
+            },
+            {
+              "name": "WifiOnAfterApWps",
+              "type": "string",
+              "attributes": {
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "OnSuccess",
+              "validator": [
+                "OnSuccess",
+                "Always",
+                "StationAssoc"
+              ]
+            },
+            {
+              "name": "EnableOnWps",
+              "type": "string",
+              "attributes": {
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "Radio"
+            },
+            {
+              "name": "AddMfEntryOnSuccess",
+              "type": "bool",
+              "attributes": {
+                "persistent": true
+              },
+              "state": "ready",
+              "value": false
+            },
+            {
+              "name": "RestartOnRequest",
+              "type": "bool",
+              "attributes": {
+                "persistent": true
+              },
+              "state": "ready",
+              "value": false
+            }
+          ],
+          "children": [],
+          "instances": []
+        }
+      ],
+      "instances": [
+        {
+          "objectInfo": {
+            "indexPath": "WLanManager.Bridge",
+            "keyPath": "WLanManager.Bridge",
+            "name": "2",
+            "key": "brguest",
+            "attributes": {
+              "instance": true,
+              "persistent": true
+            },
+            "state": "ready",
+            "parameterCount": 5,
+            "childCount": 1,
+            "instanceCount": 0
+          },
+          "functions": [
+            {
+              "name": "setEnabled",
+              "type": "bool",
+              "attributes": {},
+              "arguments": [
+                {
+                  "name": "enabled",
+                  "type": "bool",
+                  "attributes": {
+                    "mandatory": true
+                  }
+                },
+                {
+                  "name": "reason",
+                  "type": "string",
+                  "attributes": {
+                    "mandatory": true
+                  }
+                }
+              ]
+            },
+            {
+              "name": "setPersistentEnabled",
+              "type": "bool",
+              "attributes": {},
+              "arguments": [
+                {
+                  "name": "enabled",
+                  "type": "bool",
+                  "attributes": {
+                    "mandatory": true
+                  }
+                },
+                {
+                  "name": "reason",
+                  "type": "string",
+                  "attributes": {
+                    "mandatory": true
+                  }
+                }
+              ]
+            },
+            {
+              "name": "debug",
+              "type": "void",
+              "attributes": {},
+              "arguments": []
+            }
+          ],
+          "parameters": [
+            {
+              "name": "Name",
+              "type": "string",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": "brguest"
+            },
+            {
+              "name": "Enabled",
+              "type": "bool",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": true
+            },
+            {
+              "name": "PersistentEnabled",
+              "type": "bool",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": true
+            },
+            {
+              "name": "Status",
+              "type": "bool",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": false
+            },
+            {
+              "name": "UseVapProxyPersistence",
+              "type": "bool",
+              "attributes": {
+                "persistent": true
+              },
+              "state": "ready",
+              "value": true
+            }
+          ],
+          "children": [
+            {
+              "objectInfo": {
+                "indexPath": "WLanManager.Bridge.2",
+                "keyPath": "WLanManager.Bridge.brguest",
+                "name": "WPS",
+                "key": "WPS",
+                "attributes": {
+                  "persistent": true
+                },
+                "state": "ready",
+                "parameterCount": 7,
+                "childCount": 0,
+                "instanceCount": 0
+              },
+              "functions": [
+                {
+                  "name": "startPairing",
+                  "type": "uint32",
+                  "attributes": {},
+                  "arguments": [
+                    {
+                      "name": "pin",
+                      "type": "string",
+                      "attributes": {}
+                    }
+                  ]
+                },
+                {
+                  "name": "stopPairing",
+                  "type": "void",
+                  "attributes": {},
+                  "arguments": []
+                },
+                {
+                  "name": "setVAPWPSEnable",
+                  "type": "void",
+                  "attributes": {},
+                  "arguments": [
+                    {
+                      "name": "enable",
+                      "type": "bool",
+                      "attributes": {}
+                    }
+                  ]
+                }
+              ],
+              "parameters": [
+                {
+                  "name": "CurrentState",
+                  "type": "bool",
+                  "attributes": {
+                    "read_only": true
+                  },
+                  "state": "ready",
+                  "value": false
+                },
+                {
+                  "name": "Enabled",
+                  "type": "bool",
+                  "attributes": {
+                    "read_only": true
+                  },
+                  "state": "ready",
+                  "value": false
+                },
+                {
+                  "name": "PairingInProgress",
+                  "type": "bool",
+                  "attributes": {
+                    "read_only": true
+                  },
+                  "state": "ready",
+                  "value": false
+                },
+                {
+                  "name": "WifiOnAfterApWps",
+                  "type": "string",
+                  "attributes": {
+                    "persistent": true
+                  },
+                  "state": "ready",
+                  "value": "OnSuccess",
+                  "validator": [
+                    "OnSuccess",
+                    "Always",
+                    "StationAssoc"
+                  ]
+                },
+                {
+                  "name": "EnableOnWps",
+                  "type": "string",
+                  "attributes": {
+                    "persistent": true
+                  },
+                  "state": "ready",
+                  "value": "Radio"
+                },
+                {
+                  "name": "AddMfEntryOnSuccess",
+                  "type": "bool",
+                  "attributes": {
+                    "persistent": true
+                  },
+                  "state": "ready",
+                  "value": false
+                },
+                {
+                  "name": "RestartOnRequest",
+                  "type": "bool",
+                  "attributes": {
+                    "persistent": true
+                  },
+                  "state": "ready",
+                  "value": false
+                }
+              ],
+              "children": [],
+              "instances": []
+            }
+          ],
+          "instances": []
+        },
+        {
+          "objectInfo": {
+            "indexPath": "WLanManager.Bridge",
+            "keyPath": "WLanManager.Bridge",
+            "name": "3",
+            "key": "bridge_t",
+            "attributes": {
+              "instance": true,
+              "persistent": true
+            },
+            "state": "ready",
+            "parameterCount": 5,
+            "childCount": 1,
+            "instanceCount": 0
+          },
+          "functions": [
+            {
+              "name": "setEnabled",
+              "type": "bool",
+              "attributes": {},
+              "arguments": [
+                {
+                  "name": "enabled",
+                  "type": "bool",
+                  "attributes": {
+                    "mandatory": true
+                  }
+                },
+                {
+                  "name": "reason",
+                  "type": "string",
+                  "attributes": {
+                    "mandatory": true
+                  }
+                }
+              ]
+            },
+            {
+              "name": "setPersistentEnabled",
+              "type": "bool",
+              "attributes": {},
+              "arguments": [
+                {
+                  "name": "enabled",
+                  "type": "bool",
+                  "attributes": {
+                    "mandatory": true
+                  }
+                },
+                {
+                  "name": "reason",
+                  "type": "string",
+                  "attributes": {
+                    "mandatory": true
+                  }
+                }
+              ]
+            },
+            {
+              "name": "debug",
+              "type": "void",
+              "attributes": {},
+              "arguments": []
+            }
+          ],
+          "parameters": [
+            {
+              "name": "Name",
+              "type": "string",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": "bridge_t"
+            },
+            {
+              "name": "Enabled",
+              "type": "bool",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": false
+            },
+            {
+              "name": "PersistentEnabled",
+              "type": "bool",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": false
+            },
+            {
+              "name": "Status",
+              "type": "bool",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": false
+            },
+            {
+              "name": "UseVapProxyPersistence",
+              "type": "bool",
+              "attributes": {
+                "persistent": true
+              },
+              "state": "ready",
+              "value": false
+            }
+          ],
+          "children": [
+            {
+              "objectInfo": {
+                "indexPath": "WLanManager.Bridge.3",
+                "keyPath": "WLanManager.Bridge.bridge_t",
+                "name": "WPS",
+                "key": "WPS",
+                "attributes": {
+                  "persistent": true
+                },
+                "state": "ready",
+                "parameterCount": 7,
+                "childCount": 0,
+                "instanceCount": 0
+              },
+              "functions": [
+                {
+                  "name": "startPairing",
+                  "type": "uint32",
+                  "attributes": {},
+                  "arguments": [
+                    {
+                      "name": "pin",
+                      "type": "string",
+                      "attributes": {}
+                    }
+                  ]
+                },
+                {
+                  "name": "stopPairing",
+                  "type": "void",
+                  "attributes": {},
+                  "arguments": []
+                },
+                {
+                  "name": "setVAPWPSEnable",
+                  "type": "void",
+                  "attributes": {},
+                  "arguments": [
+                    {
+                      "name": "enable",
+                      "type": "bool",
+                      "attributes": {}
+                    }
+                  ]
+                }
+              ],
+              "parameters": [
+                {
+                  "name": "CurrentState",
+                  "type": "bool",
+                  "attributes": {
+                    "read_only": true
+                  },
+                  "state": "ready",
+                  "value": false
+                },
+                {
+                  "name": "Enabled",
+                  "type": "bool",
+                  "attributes": {
+                    "read_only": true
+                  },
+                  "state": "ready",
+                  "value": false
+                },
+                {
+                  "name": "PairingInProgress",
+                  "type": "bool",
+                  "attributes": {
+                    "read_only": true
+                  },
+                  "state": "ready",
+                  "value": false
+                },
+                {
+                  "name": "WifiOnAfterApWps",
+                  "type": "string",
+                  "attributes": {
+                    "persistent": true
+                  },
+                  "state": "ready",
+                  "value": "OnSuccess",
+                  "validator": [
+                    "OnSuccess",
+                    "Always",
+                    "StationAssoc"
+                  ]
+                },
+                {
+                  "name": "EnableOnWps",
+                  "type": "string",
+                  "attributes": {
+                    "persistent": true
+                  },
+                  "state": "ready",
+                  "value": "Radio"
+                },
+                {
+                  "name": "AddMfEntryOnSuccess",
+                  "type": "bool",
+                  "attributes": {
+                    "persistent": true
+                  },
+                  "state": "ready",
+                  "value": false
+                },
+                {
+                  "name": "RestartOnRequest",
+                  "type": "bool",
+                  "attributes": {
+                    "persistent": true
+                  },
+                  "state": "ready",
+                  "value": false
+                }
+              ],
+              "children": [],
+              "instances": []
+            }
+          ],
+          "instances": []
+        }
+      ]
+    },
+    {
+      "objectInfo": {
+        "indexPath": "WLanManager",
+        "keyPath": "WLanManager",
+        "name": "Radio",
+        "key": "Radio",
+        "attributes": {
+          "template": true,
+          "persistent": true
+        },
+        "state": "ready",
+        "parameterCount": 11,
+        "childCount": 0,
+        "instanceCount": 2
+      },
+      "templateInfo": {
+        "maxInstances": 4294967295
+      },
+      "functions": [
+        {
+          "name": "setEnabled",
+          "type": "bool",
+          "attributes": {},
+          "arguments": [
+            {
+              "name": "enabled",
+              "type": "bool",
+              "attributes": {
+                "mandatory": true
+              }
+            },
+            {
+              "name": "reason",
+              "type": "string",
+              "attributes": {
+                "mandatory": true
+              }
+            }
+          ]
+        },
+        {
+          "name": "setPersistentEnabled",
+          "type": "bool",
+          "attributes": {},
+          "arguments": [
+            {
+              "name": "enabled",
+              "type": "bool",
+              "attributes": {
+                "mandatory": true
+              }
+            },
+            {
+              "name": "reason",
+              "type": "string",
+              "attributes": {
+                "mandatory": true
+              }
+            }
+          ]
+        },
+        {
+          "name": "debug",
+          "type": "void",
+          "attributes": {},
+          "arguments": []
+        }
+      ],
+      "parameters": [
+        {
+          "name": "Name",
+          "type": "string",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": ""
+        },
+        {
+          "name": "NetDevName",
+          "type": "string",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": ""
+        },
+        {
+          "name": "Path",
+          "type": "string",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": ""
+        },
+        {
+          "name": "Enabled",
+          "type": "bool",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": false
+        },
+        {
+          "name": "PersistentEnabled",
+          "type": "bool",
+          "attributes": {
+            "read_only": true,
+            "persistent": true
+          },
+          "state": "ready",
+          "value": false
+        },
+        {
+          "name": "WpsScanRequested",
+          "type": "bool",
+          "attributes": {},
+          "state": "ready",
+          "value": false
+        },
+        {
+          "name": "Status",
+          "type": "bool",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": false
+        },
+        {
+          "name": "TargetEnabled",
+          "type": "bool",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": false
+        },
+        {
+          "name": "TargetEnabledInfo",
+          "type": "string",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": ""
+        },
+        {
+          "name": "OperatingFrequencyBand",
+          "type": "string",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": "",
+          "validator": [
+            "",
+            "2.4GHz",
+            "5GHz",
+            "6GHz"
+          ]
+        },
+        {
+          "name": "UseProxyPersistence",
+          "type": "bool",
+          "attributes": {
+            "persistent": true
+          },
+          "state": "ready",
+          "value": false
+        }
+      ],
+      "children": [],
+      "instances": [
+        {
+          "objectInfo": {
+            "indexPath": "WLanManager.Radio",
+            "keyPath": "WLanManager.Radio",
+            "name": "1",
+            "key": "rad2g0",
+            "attributes": {
+              "instance": true,
+              "persistent": true
+            },
+            "state": "ready",
+            "parameterCount": 11,
+            "childCount": 0,
+            "instanceCount": 0
+          },
+          "functions": [
+            {
+              "name": "setEnabled",
+              "type": "bool",
+              "attributes": {},
+              "arguments": [
+                {
+                  "name": "enabled",
+                  "type": "bool",
+                  "attributes": {
+                    "mandatory": true
+                  }
+                },
+                {
+                  "name": "reason",
+                  "type": "string",
+                  "attributes": {
+                    "mandatory": true
+                  }
+                }
+              ]
+            },
+            {
+              "name": "setPersistentEnabled",
+              "type": "bool",
+              "attributes": {},
+              "arguments": [
+                {
+                  "name": "enabled",
+                  "type": "bool",
+                  "attributes": {
+                    "mandatory": true
+                  }
+                },
+                {
+                  "name": "reason",
+                  "type": "string",
+                  "attributes": {
+                    "mandatory": true
+                  }
+                }
+              ]
+            },
+            {
+              "name": "debug",
+              "type": "void",
+              "attributes": {},
+              "arguments": []
+            }
+          ],
+          "parameters": [
+            {
+              "name": "Name",
+              "type": "string",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": "rad2g0"
+            },
+            {
+              "name": "NetDevName",
+              "type": "string",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": ""
+            },
+            {
+              "name": "Path",
+              "type": "string",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": "NeMo.Intf.rad2g0"
+            },
+            {
+              "name": "Enabled",
+              "type": "bool",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": true
+            },
+            {
+              "name": "PersistentEnabled",
+              "type": "bool",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": true
+            },
+            {
+              "name": "WpsScanRequested",
+              "type": "bool",
+              "attributes": {},
+              "state": "ready",
+              "value": false
+            },
+            {
+              "name": "Status",
+              "type": "bool",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": true
+            },
+            {
+              "name": "TargetEnabled",
+              "type": "bool",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": true
+            },
+            {
+              "name": "TargetEnabledInfo",
+              "type": "string",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": ""
+            },
+            {
+              "name": "OperatingFrequencyBand",
+              "type": "string",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": "2.4GHz",
+              "validator": [
+                "",
+                "2.4GHz",
+                "5GHz",
+                "6GHz"
+              ]
+            },
+            {
+              "name": "UseProxyPersistence",
+              "type": "bool",
+              "attributes": {
+                "persistent": true
+              },
+              "state": "ready",
+              "value": true
+            }
+          ],
+          "children": [],
+          "instances": []
+        },
+        {
+          "objectInfo": {
+            "indexPath": "WLanManager.Radio",
+            "keyPath": "WLanManager.Radio",
+            "name": "2",
+            "key": "rad5g0",
+            "attributes": {
+              "instance": true,
+              "persistent": true
+            },
+            "state": "ready",
+            "parameterCount": 11,
+            "childCount": 0,
+            "instanceCount": 0
+          },
+          "functions": [
+            {
+              "name": "setEnabled",
+              "type": "bool",
+              "attributes": {},
+              "arguments": [
+                {
+                  "name": "enabled",
+                  "type": "bool",
+                  "attributes": {
+                    "mandatory": true
+                  }
+                },
+                {
+                  "name": "reason",
+                  "type": "string",
+                  "attributes": {
+                    "mandatory": true
+                  }
+                }
+              ]
+            },
+            {
+              "name": "setPersistentEnabled",
+              "type": "bool",
+              "attributes": {},
+              "arguments": [
+                {
+                  "name": "enabled",
+                  "type": "bool",
+                  "attributes": {
+                    "mandatory": true
+                  }
+                },
+                {
+                  "name": "reason",
+                  "type": "string",
+                  "attributes": {
+                    "mandatory": true
+                  }
+                }
+              ]
+            },
+            {
+              "name": "debug",
+              "type": "void",
+              "attributes": {},
+              "arguments": []
+            }
+          ],
+          "parameters": [
+            {
+              "name": "Name",
+              "type": "string",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": "rad5g0"
+            },
+            {
+              "name": "NetDevName",
+              "type": "string",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": ""
+            },
+            {
+              "name": "Path",
+              "type": "string",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": "NeMo.Intf.rad5g0"
+            },
+            {
+              "name": "Enabled",
+              "type": "bool",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": true
+            },
+            {
+              "name": "PersistentEnabled",
+              "type": "bool",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": true
+            },
+            {
+              "name": "WpsScanRequested",
+              "type": "bool",
+              "attributes": {},
+              "state": "ready",
+              "value": false
+            },
+            {
+              "name": "Status",
+              "type": "bool",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": true
+            },
+            {
+              "name": "TargetEnabled",
+              "type": "bool",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": true
+            },
+            {
+              "name": "TargetEnabledInfo",
+              "type": "string",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": ""
+            },
+            {
+              "name": "OperatingFrequencyBand",
+              "type": "string",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": "5GHz",
+              "validator": [
+                "",
+                "2.4GHz",
+                "5GHz",
+                "6GHz"
+              ]
+            },
+            {
+              "name": "UseProxyPersistence",
+              "type": "bool",
+              "attributes": {
+                "persistent": true
+              },
+              "state": "ready",
+              "value": true
+            }
+          ],
+          "children": [],
+          "instances": []
+        }
+      ]
+    },
+    {
+      "objectInfo": {
+        "indexPath": "WLanManager",
+        "keyPath": "WLanManager",
+        "name": "Endpoint",
+        "key": "Endpoint",
+        "attributes": {
+          "template": true,
+          "persistent": true
+        },
+        "state": "ready",
+        "parameterCount": 10,
+        "childCount": 0,
+        "instanceCount": 0
+      },
+      "templateInfo": {
+        "maxInstances": 4294967295
+      },
+      "functions": [
+        {
+          "name": "setEnabled",
+          "type": "bool",
+          "attributes": {},
+          "arguments": [
+            {
+              "name": "enabled",
+              "type": "bool",
+              "attributes": {
+                "mandatory": true
+              }
+            },
+            {
+              "name": "reason",
+              "type": "string",
+              "attributes": {
+                "mandatory": true
+              }
+            }
+          ]
+        },
+        {
+          "name": "setPersistentEnabled",
+          "type": "bool",
+          "attributes": {},
+          "arguments": [
+            {
+              "name": "enabled",
+              "type": "bool",
+              "attributes": {
+                "mandatory": true
+              }
+            },
+            {
+              "name": "reason",
+              "type": "string",
+              "attributes": {
+                "mandatory": true
+              }
+            }
+          ]
+        },
+        {
+          "name": "debug",
+          "type": "void",
+          "attributes": {},
+          "arguments": []
+        }
+      ],
+      "parameters": [
+        {
+          "name": "Name",
+          "type": "string",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": ""
+        },
+        {
+          "name": "Path",
+          "type": "string",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": ""
+        },
+        {
+          "name": "NetDevName",
+          "type": "string",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": ""
+        },
+        {
+          "name": "Enabled",
+          "type": "bool",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": false
+        },
+        {
+          "name": "PersistentEnabled",
+          "type": "bool",
+          "attributes": {
+            "read_only": true,
+            "persistent": true
+          },
+          "state": "ready",
+          "value": false
+        },
+        {
+          "name": "Radio",
+          "type": "string",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": ""
+        },
+        {
+          "name": "Status",
+          "type": "bool",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": false
+        },
+        {
+          "name": "TargetEnabled",
+          "type": "bool",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": false
+        },
+        {
+          "name": "TargetEnabledInfo",
+          "type": "string",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": ""
+        },
+        {
+          "name": "Bridge",
+          "type": "string",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": ""
+        }
+      ],
+      "children": [],
+      "instances": []
+    },
+    {
+      "objectInfo": {
+        "indexPath": "WLanManager",
+        "keyPath": "WLanManager",
+        "name": "Device",
+        "key": "Device",
+        "attributes": {
+          "persistent": true
+        },
+        "state": "ready",
+        "parameterCount": 4,
+        "childCount": 0,
+        "instanceCount": 0
+      },
+      "functions": [
+        {
+          "name": "setEnabled",
+          "type": "bool",
+          "attributes": {},
+          "arguments": [
+            {
+              "name": "enabled",
+              "type": "bool",
+              "attributes": {
+                "mandatory": true
+              }
+            },
+            {
+              "name": "reason",
+              "type": "string",
+              "attributes": {
+                "mandatory": true
+              }
+            }
+          ]
+        },
+        {
+          "name": "setPersistentEnabled",
+          "type": "bool",
+          "attributes": {},
+          "arguments": [
+            {
+              "name": "enabled",
+              "type": "bool",
+              "attributes": {
+                "mandatory": true
+              }
+            },
+            {
+              "name": "reason",
+              "type": "string",
+              "attributes": {
+                "mandatory": true
+              }
+            }
+          ]
+        },
+        {
+          "name": "startAutoChannelSelection",
+          "type": "void",
+          "attributes": {},
+          "arguments": []
+        }
+      ],
+      "parameters": [
+        {
+          "name": "Enabled",
+          "type": "bool",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": true
+        },
+        {
+          "name": "PersistentEnabled",
+          "type": "bool",
+          "attributes": {
+            "read_only": true,
+            "persistent": true
+          },
+          "state": "ready",
+          "value": true
+        },
+        {
+          "name": "Status",
+          "type": "bool",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": true
+        },
+        {
+          "name": "TargetStatus",
+          "type": "bool",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": true
+        }
+      ],
+      "children": [],
+      "instances": []
+    },
+    {
+      "objectInfo": {
+        "indexPath": "WLanManager",
+        "keyPath": "WLanManager",
+        "name": "Band",
+        "key": "Band",
+        "attributes": {
+          "template": true,
+          "persistent": true
+        },
+        "state": "ready",
+        "parameterCount": 5,
+        "childCount": 0,
+        "instanceCount": 3
+      },
+      "templateInfo": {
+        "maxInstances": 4294967295
+      },
+      "functions": [
+        {
+          "name": "setEnabled",
+          "type": "bool",
+          "attributes": {},
+          "arguments": [
+            {
+              "name": "enabled",
+              "type": "bool",
+              "attributes": {
+                "mandatory": true
+              }
+            },
+            {
+              "name": "reason",
+              "type": "string",
+              "attributes": {
+                "mandatory": true
+              }
+            }
+          ]
+        },
+        {
+          "name": "setPersistentEnabled",
+          "type": "bool",
+          "attributes": {},
+          "arguments": [
+            {
+              "name": "enabled",
+              "type": "bool",
+              "attributes": {
+                "mandatory": true
+              }
+            },
+            {
+              "name": "reason",
+              "type": "string",
+              "attributes": {
+                "mandatory": true
+              }
+            }
+          ]
+        }
+      ],
+      "parameters": [
+        {
+          "name": "OperatingFrequencyBand",
+          "type": "string",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": "",
+          "validator": [
+            "",
+            "2.4GHz",
+            "5GHz",
+            "6GHz"
+          ]
+        },
+        {
+          "name": "Enabled",
+          "type": "bool",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": false
+        },
+        {
+          "name": "WaitUntilReady",
+          "type": "string",
+          "attributes": {
+            "persistent": true
+          },
+          "state": "ready",
+          "value": "None",
+          "validator": [
+            "None",
+            "2.4GHz",
+            "5GHz",
+            "6GHz"
+          ]
+        },
+        {
+          "name": "WaitUntilReadyDelay",
+          "type": "uint32",
+          "attributes": {
+            "persistent": true
+          },
+          "state": "ready",
+          "value": 0
+        },
+        {
+          "name": "PersistentEnabled",
+          "type": "bool",
+          "attributes": {
+            "read_only": true,
+            "persistent": true
+          },
+          "state": "ready",
+          "value": false
+        }
+      ],
+      "children": [],
+      "instances": [
+        {
+          "objectInfo": {
+            "indexPath": "WLanManager.Band",
+            "keyPath": "WLanManager.Band",
+            "name": "1",
+            "key": "2_4GHz",
+            "attributes": {
+              "instance": true,
+              "persistent": true
+            },
+            "state": "ready",
+            "parameterCount": 5,
+            "childCount": 0,
+            "instanceCount": 0
+          },
+          "functions": [
+            {
+              "name": "setEnabled",
+              "type": "bool",
+              "attributes": {},
+              "arguments": [
+                {
+                  "name": "enabled",
+                  "type": "bool",
+                  "attributes": {
+                    "mandatory": true
+                  }
+                },
+                {
+                  "name": "reason",
+                  "type": "string",
+                  "attributes": {
+                    "mandatory": true
+                  }
+                }
+              ]
+            },
+            {
+              "name": "setPersistentEnabled",
+              "type": "bool",
+              "attributes": {},
+              "arguments": [
+                {
+                  "name": "enabled",
+                  "type": "bool",
+                  "attributes": {
+                    "mandatory": true
+                  }
+                },
+                {
+                  "name": "reason",
+                  "type": "string",
+                  "attributes": {
+                    "mandatory": true
+                  }
+                }
+              ]
+            }
+          ],
+          "parameters": [
+            {
+              "name": "OperatingFrequencyBand",
+              "type": "string",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": "2.4GHz",
+              "validator": [
+                "",
+                "2.4GHz",
+                "5GHz",
+                "6GHz"
+              ]
+            },
+            {
+              "name": "Enabled",
+              "type": "bool",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": true
+            },
+            {
+              "name": "WaitUntilReady",
+              "type": "string",
+              "attributes": {
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "None",
+              "validator": [
+                "None",
+                "2.4GHz",
+                "5GHz",
+                "6GHz"
+              ]
+            },
+            {
+              "name": "WaitUntilReadyDelay",
+              "type": "uint32",
+              "attributes": {
+                "persistent": true
+              },
+              "state": "ready",
+              "value": 0
+            },
+            {
+              "name": "PersistentEnabled",
+              "type": "bool",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": true
+            }
+          ],
+          "children": [],
+          "instances": []
+        },
+        {
+          "objectInfo": {
+            "indexPath": "WLanManager.Band",
+            "keyPath": "WLanManager.Band",
+            "name": "2",
+            "key": "5GHz",
+            "attributes": {
+              "instance": true,
+              "persistent": true
+            },
+            "state": "ready",
+            "parameterCount": 5,
+            "childCount": 0,
+            "instanceCount": 0
+          },
+          "functions": [
+            {
+              "name": "setEnabled",
+              "type": "bool",
+              "attributes": {},
+              "arguments": [
+                {
+                  "name": "enabled",
+                  "type": "bool",
+                  "attributes": {
+                    "mandatory": true
+                  }
+                },
+                {
+                  "name": "reason",
+                  "type": "string",
+                  "attributes": {
+                    "mandatory": true
+                  }
+                }
+              ]
+            },
+            {
+              "name": "setPersistentEnabled",
+              "type": "bool",
+              "attributes": {},
+              "arguments": [
+                {
+                  "name": "enabled",
+                  "type": "bool",
+                  "attributes": {
+                    "mandatory": true
+                  }
+                },
+                {
+                  "name": "reason",
+                  "type": "string",
+                  "attributes": {
+                    "mandatory": true
+                  }
+                }
+              ]
+            }
+          ],
+          "parameters": [
+            {
+              "name": "OperatingFrequencyBand",
+              "type": "string",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": "5GHz",
+              "validator": [
+                "",
+                "2.4GHz",
+                "5GHz",
+                "6GHz"
+              ]
+            },
+            {
+              "name": "Enabled",
+              "type": "bool",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": true
+            },
+            {
+              "name": "WaitUntilReady",
+              "type": "string",
+              "attributes": {
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "None",
+              "validator": [
+                "None",
+                "2.4GHz",
+                "5GHz",
+                "6GHz"
+              ]
+            },
+            {
+              "name": "WaitUntilReadyDelay",
+              "type": "uint32",
+              "attributes": {
+                "persistent": true
+              },
+              "state": "ready",
+              "value": 0
+            },
+            {
+              "name": "PersistentEnabled",
+              "type": "bool",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": true
+            }
+          ],
+          "children": [],
+          "instances": []
+        },
+        {
+          "objectInfo": {
+            "indexPath": "WLanManager.Band",
+            "keyPath": "WLanManager.Band",
+            "name": "3",
+            "key": "6GHz",
+            "attributes": {
+              "instance": true,
+              "persistent": true
+            },
+            "state": "ready",
+            "parameterCount": 5,
+            "childCount": 0,
+            "instanceCount": 0
+          },
+          "functions": [
+            {
+              "name": "setEnabled",
+              "type": "bool",
+              "attributes": {},
+              "arguments": [
+                {
+                  "name": "enabled",
+                  "type": "bool",
+                  "attributes": {
+                    "mandatory": true
+                  }
+                },
+                {
+                  "name": "reason",
+                  "type": "string",
+                  "attributes": {
+                    "mandatory": true
+                  }
+                }
+              ]
+            },
+            {
+              "name": "setPersistentEnabled",
+              "type": "bool",
+              "attributes": {},
+              "arguments": [
+                {
+                  "name": "enabled",
+                  "type": "bool",
+                  "attributes": {
+                    "mandatory": true
+                  }
+                },
+                {
+                  "name": "reason",
+                  "type": "string",
+                  "attributes": {
+                    "mandatory": true
+                  }
+                }
+              ]
+            }
+          ],
+          "parameters": [
+            {
+              "name": "OperatingFrequencyBand",
+              "type": "string",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": "6GHz",
+              "validator": [
+                "",
+                "2.4GHz",
+                "5GHz",
+                "6GHz"
+              ]
+            },
+            {
+              "name": "Enabled",
+              "type": "bool",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": false
+            },
+            {
+              "name": "WaitUntilReady",
+              "type": "string",
+              "attributes": {
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "None",
+              "validator": [
+                "None",
+                "2.4GHz",
+                "5GHz",
+                "6GHz"
+              ]
+            },
+            {
+              "name": "WaitUntilReadyDelay",
+              "type": "uint32",
+              "attributes": {
+                "persistent": true
+              },
+              "state": "ready",
+              "value": 0
+            },
+            {
+              "name": "PersistentEnabled",
+              "type": "bool",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": false
+            }
+          ],
+          "children": [],
+          "instances": []
+        }
+      ]
+    },
+    {
+      "objectInfo": {
+        "indexPath": "WLanManager",
+        "keyPath": "WLanManager",
+        "name": "Bonding",
+        "key": "Bonding",
+        "attributes": {
+          "persistent": true
+        },
+        "state": "ready",
+        "parameterCount": 1,
+        "childCount": 1,
+        "instanceCount": 0
+      },
+      "functions": [
+        {
+          "name": "setDefaultBackhaul",
+          "type": "void",
+          "attributes": {},
+          "arguments": [
+            {
+              "name": "netDevName",
+              "type": "string",
+              "attributes": {
+                "mandatory": true
+              }
+            }
+          ]
+        },
+        {
+          "name": "addPrioSta",
+          "type": "void",
+          "attributes": {},
+          "arguments": [
+            {
+              "name": "mac",
+              "type": "string",
+              "attributes": {
+                "mandatory": true
+              }
+            },
+            {
+              "name": "netDevName",
+              "type": "string",
+              "attributes": {
+                "mandatory": true
+              }
+            }
+          ]
+        },
+        {
+          "name": "delPrioSta",
+          "type": "void",
+          "attributes": {},
+          "arguments": [
+            {
+              "name": "mac",
+              "type": "string",
+              "attributes": {
+                "mandatory": true
+              }
+            },
+            {
+              "name": "netDevName",
+              "type": "string",
+              "attributes": {
+                "mandatory": true
+              }
+            }
+          ]
+        },
+        {
+          "name": "flushAllSta",
+          "type": "void",
+          "attributes": {},
+          "arguments": []
+        }
+      ],
+      "parameters": [
+        {
+          "name": "CurrentBackhaulNetDevName",
+          "type": "string",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": ""
+        }
+      ],
+      "children": [
+        {
+          "objectInfo": {
+            "indexPath": "WLanManager.Bonding",
+            "keyPath": "WLanManager.Bonding",
+            "name": "Rules",
+            "key": "Rules",
+            "attributes": {
+              "template": true
+            },
+            "state": "ready",
+            "parameterCount": 2,
+            "childCount": 0,
+            "instanceCount": 0
+          },
+          "templateInfo": {
+            "maxInstances": 4294967295
+          },
+          "functions": [],
+          "parameters": [
+            {
+              "name": "MACAddress",
+              "type": "string",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": ""
+            },
+            {
+              "name": "CurrentBackhaulNetDevName",
+              "type": "string",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": ""
+            }
+          ],
+          "children": [],
+          "instances": []
+        }
+      ],
+      "instances": []
+    }
+  ],
+  "instances": []
+}

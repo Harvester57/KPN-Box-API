@@ -1,0 +1,12 @@
+Widget:
+  inputs:
+    - title
+  Text:
+    text: ${title}
+    selectable: true
+    styles:
+      maxLines: 1
+      textStyle:
+        color: 0xFF939393
+        fontSize: 12
+        overflow: ellipsis

@@ -1,0 +1,75 @@
+{
+  "objectInfo": {
+    "indexPath": "",
+    "keyPath": "",
+    "name": "HTTPService",
+    "key": "HTTPService",
+    "attributes": {},
+    "state": "ready",
+    "parameterCount": 14,
+    "childCount": 4,
+    "instanceCount": 0
+  },
+  "functions": [
+    {
+      "name": "import",
+      "type": "bool",
+      "attributes": {},
+      "arguments": []
+    },
+    {
+      "name": "export",
+      "type": "bool",
+      "attributes": {},
+      "arguments": []
+    },
+    {
+      "name": "setSessionTimeout",
+      "type": "bool",
+      "attributes": {},
+      "arguments": [
+        {
+          "name": "timeout",
+          "type": "uint32",
+          "attributes": {
+            "mandatory": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "getAuthenticationModes",
+      "type": "bool",
+      "attributes": {},
+      "arguments": []
+    },
+    {
+      "name": "getCurrentUser",
+      "type": "bool",
+      "attributes": {},
+      "arguments": []
+    }
+  ],
+  "parameters": [
+    {
+      "name": "SessionTimeout",
+      "type": "uint32",
+      "attributes": {
+        "persistent": true
+      },
+      "state": "ready",
+      "value": 1800
+    },
+    {
+      "name": "EnableWebServiceStatistics",
+      "type": "bool",
+      "attributes": {
+        "persistent": true
+      },
+      "state": "ready",
+      "value": false
+    }
+  ],
+  "children": [],
+  "instances": []
+}

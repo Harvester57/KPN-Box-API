@@ -1,0 +1,784 @@
+{
+  "objectInfo": {
+    "indexPath": "",
+    "keyPath": "",
+    "name": "DeviceInfo",
+    "key": "DeviceInfo",
+    "attributes": {},
+    "state": "ready",
+    "parameterCount": 30,
+    "childCount": 4,
+    "instanceCount": 0
+  },
+  "functions": [
+    {
+      "name": "get",
+      "type": "variant",
+      "attributes": {},
+      "arguments": []
+    },
+    {
+      "name": "getPairingInfo",
+      "type": "variant",
+      "attributes": {},
+      "arguments": []
+    },
+    {
+      "name": "update",
+      "type": "bool",
+      "attributes": {},
+      "arguments": []
+    },
+    {
+      "name": "export",
+      "type": "bool",
+      "attributes": {},
+      "arguments": [
+        {
+          "name": "fileName",
+          "type": "string",
+          "attributes": {}
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "name": "Manufacturer",
+      "type": "string",
+      "attributes": {
+        "read_only": true
+      },
+      "state": "ready",
+      "value": "Sagemcom",
+      "validator": {
+        "max": "64"
+      }
+    },
+    {
+      "name": "ManufacturerOUI",
+      "type": "string",
+      "attributes": {
+        "read_only": true
+      },
+      "state": "ready",
+      "value": "34495B",
+      "validator": {
+        "max": "6"
+      }
+    },
+    {
+      "name": "ModelName",
+      "type": "string",
+      "attributes": {
+        "read_only": true
+      },
+      "state": "ready",
+      "value": "SagemcomFast5359_KPN",
+      "validator": {
+        "max": "64"
+      }
+    },
+    {
+      "name": "Description",
+      "type": "string",
+      "attributes": {
+        "read_only": true
+      },
+      "state": "ready",
+      "value": "SagemcomFast5359_KPN Sagemcom NL",
+      "validator": {
+        "max": "256"
+      }
+    },
+    {
+      "name": "ProductClass",
+      "type": "string",
+      "attributes": {
+        "read_only": true
+      },
+      "state": "ready",
+      "value": "F5359s",
+      "validator": {
+        "max": "64"
+      }
+    },
+    {
+      "name": "SerialNumber",
+      "type": "string",
+      "attributes": {
+        "read_only": true
+      },
+      "state": "ready",
+      "value": "SN0000000000001",
+      "validator": {
+        "max": "64"
+      }
+    },
+    {
+      "name": "HardwareVersion",
+      "type": "string",
+      "attributes": {
+        "read_only": true
+      },
+      "state": "ready",
+      "value": "1.0",
+      "validator": {
+        "max": "64"
+      }
+    },
+    {
+      "name": "SoftwareVersion",
+      "type": "string",
+      "attributes": {
+        "read_only": true
+      },
+      "state": "ready",
+      "value": "V12.C.26.04.02",
+      "validator": {
+        "max": "64"
+      }
+    },
+    {
+      "name": "RescueVersion",
+      "type": "string",
+      "attributes": {
+        "read_only": true
+      },
+      "state": "ready",
+      "value": "V12.C.25.08.16",
+      "validator": {
+        "max": "64"
+      }
+    },
+    {
+      "name": "ModemFirmwareVersion",
+      "type": "string",
+      "attributes": {
+        "read_only": true
+      },
+      "state": "ready",
+      "value": "",
+      "validator": {
+        "max": "64"
+      }
+    },
+    {
+      "name": "EnabledOptions",
+      "type": "string",
+      "attributes": {
+        "read_only": true
+      },
+      "state": "ready",
+      "value": "",
+      "validator": {
+        "max": "1024"
+      }
+    },
+    {
+      "name": "AdditionalHardwareVersion",
+      "type": "string",
+      "attributes": {
+        "read_only": true
+      },
+      "state": "ready",
+      "value": "",
+      "validator": {
+        "max": "64"
+      }
+    },
+    {
+      "name": "AdditionalSoftwareVersion",
+      "type": "string",
+      "attributes": {
+        "read_only": true
+      },
+      "state": "ready",
+      "value": "",
+      "validator": {
+        "max": "64"
+      }
+    },
+    {
+      "name": "SpecVersion",
+      "type": "string",
+      "attributes": {
+        "read_only": true
+      },
+      "state": "ready",
+      "value": "1.1",
+      "validator": {
+        "max": "16"
+      }
+    },
+    {
+      "name": "ProvisioningCode",
+      "type": "string",
+      "attributes": {
+        "persistent": true
+      },
+      "state": "ready",
+      "value": "",
+      "validator": {
+        "max": "256"
+      }
+    },
+    {
+      "name": "UpTime",
+      "type": "uint32",
+      "attributes": {
+        "read_only": true
+      },
+      "state": "ready",
+      "value": 1349573
+    },
+    {
+      "name": "FirstUseDate",
+      "type": "date_time",
+      "attributes": {
+        "read_only": true
+      },
+      "state": "ready",
+      "value": "0001-01-01T00:00:00Z"
+    },
+    {
+      "name": "DeviceLog",
+      "type": "string",
+      "attributes": {
+        "read_only": true
+      },
+      "state": "ready",
+      "value": "",
+      "validator": {
+        "max": "32768"
+      }
+    },
+    {
+      "name": "VendorConfigFileNumberOfEntries",
+      "type": "uint32",
+      "attributes": {
+        "read_only": true
+      },
+      "state": "ready",
+      "value": 0
+    },
+    {
+      "name": "ManufacturerURL",
+      "type": "string",
+      "attributes": {
+        "read_only": true
+      },
+      "state": "ready",
+      "value": "http://www.sagemcom.com/"
+    },
+    {
+      "name": "Country",
+      "type": "string",
+      "attributes": {
+        "persistent": true
+      },
+      "state": "ready",
+      "value": "NL",
+      "validator": {
+        "max": "8"
+      }
+    },
+    {
+      "name": "ExternalIPAddress",
+      "type": "string",
+      "attributes": {
+        "read_only": true
+      },
+      "state": "ready",
+      "value": "203.0.113.250"
+    },
+    {
+      "name": "DeviceStatus",
+      "type": "string",
+      "attributes": {},
+      "state": "ready",
+      "value": "Up",
+      "validator": [
+        "Initializing",
+        "Up",
+        "Synchronized",
+        "Error",
+        "Disabled"
+      ]
+    },
+    {
+      "name": "NumberOfReboots",
+      "type": "uint32",
+      "attributes": {
+        "read_only": true,
+        "persistent": true
+      },
+      "state": "ready",
+      "value": 3
+    },
+    {
+      "name": "UpgradeOccurred",
+      "type": "bool",
+      "attributes": {
+        "read_only": true
+      },
+      "state": "ready",
+      "value": false
+    },
+    {
+      "name": "ResetOccurred",
+      "type": "bool",
+      "attributes": {
+        "read_only": true
+      },
+      "state": "ready",
+      "value": false
+    },
+    {
+      "name": "RestoreOccurred",
+      "type": "bool",
+      "attributes": {
+        "read_only": true
+      },
+      "state": "ready",
+      "value": false
+    },
+    {
+      "name": "StandbyOccurred",
+      "type": "bool",
+      "attributes": {
+        "read_only": true
+      },
+      "state": "ready",
+      "value": false
+    },
+    {
+      "name": "X_SOFTATHOME-COM_AdditionalSoftwareVersions",
+      "type": "string",
+      "attributes": {
+        "read_only": true,
+        "persistent": true
+      },
+      "state": "ready",
+      "value": "Bootloader=0.96.42-sec,RescueBootloader=0.96.30-sec",
+      "validator": {
+        "max": "4096"
+      }
+    },
+    {
+      "name": "BaseMAC",
+      "type": "string",
+      "attributes": {
+        "read_only": true
+      },
+      "state": "ready",
+      "value": "02:00:00:00:01:00"
+    }
+  ],
+  "children": [
+    {
+      "objectInfo": {
+        "indexPath": "DeviceInfo",
+        "keyPath": "DeviceInfo",
+        "name": "VendorConfigFile",
+        "key": "VendorConfigFile",
+        "attributes": {
+          "template": true,
+          "persistent": true
+        },
+        "state": "ready",
+        "parameterCount": 7,
+        "childCount": 0,
+        "instanceCount": 0
+      },
+      "templateInfo": {
+        "maxInstances": 4294967295
+      },
+      "functions": [
+        {
+          "name": "Restore",
+          "type": "void",
+          "attributes": {},
+          "arguments": [
+            {
+              "name": "URL",
+              "type": "string",
+              "attributes": {
+                "mandatory": true
+              }
+            },
+            {
+              "name": "Username",
+              "type": "string",
+              "attributes": {
+                "mandatory": true
+              }
+            },
+            {
+              "name": "Password",
+              "type": "string",
+              "attributes": {
+                "mandatory": true
+              }
+            },
+            {
+              "name": "FileSize",
+              "type": "uint32",
+              "attributes": {}
+            },
+            {
+              "name": "TargetFileName",
+              "type": "string",
+              "attributes": {}
+            },
+            {
+              "name": "CheckSumAlgorithm",
+              "type": "string",
+              "attributes": {}
+            },
+            {
+              "name": "CheckSum",
+              "type": "string",
+              "attributes": {}
+            }
+          ]
+        },
+        {
+          "name": "RestoreExtended",
+          "type": "void",
+          "attributes": {},
+          "arguments": [
+            {
+              "name": "URL",
+              "type": "string",
+              "attributes": {
+                "mandatory": true
+              }
+            },
+            {
+              "name": "Username",
+              "type": "string",
+              "attributes": {
+                "mandatory": true
+              }
+            },
+            {
+              "name": "Password",
+              "type": "string",
+              "attributes": {
+                "mandatory": true
+              }
+            },
+            {
+              "name": "CACert",
+              "type": "string",
+              "attributes": {}
+            },
+            {
+              "name": "ClientCert",
+              "type": "string",
+              "attributes": {}
+            },
+            {
+              "name": "PrivateKey",
+              "type": "string",
+              "attributes": {}
+            },
+            {
+              "name": "FileSize",
+              "type": "uint32",
+              "attributes": {}
+            },
+            {
+              "name": "TargetFileName",
+              "type": "string",
+              "attributes": {}
+            },
+            {
+              "name": "CheckSumAlgorithm",
+              "type": "string",
+              "attributes": {}
+            },
+            {
+              "name": "CheckSum",
+              "type": "string",
+              "attributes": {}
+            }
+          ]
+        }
+      ],
+      "parameters": [
+        {
+          "name": "Name",
+          "type": "string",
+          "attributes": {
+            "read_only": true,
+            "persistent": true
+          },
+          "state": "ready",
+          "value": "",
+          "validator": {
+            "max": "64"
+          }
+        },
+        {
+          "name": "Alias",
+          "type": "string",
+          "attributes": {
+            "read_only": true,
+            "persistent": true
+          },
+          "state": "ready",
+          "value": "",
+          "validator": {
+            "max": "64"
+          }
+        },
+        {
+          "name": "Version",
+          "type": "string",
+          "attributes": {
+            "read_only": true,
+            "persistent": true
+          },
+          "state": "ready",
+          "value": "",
+          "validator": {
+            "max": "16"
+          }
+        },
+        {
+          "name": "UseForBackupRestore",
+          "type": "bool",
+          "attributes": {
+            "read_only": true,
+            "persistent": true
+          },
+          "state": "ready",
+          "value": false
+        },
+        {
+          "name": "Date",
+          "type": "date_time",
+          "attributes": {
+            "read_only": true,
+            "persistent": true
+          },
+          "state": "ready",
+          "value": "0001-01-01T00:00:00Z"
+        },
+        {
+          "name": "Description",
+          "type": "string",
+          "attributes": {
+            "read_only": true,
+            "persistent": true
+          },
+          "state": "ready",
+          "value": "",
+          "validator": {
+            "max": "256"
+          }
+        },
+        {
+          "name": "Affected",
+          "type": "string",
+          "attributes": {
+            "persistent": true
+          },
+          "state": "ready",
+          "value": "",
+          "validator": {
+            "max": "256"
+          }
+        }
+      ],
+      "children": [],
+      "instances": []
+    },
+    {
+      "objectInfo": {
+        "indexPath": "DeviceInfo",
+        "keyPath": "DeviceInfo",
+        "name": "MemoryStatus",
+        "key": "MemoryStatus",
+        "attributes": {
+          "persistent": true
+        },
+        "state": "ready",
+        "parameterCount": 4,
+        "childCount": 0,
+        "instanceCount": 0
+      },
+      "functions": [],
+      "parameters": [
+        {
+          "name": "Total",
+          "type": "uint32",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": 1028856
+        },
+        {
+          "name": "Free",
+          "type": "uint32",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": 584744
+        },
+        {
+          "name": "Buffered",
+          "type": "uint32",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": 30348
+        },
+        {
+          "name": "Cached",
+          "type": "uint32",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": 101584
+        }
+      ],
+      "children": [],
+      "instances": []
+    },
+    {
+      "objectInfo": {
+        "indexPath": "DeviceInfo",
+        "keyPath": "DeviceInfo",
+        "name": "MessageServer",
+        "key": "MessageServer",
+        "attributes": {
+          "read_only": true,
+          "template": true,
+          "persistent": true
+        },
+        "state": "ready",
+        "parameterCount": 1,
+        "childCount": 0,
+        "instanceCount": 1
+      },
+      "templateInfo": {
+        "maxInstances": 4294967295
+      },
+      "functions": [],
+      "parameters": [
+        {
+          "name": "ClientCertificate",
+          "type": "string",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": "",
+          "validator": {
+            "max": "2048"
+          }
+        }
+      ],
+      "children": [],
+      "instances": [
+        {
+          "objectInfo": {
+            "indexPath": "DeviceInfo.MessageServer",
+            "keyPath": "DeviceInfo.MessageServer",
+            "name": "1",
+            "key": "vernemq",
+            "attributes": {
+              "instance": true,
+              "persistent": true
+            },
+            "state": "ready",
+            "parameterCount": 1,
+            "childCount": 0,
+            "instanceCount": 0
+          },
+          "functions": [],
+          "parameters": [
+            {
+              "name": "ClientCertificate",
+              "type": "string",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": "",
+              "validator": {
+                "max": "2048"
+              }
+            }
+          ],
+          "children": [],
+          "instances": []
+        }
+      ]
+    },
+    {
+      "objectInfo": {
+        "indexPath": "DeviceInfo",
+        "keyPath": "DeviceInfo",
+        "name": "GatewayInfo",
+        "key": "GatewayInfo",
+        "attributes": {
+          "read_only": true
+        },
+        "state": "ready",
+        "parameterCount": 3,
+        "childCount": 0,
+        "instanceCount": 0
+      },
+      "functions": [],
+      "parameters": [
+        {
+          "name": "ManufacturerOUI",
+          "type": "string",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": "",
+          "validator": {
+            "max": "6"
+          }
+        },
+        {
+          "name": "ProductClass",
+          "type": "string",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": "",
+          "validator": {
+            "max": "64"
+          }
+        },
+        {
+          "name": "SerialNumber",
+          "type": "string",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": "",
+          "validator": {
+            "max": "64"
+          }
+        }
+      ],
+      "children": [],
+      "instances": []
+    }
+  ],
+  "instances": []
+}

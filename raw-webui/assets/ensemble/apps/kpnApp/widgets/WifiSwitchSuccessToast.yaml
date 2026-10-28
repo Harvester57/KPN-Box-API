@@ -1,0 +1,24 @@
+Widget:
+  inputs:
+    - status
+  body:
+    Column:
+      styles:
+        backgroundColor: 0xFFDAF0DA
+        borderRadius: 4
+        width: 450
+        height: "${ status == true ?  160 : 100 }"
+      children:
+        - Progress:
+            id: progressIndicator
+            display: linear
+            countdown: 35
+            styles:
+              color: 0xFF009900
+              thickness: 4
+        - Column:
+            styles:
+              padding: 16
+            children:
+              - Text:
+                  text: "${status == true ?  'r@kpn.home.wifi_radio_toggle_description' : 'r@kpn.home.wifi_radio_toggle_description_being_turned_off' }"

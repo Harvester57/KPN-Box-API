@@ -1,0 +1,4314 @@
+{
+  "objectInfo": {
+    "indexPath": "",
+    "keyPath": "",
+    "name": "NMC",
+    "key": "NMC",
+    "attributes": {
+      "persistent": true
+    },
+    "state": "ready",
+    "parameterCount": 13,
+    "childCount": 27,
+    "instanceCount": 0
+  },
+  "functions": [
+    {
+      "name": "get",
+      "type": "variant",
+      "attributes": {},
+      "arguments": []
+    },
+    {
+      "name": "set",
+      "type": "bool",
+      "attributes": {},
+      "arguments": [
+        {
+          "name": "parameters",
+          "type": "variant",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "name": "setWanMode",
+      "type": "bool",
+      "attributes": {},
+      "arguments": [
+        {
+          "name": "WanMode",
+          "type": "string",
+          "attributes": {
+            "mandatory": true
+          }
+        },
+        {
+          "name": "Username",
+          "type": "string",
+          "attributes": {}
+        },
+        {
+          "name": "Password",
+          "type": "string",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "name": "getWanModeList",
+      "type": "string",
+      "attributes": {},
+      "arguments": []
+    },
+    {
+      "name": "getWANStatus",
+      "type": "bool",
+      "attributes": {},
+      "arguments": [
+        {
+          "name": "LinkType",
+          "type": "string",
+          "attributes": {
+            "out": true
+          }
+        },
+        {
+          "name": "LinkState",
+          "type": "string",
+          "attributes": {
+            "out": true
+          }
+        },
+        {
+          "name": "MACAddress",
+          "type": "string",
+          "attributes": {
+            "out": true
+          }
+        },
+        {
+          "name": "Protocol",
+          "type": "string",
+          "attributes": {
+            "out": true
+          }
+        },
+        {
+          "name": "ConnectionState",
+          "type": "string",
+          "attributes": {
+            "out": true
+          }
+        },
+        {
+          "name": "LastConnectionError",
+          "type": "string",
+          "attributes": {
+            "out": true
+          }
+        },
+        {
+          "name": "IPAddress",
+          "type": "string",
+          "attributes": {
+            "out": true
+          }
+        },
+        {
+          "name": "RemoteGateway",
+          "type": "string",
+          "attributes": {
+            "out": true
+          }
+        },
+        {
+          "name": "DNSServers",
+          "type": "string",
+          "attributes": {
+            "out": true
+          }
+        },
+        {
+          "name": "IPv6Address",
+          "type": "string",
+          "attributes": {
+            "out": true
+          }
+        },
+        {
+          "name": "IPv6DelegatedPrefix",
+          "type": "string",
+          "attributes": {
+            "out": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "backup",
+      "type": "bool",
+      "attributes": {},
+      "arguments": []
+    },
+    {
+      "name": "restore",
+      "type": "bool",
+      "attributes": {},
+      "arguments": []
+    },
+    {
+      "name": "export",
+      "type": "void",
+      "attributes": {},
+      "arguments": []
+    },
+    {
+      "name": "import",
+      "type": "void",
+      "attributes": {},
+      "arguments": []
+    },
+    {
+      "name": "factoryReset",
+      "type": "void",
+      "attributes": {},
+      "arguments": []
+    },
+    {
+      "name": "saveflush",
+      "type": "void",
+      "attributes": {},
+      "arguments": []
+    },
+    {
+      "name": "setLANIP",
+      "type": "void",
+      "attributes": {},
+      "arguments": [
+        {
+          "name": "Address",
+          "type": "string",
+          "attributes": {
+            "in": true,
+            "mandatory": true
+          }
+        },
+        {
+          "name": "Netmask",
+          "type": "string",
+          "attributes": {
+            "in": true,
+            "mandatory": true
+          }
+        },
+        {
+          "name": "DHCPEnable",
+          "type": "bool",
+          "attributes": {
+            "in": true,
+            "mandatory": true
+          }
+        },
+        {
+          "name": "DHCPMinAddress",
+          "type": "string",
+          "attributes": {
+            "in": true,
+            "mandatory": true
+          }
+        },
+        {
+          "name": "DHCPMaxAddress",
+          "type": "string",
+          "attributes": {
+            "in": true,
+            "mandatory": true
+          }
+        },
+        {
+          "name": "LeaseTime",
+          "type": "uint32",
+          "attributes": {
+            "in": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "getLANIP",
+      "type": "void",
+      "attributes": {},
+      "arguments": [
+        {
+          "name": "Address",
+          "type": "string",
+          "attributes": {
+            "out": true
+          }
+        },
+        {
+          "name": "Netmask",
+          "type": "string",
+          "attributes": {
+            "out": true
+          }
+        },
+        {
+          "name": "DHCPEnable",
+          "type": "bool",
+          "attributes": {
+            "out": true
+          }
+        },
+        {
+          "name": "DHCPMinAddress",
+          "type": "string",
+          "attributes": {
+            "out": true
+          }
+        },
+        {
+          "name": "DHCPMaxAddress",
+          "type": "string",
+          "attributes": {
+            "out": true
+          }
+        },
+        {
+          "name": "LeaseTime",
+          "type": "uint32",
+          "attributes": {
+            "out": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "reboot",
+      "type": "void",
+      "attributes": {},
+      "arguments": [
+        {
+          "name": "reason",
+          "type": "string",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "name": "reset",
+      "type": "void",
+      "attributes": {},
+      "arguments": [
+        {
+          "name": "reason",
+          "type": "string",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "name": "shutdown",
+      "type": "void",
+      "attributes": {},
+      "arguments": [
+        {
+          "name": "reason",
+          "type": "string",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "name": "getVoIPConfig",
+      "type": "list",
+      "attributes": {},
+      "arguments": []
+    }
+  ],
+  "parameters": [
+    {
+      "name": "WanModeList",
+      "type": "string",
+      "attributes": {
+        "read_only": true
+      },
+      "state": "ready",
+      "value": "Ethernet_PPP;VDSL_PPP;ADSL_PPPOA;Ethernet_DHCP"
+    },
+    {
+      "name": "WanMode",
+      "type": "string",
+      "attributes": {
+        "persistent": true
+      },
+      "state": "ready",
+      "value": "Ethernet_PPP"
+    },
+    {
+      "name": "WiFiFactoryState",
+      "type": "bool",
+      "attributes": {
+        "read_only": true,
+        "persistent": true
+      },
+      "state": "ready",
+      "value": true
+    },
+    {
+      "name": "FactoryState",
+      "type": "bool",
+      "attributes": {
+        "read_only": true,
+        "persistent": true
+      },
+      "state": "ready",
+      "value": false
+    },
+    {
+      "name": "OnBoardingStatus",
+      "type": "string",
+      "attributes": {
+        "read_only": true,
+        "persistent": true
+      },
+      "state": "ready",
+      "value": "Done",
+      "validator": [
+        "Init",
+        "Done",
+        "Error"
+      ]
+    },
+    {
+      "name": "MQTTUSPClientStatus",
+      "type": "string",
+      "attributes": {
+        "read_only": true,
+        "persistent": true
+      },
+      "state": "ready",
+      "value": "Connected",
+      "validator": [
+        "Disabled",
+        "Connecting",
+        "Connected",
+        "Error_Misconfigured",
+        "Error_BrokerUnreachable",
+        "Error"
+      ]
+    },
+    {
+      "name": "Username",
+      "type": "string",
+      "attributes": {
+        "persistent": true
+      },
+      "state": "ready",
+      "value": "58-2F-F7-34-59-80@internet"
+    },
+    {
+      "name": "Password",
+      "type": "string",
+      "attributes": {
+        "persistent": true
+      },
+      "state": "ready",
+      "value": "ppp"
+    },
+    {
+      "name": "FactoryResetScheduled",
+      "type": "bool",
+      "attributes": {
+        "read_only": true
+      },
+      "state": "ready",
+      "value": false
+    },
+    {
+      "name": "WANIPv4Address",
+      "type": "string",
+      "attributes": {
+        "read_only": true,
+        "persistent": true
+      },
+      "state": "ready",
+      "value": "203.0.113.250"
+    },
+    {
+      "name": "WANIPv6Address",
+      "type": "string",
+      "attributes": {
+        "read_only": true,
+        "persistent": true
+      },
+      "state": "ready",
+      "value": "2001:db8:1234::b"
+    },
+    {
+      "name": "NumberOfParam",
+      "type": "uint32",
+      "attributes": {
+        "read_only": true
+      },
+      "state": "ready",
+      "value": 10
+    },
+    {
+      "name": "VoiceLineToMonitor",
+      "type": "string",
+      "attributes": {
+        "persistent": true
+      },
+      "state": "ready",
+      "value": "VoiceService.VoiceApplication.VoiceProfile.SIP-Trunk1.Line.LINE11"
+    }
+  ],
+  "children": [
+    {
+      "objectInfo": {
+        "indexPath": "NMC",
+        "keyPath": "NMC",
+        "name": "RestoreInfo",
+        "key": "RestoreInfo",
+        "attributes": {
+          "read_only": true,
+          "persistent": true
+        },
+        "state": "ready",
+        "parameterCount": 3,
+        "childCount": 0,
+        "instanceCount": 0
+      },
+      "functions": [],
+      "parameters": [
+        {
+          "name": "BackupVersion",
+          "type": "string",
+          "attributes": {
+            "read_only": true,
+            "persistent": true
+          },
+          "state": "ready",
+          "value": ""
+        },
+        {
+          "name": "BackupTimestamp",
+          "type": "string",
+          "attributes": {
+            "read_only": true,
+            "persistent": true
+          },
+          "state": "ready",
+          "value": ""
+        },
+        {
+          "name": "RestoreTimestamp",
+          "type": "string",
+          "attributes": {
+            "read_only": true,
+            "persistent": true
+          },
+          "state": "ready",
+          "value": "2026-08-22T09:14:23Z"
+        }
+      ],
+      "children": [],
+      "instances": []
+    },
+    {
+      "objectInfo": {
+        "indexPath": "NMC",
+        "keyPath": "NMC",
+        "name": "Devices",
+        "key": "Devices",
+        "attributes": {},
+        "state": "ready",
+        "parameterCount": 2,
+        "childCount": 0,
+        "instanceCount": 0
+      },
+      "functions": [
+        {
+          "name": "findSSW",
+          "type": "list",
+          "attributes": {},
+          "arguments": []
+        },
+        {
+          "name": "getDevice",
+          "type": "void",
+          "attributes": {},
+          "arguments": [
+            {
+              "name": "macaddress",
+              "type": "string",
+              "attributes": {}
+            },
+            {
+              "name": "flags",
+              "type": "string",
+              "attributes": {}
+            }
+          ]
+        },
+        {
+          "name": "setQoSPriority",
+          "type": "void",
+          "attributes": {},
+          "arguments": [
+            {
+              "name": "MACAddress",
+              "type": "string",
+              "attributes": {}
+            },
+            {
+              "name": "Priority",
+              "type": "string",
+              "attributes": {}
+            }
+          ]
+        },
+        {
+          "name": "getQoSPriority",
+          "type": "void",
+          "attributes": {},
+          "arguments": [
+            {
+              "name": "MACAddress",
+              "type": "string",
+              "attributes": {}
+            }
+          ]
+        },
+        {
+          "name": "resetQoSPriority",
+          "type": "void",
+          "attributes": {},
+          "arguments": []
+        },
+        {
+          "name": "startZTP",
+          "type": "void",
+          "attributes": {},
+          "arguments": [
+            {
+              "name": "MACAddress",
+              "type": "string",
+              "attributes": {}
+            }
+          ]
+        },
+        {
+          "name": "stopZTP",
+          "type": "void",
+          "attributes": {},
+          "arguments": [
+            {
+              "name": "MACAddress",
+              "type": "string",
+              "attributes": {}
+            }
+          ]
+        }
+      ],
+      "parameters": [
+        {
+          "name": "Status",
+          "type": "bool",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": true
+        },
+        {
+          "name": "NewDeviceDetected",
+          "type": "bool",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": false
+        }
+      ],
+      "children": [],
+      "instances": []
+    },
+    {
+      "objectInfo": {
+        "indexPath": "NMC",
+        "keyPath": "NMC",
+        "name": "Led",
+        "key": "Led",
+        "attributes": {},
+        "state": "ready",
+        "parameterCount": 2,
+        "childCount": 0,
+        "instanceCount": 0
+      },
+      "functions": [],
+      "parameters": [
+        {
+          "name": "LedOff",
+          "type": "bool",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": false
+        },
+        {
+          "name": "Toggel",
+          "type": "bool",
+          "attributes": {},
+          "state": "ready",
+          "value": false
+        }
+      ],
+      "children": [],
+      "instances": []
+    },
+    {
+      "objectInfo": {
+        "indexPath": "NMC",
+        "keyPath": "NMC",
+        "name": "Wifi",
+        "key": "Wifi",
+        "attributes": {
+          "persistent": true
+        },
+        "state": "ready",
+        "parameterCount": 23,
+        "childCount": 4,
+        "instanceCount": 0
+      },
+      "functions": [
+        {
+          "name": "wififactoryReset",
+          "type": "void",
+          "attributes": {},
+          "arguments": []
+        },
+        {
+          "name": "restoreAccessPoint",
+          "type": "bool",
+          "attributes": {},
+          "arguments": [
+            {
+              "name": "AccessPoint",
+              "type": "string",
+              "attributes": {
+                "mandatory": true
+              }
+            }
+          ]
+        },
+        {
+          "name": "setEnable",
+          "type": "void",
+          "attributes": {},
+          "arguments": [
+            {
+              "name": "value",
+              "type": "bool",
+              "attributes": {
+                "mandatory": true
+              }
+            },
+            {
+              "name": "temporary",
+              "type": "bool",
+              "attributes": {}
+            },
+            {
+              "name": "source",
+              "type": "string",
+              "attributes": {}
+            }
+          ]
+        },
+        {
+          "name": "toggleEnable",
+          "type": "void",
+          "attributes": {},
+          "arguments": [
+            {
+              "name": "temporary",
+              "type": "bool",
+              "attributes": {}
+            },
+            {
+              "name": "source",
+              "type": "string",
+              "attributes": {}
+            }
+          ]
+        },
+        {
+          "name": "setWPSEnable",
+          "type": "void",
+          "attributes": {},
+          "arguments": [
+            {
+              "name": "enable",
+              "type": "bool",
+              "attributes": {}
+            }
+          ]
+        },
+        {
+          "name": "setSchedulingEnabled",
+          "type": "void",
+          "attributes": {},
+          "arguments": [
+            {
+              "name": "SchedulingEnabled",
+              "type": "bool",
+              "attributes": {}
+            }
+          ]
+        },
+        {
+          "name": "setScheduler",
+          "type": "void",
+          "attributes": {},
+          "arguments": [
+            {
+              "name": "Scheduler",
+              "type": "bool",
+              "attributes": {}
+            }
+          ]
+        },
+        {
+          "name": "startPairing",
+          "type": "void",
+          "attributes": {},
+          "arguments": [
+            {
+              "name": "clientPIN",
+              "type": "string",
+              "attributes": {}
+            }
+          ]
+        },
+        {
+          "name": "stopPairing",
+          "type": "void",
+          "attributes": {},
+          "arguments": []
+        },
+        {
+          "name": "startAutoChannelSelection",
+          "type": "void",
+          "attributes": {},
+          "arguments": []
+        },
+        {
+          "name": "getStats",
+          "type": "void",
+          "attributes": {},
+          "arguments": [
+            {
+              "name": "RxBytes",
+              "type": "uint32_t",
+              "attributes": {
+                "out": true
+              }
+            },
+            {
+              "name": "TxBytes",
+              "type": "uint32_t",
+              "attributes": {
+                "out": true
+              }
+            }
+          ]
+        },
+        {
+          "name": "set",
+          "type": "void",
+          "attributes": {},
+          "arguments": [
+            {
+              "name": "Enable",
+              "type": "bool",
+              "attributes": {
+                "in": true
+              }
+            },
+            {
+              "name": "Status",
+              "type": "bool",
+              "attributes": {
+                "in": true
+              }
+            },
+            {
+              "name": "ConfigurationMode",
+              "type": "bool",
+              "attributes": {
+                "in": true
+              }
+            },
+            {
+              "name": "TriggerAutoChannelSelection",
+              "type": "bool",
+              "attributes": {
+                "in": true
+              }
+            },
+            {
+              "name": "TempEnable",
+              "type": "bool",
+              "attributes": {
+                "in": true
+              }
+            }
+          ]
+        },
+        {
+          "name": "get",
+          "type": "variant",
+          "attributes": {},
+          "arguments": []
+        },
+        {
+          "name": "setInternal",
+          "type": "void",
+          "attributes": {},
+          "arguments": [
+            {
+              "name": "EnableTarget",
+              "type": "string",
+              "attributes": {
+                "in": true
+              }
+            }
+          ]
+        },
+        {
+          "name": "setStatus",
+          "type": "void",
+          "attributes": {},
+          "arguments": [
+            {
+              "name": "Status",
+              "type": "bool",
+              "attributes": {
+                "in": true
+              }
+            }
+          ]
+        },
+        {
+          "name": "debug",
+          "type": "void",
+          "attributes": {},
+          "arguments": []
+        }
+      ],
+      "parameters": [
+        {
+          "name": "EnableTarget",
+          "type": "string",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": "Radio",
+          "validator": [
+            "AccessPoint",
+            "Radio"
+          ]
+        },
+        {
+          "name": "Enable",
+          "type": "bool",
+          "attributes": {
+            "persistent": true
+          },
+          "state": "ready",
+          "value": true
+        },
+        {
+          "name": "DisableLocalWiFi",
+          "type": "bool",
+          "attributes": {
+            "persistent": true
+          },
+          "state": "ready",
+          "value": false
+        },
+        {
+          "name": "TempEnable",
+          "type": "bool",
+          "attributes": {},
+          "state": "ready",
+          "value": true
+        },
+        {
+          "name": "Status",
+          "type": "bool",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": true
+        },
+        {
+          "name": "TargetStatus",
+          "type": "bool",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": true
+        },
+        {
+          "name": "ReadOnlyStatus",
+          "type": "bool",
+          "attributes": {
+            "persistent": true
+          },
+          "state": "ready",
+          "value": true
+        },
+        {
+          "name": "PairingStatus",
+          "type": "string",
+          "attributes": {},
+          "state": "ready",
+          "value": "Idle",
+          "validator": [
+            "Idle",
+            "Pairing",
+            ""
+          ]
+        },
+        {
+          "name": "Scheduler",
+          "type": "bool",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": false
+        },
+        {
+          "name": "SchedulingOverride",
+          "type": "bool",
+          "attributes": {
+            "persistent": true
+          },
+          "state": "ready",
+          "value": false
+        },
+        {
+          "name": "SchedulingEnabled",
+          "type": "bool",
+          "attributes": {},
+          "state": "ready",
+          "value": false
+        },
+        {
+          "name": "SchedulingActivationTimeSlots",
+          "type": "string",
+          "attributes": {},
+          "state": "ready",
+          "value": ""
+        },
+        {
+          "name": "ConfigurationMode",
+          "type": "bool",
+          "attributes": {
+            "persistent": true
+          },
+          "state": "ready",
+          "value": true
+        },
+        {
+          "name": "EnableRadioWhenCombined",
+          "type": "bool",
+          "attributes": {
+            "persistent": true
+          },
+          "state": "ready",
+          "value": false
+        },
+        {
+          "name": "WPSEnable",
+          "type": "bool",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": true
+        },
+        {
+          "name": "TriggerAutoChannelSelection",
+          "type": "bool",
+          "attributes": {},
+          "state": "ready",
+          "value": false
+        },
+        {
+          "name": "WPSMode",
+          "type": "string",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": "Enrollee",
+          "validator": [
+            "Registrar",
+            "Enrollee"
+          ]
+        },
+        {
+          "name": "CurrentState",
+          "type": "string",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": "NoBackhaul",
+          "validator": [
+            "NoBackhaul",
+            "BackhaulUp",
+            "CredentialsSet",
+            "SswSync"
+          ]
+        },
+        {
+          "name": "VAPsEnabled",
+          "type": "bool",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": false
+        },
+        {
+          "name": "CurrentBackhaul",
+          "type": "string",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": "None",
+          "validator": [
+            "None",
+            "Ethernet",
+            "Wifi"
+          ]
+        },
+        {
+          "name": "AddOnModeState",
+          "type": "string",
+          "attributes": {},
+          "state": "ready",
+          "value": "Disabled"
+        },
+        {
+          "name": "PINCode",
+          "type": "string",
+          "attributes": {},
+          "state": "ready",
+          "value": ""
+        },
+        {
+          "name": "AllowButtonDisable",
+          "type": "bool",
+          "attributes": {
+            "persistent": true
+          },
+          "state": "ready",
+          "value": false
+        }
+      ],
+      "children": [
+        {
+          "objectInfo": {
+            "indexPath": "NMC.Wifi",
+            "keyPath": "NMC.Wifi",
+            "name": "WPS",
+            "key": "WPS",
+            "attributes": {
+              "persistent": true
+            },
+            "state": "ready",
+            "parameterCount": 3,
+            "childCount": 0,
+            "instanceCount": 0
+          },
+          "functions": [
+            {
+              "name": "generateSelfPIN",
+              "type": "void",
+              "attributes": {},
+              "arguments": []
+            }
+          ],
+          "parameters": [
+            {
+              "name": "UsePersistentPin",
+              "type": "bool",
+              "attributes": {
+                "persistent": true
+              },
+              "state": "ready",
+              "value": false
+            },
+            {
+              "name": "PersistentPin",
+              "type": "string",
+              "attributes": {
+                "persistent": true
+              },
+              "state": "ready",
+              "value": ""
+            },
+            {
+              "name": "CurrentPinCode",
+              "type": "string",
+              "attributes": {},
+              "state": "ready",
+              "value": ""
+            }
+          ],
+          "children": [],
+          "instances": []
+        },
+        {
+          "objectInfo": {
+            "indexPath": "NMC.Wifi",
+            "keyPath": "NMC.Wifi",
+            "name": "Config",
+            "key": "Config",
+            "attributes": {
+              "persistent": true
+            },
+            "state": "ready",
+            "parameterCount": 19,
+            "childCount": 1,
+            "instanceCount": 0
+          },
+          "functions": [],
+          "parameters": [
+            {
+              "name": "ForwardWPSCredentials",
+              "type": "bool",
+              "attributes": {
+                "persistent": true
+              },
+              "state": "ready",
+              "value": true
+            },
+            {
+              "name": "EpWpsUseBackhaulCredentials",
+              "type": "bool",
+              "attributes": {
+                "persistent": true
+              },
+              "state": "ready",
+              "value": false
+            },
+            {
+              "name": "EnableStateChange",
+              "type": "bool",
+              "attributes": {
+                "persistent": true
+              },
+              "state": "ready",
+              "value": true
+            },
+            {
+              "name": "EnableVapStateChange",
+              "type": "bool",
+              "attributes": {
+                "persistent": true
+              },
+              "state": "ready",
+              "value": true
+            },
+            {
+              "name": "EpEnableStateChange",
+              "type": "bool",
+              "attributes": {
+                "persistent": true
+              },
+              "state": "ready",
+              "value": true
+            },
+            {
+              "name": "DelayApDownTime",
+              "type": "uint32",
+              "attributes": {
+                "persistent": true
+              },
+              "state": "ready",
+              "value": 5000
+            },
+            {
+              "name": "DelayEpUpTime",
+              "type": "uint32",
+              "attributes": {
+                "persistent": true
+              },
+              "state": "ready",
+              "value": 2000
+            },
+            {
+              "name": "SlaveEnableRegistrarOn",
+              "type": "string",
+              "attributes": {
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "SswSync",
+              "validator": [
+                "NoBackhaul",
+                "BackhaulUp",
+                "CredentialsSet",
+                "SswSync"
+              ]
+            },
+            {
+              "name": "SlaveEnableVapOn",
+              "type": "string",
+              "attributes": {
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "BackhaulUp",
+              "validator": [
+                "NoBackhaul",
+                "BackhaulUp",
+                "CredentialsSet",
+                "SswSync"
+              ]
+            },
+            {
+              "name": "MasterEnableVapOn",
+              "type": "string",
+              "attributes": {
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "NoBackhaul",
+              "validator": [
+                "NoBackhaul",
+                "BackhaulUp"
+              ]
+            },
+            {
+              "name": "CredentialsSet",
+              "type": "bool",
+              "attributes": {
+                "persistent": true
+              },
+              "state": "ready",
+              "value": false
+            },
+            {
+              "name": "ToggleEpOnBackhaulLostEnable",
+              "type": "bool",
+              "attributes": {
+                "persistent": true
+              },
+              "state": "ready",
+              "value": false
+            },
+            {
+              "name": "ToggleEpOnBackhaulLostTimeout",
+              "type": "uint32",
+              "attributes": {
+                "persistent": true
+              },
+              "state": "ready",
+              "value": 60
+            },
+            {
+              "name": "ToggleEpOnBackhaulLostMaxNrToggle",
+              "type": "uint32",
+              "attributes": {
+                "persistent": true
+              },
+              "state": "ready",
+              "value": 0
+            },
+            {
+              "name": "SlaveRadiosOnWhenCredentialsSet",
+              "type": "bool",
+              "attributes": {
+                "persistent": true
+              },
+              "state": "ready",
+              "value": false
+            },
+            {
+              "name": "SlaveWifiClientModeEnable",
+              "type": "bool",
+              "attributes": {
+                "persistent": true
+              },
+              "state": "ready",
+              "value": false
+            },
+            {
+              "name": "CallSSWOnWPS",
+              "type": "string",
+              "attributes": {
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "Never",
+              "validator": [
+                "Never",
+                "Addon",
+                "Always"
+              ]
+            },
+            {
+              "name": "EpWpsScanForSecMode",
+              "type": "bool",
+              "attributes": {
+                "persistent": true
+              },
+              "state": "ready",
+              "value": false
+            },
+            {
+              "name": "EnableGlobalOnEnableGuest",
+              "type": "bool",
+              "attributes": {
+                "persistent": true
+              },
+              "state": "ready",
+              "value": false
+            }
+          ],
+          "children": [
+            {
+              "objectInfo": {
+                "indexPath": "NMC.Wifi.Config",
+                "keyPath": "NMC.Wifi.Config",
+                "name": "EnableConfig",
+                "key": "EnableConfig",
+                "attributes": {
+                  "persistent": true
+                },
+                "state": "ready",
+                "parameterCount": 1,
+                "childCount": 1,
+                "instanceCount": 0
+              },
+              "functions": [],
+              "parameters": [
+                {
+                  "name": "DefaultTarget",
+                  "type": "string",
+                  "attributes": {
+                    "persistent": true
+                  },
+                  "state": "ready",
+                  "value": "Auto",
+                  "validator": [
+                    "AccessPoint",
+                    "Radio",
+                    "Auto"
+                  ]
+                }
+              ],
+              "children": [
+                {
+                  "objectInfo": {
+                    "indexPath": "NMC.Wifi.Config.EnableConfig",
+                    "keyPath": "NMC.Wifi.Config.EnableConfig",
+                    "name": "Custom",
+                    "key": "Custom",
+                    "attributes": {
+                      "template": true,
+                      "persistent": true
+                    },
+                    "state": "ready",
+                    "parameterCount": 2,
+                    "childCount": 0,
+                    "instanceCount": 0
+                  },
+                  "templateInfo": {
+                    "maxInstances": 4294967295
+                  },
+                  "functions": [],
+                  "parameters": [
+                    {
+                      "name": "Source",
+                      "type": "string",
+                      "attributes": {
+                        "persistent": true
+                      },
+                      "state": "ready",
+                      "value": ""
+                    },
+                    {
+                      "name": "Target",
+                      "type": "string",
+                      "attributes": {
+                        "persistent": true
+                      },
+                      "state": "ready",
+                      "value": "Auto",
+                      "validator": [
+                        "AccessPoint",
+                        "Radio",
+                        "Auto"
+                      ]
+                    }
+                  ],
+                  "children": [],
+                  "instances": []
+                }
+              ],
+              "instances": []
+            }
+          ],
+          "instances": []
+        },
+        {
+          "objectInfo": {
+            "indexPath": "NMC.Wifi",
+            "keyPath": "NMC.Wifi",
+            "name": "Vendor",
+            "key": "Vendor",
+            "attributes": {
+              "persistent": true
+            },
+            "state": "ready",
+            "parameterCount": 0,
+            "childCount": 1,
+            "instanceCount": 0
+          },
+          "functions": [],
+          "parameters": [],
+          "children": [
+            {
+              "objectInfo": {
+                "indexPath": "NMC.Wifi.Vendor",
+                "keyPath": "NMC.Wifi.Vendor",
+                "name": "BCM",
+                "key": "BCM",
+                "attributes": {
+                  "persistent": true
+                },
+                "state": "ready",
+                "parameterCount": 4,
+                "childCount": 0,
+                "instanceCount": 0
+              },
+              "functions": [],
+              "parameters": [
+                {
+                  "name": "Enable",
+                  "type": "bool",
+                  "attributes": {
+                    "persistent": true
+                  },
+                  "state": "ready",
+                  "value": false
+                },
+                {
+                  "name": "DebugModeEnable",
+                  "type": "bool",
+                  "attributes": {
+                    "persistent": true
+                  },
+                  "state": "ready",
+                  "value": false
+                },
+                {
+                  "name": "DisableMLO",
+                  "type": "bool",
+                  "attributes": {
+                    "persistent": true
+                  },
+                  "state": "ready",
+                  "value": false
+                },
+                {
+                  "name": "DebugModeStatus",
+                  "type": "bool",
+                  "attributes": {
+                    "read_only": true
+                  },
+                  "state": "ready",
+                  "value": false
+                }
+              ],
+              "children": [],
+              "instances": []
+            }
+          ],
+          "instances": []
+        },
+        {
+          "objectInfo": {
+            "indexPath": "NMC.Wifi",
+            "keyPath": "NMC.Wifi",
+            "name": "Stats",
+            "key": "Stats",
+            "attributes": {
+              "read_only": true
+            },
+            "state": "ready",
+            "parameterCount": 1,
+            "childCount": 0,
+            "instanceCount": 0
+          },
+          "functions": [],
+          "parameters": [
+            {
+              "name": "TogglesOnBackhaulLost",
+              "type": "uint32",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": 0
+            }
+          ],
+          "children": [],
+          "instances": []
+        }
+      ],
+      "instances": []
+    },
+    {
+      "objectInfo": {
+        "indexPath": "NMC",
+        "keyPath": "NMC",
+        "name": "GroupFunction",
+        "key": "GroupFunction",
+        "attributes": {
+          "persistent": true
+        },
+        "state": "ready",
+        "parameterCount": 0,
+        "childCount": 0,
+        "instanceCount": 0
+      },
+      "functions": [
+        {
+          "name": "ResetAdminPassword",
+          "type": "void",
+          "attributes": {},
+          "arguments": []
+        },
+        {
+          "name": "wififactoryReset",
+          "type": "void",
+          "attributes": {},
+          "arguments": []
+        },
+        {
+          "name": "factoryReset",
+          "type": "void",
+          "attributes": {},
+          "arguments": []
+        },
+        {
+          "name": "reboot",
+          "type": "void",
+          "attributes": {},
+          "arguments": []
+        }
+      ],
+      "parameters": [],
+      "children": [],
+      "instances": []
+    },
+    {
+      "objectInfo": {
+        "indexPath": "NMC",
+        "keyPath": "NMC",
+        "name": "FactoryStateMonitor",
+        "key": "FactoryStateMonitor",
+        "attributes": {
+          "template": true
+        },
+        "state": "ready",
+        "parameterCount": 3,
+        "childCount": 0,
+        "instanceCount": 10
+      },
+      "templateInfo": {
+        "maxInstances": 4294967295
+      },
+      "functions": [],
+      "parameters": [
+        {
+          "name": "Path",
+          "type": "string",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": ""
+        },
+        {
+          "name": "Param",
+          "type": "string",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": ""
+        },
+        {
+          "name": "Default_value",
+          "type": "string",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": ""
+        }
+      ],
+      "children": [],
+      "instances": [
+        {
+          "objectInfo": {
+            "indexPath": "NMC.FactoryStateMonitor",
+            "keyPath": "NMC.FactoryStateMonitor",
+            "name": "1",
+            "key": "PortForwarding",
+            "attributes": {
+              "instance": true
+            },
+            "state": "ready",
+            "parameterCount": 3,
+            "childCount": 0,
+            "instanceCount": 0
+          },
+          "functions": [],
+          "parameters": [
+            {
+              "name": "Path",
+              "type": "string",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": "Firewall.PortForwarding"
+            },
+            {
+              "name": "Param",
+              "type": "string",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": ""
+            },
+            {
+              "name": "Default_value",
+              "type": "string",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": ""
+            }
+          ],
+          "children": [],
+          "instances": []
+        },
+        {
+          "objectInfo": {
+            "indexPath": "NMC.FactoryStateMonitor",
+            "keyPath": "NMC.FactoryStateMonitor",
+            "name": "2",
+            "key": "DMZ",
+            "attributes": {
+              "instance": true
+            },
+            "state": "ready",
+            "parameterCount": 3,
+            "childCount": 0,
+            "instanceCount": 0
+          },
+          "functions": [],
+          "parameters": [
+            {
+              "name": "Path",
+              "type": "string",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": "Firewall.DMZ"
+            },
+            {
+              "name": "Param",
+              "type": "string",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": ""
+            },
+            {
+              "name": "Default_value",
+              "type": "string",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": ""
+            }
+          ],
+          "children": [],
+          "instances": []
+        },
+        {
+          "objectInfo": {
+            "indexPath": "NMC.FactoryStateMonitor",
+            "keyPath": "NMC.FactoryStateMonitor",
+            "name": "3",
+            "key": "Mode",
+            "attributes": {
+              "instance": true
+            },
+            "state": "ready",
+            "parameterCount": 3,
+            "childCount": 0,
+            "instanceCount": 0
+          },
+          "functions": [],
+          "parameters": [
+            {
+              "name": "Path",
+              "type": "string",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": "DNS"
+            },
+            {
+              "name": "Param",
+              "type": "string",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": "Mode"
+            },
+            {
+              "name": "Default_value",
+              "type": "string",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": "Dynamic"
+            }
+          ],
+          "children": [],
+          "instances": []
+        },
+        {
+          "objectInfo": {
+            "indexPath": "NMC.FactoryStateMonitor",
+            "keyPath": "NMC.FactoryStateMonitor",
+            "name": "5",
+            "key": "UPnP-IGD",
+            "attributes": {
+              "instance": true
+            },
+            "state": "ready",
+            "parameterCount": 3,
+            "childCount": 0,
+            "instanceCount": 0
+          },
+          "functions": [],
+          "parameters": [
+            {
+              "name": "Path",
+              "type": "string",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": "UPnP-IGD"
+            },
+            {
+              "name": "Param",
+              "type": "string",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": "Enable"
+            },
+            {
+              "name": "Default_value",
+              "type": "string",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": "1"
+            }
+          ],
+          "children": [],
+          "instances": []
+        },
+        {
+          "objectInfo": {
+            "indexPath": "NMC.FactoryStateMonitor",
+            "keyPath": "NMC.FactoryStateMonitor",
+            "name": "6",
+            "key": "SIP-Trunk1",
+            "attributes": {
+              "instance": true
+            },
+            "state": "ready",
+            "parameterCount": 3,
+            "childCount": 0,
+            "instanceCount": 0
+          },
+          "functions": [],
+          "parameters": [
+            {
+              "name": "Path",
+              "type": "string",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": "VoiceService.VoiceApplication.VoiceProfile.SIP-Trunk1"
+            },
+            {
+              "name": "Param",
+              "type": "string",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": "Enable"
+            },
+            {
+              "name": "Default_value",
+              "type": "string",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": "Disabled"
+            }
+          ],
+          "children": [],
+          "instances": []
+        },
+        {
+          "objectInfo": {
+            "indexPath": "NMC.FactoryStateMonitor",
+            "keyPath": "NMC.FactoryStateMonitor",
+            "name": "7",
+            "key": "SIP-Trunk2",
+            "attributes": {
+              "instance": true
+            },
+            "state": "ready",
+            "parameterCount": 3,
+            "childCount": 0,
+            "instanceCount": 0
+          },
+          "functions": [],
+          "parameters": [
+            {
+              "name": "Path",
+              "type": "string",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": "VoiceService.VoiceApplication.VoiceProfile.SIP-Trunk2"
+            },
+            {
+              "name": "Param",
+              "type": "string",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": "Enable"
+            },
+            {
+              "name": "Default_value",
+              "type": "string",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": "Disabled"
+            }
+          ],
+          "children": [],
+          "instances": []
+        },
+        {
+          "objectInfo": {
+            "indexPath": "NMC.FactoryStateMonitor",
+            "keyPath": "NMC.FactoryStateMonitor",
+            "name": "8",
+            "key": "SIP-Trunk3",
+            "attributes": {
+              "instance": true
+            },
+            "state": "ready",
+            "parameterCount": 3,
+            "childCount": 0,
+            "instanceCount": 0
+          },
+          "functions": [],
+          "parameters": [
+            {
+              "name": "Path",
+              "type": "string",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": "VoiceService.VoiceApplication.VoiceProfile.SIP-Trunk4"
+            },
+            {
+              "name": "Param",
+              "type": "string",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": "Enable"
+            },
+            {
+              "name": "Default_value",
+              "type": "string",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": "Disabled"
+            }
+          ],
+          "children": [],
+          "instances": []
+        },
+        {
+          "objectInfo": {
+            "indexPath": "NMC.FactoryStateMonitor",
+            "keyPath": "NMC.FactoryStateMonitor",
+            "name": "10",
+            "key": "MinAddress",
+            "attributes": {
+              "instance": true
+            },
+            "state": "ready",
+            "parameterCount": 3,
+            "childCount": 0,
+            "instanceCount": 0
+          },
+          "functions": [],
+          "parameters": [
+            {
+              "name": "Path",
+              "type": "string",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": "DHCPv4.Server.Pool.default"
+            },
+            {
+              "name": "Param",
+              "type": "string",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": "MinAddress"
+            },
+            {
+              "name": "Default_value",
+              "type": "string",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": "192.168.2.1"
+            }
+          ],
+          "children": [],
+          "instances": []
+        },
+        {
+          "objectInfo": {
+            "indexPath": "NMC.FactoryStateMonitor",
+            "keyPath": "NMC.FactoryStateMonitor",
+            "name": "20",
+            "key": "MaxAddress",
+            "attributes": {
+              "instance": true
+            },
+            "state": "ready",
+            "parameterCount": 3,
+            "childCount": 0,
+            "instanceCount": 0
+          },
+          "functions": [],
+          "parameters": [
+            {
+              "name": "Path",
+              "type": "string",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": "DHCPv4.Server.Pool.default"
+            },
+            {
+              "name": "Param",
+              "type": "string",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": "MaxAddress"
+            },
+            {
+              "name": "Default_value",
+              "type": "string",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": "192.168.2.200"
+            }
+          ],
+          "children": [],
+          "instances": []
+        },
+        {
+          "objectInfo": {
+            "indexPath": "NMC.FactoryStateMonitor",
+            "keyPath": "NMC.FactoryStateMonitor",
+            "name": "21",
+            "key": "UpnpPortForwardingEnable",
+            "attributes": {
+              "instance": true
+            },
+            "state": "ready",
+            "parameterCount": 3,
+            "childCount": 0,
+            "instanceCount": 0
+          },
+          "functions": [],
+          "parameters": [
+            {
+              "name": "Path",
+              "type": "string",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": "Firewall"
+            },
+            {
+              "name": "Param",
+              "type": "string",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": "UpnpPortForwardingEnable"
+            },
+            {
+              "name": "Default_value",
+              "type": "string",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": "0"
+            }
+          ],
+          "children": [],
+          "instances": []
+        }
+      ]
+    },
+    {
+      "objectInfo": {
+        "indexPath": "NMC",
+        "keyPath": "NMC",
+        "name": "Error",
+        "key": "Error",
+        "attributes": {
+          "persistent": true
+        },
+        "state": "ready",
+        "parameterCount": 2,
+        "childCount": 0,
+        "instanceCount": 0
+      },
+      "functions": [
+        {
+          "name": "getPrimaryErrorCode",
+          "type": "string",
+          "attributes": {},
+          "arguments": []
+        }
+      ],
+      "parameters": [
+        {
+          "name": "ErrorID",
+          "type": "string",
+          "attributes": {},
+          "state": "ready",
+          "value": ""
+        },
+        {
+          "name": "Redirect",
+          "type": "bool",
+          "attributes": {
+            "persistent": true
+          },
+          "state": "ready",
+          "value": false
+        }
+      ],
+      "children": [],
+      "instances": []
+    },
+    {
+      "objectInfo": {
+        "indexPath": "NMC",
+        "keyPath": "NMC",
+        "name": "ToD",
+        "key": "ToD",
+        "attributes": {
+          "persistent": true
+        },
+        "state": "ready",
+        "parameterCount": 2,
+        "childCount": 0,
+        "instanceCount": 0
+      },
+      "functions": [],
+      "parameters": [
+        {
+          "name": "Redirect",
+          "type": "bool",
+          "attributes": {
+            "persistent": true
+          },
+          "state": "ready",
+          "value": true
+        },
+        {
+          "name": "RedirectionURL",
+          "type": "string",
+          "attributes": {
+            "persistent": true
+          },
+          "state": "ready",
+          "value": "/captivePortal.html?mac=$M$&errorcode=Error_11"
+        }
+      ],
+      "children": [],
+      "instances": []
+    },
+    {
+      "objectInfo": {
+        "indexPath": "NMC",
+        "keyPath": "NMC",
+        "name": "MST",
+        "key": "MST",
+        "attributes": {
+          "persistent": true
+        },
+        "state": "ready",
+        "parameterCount": 2,
+        "childCount": 0,
+        "instanceCount": 0
+      },
+      "functions": [],
+      "parameters": [
+        {
+          "name": "Redirect",
+          "type": "bool",
+          "attributes": {
+            "persistent": true
+          },
+          "state": "ready",
+          "value": true
+        },
+        {
+          "name": "RedirectionURL",
+          "type": "string",
+          "attributes": {
+            "persistent": true
+          },
+          "state": "ready",
+          "value": "/captivePortal.html?mac=$M$&errorcode=Error_13"
+        }
+      ],
+      "children": [],
+      "instances": []
+    },
+    {
+      "objectInfo": {
+        "indexPath": "NMC",
+        "keyPath": "NMC",
+        "name": "GlobalBlock",
+        "key": "GlobalBlock",
+        "attributes": {
+          "persistent": true
+        },
+        "state": "ready",
+        "parameterCount": 2,
+        "childCount": 0,
+        "instanceCount": 0
+      },
+      "functions": [],
+      "parameters": [
+        {
+          "name": "Redirect",
+          "type": "bool",
+          "attributes": {
+            "persistent": true
+          },
+          "state": "ready",
+          "value": true
+        },
+        {
+          "name": "RedirectionURL",
+          "type": "string",
+          "attributes": {
+            "persistent": true
+          },
+          "state": "ready",
+          "value": "/captivePortal.html?mac=$M$&errorcode=Error_14"
+        }
+      ],
+      "children": [],
+      "instances": []
+    },
+    {
+      "objectInfo": {
+        "indexPath": "NMC",
+        "keyPath": "NMC",
+        "name": "SecgwBlockDevices",
+        "key": "SecgwBlockDevices",
+        "attributes": {
+          "persistent": true
+        },
+        "state": "ready",
+        "parameterCount": 2,
+        "childCount": 0,
+        "instanceCount": 0
+      },
+      "functions": [],
+      "parameters": [
+        {
+          "name": "Redirect",
+          "type": "bool",
+          "attributes": {
+            "persistent": true
+          },
+          "state": "ready",
+          "value": true
+        },
+        {
+          "name": "RedirectionURL",
+          "type": "string",
+          "attributes": {
+            "persistent": true
+          },
+          "state": "ready",
+          "value": "/captivePortal.html?mac=$M$&errorcode=Error_15"
+        }
+      ],
+      "children": [],
+      "instances": []
+    },
+    {
+      "objectInfo": {
+        "indexPath": "NMC",
+        "keyPath": "NMC",
+        "name": "CaptivePortal",
+        "key": "CaptivePortal",
+        "attributes": {
+          "persistent": true
+        },
+        "state": "ready",
+        "parameterCount": 6,
+        "childCount": 1,
+        "instanceCount": 0
+      },
+      "functions": [
+        {
+          "name": "getBlockedURLs",
+          "type": "void",
+          "attributes": {},
+          "arguments": [
+            {
+              "name": "urls",
+              "type": "list",
+              "attributes": {
+                "out": true
+              }
+            },
+            {
+              "name": "counters",
+              "type": "map",
+              "attributes": {
+                "out": true
+              }
+            }
+          ]
+        },
+        {
+          "name": "setBlockEventsEnable",
+          "type": "void",
+          "attributes": {},
+          "arguments": [
+            {
+              "name": "enable",
+              "type": "bool",
+              "attributes": {
+                "mandatory": true
+              }
+            }
+          ]
+        },
+        {
+          "name": "getBlockEventsEnable",
+          "type": "bool",
+          "attributes": {},
+          "arguments": []
+        },
+        {
+          "name": "setBlockListSize",
+          "type": "void",
+          "attributes": {},
+          "arguments": [
+            {
+              "name": "size",
+              "type": "uint32t",
+              "attributes": {
+                "mandatory": true
+              }
+            }
+          ]
+        },
+        {
+          "name": "getBlockListSize",
+          "type": "uint32t",
+          "attributes": {},
+          "arguments": []
+        },
+        {
+          "name": "resetBlockedUrlsList",
+          "type": "void",
+          "attributes": {},
+          "arguments": []
+        },
+        {
+          "name": "addBlockedURLsList",
+          "type": "void",
+          "attributes": {},
+          "arguments": [
+            {
+              "name": "URL",
+              "type": "string",
+              "attributes": {
+                "mandatory": true
+              }
+            }
+          ]
+        }
+      ],
+      "parameters": [
+        {
+          "name": "Enabled",
+          "type": "bool",
+          "attributes": {
+            "persistent": true
+          },
+          "state": "ready",
+          "value": true
+        },
+        {
+          "name": "EventsEnable",
+          "type": "bool",
+          "attributes": {
+            "persistent": true
+          },
+          "state": "ready",
+          "value": true
+        },
+        {
+          "name": "EventsDeviceExpression",
+          "type": "string",
+          "attributes": {
+            "persistent": true
+          },
+          "state": "ready",
+          "value": "lan and physical and not self"
+        },
+        {
+          "name": "BlockEventsEnable",
+          "type": "bool",
+          "attributes": {
+            "persistent": true
+          },
+          "state": "ready",
+          "value": false
+        },
+        {
+          "name": "BlockListSize",
+          "type": "uint32",
+          "attributes": {
+            "persistent": true
+          },
+          "state": "ready",
+          "value": 300
+        },
+        {
+          "name": "URLWhitelistEnable",
+          "type": "bool",
+          "attributes": {
+            "persistent": true
+          },
+          "state": "ready",
+          "value": false
+        }
+      ],
+      "children": [
+        {
+          "objectInfo": {
+            "indexPath": "NMC.CaptivePortal",
+            "keyPath": "NMC.CaptivePortal",
+            "name": "Counter",
+            "key": "Counter",
+            "attributes": {
+              "persistent": true
+            },
+            "state": "ready",
+            "parameterCount": 3,
+            "childCount": 0,
+            "instanceCount": 0
+          },
+          "functions": [],
+          "parameters": [
+            {
+              "name": "Total",
+              "type": "uint32",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": 0
+            },
+            {
+              "name": "Day",
+              "type": "uint32",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": 0
+            },
+            {
+              "name": "LastLog",
+              "type": "date_time",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "0001-01-01T00:00:00Z"
+            }
+          ],
+          "children": [],
+          "instances": []
+        }
+      ],
+      "instances": []
+    },
+    {
+      "objectInfo": {
+        "indexPath": "NMC",
+        "keyPath": "NMC",
+        "name": "Debug",
+        "key": "Debug",
+        "attributes": {
+          "persistent": true
+        },
+        "state": "ready",
+        "parameterCount": 6,
+        "childCount": 2,
+        "instanceCount": 0
+      },
+      "functions": [],
+      "parameters": [],
+      "children": [
+        {
+          "objectInfo": {
+            "indexPath": "NMC.Debug",
+            "keyPath": "NMC.Debug",
+            "name": "DebugFile",
+            "key": "DebugFile",
+            "attributes": {
+              "persistent": true
+            },
+            "state": "ready",
+            "parameterCount": 2,
+            "childCount": 0,
+            "instanceCount": 0
+          },
+          "functions": [],
+          "parameters": [
+            {
+              "name": "GenerateFile",
+              "type": "bool",
+              "attributes": {
+                "persistent": true
+              },
+              "state": "ready",
+              "value": false
+            },
+            {
+              "name": "Status",
+              "type": "string",
+              "attributes": {
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "Idle",
+              "validator": [
+                "Idle",
+                "Generating",
+                "Generated",
+                "Error"
+              ]
+            }
+          ],
+          "children": [],
+          "instances": []
+        }
+      ],
+      "instances": []
+    },
+    {
+      "objectInfo": {
+        "indexPath": "NMC",
+        "keyPath": "NMC",
+        "name": "Guest",
+        "key": "Guest",
+        "attributes": {
+          "persistent": true
+        },
+        "state": "ready",
+        "parameterCount": 9,
+        "childCount": 0,
+        "instanceCount": 0
+      },
+      "functions": [
+        {
+          "name": "setGuestParam",
+          "type": "void",
+          "attributes": {},
+          "arguments": [
+            {
+              "name": "Enable",
+              "type": "bool",
+              "attributes": {
+                "in": true
+              }
+            },
+            {
+              "name": "Address",
+              "type": "string",
+              "attributes": {
+                "in": true
+              }
+            },
+            {
+              "name": "Netmask",
+              "type": "string",
+              "attributes": {
+                "in": true
+              }
+            },
+            {
+              "name": "DHCPEnable",
+              "type": "bool",
+              "attributes": {
+                "in": true
+              }
+            },
+            {
+              "name": "DHCPMinAddress",
+              "type": "string",
+              "attributes": {
+                "in": true
+              }
+            },
+            {
+              "name": "DHCPMaxAddress",
+              "type": "string",
+              "attributes": {
+                "in": true
+              }
+            },
+            {
+              "name": "BandwidthLimitation",
+              "type": "uint32",
+              "attributes": {
+                "in": true
+              }
+            },
+            {
+              "name": "LeaseTime",
+              "type": "uint32",
+              "attributes": {
+                "in": true
+              }
+            }
+          ]
+        },
+        {
+          "name": "getGuestParam",
+          "type": "void",
+          "attributes": {},
+          "arguments": [
+            {
+              "name": "Enable",
+              "type": "bool",
+              "attributes": {
+                "out": true
+              }
+            },
+            {
+              "name": "Status",
+              "type": "string",
+              "attributes": {
+                "out": true
+              }
+            },
+            {
+              "name": "Address",
+              "type": "string",
+              "attributes": {
+                "out": true
+              }
+            },
+            {
+              "name": "Netmask",
+              "type": "string",
+              "attributes": {
+                "out": true
+              }
+            },
+            {
+              "name": "DHCPEnable",
+              "type": "bool",
+              "attributes": {
+                "out": true
+              }
+            },
+            {
+              "name": "DHCPMinAddress",
+              "type": "string",
+              "attributes": {
+                "out": true
+              }
+            },
+            {
+              "name": "DHCPMaxAddress",
+              "type": "string",
+              "attributes": {
+                "out": true
+              }
+            },
+            {
+              "name": "BandwidthLimitation",
+              "type": "uint32",
+              "attributes": {
+                "out": true
+              }
+            },
+            {
+              "name": "LeaseTime",
+              "type": "uint32",
+              "attributes": {
+                "out": true
+              }
+            }
+          ]
+        }
+      ],
+      "parameters": [
+        {
+          "name": "Enable",
+          "type": "bool",
+          "attributes": {
+            "persistent": true
+          },
+          "state": "ready",
+          "value": true
+        },
+        {
+          "name": "Status",
+          "type": "string",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": "Disabled",
+          "validator": [
+            "Disabled",
+            "Enabled"
+          ]
+        },
+        {
+          "name": "BandwidthLimitation",
+          "type": "uint32",
+          "attributes": {
+            "persistent": true
+          },
+          "state": "ready",
+          "value": 0
+        },
+        {
+          "name": "Address",
+          "type": "string",
+          "attributes": {},
+          "state": "ready",
+          "value": "192.168.3.254"
+        },
+        {
+          "name": "Netmask",
+          "type": "string",
+          "attributes": {},
+          "state": "ready",
+          "value": "255.255.255.0"
+        },
+        {
+          "name": "DHCPEnable",
+          "type": "bool",
+          "attributes": {},
+          "state": "ready",
+          "value": true
+        },
+        {
+          "name": "DHCPMinAddress",
+          "type": "string",
+          "attributes": {},
+          "state": "ready",
+          "value": "192.168.3.1"
+        },
+        {
+          "name": "DHCPMaxAddress",
+          "type": "string",
+          "attributes": {},
+          "state": "ready",
+          "value": "192.168.3.32"
+        },
+        {
+          "name": "LeaseTime",
+          "type": "uint32",
+          "attributes": {},
+          "state": "ready",
+          "value": 14400
+        }
+      ],
+      "children": [],
+      "instances": []
+    },
+    {
+      "objectInfo": {
+        "indexPath": "NMC",
+        "keyPath": "NMC",
+        "name": "Migration",
+        "key": "Migration",
+        "attributes": {
+          "persistent": true
+        },
+        "state": "ready",
+        "parameterCount": 4,
+        "childCount": 0,
+        "instanceCount": 0
+      },
+      "functions": [
+        {
+          "name": "ScheduleMigration",
+          "type": "void",
+          "attributes": {},
+          "arguments": []
+        }
+      ],
+      "parameters": [
+        {
+          "name": "Migrated",
+          "type": "bool",
+          "attributes": {
+            "persistent": true
+          },
+          "state": "ready",
+          "value": true
+        },
+        {
+          "name": "MigratedDuringThisBoot",
+          "type": "bool",
+          "attributes": {
+            "persistent": true
+          },
+          "state": "ready",
+          "value": false
+        },
+        {
+          "name": "SWVersion",
+          "type": "string",
+          "attributes": {
+            "persistent": true
+          },
+          "state": "ready",
+          "value": "V12.C.23.04.38"
+        },
+        {
+          "name": "NumberOfMigratedParameters",
+          "type": "uint32",
+          "attributes": {
+            "persistent": true
+          },
+          "state": "ready",
+          "value": 141
+        }
+      ],
+      "children": [],
+      "instances": []
+    },
+    {
+      "objectInfo": {
+        "indexPath": "NMC",
+        "keyPath": "NMC",
+        "name": "QoS",
+        "key": "QoS",
+        "attributes": {
+          "persistent": true
+        },
+        "state": "ready",
+        "parameterCount": 1,
+        "childCount": 0,
+        "instanceCount": 0
+      },
+      "functions": [],
+      "parameters": [
+        {
+          "name": "GlobalUpstream",
+          "type": "int32",
+          "attributes": {
+            "persistent": true
+          },
+          "state": "ready",
+          "value": 0
+        }
+      ],
+      "children": [],
+      "instances": []
+    },
+    {
+      "objectInfo": {
+        "indexPath": "NMC",
+        "keyPath": "NMC",
+        "name": "Reboot",
+        "key": "Reboot",
+        "attributes": {
+          "persistent": true
+        },
+        "state": "ready",
+        "parameterCount": 6,
+        "childCount": 1,
+        "instanceCount": 0
+      },
+      "functions": [
+        {
+          "name": "flush",
+          "type": "void",
+          "attributes": {},
+          "arguments": []
+        }
+      ],
+      "parameters": [
+        {
+          "name": "Flush",
+          "type": "bool",
+          "attributes": {},
+          "state": "ready",
+          "value": false
+        },
+        {
+          "name": "BootCounter",
+          "type": "uint32",
+          "attributes": {
+            "read_only": true,
+            "persistent": true
+          },
+          "state": "ready",
+          "value": 3
+        },
+        {
+          "name": "WatchdogRebootCounter",
+          "type": "uint32",
+          "attributes": {
+            "read_only": true,
+            "persistent": true
+          },
+          "state": "ready",
+          "value": 1
+        },
+        {
+          "name": "RebootSinceLastUpgrade",
+          "type": "uint32",
+          "attributes": {
+            "read_only": true,
+            "persistent": true
+          },
+          "state": "ready",
+          "value": 2
+        },
+        {
+          "name": "RebootMaxDuration",
+          "type": "uint32",
+          "attributes": {
+            "persistent": true
+          },
+          "state": "ready",
+          "value": 0
+        },
+        {
+          "name": "ForceRebootDuration",
+          "type": "uint16",
+          "attributes": {
+            "persistent": true
+          },
+          "state": "ready",
+          "value": 300
+        }
+      ],
+      "children": [
+        {
+          "objectInfo": {
+            "indexPath": "NMC.Reboot",
+            "keyPath": "NMC.Reboot",
+            "name": "Reboot",
+            "key": "Reboot",
+            "attributes": {
+              "read_only": true,
+              "template": true,
+              "persistent": true
+            },
+            "state": "ready",
+            "parameterCount": 4,
+            "childCount": 0,
+            "instanceCount": 3
+          },
+          "templateInfo": {
+            "maxInstances": 4294967295
+          },
+          "functions": [],
+          "parameters": [
+            {
+              "name": "BootDate",
+              "type": "date_time",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "0001-01-01T00:00:00Z"
+            },
+            {
+              "name": "BootReason",
+              "type": "string",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "POR",
+              "validator": [
+                "POR",
+                "Ext.HW",
+                "Watchdog",
+                "NMC",
+                "WakeUp",
+                "PCIE",
+                "ERROR",
+                "TimedReboot",
+                "Unsupported",
+                "Oops"
+              ]
+            },
+            {
+              "name": "ShutdownDate",
+              "type": "date_time",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "0001-01-01T00:00:00Z"
+            },
+            {
+              "name": "ShutdownReason",
+              "type": "string",
+              "attributes": {
+                "read_only": true,
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "",
+              "validator": {
+                "max": "19"
+              }
+            }
+          ],
+          "children": [],
+          "instances": [
+            {
+              "objectInfo": {
+                "indexPath": "NMC.Reboot.Reboot",
+                "keyPath": "NMC.Reboot.Reboot",
+                "name": "1",
+                "key": "1",
+                "attributes": {
+                  "instance": true,
+                  "persistent": true
+                },
+                "state": "ready",
+                "parameterCount": 4,
+                "childCount": 0,
+                "instanceCount": 0
+              },
+              "functions": [],
+              "parameters": [
+                {
+                  "name": "BootDate",
+                  "type": "date_time",
+                  "attributes": {
+                    "read_only": true,
+                    "persistent": true
+                  },
+                  "state": "ready",
+                  "value": "2026-08-22T09:13:41Z"
+                },
+                {
+                  "name": "BootReason",
+                  "type": "string",
+                  "attributes": {
+                    "read_only": true,
+                    "persistent": true
+                  },
+                  "state": "ready",
+                  "value": "Watchdog",
+                  "validator": [
+                    "POR",
+                    "Ext.HW",
+                    "Watchdog",
+                    "NMC",
+                    "WakeUp",
+                    "PCIE",
+                    "ERROR",
+                    "TimedReboot",
+                    "Unsupported",
+                    "Oops"
+                  ]
+                },
+                {
+                  "name": "ShutdownDate",
+                  "type": "date_time",
+                  "attributes": {
+                    "read_only": true,
+                    "persistent": true
+                  },
+                  "state": "ready",
+                  "value": "0001-01-01T00:00:00Z"
+                },
+                {
+                  "name": "ShutdownReason",
+                  "type": "string",
+                  "attributes": {
+                    "read_only": true,
+                    "persistent": true
+                  },
+                  "state": "ready",
+                  "value": "",
+                  "validator": {
+                    "max": "19"
+                  }
+                }
+              ],
+              "children": [],
+              "instances": []
+            },
+            {
+              "objectInfo": {
+                "indexPath": "NMC.Reboot.Reboot",
+                "keyPath": "NMC.Reboot.Reboot",
+                "name": "2",
+                "key": "2",
+                "attributes": {
+                  "instance": true,
+                  "persistent": true
+                },
+                "state": "ready",
+                "parameterCount": 4,
+                "childCount": 0,
+                "instanceCount": 0
+              },
+              "functions": [],
+              "parameters": [
+                {
+                  "name": "BootDate",
+                  "type": "date_time",
+                  "attributes": {
+                    "read_only": true,
+                    "persistent": true
+                  },
+                  "state": "ready",
+                  "value": "2026-09-29T17:35:30Z"
+                },
+                {
+                  "name": "BootReason",
+                  "type": "string",
+                  "attributes": {
+                    "read_only": true,
+                    "persistent": true
+                  },
+                  "state": "ready",
+                  "value": "POR",
+                  "validator": [
+                    "POR",
+                    "Ext.HW",
+                    "Watchdog",
+                    "NMC",
+                    "WakeUp",
+                    "PCIE",
+                    "ERROR",
+                    "TimedReboot",
+                    "Unsupported",
+                    "Oops"
+                  ]
+                },
+                {
+                  "name": "ShutdownDate",
+                  "type": "date_time",
+                  "attributes": {
+                    "read_only": true,
+                    "persistent": true
+                  },
+                  "state": "ready",
+                  "value": "2026-10-12T10:17:18Z"
+                },
+                {
+                  "name": "ShutdownReason",
+                  "type": "string",
+                  "attributes": {
+                    "read_only": true,
+                    "persistent": true
+                  },
+                  "state": "ready",
+                  "value": "WebUI reboot",
+                  "validator": {
+                    "max": "19"
+                  }
+                }
+              ],
+              "children": [],
+              "instances": []
+            },
+            {
+              "objectInfo": {
+                "indexPath": "NMC.Reboot.Reboot",
+                "keyPath": "NMC.Reboot.Reboot",
+                "name": "3",
+                "key": "3",
+                "attributes": {
+                  "instance": true,
+                  "persistent": true
+                },
+                "state": "ready",
+                "parameterCount": 4,
+                "childCount": 0,
+                "instanceCount": 0
+              },
+              "functions": [],
+              "parameters": [
+                {
+                  "name": "BootDate",
+                  "type": "date_time",
+                  "attributes": {
+                    "read_only": true,
+                    "persistent": true
+                  },
+                  "state": "ready",
+                  "value": "2026-10-12T10:17:58Z"
+                },
+                {
+                  "name": "BootReason",
+                  "type": "string",
+                  "attributes": {
+                    "read_only": true,
+                    "persistent": true
+                  },
+                  "state": "ready",
+                  "value": "NMC",
+                  "validator": [
+                    "POR",
+                    "Ext.HW",
+                    "Watchdog",
+                    "NMC",
+                    "WakeUp",
+                    "PCIE",
+                    "ERROR",
+                    "TimedReboot",
+                    "Unsupported",
+                    "Oops"
+                  ]
+                },
+                {
+                  "name": "ShutdownDate",
+                  "type": "date_time",
+                  "attributes": {
+                    "read_only": true,
+                    "persistent": true
+                  },
+                  "state": "ready",
+                  "value": "0001-01-01T00:00:00Z"
+                },
+                {
+                  "name": "ShutdownReason",
+                  "type": "string",
+                  "attributes": {
+                    "read_only": true,
+                    "persistent": true
+                  },
+                  "state": "ready",
+                  "value": "",
+                  "validator": {
+                    "max": "19"
+                  }
+                }
+              ],
+              "children": [],
+              "instances": []
+            }
+          ]
+        }
+      ],
+      "instances": []
+    },
+    {
+      "objectInfo": {
+        "indexPath": "NMC",
+        "keyPath": "NMC",
+        "name": "Autodetect",
+        "key": "Autodetect",
+        "attributes": {
+          "persistent": true
+        },
+        "state": "ready",
+        "parameterCount": 1,
+        "childCount": 0,
+        "instanceCount": 0
+      },
+      "functions": [],
+      "parameters": [],
+      "children": [],
+      "instances": []
+    },
+    {
+      "objectInfo": {
+        "indexPath": "NMC",
+        "keyPath": "NMC",
+        "name": "LAN",
+        "key": "LAN",
+        "attributes": {
+          "persistent": true
+        },
+        "state": "ready",
+        "parameterCount": 0,
+        "childCount": 1,
+        "instanceCount": 0
+      },
+      "functions": [
+        {
+          "name": "addStaticRoute",
+          "type": "void",
+          "attributes": {},
+          "arguments": [
+            {
+              "name": "Name",
+              "type": "string",
+              "attributes": {
+                "in": true,
+                "mandatory": true
+              }
+            },
+            {
+              "name": "Dst",
+              "type": "string",
+              "attributes": {
+                "in": true,
+                "mandatory": true
+              }
+            },
+            {
+              "name": "DstLen",
+              "type": "uint8",
+              "attributes": {
+                "in": true,
+                "mandatory": true
+              }
+            },
+            {
+              "name": "Gateway",
+              "type": "string",
+              "attributes": {
+                "in": true,
+                "mandatory": true
+              }
+            },
+            {
+              "name": "Enable",
+              "type": "bool",
+              "attributes": {
+                "in": true
+              }
+            },
+            {
+              "name": "Priority",
+              "type": "int32",
+              "attributes": {
+                "in": true
+              }
+            },
+            {
+              "name": "MTU",
+              "type": "uint32",
+              "attributes": {
+                "in": true
+              }
+            }
+          ]
+        },
+        {
+          "name": "deleteStaticRoute",
+          "type": "void",
+          "attributes": {},
+          "arguments": [
+            {
+              "name": "Name",
+              "type": "string",
+              "attributes": {
+                "in": true,
+                "mandatory": true
+              }
+            }
+          ]
+        },
+        {
+          "name": "getStaticRoutes",
+          "type": "staticroute_t",
+          "attributes": {},
+          "arguments": []
+        }
+      ],
+      "parameters": [],
+      "children": [
+        {
+          "objectInfo": {
+            "indexPath": "NMC.LAN",
+            "keyPath": "NMC.LAN",
+            "name": "IPv4Route",
+            "key": "IPv4Route",
+            "attributes": {
+              "template": true,
+              "persistent": true
+            },
+            "state": "ready",
+            "parameterCount": 7,
+            "childCount": 0,
+            "instanceCount": 0
+          },
+          "templateInfo": {
+            "maxInstances": 4294967295
+          },
+          "functions": [],
+          "parameters": [
+            {
+              "name": "Enable",
+              "type": "bool",
+              "attributes": {
+                "persistent": true
+              },
+              "state": "ready",
+              "value": false
+            },
+            {
+              "name": "Status",
+              "type": "string",
+              "attributes": {},
+              "state": "ready",
+              "value": "Disabled",
+              "validator": [
+                "Disabled",
+                "Bound",
+                "Error"
+              ]
+            },
+            {
+              "name": "DstLen",
+              "type": "uint32",
+              "attributes": {
+                "persistent": true
+              },
+              "state": "ready",
+              "value": 24,
+              "validator": {
+                "min": "8",
+                "max": "32"
+              }
+            },
+            {
+              "name": "Dst",
+              "type": "string",
+              "attributes": {
+                "persistent": true
+              },
+              "state": "ready",
+              "value": ""
+            },
+            {
+              "name": "Priority",
+              "type": "int32",
+              "attributes": {
+                "persistent": true
+              },
+              "state": "ready",
+              "value": 0
+            },
+            {
+              "name": "Gateway",
+              "type": "string",
+              "attributes": {
+                "persistent": true
+              },
+              "state": "ready",
+              "value": ""
+            },
+            {
+              "name": "MTU",
+              "type": "uint32",
+              "attributes": {
+                "persistent": true
+              },
+              "state": "ready",
+              "value": 1500,
+              "validator": {
+                "min": "1"
+              }
+            }
+          ],
+          "children": [],
+          "instances": []
+        }
+      ],
+      "instances": []
+    },
+    {
+      "objectInfo": {
+        "indexPath": "NMC",
+        "keyPath": "NMC",
+        "name": "VPN",
+        "key": "VPN",
+        "attributes": {},
+        "state": "ready",
+        "parameterCount": 0,
+        "childCount": 1,
+        "instanceCount": 0
+      },
+      "functions": [],
+      "parameters": [],
+      "children": [
+        {
+          "objectInfo": {
+            "indexPath": "NMC.VPN",
+            "keyPath": "NMC.VPN",
+            "name": "FWServices",
+            "key": "FWServices",
+            "attributes": {
+              "read_only": true,
+              "template": true
+            },
+            "state": "ready",
+            "parameterCount": 1,
+            "childCount": 0,
+            "instanceCount": 1
+          },
+          "templateInfo": {
+            "maxInstances": 4294967295
+          },
+          "functions": [],
+          "parameters": [
+            {
+              "name": "Name",
+              "type": "string",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": ""
+            }
+          ],
+          "children": [],
+          "instances": [
+            {
+              "objectInfo": {
+                "indexPath": "NMC.VPN.FWServices",
+                "keyPath": "NMC.VPN.FWServices",
+                "name": "1",
+                "key": "samba",
+                "attributes": {
+                  "instance": true
+                },
+                "state": "ready",
+                "parameterCount": 1,
+                "childCount": 0,
+                "instanceCount": 0
+              },
+              "functions": [],
+              "parameters": [
+                {
+                  "name": "Name",
+                  "type": "string",
+                  "attributes": {
+                    "read_only": true
+                  },
+                  "state": "ready",
+                  "value": "samba"
+                }
+              ],
+              "children": [],
+              "instances": []
+            }
+          ]
+        }
+      ],
+      "instances": []
+    },
+    {
+      "objectInfo": {
+        "indexPath": "NMC",
+        "keyPath": "NMC",
+        "name": "WlanTimer",
+        "key": "WlanTimer",
+        "attributes": {
+          "persistent": true
+        },
+        "state": "ready",
+        "parameterCount": 0,
+        "childCount": 0,
+        "instanceCount": 0
+      },
+      "functions": [
+        {
+          "name": "setActivationTimer",
+          "type": "void",
+          "attributes": {},
+          "arguments": [
+            {
+              "name": "InterfaceName",
+              "type": "string",
+              "attributes": {
+                "in": true
+              }
+            },
+            {
+              "name": "Timeout",
+              "type": "uint32",
+              "attributes": {
+                "in": true
+              }
+            }
+          ]
+        },
+        {
+          "name": "setActivationTimerSec",
+          "type": "void",
+          "attributes": {},
+          "arguments": [
+            {
+              "name": "InterfaceName",
+              "type": "string",
+              "attributes": {
+                "in": true
+              }
+            },
+            {
+              "name": "Timeout",
+              "type": "uint32",
+              "attributes": {
+                "in": true
+              }
+            }
+          ]
+        },
+        {
+          "name": "getActivationTimer",
+          "type": "uint32",
+          "attributes": {},
+          "arguments": [
+            {
+              "name": "InterfaceName",
+              "type": "string",
+              "attributes": {
+                "in": true
+              }
+            }
+          ]
+        },
+        {
+          "name": "disableActivationTimer",
+          "type": "void",
+          "attributes": {},
+          "arguments": [
+            {
+              "name": "InterfaceName",
+              "type": "string",
+              "attributes": {
+                "in": true
+              }
+            }
+          ]
+        }
+      ],
+      "parameters": [],
+      "children": [],
+      "instances": []
+    },
+    {
+      "objectInfo": {
+        "indexPath": "NMC",
+        "keyPath": "NMC",
+        "name": "WWAN",
+        "key": "WWAN",
+        "attributes": {
+          "persistent": true
+        },
+        "state": "ready",
+        "parameterCount": 13,
+        "childCount": 6,
+        "instanceCount": 0
+      },
+      "functions": [
+        {
+          "name": "getWWanMode",
+          "type": "string",
+          "attributes": {},
+          "arguments": []
+        }
+      ],
+      "parameters": [
+        {
+          "name": "Backup",
+          "type": "bool",
+          "attributes": {
+            "persistent": true
+          },
+          "state": "ready",
+          "value": true
+        },
+        {
+          "name": "BackupStatus",
+          "type": "string",
+          "attributes": {},
+          "state": "ready",
+          "value": "Idle",
+          "validator": [
+            "Idle",
+            "TimerStarted",
+            "WaitForConnection",
+            "Connected"
+          ]
+        },
+        {
+          "name": "NumberOfFailovers",
+          "type": "uint32",
+          "attributes": {},
+          "state": "ready",
+          "value": 0
+        },
+        {
+          "name": "BackupType",
+          "type": "string",
+          "attributes": {},
+          "state": "ready",
+          "value": "",
+          "validator": [
+            "",
+            "WWAN",
+            "UTDATA"
+          ]
+        },
+        {
+          "name": "EnableTethering",
+          "type": "bool",
+          "attributes": {
+            "persistent": true
+          },
+          "state": "ready",
+          "value": false
+        },
+        {
+          "name": "EthernetBackupInterface",
+          "type": "string",
+          "attributes": {
+            "persistent": true
+          },
+          "state": "ready",
+          "value": "",
+          "validator": {
+            "max": "16"
+          }
+        },
+        {
+          "name": "BondingImmediateStart",
+          "type": "bool",
+          "attributes": {
+            "persistent": true
+          },
+          "state": "ready",
+          "value": false
+        },
+        {
+          "name": "BackupTimer",
+          "type": "uint32",
+          "attributes": {
+            "persistent": true
+          },
+          "state": "ready",
+          "value": 30
+        },
+        {
+          "name": "BackupTimerAfterBoot",
+          "type": "uint32",
+          "attributes": {
+            "persistent": true
+          },
+          "state": "ready",
+          "value": 180
+        },
+        {
+          "name": "BackupPrimary",
+          "type": "bool",
+          "attributes": {
+            "persistent": true
+          },
+          "state": "ready",
+          "value": false
+        },
+        {
+          "name": "Mode",
+          "type": "string",
+          "attributes": {
+            "persistent": true
+          },
+          "state": "ready",
+          "value": "Enable",
+          "validator": [
+            "Enable",
+            "Disable",
+            "MPTCP",
+            "HybridAccess"
+          ]
+        },
+        {
+          "name": "CurrentMode",
+          "type": "string",
+          "attributes": {},
+          "state": "ready",
+          "value": "Disable",
+          "validator": [
+            "Enable",
+            "Disable",
+            "MPTCPactive",
+            "MPTCPdown",
+            "MPTCPnotoolkit",
+            "LTEfailover",
+            "NoToolkit",
+            "ToolkitServiceDown",
+            "ToolkitServiceUp"
+          ]
+        },
+        {
+          "name": "NumberOfToolkits",
+          "type": "uint32",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": 0
+        }
+      ],
+      "children": [
+        {
+          "objectInfo": {
+            "indexPath": "NMC.WWAN",
+            "keyPath": "NMC.WWAN",
+            "name": "Gateway",
+            "key": "Gateway",
+            "attributes": {
+              "persistent": true
+            },
+            "state": "ready",
+            "parameterCount": 13,
+            "childCount": 0,
+            "instanceCount": 0
+          },
+          "functions": [],
+          "parameters": [
+            {
+              "name": "IPAddress",
+              "type": "string",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": ""
+            },
+            {
+              "name": "Interface",
+              "type": "string",
+              "attributes": {
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "wwan",
+              "validator": {
+                "max": "16"
+              }
+            },
+            {
+              "name": "DetectedIPAddress",
+              "type": "string",
+              "attributes": {},
+              "state": "ready",
+              "value": ""
+            },
+            {
+              "name": "DeviceType",
+              "type": "string",
+              "attributes": {},
+              "state": "ready",
+              "value": ""
+            },
+            {
+              "name": "ConnectionType",
+              "type": "string",
+              "attributes": {},
+              "state": "ready",
+              "value": ""
+            },
+            {
+              "name": "Layer2Interface",
+              "type": "string",
+              "attributes": {},
+              "state": "ready",
+              "value": ""
+            },
+            {
+              "name": "PhysAddress",
+              "type": "string",
+              "attributes": {},
+              "state": "ready",
+              "value": ""
+            },
+            {
+              "name": "SignalStrength",
+              "type": "int32",
+              "attributes": {},
+              "state": "ready",
+              "value": 0
+            },
+            {
+              "name": "SerialNumber",
+              "type": "string",
+              "attributes": {
+                "persistent": true
+              },
+              "state": "ready",
+              "value": ""
+            },
+            {
+              "name": "ProductClass",
+              "type": "string",
+              "attributes": {
+                "persistent": true
+              },
+              "state": "ready",
+              "value": ""
+            },
+            {
+              "name": "OUI",
+              "type": "string",
+              "attributes": {
+                "persistent": true
+              },
+              "state": "ready",
+              "value": ""
+            },
+            {
+              "name": "LastModified",
+              "type": "date_time",
+              "attributes": {
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "0001-01-01T00:00:00Z"
+            },
+            {
+              "name": "ToolkitType",
+              "type": "string",
+              "attributes": {
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "",
+              "validator": [
+                "",
+                "4GToolkit",
+                "FMR5G"
+              ]
+            }
+          ],
+          "children": [],
+          "instances": []
+        },
+        {
+          "objectInfo": {
+            "indexPath": "NMC.WWAN",
+            "keyPath": "NMC.WWAN",
+            "name": "MPTCP",
+            "key": "MPTCP",
+            "attributes": {
+              "persistent": true
+            },
+            "state": "ready",
+            "parameterCount": 0,
+            "childCount": 1,
+            "instanceCount": 0
+          },
+          "functions": [],
+          "parameters": [],
+          "children": [
+            {
+              "objectInfo": {
+                "indexPath": "NMC.WWAN.MPTCP",
+                "keyPath": "NMC.WWAN.MPTCP",
+                "name": "Exception",
+                "key": "Exception",
+                "attributes": {
+                  "template": true,
+                  "persistent": true
+                },
+                "state": "ready",
+                "parameterCount": 1,
+                "childCount": 0,
+                "instanceCount": 0
+              },
+              "templateInfo": {
+                "maxInstances": 4294967295
+              },
+              "functions": [],
+              "parameters": [
+                {
+                  "name": "Tag",
+                  "type": "string",
+                  "attributes": {
+                    "persistent": true
+                  },
+                  "state": "ready",
+                  "value": ""
+                }
+              ],
+              "children": [],
+              "instances": []
+            }
+          ],
+          "instances": []
+        },
+        {
+          "objectInfo": {
+            "indexPath": "NMC.WWAN",
+            "keyPath": "NMC.WWAN",
+            "name": "Gobi",
+            "key": "Gobi",
+            "attributes": {
+              "persistent": true
+            },
+            "state": "ready",
+            "parameterCount": 2,
+            "childCount": 0,
+            "instanceCount": 0
+          },
+          "functions": [],
+          "parameters": [
+            {
+              "name": "Enable",
+              "type": "bool",
+              "attributes": {
+                "persistent": true
+              },
+              "state": "ready",
+              "value": false
+            },
+            {
+              "name": "VLANID",
+              "type": "uint32",
+              "attributes": {
+                "persistent": true
+              },
+              "state": "ready",
+              "value": 699
+            }
+          ],
+          "children": [],
+          "instances": []
+        },
+        {
+          "objectInfo": {
+            "indexPath": "NMC.WWAN",
+            "keyPath": "NMC.WWAN",
+            "name": "AccessPoint",
+            "key": "AccessPoint",
+            "attributes": {
+              "persistent": true
+            },
+            "state": "ready",
+            "parameterCount": 4,
+            "childCount": 0,
+            "instanceCount": 0
+          },
+          "functions": [],
+          "parameters": [
+            {
+              "name": "APN",
+              "type": "string",
+              "attributes": {
+                "persistent": true
+              },
+              "state": "ready",
+              "value": "basicinternet"
+            },
+            {
+              "name": "Username",
+              "type": "string",
+              "attributes": {
+                "persistent": true
+              },
+              "state": "ready",
+              "value": ""
+            },
+            {
+              "name": "Password",
+              "type": "string",
+              "attributes": {
+                "persistent": true
+              },
+              "state": "ready",
+              "value": ""
+            },
+            {
+              "name": "Duration",
+              "type": "uint32",
+              "attributes": {
+                "persistent": true
+              },
+              "state": "ready",
+              "value": 0,
+              "validator": {
+                "max": "180000"
+              }
+            }
+          ],
+          "children": [],
+          "instances": []
+        },
+        {
+          "objectInfo": {
+            "indexPath": "NMC.WWAN",
+            "keyPath": "NMC.WWAN",
+            "name": "FallbackAccessPoint",
+            "key": "FallbackAccessPoint",
+            "attributes": {
+              "persistent": true
+            },
+            "state": "ready",
+            "parameterCount": 5,
+            "childCount": 0,
+            "instanceCount": 0
+          },
+          "functions": [],
+          "parameters": [
+            {
+              "name": "Enable",
+              "type": "bool",
+              "attributes": {
+                "persistent": true
+              },
+              "state": "ready",
+              "value": false
+            },
+            {
+              "name": "APN",
+              "type": "string",
+              "attributes": {
+                "persistent": true
+              },
+              "state": "ready",
+              "value": ""
+            },
+            {
+              "name": "Username",
+              "type": "string",
+              "attributes": {
+                "persistent": true
+              },
+              "state": "ready",
+              "value": ""
+            },
+            {
+              "name": "Password",
+              "type": "string",
+              "attributes": {
+                "persistent": true
+              },
+              "state": "ready",
+              "value": ""
+            },
+            {
+              "name": "TriggersList",
+              "type": "string",
+              "attributes": {
+                "persistent": true
+              },
+              "state": "ready",
+              "value": ""
+            }
+          ],
+          "children": [],
+          "instances": []
+        },
+        {
+          "objectInfo": {
+            "indexPath": "NMC.WWAN",
+            "keyPath": "NMC.WWAN",
+            "name": "Toolkits",
+            "key": "Toolkits",
+            "attributes": {
+              "template": true
+            },
+            "state": "ready",
+            "parameterCount": 6,
+            "childCount": 0,
+            "instanceCount": 0
+          },
+          "templateInfo": {
+            "maxInstances": 4294967295
+          },
+          "functions": [],
+          "parameters": [
+            {
+              "name": "Key",
+              "type": "string",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": ""
+            },
+            {
+              "name": "IPAddress",
+              "type": "string",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": ""
+            },
+            {
+              "name": "PhysAddress",
+              "type": "string",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": ""
+            },
+            {
+              "name": "DeviceType",
+              "type": "string",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": ""
+            },
+            {
+              "name": "SerialNumber",
+              "type": "string",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": ""
+            },
+            {
+              "name": "ProductClass",
+              "type": "string",
+              "attributes": {
+                "read_only": true
+              },
+              "state": "ready",
+              "value": ""
+            }
+          ],
+          "children": [],
+          "instances": []
+        }
+      ],
+      "instances": []
+    }
+  ],
+  "instances": []
+}

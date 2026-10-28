@@ -1,0 +1,465 @@
+{
+  "objectInfo": {
+    "indexPath": "",
+    "keyPath": "",
+    "name": "DHCPv6",
+    "key": "DHCPv6",
+    "attributes": {
+      "persistent": true
+    },
+    "state": "ready",
+    "parameterCount": 0,
+    "childCount": 1,
+    "instanceCount": 0
+  },
+  "functions": [],
+  "parameters": [],
+  "children": [
+    {
+      "objectInfo": {
+        "indexPath": "DHCPv6",
+        "keyPath": "DHCPv6",
+        "name": "Server",
+        "key": "Server",
+        "attributes": {
+          "persistent": true
+        },
+        "state": "ready",
+        "parameterCount": 3,
+        "childCount": 2,
+        "instanceCount": 0
+      },
+      "functions": [
+        {
+          "name": "getPDPrefixLeases",
+          "type": "list",
+          "attributes": {},
+          "arguments": []
+        },
+        {
+          "name": "getPDPrefixInformation",
+          "type": "list",
+          "attributes": {},
+          "arguments": []
+        },
+        {
+          "name": "enableDHCPv6Server",
+          "type": "void",
+          "attributes": {},
+          "arguments": [
+            {
+              "name": "enable",
+              "type": "bool",
+              "attributes": {
+                "mandatory": true
+              }
+            }
+          ]
+        },
+        {
+          "name": "getDHCPv6ServerStatus",
+          "type": "string",
+          "attributes": {},
+          "arguments": []
+        },
+        {
+          "name": "createPool",
+          "type": "void",
+          "attributes": {},
+          "arguments": [
+            {
+              "name": "name",
+              "type": "string",
+              "attributes": {
+                "mandatory": true
+              }
+            },
+            {
+              "name": "interface",
+              "type": "string",
+              "attributes": {
+                "mandatory": true
+              }
+            }
+          ]
+        }
+      ],
+      "parameters": [
+        {
+          "name": "Status",
+          "type": "string",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": "Enabled",
+          "validator": [
+            "Enabled",
+            "Disabled",
+            "Error"
+          ]
+        },
+        {
+          "name": "Enable",
+          "type": "bool",
+          "attributes": {
+            "persistent": true
+          },
+          "state": "ready",
+          "value": true
+        },
+        {
+          "name": "PoolNumberOfEntries",
+          "type": "uint32",
+          "attributes": {
+            "read_only": true
+          },
+          "state": "ready",
+          "value": 2
+        }
+      ],
+      "children": [
+        {
+          "objectInfo": {
+            "indexPath": "DHCPv6.Server",
+            "keyPath": "DHCPv6.Server",
+            "name": "Pool",
+            "key": "Pool",
+            "attributes": {
+              "template": true,
+              "persistent": true
+            },
+            "state": "ready",
+            "parameterCount": 33,
+            "childCount": 4,
+            "instanceCount": 2
+          },
+          "templateInfo": {
+            "maxInstances": 4294967295
+          },
+          "functions": [],
+          "parameters": [
+            {
+              "name": "Enable",
+              "type": "bool",
+              "attributes": {
+                "persistent": true
+              },
+              "state": "ready",
+              "value": false
+            },
+            {
+              "name": "DNSServers",
+              "type": "string",
+              "attributes": {
+                "persistent": true
+              },
+              "state": "ready",
+              "value": ""
+            },
+            {
+              "name": "SNTPServers",
+              "type": "string",
+              "attributes": {
+                "persistent": true
+              },
+              "state": "ready",
+              "value": ""
+            }
+          ],
+          "children": [
+            {
+              "objectInfo": {
+                "indexPath": "DHCPv6.Server.Pool",
+                "keyPath": "DHCPv6.Server.Pool",
+                "name": "Prefix",
+                "key": "Prefix",
+                "attributes": {
+                  "template": true
+                },
+                "state": "ready",
+                "parameterCount": 10,
+                "childCount": 1,
+                "instanceCount": 0
+              },
+              "templateInfo": {
+                "maxInstances": 4294967295
+              },
+              "functions": [],
+              "parameters": [
+                {
+                  "name": "Prefix",
+                  "type": "string",
+                  "attributes": {},
+                  "state": "ready",
+                  "value": ""
+                },
+                {
+                  "name": "PrefixLength",
+                  "type": "int32",
+                  "attributes": {},
+                  "state": "ready",
+                  "value": 64,
+                  "validator": {
+                    "max": "128"
+                  }
+                }
+              ],
+              "children": [],
+              "instances": []
+            }
+          ],
+          "instances": [
+            {
+              "objectInfo": {
+                "indexPath": "DHCPv6.Server.Pool",
+                "keyPath": "DHCPv6.Server.Pool",
+                "name": "1",
+                "key": "lan",
+                "attributes": {
+                  "instance": true,
+                  "persistent": true
+                },
+                "state": "ready",
+                "parameterCount": 33,
+                "childCount": 4,
+                "instanceCount": 0
+              },
+              "functions": [],
+              "parameters": [
+                {
+                  "name": "Enable",
+                  "type": "bool",
+                  "attributes": {
+                    "persistent": true
+                  },
+                  "state": "ready",
+                  "value": true
+                },
+                {
+                  "name": "DNSServers",
+                  "type": "string",
+                  "attributes": {
+                    "persistent": true
+                  },
+                  "state": "ready",
+                  "value": "2001:db8:1234::b,fe80::200:ff:fe00:3"
+                },
+                {
+                  "name": "SNTPServers",
+                  "type": "string",
+                  "attributes": {
+                    "persistent": true
+                  },
+                  "state": "ready",
+                  "value": ""
+                }
+              ],
+              "children": [
+                {
+                  "objectInfo": {
+                    "indexPath": "DHCPv6.Server.Pool.1",
+                    "keyPath": "DHCPv6.Server.Pool.lan",
+                    "name": "Prefix",
+                    "key": "Prefix",
+                    "attributes": {
+                      "template": true
+                    },
+                    "state": "ready",
+                    "parameterCount": 10,
+                    "childCount": 1,
+                    "instanceCount": 1
+                  },
+                  "templateInfo": {
+                    "maxInstances": 4294967295
+                  },
+                  "functions": [],
+                  "parameters": [
+                    {
+                      "name": "Prefix",
+                      "type": "string",
+                      "attributes": {},
+                      "state": "ready",
+                      "value": ""
+                    },
+                    {
+                      "name": "PrefixLength",
+                      "type": "int32",
+                      "attributes": {},
+                      "state": "ready",
+                      "value": 64,
+                      "validator": {
+                        "max": "128"
+                      }
+                    }
+                  ],
+                  "children": [],
+                  "instances": [
+                    {
+                      "objectInfo": {
+                        "indexPath": "DHCPv6.Server.Pool.1.Prefix",
+                        "keyPath": "DHCPv6.Server.Pool.lan.Prefix",
+                        "name": "1",
+                        "key": "2001:db8:1234::",
+                        "attributes": {
+                          "instance": true
+                        },
+                        "state": "ready",
+                        "parameterCount": 10,
+                        "childCount": 1,
+                        "instanceCount": 0
+                      },
+                      "functions": [],
+                      "parameters": [
+                        {
+                          "name": "Prefix",
+                          "type": "string",
+                          "attributes": {},
+                          "state": "ready",
+                          "value": "2001:db8:1234::"
+                        },
+                        {
+                          "name": "PrefixLength",
+                          "type": "int32",
+                          "attributes": {},
+                          "state": "ready",
+                          "value": 64,
+                          "validator": {
+                            "max": "128"
+                          }
+                        }
+                      ],
+                      "children": [],
+                      "instances": []
+                    }
+                  ]
+                }
+              ],
+              "instances": []
+            },
+            {
+              "objectInfo": {
+                "indexPath": "DHCPv6.Server.Pool",
+                "keyPath": "DHCPv6.Server.Pool",
+                "name": "2",
+                "key": "guest",
+                "attributes": {
+                  "instance": true,
+                  "persistent": true
+                },
+                "state": "ready",
+                "parameterCount": 33,
+                "childCount": 4,
+                "instanceCount": 0
+              },
+              "functions": [],
+              "parameters": [
+                {
+                  "name": "DNSServers",
+                  "type": "string",
+                  "attributes": {
+                    "persistent": true
+                  },
+                  "state": "ready",
+                  "value": "2001:db8:1234::d"
+                },
+                {
+                  "name": "SNTPServers",
+                  "type": "string",
+                  "attributes": {
+                    "persistent": true
+                  },
+                  "state": "ready",
+                  "value": ""
+                }
+              ],
+              "children": [
+                {
+                  "objectInfo": {
+                    "indexPath": "DHCPv6.Server.Pool.2",
+                    "keyPath": "DHCPv6.Server.Pool.guest",
+                    "name": "Prefix",
+                    "key": "Prefix",
+                    "attributes": {
+                      "template": true
+                    },
+                    "state": "ready",
+                    "parameterCount": 10,
+                    "childCount": 1,
+                    "instanceCount": 1
+                  },
+                  "templateInfo": {
+                    "maxInstances": 4294967295
+                  },
+                  "functions": [],
+                  "parameters": [
+                    {
+                      "name": "Prefix",
+                      "type": "string",
+                      "attributes": {},
+                      "state": "ready",
+                      "value": ""
+                    },
+                    {
+                      "name": "PrefixLength",
+                      "type": "int32",
+                      "attributes": {},
+                      "state": "ready",
+                      "value": 64,
+                      "validator": {
+                        "max": "128"
+                      }
+                    }
+                  ],
+                  "children": [],
+                  "instances": [
+                    {
+                      "objectInfo": {
+                        "indexPath": "DHCPv6.Server.Pool.2.Prefix",
+                        "keyPath": "DHCPv6.Server.Pool.guest.Prefix",
+                        "name": "1",
+                        "key": "2001:db8:1234::e",
+                        "attributes": {
+                          "instance": true
+                        },
+                        "state": "ready",
+                        "parameterCount": 10,
+                        "childCount": 1,
+                        "instanceCount": 0
+                      },
+                      "functions": [],
+                      "parameters": [
+                        {
+                          "name": "Prefix",
+                          "type": "string",
+                          "attributes": {},
+                          "state": "ready",
+                          "value": "2001:db8:1234::e"
+                        },
+                        {
+                          "name": "PrefixLength",
+                          "type": "int32",
+                          "attributes": {},
+                          "state": "ready",
+                          "value": 64,
+                          "validator": {
+                            "max": "128"
+                          }
+                        }
+                      ],
+                      "children": [],
+                      "instances": []
+                    }
+                  ]
+                }
+              ],
+              "instances": []
+            }
+          ]
+        }
+      ],
+      "instances": []
+    }
+  ],
+  "instances": []
+}
