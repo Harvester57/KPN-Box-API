@@ -20758,7 +20758,7 @@
                               "type": "string",
                               "attributes": {},
                               "state": "ready",
-                              "value": "2001:db8:1234::b,fe80::200:ff:fe00:3"
+                              "value": "2001:db8:1234::b,fe80::200:ff:fe00:6"
                             },
                             {
                               "name": "NTPServers",
@@ -22213,7 +22213,7 @@
                               "type": "string",
                               "attributes": {},
                               "state": "ready",
-                              "value": "2001:db8:1234::d"
+                              "value": "2001:db8:1234::f"
                             },
                             {
                               "name": "NTPServers",

@@ -1,0 +1,96 @@
+/* Design tokens. Dark is the default; [data-theme="light"] overrides. */
+:root {
+  --font-sans: 'Inter Variable', 'Segoe UI Variable', 'Segoe UI', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Cascadia Mono', Consolas, ui-monospace, monospace;
+
+  --bg: #0b0e13;
+  --bg-glow: rgba(47, 211, 138, 0.07);
+  --sidebar: #0e1218;
+  --surface: #131820;
+  --surface-hover: #161c25;
+  --surface-2: #1a2029;
+  --surface-3: #212833;
+  --border: rgba(255, 255, 255, 0.06);
+  --border-strong: rgba(255, 255, 255, 0.11);
+
+  --text: #e9edf3;
+  --text-2: #a4adbb;
+  --text-3: #6c7585;
+
+  --accent: #2fd38a;
+  --accent-strong: #5ae3a6;
+  --accent-soft: rgba(47, 211, 138, 0.12);
+  --accent-ink: #062115;
+
+  --ok: #2fd38a;
+  --ok-soft: rgba(47, 211, 138, 0.12);
+  --warn: #f5b84b;
+  --warn-soft: rgba(245, 184, 75, 0.12);
+  --bad: #f2645a;
+  --bad-soft: rgba(242, 100, 90, 0.13);
+  --info: #6aa8ff;
+  --info-soft: rgba(106, 168, 255, 0.12);
+
+  --rx: #2fd38a;
+  --tx: #8b9dff;
+
+  --led-green: #3cf08f;
+  --led-red: #ff5a4e;
+  --led-amber: #ffbf3c;
+  --led-blue: #58a6ff;
+  --led-white: #f4f7fb;
+  --led-off: #2a313c;
+
+  --radius-lg: 18px;
+  --radius: 14px;
+  --radius-sm: 9px;
+  --radius-xs: 6px;
+
+  --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.035) inset, 0 10px 30px -12px rgba(0, 0, 0, 0.55);
+  --shadow-pop: 0 18px 50px -12px rgba(0, 0, 0, 0.7);
+
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --sidebar-w: 248px;
+
+  color-scheme: dark;
+}
+
+:root[data-theme='light'] {
+  --bg: #f3f5f8;
+  --bg-glow: rgba(18, 170, 104, 0.09);
+  --sidebar: #eceff4;
+  --surface: #ffffff;
+  --surface-hover: #fbfcfd;
+  --surface-2: #f4f6f9;
+  --surface-3: #e9edf2;
+  --border: rgba(16, 24, 40, 0.08);
+  --border-strong: rgba(16, 24, 40, 0.14);
+
+  --text: #111722;
+  --text-2: #4d5767;
+  --text-3: #8a93a3;
+
+  --accent: #10a866;
+  --accent-strong: #0b8f56;
+  --accent-soft: rgba(16, 168, 102, 0.1);
+  --accent-ink: #ffffff;
+
+  --ok: #10a866;
+  --ok-soft: rgba(16, 168, 102, 0.1);
+  --warn: #c98a12;
+  --warn-soft: rgba(201, 138, 18, 0.12);
+  --bad: #d9443a;
+  --bad-soft: rgba(217, 68, 58, 0.1);
+  --info: #2f73e0;
+  --info-soft: rgba(47, 115, 224, 0.1);
+
+  --rx: #10a866;
+  --tx: #5b6cf0;
+
+  --led-off: #d4d9e1;
+
+  --shadow-card: 0 1px 2px rgba(16, 24, 40, 0.05), 0 8px 24px -14px rgba(16, 24, 40, 0.18);
+  --shadow-pop: 0 18px 50px -12px rgba(16, 24, 40, 0.25);
+
+  color-scheme: light;
+}

@@ -1,0 +1,628 @@
+{
+ "Firewall:get({})": {
+  "status": {
+   "AdvancedIPv6Level": "Medium",
+   "AdvancedLevel": "Medium",
+   "ChainNumberOfEntries": 20,
+   "ExcludedOriginsPCP": "",
+   "ListNumberOfEntries": 5,
+   "PinholeNumberOfEntries": 1,
+   "ProtocolForwardingNumberOfEntries": 0,
+   "Status": "Enabled",
+   "UpnpPortForwardingEnable": true,
+   "UpnpPortForwardingStatus": true
+  }
+ },
+ "Firewall:getDMZ({})": {
+  "status": {
+   "webui": {
+    "DestinationIPAddress": "192.168.2.1",
+    "Enable": true,
+    "SourceInterface": "data",
+    "SourcePrefix": "",
+    "Status": "Enabled"
+   }
+  }
+ },
+ "Firewall:getPinhole({})": {
+  "status": {
+   "webui_1": {
+    "Description": "1",
+    "DestinationIPAddress": "2001:db8:1234::d",
+    "DestinationMACAddress": "",
+    "DestinationPort": "1",
+    "Enable": true,
+    "IPVersion": 6,
+    "Id": "webui_1",
+    "Origin": "webui",
+    "Protocol": "6,17",
+    "SourceInterface": "data",
+    "SourcePort": "",
+    "SourcePrefix": "",
+    "Status": "Enabled"
+   }
+  }
+ },
+ "Firewall:getPortForwarding({\"origin\":\"upnp\"})": {
+  "status": {
+   "upnp_1": {
+    "Description": "192.168.2.22_9308 to 9308 _UDP_",
+    "DestinationIPAddress": "192.168.2.22",
+    "DestinationMACAddress": "",
+    "Enable": true,
+    "ExternalPort": "9308",
+    "HairpinNAT": true,
+    "Id": "upnp_1",
+    "InternalPort": "9308",
+    "LeaseDuration": 604800,
+    "Origin": "upnp",
+    "Protocol": "17",
+    "SourceInterface": "data",
+    "SourcePrefix": "",
+    "Status": "Enabled",
+    "SymmetricSNAT": false,
+    "UPnPV1Compat": true
+   }
+  }
+ },
+ "Firewall:getPortForwarding({\"origin\":\"webui\"})": {
+  "status": {
+   "webui_HTTP": {
+    "Description": "HTTP",
+    "DestinationIPAddress": "192.168.2.1",
+    "DestinationMACAddress": "",
+    "Enable": true,
+    "ExternalPort": "80",
+    "HairpinNAT": true,
+    "Id": "webui_HTTP",
+    "InternalPort": "80",
+    "LeaseDuration": 0,
+    "Origin": "webui",
+    "Protocol": "6,17",
+    "SourceInterface": "data",
+    "SourcePrefix": "",
+    "Status": "Enabled",
+    "SymmetricSNAT": false,
+    "UPnPV1Compat": false
+   },
+   "webui_HTTPS": {
+    "Description": "HTTPS",
+    "DestinationIPAddress": "192.168.2.1",
+    "DestinationMACAddress": "",
+    "Enable": true,
+    "ExternalPort": "443",
+    "HairpinNAT": true,
+    "Id": "webui_HTTPS",
+    "InternalPort": "443",
+    "LeaseDuration": 0,
+    "Origin": "webui",
+    "Protocol": "6,17",
+    "SourceInterface": "data",
+    "SourcePrefix": "",
+    "Status": "Enabled",
+    "SymmetricSNAT": false,
+    "UPnPV1Compat": false
+   },
+   "webui_Plex": {
+    "Description": "Plex",
+    "DestinationIPAddress": "192.168.2.1",
+    "DestinationMACAddress": "",
+    "Enable": true,
+    "ExternalPort": "32402",
+    "HairpinNAT": true,
+    "Id": "webui_Plex",
+    "InternalPort": "32402",
+    "LeaseDuration": 0,
+    "Origin": "webui",
+    "Protocol": "6,17",
+    "SourceInterface": "data",
+    "SourcePrefix": "",
+    "Status": "Enabled",
+    "SymmetricSNAT": false,
+    "UPnPV1Compat": false
+   },
+   "webui_Traccar": {
+    "Description": "Traccar",
+    "DestinationIPAddress": "192.168.2.1",
+    "DestinationMACAddress": "",
+    "Enable": true,
+    "ExternalPort": "5171",
+    "HairpinNAT": true,
+    "Id": "webui_Traccar",
+    "InternalPort": "5171",
+    "LeaseDuration": 0,
+    "Origin": "webui",
+    "Protocol": "17",
+    "SourceInterface": "data",
+    "SourcePrefix": "",
+    "Status": "Enabled",
+    "SymmetricSNAT": false,
+    "UPnPV1Compat": false
+   },
+   "webui_WireGuard": {
+    "Description": "WireGuard",
+    "DestinationIPAddress": "192.168.2.1",
+    "DestinationMACAddress": "",
+    "Enable": true,
+    "ExternalPort": "51820",
+    "HairpinNAT": true,
+    "Id": "webui_WireGuard",
+    "InternalPort": "51820",
+    "LeaseDuration": 0,
+    "Origin": "webui",
+    "Protocol": "17",
+    "SourceInterface": "data",
+    "SourcePrefix": "",
+    "Status": "Enabled",
+    "SymmetricSNAT": false,
+    "UPnPV1Compat": false
+   }
+  }
+ },
+ "Firewall:getRespondToPing({\"sourceInterface\":\"data\"})": {
+  "status": {
+   "enableIPv4": true,
+   "enableIPv6": true
+  }
+ },
+ "LEDs.LED:get({})": {
+  "status": {
+   "InternetGreen": {
+    "BlinkPeriod": 0,
+    "Brightness": 255,
+    "CurrentColor": "PlainGreen"
+   },
+   "PhoneGreen": {
+    "BlinkPeriod": 0,
+    "Brightness": 255,
+    "CurrentColor": "Off"
+   },
+   "PowerGreen": {
+    "BlinkPeriod": 0,
+    "Brightness": 255,
+    "CurrentColor": "PlainGreen"
+   },
+   "PowerRed": {
+    "BlinkPeriod": 0,
+    "Brightness": 255,
+    "CurrentColor": "Off"
+   },
+   "TvGreen": {
+    "BlinkPeriod": 0,
+    "Brightness": 255,
+    "CurrentColor": "PlainGreen"
+   },
+   "WifiGreen": {
+    "BlinkPeriod": 0,
+    "Brightness": 255,
+    "CurrentColor": "PlainGreen"
+   },
+   "WifiRed": {
+    "BlinkPeriod": 0,
+    "Brightness": 255,
+    "CurrentColor": "Off"
+   }
+  }
+ },
+ "NMC.Guest:get({})": {
+  "status": {
+   "Address": "192.168.3.254",
+   "BandwidthLimitation": 0,
+   "DHCPEnable": true,
+   "DHCPMaxAddress": "192.168.3.32",
+   "DHCPMinAddress": "192.168.3.1",
+   "Enable": true,
+   "LeaseTime": 14400,
+   "Netmask": "255.255.255.0",
+   "Status": "Disabled"
+  }
+ },
+ "NMC.Wifi:get({})": {
+  "status": {
+   "CurrentBackhaul": "None",
+   "CurrentState": "NoBackhaul",
+   "DisableLocalWiFi": false,
+   "Enable": true,
+   "SchedulingEnabled": false,
+   "Status": true
+  }
+ },
+ "NeMo.Intf.brguest:getMIBs({\"flag\":\"!backhaul\",\"mibs\":\"wlanvap\",\"traverse\":\"one level down\"})": {
+  "status": {
+   "wlanvap": {
+    "vap2g0guest": {
+     "ActiveAssociatedDeviceNumberOfEntries": 0,
+     "BSSID": "02:00:00:00:04:09",
+     "BridgeInterface": "brguest",
+     "MaxAssociatedDevices": 16,
+     "SSID": "KPN_EXAMPLE_Gast",
+     "SSIDAdvertisementEnabled": true,
+     "Security": {
+      "ModeEnabled": "WPA2-WPA3-Personal"
+     },
+     "VAPStatus": "Down"
+    },
+    "vap5g0guest": {
+     "ActiveAssociatedDeviceNumberOfEntries": 0,
+     "BSSID": "02:00:00:00:04:0a",
+     "BridgeInterface": "brguest",
+     "MaxAssociatedDevices": 16,
+     "SSID": "KPN_EXAMPLE_Gast",
+     "SSIDAdvertisementEnabled": true,
+     "Security": {
+      "ModeEnabled": "WPA2-WPA3-Personal"
+     },
+     "VAPStatus": "Down"
+    }
+   }
+  }
+ },
+ "NeMo.Intf.brguest:getMIBs({\"mibs\":\"penable\",\"traverse\":\"one level down\"})": {
+  "status": {
+   "penable": {
+    "vap2g0guest": {
+     "PersistentEnable": false
+    },
+    "vap5g0guest": {
+     "PersistentEnable": false
+    }
+   }
+  }
+ },
+ "NeMo.Intf.lan:getMIBs({\"flag\":\"!backhaul\",\"mibs\":\"wlanvap\"})": {
+  "status": {
+   "wlanvap": {
+    "vap2g0backhaul": {
+     "ActiveAssociatedDeviceNumberOfEntries": 0,
+     "BSSID": "02:00:00:00:04:0b",
+     "BridgeInterface": "bridge",
+     "MaxAssociatedDevices": 32,
+     "SSID": "BH_KPN_EXAMPLE",
+     "SSIDAdvertisementEnabled": true,
+     "Security": {
+      "ModeEnabled": "WPA2-WPA3-Personal"
+     },
+     "VAPStatus": "Down"
+    },
+    "vap2g0ext": {
+     "ActiveAssociatedDeviceNumberOfEntries": 0,
+     "BSSID": "02:00:00:00:04:0c",
+     "BridgeInterface": "bridge",
+     "MaxAssociatedDevices": 80,
+     "SSID": "KPN_EXAMPLE_ExtraWiFi2G",
+     "SSIDAdvertisementEnabled": true,
+     "Security": {
+      "ModeEnabled": "WPA2-WPA3-Personal"
+     },
+     "VAPStatus": "Down"
+    },
+    "vap2g0priv": {
+     "ActiveAssociatedDeviceNumberOfEntries": 4,
+     "BSSID": "02:00:00:00:04:0d",
+     "BridgeInterface": "bridge",
+     "MaxAssociatedDevices": 80,
+     "SSID": "KPN_EXAMPLE",
+     "SSIDAdvertisementEnabled": true,
+     "Security": {
+      "ModeEnabled": "WPA2-WPA3-Personal"
+     },
+     "VAPStatus": "Up"
+    },
+    "vap5g0backhaul": {
+     "ActiveAssociatedDeviceNumberOfEntries": 0,
+     "BSSID": "02:00:00:00:04:0e",
+     "BridgeInterface": "bridge",
+     "MaxAssociatedDevices": 32,
+     "SSID": "BH_KPN_EXAMPLE",
+     "SSIDAdvertisementEnabled": true,
+     "Security": {
+      "ModeEnabled": "WPA2-WPA3-Personal"
+     },
+     "VAPStatus": "Down"
+    },
+    "vap5g0ext": {
+     "ActiveAssociatedDeviceNumberOfEntries": 0,
+     "BSSID": "02:00:00:00:04:0f",
+     "BridgeInterface": "bridge",
+     "MaxAssociatedDevices": 80,
+     "SSID": "KPN_EXAMPLE_ExtraWiFi5G",
+     "SSIDAdvertisementEnabled": true,
+     "Security": {
+      "ModeEnabled": "WPA2-WPA3-Personal"
+     },
+     "VAPStatus": "Down"
+    },
+    "vap5g0priv": {
+     "ActiveAssociatedDeviceNumberOfEntries": 0,
+     "BSSID": "02:00:00:00:04:10",
+     "BridgeInterface": "bridge",
+     "MaxAssociatedDevices": 80,
+     "SSID": "KPN_EXAMPLE",
+     "SSIDAdvertisementEnabled": true,
+     "Security": {
+      "ModeEnabled": "WPA2-WPA3-Personal"
+     },
+     "VAPStatus": "Up"
+    }
+   }
+  }
+ },
+ "NeMo.Intf.lan:getMIBs({\"mibs\":\"penable\"})": {
+  "status": {
+   "penable": {
+    "rad2g0": {
+     "PersistentEnable": true
+    },
+    "rad5g0": {
+     "PersistentEnable": true
+    },
+    "vap2g0backhaul": {
+     "PersistentEnable": false
+    },
+    "vap2g0ext": {
+     "PersistentEnable": false
+    },
+    "vap2g0priv": {
+     "PersistentEnable": true
+    },
+    "vap5g0backhaul": {
+     "PersistentEnable": false
+    },
+    "vap5g0ext": {
+     "PersistentEnable": false
+    },
+    "vap5g0priv": {
+     "PersistentEnable": true
+    }
+   }
+  }
+ },
+ "NeMo.Intf.lan:getMIBs({\"mibs\":\"wlanradio\"})": {
+  "status": {
+   "wlanradio": {
+    "rad2g0": {
+     "AutoChannelEnable": true,
+     "Channel": 11,
+     "ChannelLoad": 12,
+     "ChannelsInUse": "11",
+     "CurrentOperatingChannelBandwidth": "20MHz",
+     "Interference": 6,
+     "Noise": -97,
+     "OperatingChannelBandwidth": "Auto",
+     "OperatingFrequencyBand": "2.4GHz",
+     "OperatingStandards": "g,n,ax",
+     "RadioStatus": "Up"
+    },
+    "rad5g0": {
+     "AutoChannelEnable": true,
+     "Channel": 100,
+     "ChannelLoad": 4,
+     "ChannelsInUse": "100,104,108,112,116,120,124,128",
+     "CurrentOperatingChannelBandwidth": "160MHz",
+     "Interference": 0,
+     "Noise": -90,
+     "OperatingChannelBandwidth": "Auto",
+     "OperatingFrequencyBand": "5GHz",
+     "OperatingStandards": "a,n,ac,ax",
+     "RadioStatus": "Up"
+    }
+   }
+  }
+ },
+ "WLanManager.AccessPoint:get({})": {
+  "status": {
+   "vap2g0backhaul": {
+    "Bridge": "bridge",
+    "Enabled": false,
+    "PersistentEnabled": false,
+    "Radio": "rad2g0",
+    "Status": false,
+    "TargetEnabled": false
+   },
+   "vap2g0ext": {
+    "Bridge": "bridge",
+    "Enabled": true,
+    "PersistentEnabled": true,
+    "Radio": "rad2g0",
+    "Status": false,
+    "TargetEnabled": false
+   },
+   "vap2g0guest": {
+    "Bridge": "brguest",
+    "Enabled": true,
+    "PersistentEnabled": true,
+    "Radio": "rad2g0",
+    "Status": false,
+    "TargetEnabled": false
+   },
+   "vap2g0priv": {
+    "Bridge": "bridge",
+    "Enabled": true,
+    "PersistentEnabled": true,
+    "Radio": "rad2g0",
+    "Status": true,
+    "TargetEnabled": true
+   },
+   "vap5g0backhaul": {
+    "Bridge": "bridge",
+    "Enabled": false,
+    "PersistentEnabled": false,
+    "Radio": "rad5g0",
+    "Status": false,
+    "TargetEnabled": false
+   },
+   "vap5g0ext": {
+    "Bridge": "bridge",
+    "Enabled": true,
+    "PersistentEnabled": true,
+    "Radio": "rad5g0",
+    "Status": false,
+    "TargetEnabled": false
+   },
+   "vap5g0guest": {
+    "Bridge": "brguest",
+    "Enabled": true,
+    "PersistentEnabled": true,
+    "Radio": "rad5g0",
+    "Status": false,
+    "TargetEnabled": false
+   },
+   "vap5g0priv": {
+    "Bridge": "bridge",
+    "Enabled": true,
+    "PersistentEnabled": true,
+    "Radio": "rad5g0",
+    "Status": true,
+    "TargetEnabled": true
+   }
+  }
+ },
+ "ext:DeviceInfo.MemoryStatus:get({})": {
+  "status": {
+   "Buffered": 704,
+   "Cached": 16808,
+   "Free": 31908,
+   "Total": 123256
+  }
+ },
+ "ext:DeviceInfo:get({})": {
+  "status": {
+   "BaseMAC": "02:00:00:00:02:00",
+   "Description": "WE410443B-99 Arcadyan EU",
+   "DeviceStatus": "Up",
+   "ExternalIPAddress": "192.168.2.23",
+   "HardwareVersion": "01",
+   "Manufacturer": "Arcadyan",
+   "ModelName": "WE410443B-99",
+   "ProductClass": "WE410443B-99s",
+   "SerialNumber": "SN00000002",
+   "SoftwareVersion": "SW1.C.25.14.02",
+   "UpTime": 4115375
+  }
+ },
+ "ext:LEDs.LED:get({})": {
+  "status": {
+   "Blue": {
+    "BlinkPeriod": 0,
+    "Brightness": 255,
+    "CurrentColor": "Off"
+   },
+   "DimPin": {
+    "BlinkPeriod": 0,
+    "Brightness": 255,
+    "CurrentColor": "Off"
+   },
+   "Green": {
+    "BlinkPeriod": 0,
+    "Brightness": 255,
+    "CurrentColor": "PlainGreen"
+   },
+   "Red": {
+    "BlinkPeriod": 0,
+    "Brightness": 255,
+    "CurrentColor": "Off"
+   },
+   "Root": {
+    "BlinkPeriod": 0,
+    "Brightness": 255,
+    "CurrentColor": "PlainGreen"
+   }
+  }
+ },
+ "ext:NMC.WlanTimer:getActivationTimer({\"InterfaceName\":\"Wifi\"})": {
+  "errors": [
+   {
+    "description": "Interface name is not a valid name",
+    "error": 1245185,
+    "info": "Wifi"
+   }
+  ],
+  "status": null
+ },
+ "ext:NeMo.Intf.lan:getMIBs({\"flag\":\"!backhaul\",\"mibs\":\"wlanvap\"})": {
+  "status": {
+   "wlanvap": {
+    "vap2g0ext": {
+     "ActiveAssociatedDeviceNumberOfEntries": 0,
+     "BSSID": "02:00:00:00:04:11",
+     "BridgeInterface": "bridge",
+     "MaxAssociatedDevices": 32,
+     "SSID": "KPN_EXAMPLE_ExtraWiFi2G",
+     "SSIDAdvertisementEnabled": true,
+     "Security": {
+      "ModeEnabled": "WPA2-Personal"
+     },
+     "VAPStatus": "Down"
+    },
+    "vap2g0priv": {
+     "ActiveAssociatedDeviceNumberOfEntries": 2,
+     "BSSID": "02:00:00:00:04:07",
+     "BridgeInterface": "bridge",
+     "MaxAssociatedDevices": 32,
+     "SSID": "KPN_EXAMPLE",
+     "SSIDAdvertisementEnabled": true,
+     "Security": {
+      "ModeEnabled": "WPA2-Personal"
+     },
+     "VAPStatus": "Up"
+    },
+    "vap5g0ext": {
+     "ActiveAssociatedDeviceNumberOfEntries": 0,
+     "BSSID": "02:00:00:00:04:12",
+     "BridgeInterface": "bridge",
+     "MaxAssociatedDevices": 32,
+     "SSID": "KPN_EXAMPLE_ExtraWiFi5G",
+     "SSIDAdvertisementEnabled": true,
+     "Security": {
+      "ModeEnabled": "WPA2-Personal"
+     },
+     "VAPStatus": "Down"
+    },
+    "vap5g0priv": {
+     "ActiveAssociatedDeviceNumberOfEntries": 0,
+     "BSSID": "02:00:00:00:04:13",
+     "BridgeInterface": "bridge",
+     "MaxAssociatedDevices": 32,
+     "SSID": "KPN_EXAMPLE",
+     "SSIDAdvertisementEnabled": true,
+     "Security": {
+      "ModeEnabled": "WPA2-Personal"
+     },
+     "VAPStatus": "Up"
+    }
+   }
+  }
+ },
+ "ext:NeMo.Intf.lan:getMIBs({\"mibs\":\"wlanradio\"})": {
+  "status": {
+   "wlanradio": {
+    "rad2g0": {
+     "AutoChannelEnable": true,
+     "Channel": 11,
+     "ChannelLoad": 3,
+     "ChannelsInUse": "11",
+     "CurrentOperatingChannelBandwidth": "20MHz",
+     "Interference": 2,
+     "Noise": -90,
+     "OperatingChannelBandwidth": "20MHz",
+     "OperatingFrequencyBand": "2.4GHz",
+     "OperatingStandards": "g,n",
+     "RadioStatus": "Up"
+    },
+    "rad5g0": {
+     "AutoChannelEnable": true,
+     "Channel": 100,
+     "ChannelLoad": 1,
+     "ChannelsInUse": "36,40,44,48",
+     "CurrentOperatingChannelBandwidth": "80MHz",
+     "Interference": 0,
+     "Noise": -92,
+     "OperatingChannelBandwidth": "80MHz",
+     "OperatingFrequencyBand": "5GHz",
+     "OperatingStandards": "a,n,ac",
+     "RadioStatus": "Up"
+    }
+   }
+  }
+ }
+}

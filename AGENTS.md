@@ -24,6 +24,6 @@
      - `NMC.Devices:findSSW` & `NMC.Devices:getDevice({"macaddress": "<SSW_MAC>"})` (SuperWifi mesh extender online state, IP, firmware, signal telemetry)
      - `LEDs.LED:get` (chassis LED states)
    - **Tier 2 (Short-Lived Authenticated Batch - Every 60s)**:
-     - Open context -> query `GET /ws/DeviceInfo` (for `MemoryStatus`), `NeMo.Intf.ppp_vdata:getNetDevStats`, `NeMo.Intf.ETH0..3:getNetDevStats`, `Devices:get`, `NMC.Wifi:get`, `NMC.Guest:get`, `Firewall:getDMZ`, `UPnP-IGD:get`, and `Devices.Device.<SSW_MAC>.SSW:execAPI` -> immediately close context (`X-Sah-Logout`).
+     - Open context -> query `DeviceInfo.MemoryStatus:get` (for `MemoryStatus`), `NeMo.Intf.ppp_vdata:getNetDevStats`, `NeMo.Intf.ETH0..3:getNetDevStats`, `Devices:get`, `NMC.Wifi:get`, `NMC.Guest:get`, `Firewall:getDMZ`, `UPnP-IGD:get`, and `Devices.Device.<SSW_MAC>.SSW:execAPI` -> immediately close context (`X-Sah-Logout`).
 2. **Schema & Dump Lookup Before Network Probing**:
    - Before making exploratory calls to `192.168.2.254`, check [`schemas/sysbus-pcb-complete-schema.json`](./schemas/sysbus-pcb-complete-schema.json) (`4,973` objects, `31,362` parameters, `8,238` functions) and [`docs/04-data-structures-and-field-dictionary.md`](./docs/04-data-structures-and-field-dictionary.md).

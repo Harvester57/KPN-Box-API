@@ -2068,7 +2068,7 @@
                         "read_only": true
                       },
                       "state": "ready",
-                      "value": "[{NetDevIndex:17,NetDevName:bridge,Family:ipv6,Address:fd4c:4b32:3131::1,Peer:,PrefixLen:64,Flags:permanent,Scope:global,NeMoIntf:bridge,Status:bound,NeMoFlags:@ula},{NetDevIndex:17,NetDevName:bridge,Family:ipv6,Address:2001:db8:1234::b,Peer:,PrefixLen:64,Flags:permanent,Scope:global,NeMoIntf:bridge,Status:bound,NeMoFlags:@gua},{NetDevIndex:0,NetDevName:,Family:ipv6,Address:fd4c:4b32:3131::1,Peer:,PrefixLen:64,Flags:permanent,Scope:global,NeMoIntf:ppp_t,Status:bound,NeMoFlags:@ula},{NetDevIndex:0,NetDevName:,Family:ipv6,Address:2001:db8:1234::b,Peer:,PrefixLen:64,Flags:permanent,Scope:global,NeMoIntf:ppp_t,Status:bound,NeMoFlags:@gua},{NetDevIndex:18,NetDevName:brguest,Family:ipv6,Address:2001:db8:1234::d,Peer:,PrefixLen:64,Flags:permanent,Scope:global,NeMoIntf:brguest,Status:bound,NeMoFlags:@gua},{NetDevIndex:29,NetDevName:ppp_vdata,Family:ipv6,Address:fd4c:4b32:3131::1,Peer:,PrefixLen:64,Flags:permanent,Scope:global,NeMoIntf:ppp_vdata,Status:bound,NeMoFlags:@ula},{NetDevIndex:29,NetDevName:ppp_vdata,Family:ipv6,Address:2001:db8:1234::b,Peer:,PrefixLen:64,Flags:permanent,Scope:global,NeMoIntf:ppp_vdata,Status:bound,NeMoFlags:@gua},{NetDevIndex:0,NetDevName:,Family:ipv6,Address:fd4c:4b32:3131::1,Peer:,PrefixLen:64,Flags:permanent,Scope:global,NeMoIntf:ppp_vvdata,Status:bound,NeMoFlags:@ula},{NetDevIndex:0,NetDevName:,Family:ipv6,Address:2001:db8:1234::b,Peer:,PrefixLen:64,Flags:permanent,Scope:global,NeMoIntf:ppp_vvdata,Status:bound,NeMoFlags:@gua},{NetDevIndex:0,NetDevName:,Family:ipv6,Address:fd4c:4b32:3131::1,Peer:,PrefixLen:64,Flags:permanent,Scope:global,NeMoIntf:ppp_adata,Status:bound,NeMoFlags:@ula},{NetDevIndex:0,NetDevName:,Family:ipv6,Address:2001:db8:1234::b,Peer:,PrefixLen:64,Flags:permanent,Scope:global,NeMoIntf:ppp_adata,Status:bound,NeMoFlags:@gua}]"
+                      "value": "[{NetDevIndex:17,NetDevName:bridge,Family:ipv6,Address:fd4c:4b32:3131::1,Peer:,PrefixLen:64,Flags:permanent,Scope:global,NeMoIntf:bridge,Status:bound,NeMoFlags:@ula},{NetDevIndex:17,NetDevName:bridge,Family:ipv6,Address:2001:db8:1234::b,Peer:,PrefixLen:64,Flags:permanent,Scope:global,NeMoIntf:bridge,Status:bound,NeMoFlags:@gua},{NetDevIndex:0,NetDevName:,Family:ipv6,Address:fd4c:4b32:3131::1,Peer:,PrefixLen:64,Flags:permanent,Scope:global,NeMoIntf:ppp_t,Status:bound,NeMoFlags:@ula},{NetDevIndex:0,NetDevName:,Family:ipv6,Address:2001:db8:1234::b,Peer:,PrefixLen:64,Flags:permanent,Scope:global,NeMoIntf:ppp_t,Status:bound,NeMoFlags:@gua},{NetDevIndex:18,NetDevName:brguest,Family:ipv6,Address:2001:db8:1234::f,Peer:,PrefixLen:64,Flags:permanent,Scope:global,NeMoIntf:brguest,Status:bound,NeMoFlags:@gua},{NetDevIndex:29,NetDevName:ppp_vdata,Family:ipv6,Address:fd4c:4b32:3131::1,Peer:,PrefixLen:64,Flags:permanent,Scope:global,NeMoIntf:ppp_vdata,Status:bound,NeMoFlags:@ula},{NetDevIndex:29,NetDevName:ppp_vdata,Family:ipv6,Address:2001:db8:1234::b,Peer:,PrefixLen:64,Flags:permanent,Scope:global,NeMoIntf:ppp_vdata,Status:bound,NeMoFlags:@gua},{NetDevIndex:0,NetDevName:,Family:ipv6,Address:fd4c:4b32:3131::1,Peer:,PrefixLen:64,Flags:permanent,Scope:global,NeMoIntf:ppp_vvdata,Status:bound,NeMoFlags:@ula},{NetDevIndex:0,NetDevName:,Family:ipv6,Address:2001:db8:1234::b,Peer:,PrefixLen:64,Flags:permanent,Scope:global,NeMoIntf:ppp_vvdata,Status:bound,NeMoFlags:@gua},{NetDevIndex:0,NetDevName:,Family:ipv6,Address:fd4c:4b32:3131::1,Peer:,PrefixLen:64,Flags:permanent,Scope:global,NeMoIntf:ppp_adata,Status:bound,NeMoFlags:@ula},{NetDevIndex:0,NetDevName:,Family:ipv6,Address:2001:db8:1234::b,Peer:,PrefixLen:64,Flags:permanent,Scope:global,NeMoIntf:ppp_adata,Status:bound,NeMoFlags:@gua}]"
                     }
                   ],
                   "children": [],
@@ -2392,7 +2392,7 @@
                         "read_only": true
                       },
                       "state": "ready",
-                      "value": "[{NetDevIndex:1,NetDevName:lo,Family:ipv4,Address:127.0.0.1,Peer:,PrefixLen:8,Flags:permanent,Scope:global,NeMoIntf:lo,Status:bound,NeMoFlags:@loopback},{NetDevIndex:17,NetDevName:bridge,Family:ipv4,Address:192.168.2.254,Peer:,PrefixLen:24,Flags:permanent,Scope:global,NeMoIntf:bridge,Status:bound,NeMoFlags:@private},{NetDevIndex:27,NetDevName:vlan_iptv,Family:ipv4,Address:10.230.107.78,Peer:,PrefixLen:22,Flags:permanent,Scope:global,NeMoIntf:vlan_iptv,Status:dynamic,NeMoFlags:@private},{NetDevIndex:18,NetDevName:brguest,Family:ipv4,Address:192.168.3.254,Peer:,PrefixLen:24,Flags:permanent,Scope:global,NeMoIntf:brguest,Status:bound,NeMoFlags:@private},{NetDevIndex:29,NetDevName:ppp_vdata,Family:ipv4,Address:203.0.113.250,Peer:198.51.100.1,PrefixLen:32,Flags:permanent,Scope:global,NeMoIntf:ppp_vdata,Status:dynamic,NeMoFlags:@gua},{NetDevIndex:17,NetDevName:bridge,Family:ipv6,Address:fd4c:4b32:3131::1,Peer:,PrefixLen:64,Flags:permanent,Scope:global,NeMoIntf:bridge,Status:bound,NeMoFlags:@ula},{NetDevIndex:17,NetDevName:bridge,Family:ipv6,Address:2001:db8:1234::b,Peer:,PrefixLen:64,Flags:permanent,Scope:global,NeMoIntf:bridge,Status:bound,NeMoFlags:@gua},{NetDevIndex:0,NetDevName:,Family:ipv6,Address:fd4c:4b32:3131::1,Peer:,PrefixLen:64,Flags:permanent,Scope:global,NeMoIntf:ppp_t,Status:bound,NeMoFlags:@ula},{NetDevIndex:0,NetDevName:,Family:ipv6,Address:2001:db8:1234::b,Peer:,PrefixLen:64,Flags:permanent,Scope:global,NeMoIntf:ppp_t,Status:bound,NeMoFlags:@gua},{NetDevIndex:18,NetDevName:brguest,Family:ipv6,Address:2001:db8:1234::d,Peer:,PrefixLen:64,Flags:permanent,Scope:global,NeMoIntf:brguest,Status:bound,NeMoFlags:@gua},{NetDevIndex:29,NetDevName:ppp_vdata,Family:ipv6,Address:fd4c:4b32:3131::1,Peer:,PrefixLen:64,Flags:permanent,Scope:global,NeMoIntf:ppp_vdata,Status:bound,NeMoFlags:@ula},{NetDevIndex:29,NetDevName:ppp_vdata,Family:ipv6,Address:2001:db8:1234::b,Peer:,PrefixLen:64,Flags:permanent,Scope:global,NeMoIntf:ppp_vdata,Status:bound,NeMoFlags:@gua},{NetDevIndex:0,NetDevName:,Family:ipv6,Address:fd4c:4b32:3131::1,Peer:,PrefixLen:64,Flags:permanent,Scope:global,NeMoIntf:ppp_vvdata,Status:bound,NeMoFlags:@ula},{NetDevIndex:0,NetDevName:,Family:ipv6,Address:2001:db8:1234::b,Peer:,PrefixLen:64,Flags:permanent,Scope:global,NeMoIntf:ppp_vvdata,Status:bound,NeMoFlags:@gua},{NetDevIndex:0,NetDevName:,Family:ipv6,Address:fd4c:4b32:3131::1,Peer:,PrefixLen:64,Flags:permanent,Scope:global,NeMoIntf:ppp_adata,Status:bound,NeMoFlags:@ula},{NetDevIndex:0,NetDevName:,Family:ipv6,Address:2001:db8:1234::b,Peer:,PrefixLen:64,Flags:permanent,Scope:global,NeMoIntf:ppp_adata,Status:bound,NeMoFlags:@gua}]"
+                      "value": "[{NetDevIndex:1,NetDevName:lo,Family:ipv4,Address:127.0.0.1,Peer:,PrefixLen:8,Flags:permanent,Scope:global,NeMoIntf:lo,Status:bound,NeMoFlags:@loopback},{NetDevIndex:17,NetDevName:bridge,Family:ipv4,Address:192.168.2.254,Peer:,PrefixLen:24,Flags:permanent,Scope:global,NeMoIntf:bridge,Status:bound,NeMoFlags:@private},{NetDevIndex:27,NetDevName:vlan_iptv,Family:ipv4,Address:10.230.107.78,Peer:,PrefixLen:22,Flags:permanent,Scope:global,NeMoIntf:vlan_iptv,Status:dynamic,NeMoFlags:@private},{NetDevIndex:18,NetDevName:brguest,Family:ipv4,Address:192.168.3.254,Peer:,PrefixLen:24,Flags:permanent,Scope:global,NeMoIntf:brguest,Status:bound,NeMoFlags:@private},{NetDevIndex:29,NetDevName:ppp_vdata,Family:ipv4,Address:203.0.113.250,Peer:198.51.100.1,PrefixLen:32,Flags:permanent,Scope:global,NeMoIntf:ppp_vdata,Status:dynamic,NeMoFlags:@gua},{NetDevIndex:17,NetDevName:bridge,Family:ipv6,Address:fd4c:4b32:3131::1,Peer:,PrefixLen:64,Flags:permanent,Scope:global,NeMoIntf:bridge,Status:bound,NeMoFlags:@ula},{NetDevIndex:17,NetDevName:bridge,Family:ipv6,Address:2001:db8:1234::b,Peer:,PrefixLen:64,Flags:permanent,Scope:global,NeMoIntf:bridge,Status:bound,NeMoFlags:@gua},{NetDevIndex:0,NetDevName:,Family:ipv6,Address:fd4c:4b32:3131::1,Peer:,PrefixLen:64,Flags:permanent,Scope:global,NeMoIntf:ppp_t,Status:bound,NeMoFlags:@ula},{NetDevIndex:0,NetDevName:,Family:ipv6,Address:2001:db8:1234::b,Peer:,PrefixLen:64,Flags:permanent,Scope:global,NeMoIntf:ppp_t,Status:bound,NeMoFlags:@gua},{NetDevIndex:18,NetDevName:brguest,Family:ipv6,Address:2001:db8:1234::f,Peer:,PrefixLen:64,Flags:permanent,Scope:global,NeMoIntf:brguest,Status:bound,NeMoFlags:@gua},{NetDevIndex:29,NetDevName:ppp_vdata,Family:ipv6,Address:fd4c:4b32:3131::1,Peer:,PrefixLen:64,Flags:permanent,Scope:global,NeMoIntf:ppp_vdata,Status:bound,NeMoFlags:@ula},{NetDevIndex:29,NetDevName:ppp_vdata,Family:ipv6,Address:2001:db8:1234::b,Peer:,PrefixLen:64,Flags:permanent,Scope:global,NeMoIntf:ppp_vdata,Status:bound,NeMoFlags:@gua},{NetDevIndex:0,NetDevName:,Family:ipv6,Address:fd4c:4b32:3131::1,Peer:,PrefixLen:64,Flags:permanent,Scope:global,NeMoIntf:ppp_vvdata,Status:bound,NeMoFlags:@ula},{NetDevIndex:0,NetDevName:,Family:ipv6,Address:2001:db8:1234::b,Peer:,PrefixLen:64,Flags:permanent,Scope:global,NeMoIntf:ppp_vvdata,Status:bound,NeMoFlags:@gua},{NetDevIndex:0,NetDevName:,Family:ipv6,Address:fd4c:4b32:3131::1,Peer:,PrefixLen:64,Flags:permanent,Scope:global,NeMoIntf:ppp_adata,Status:bound,NeMoFlags:@ula},{NetDevIndex:0,NetDevName:,Family:ipv6,Address:2001:db8:1234::b,Peer:,PrefixLen:64,Flags:permanent,Scope:global,NeMoIntf:ppp_adata,Status:bound,NeMoFlags:@gua}]"
                     }
                   ],
                   "children": [],
@@ -11540,7 +11540,7 @@
               "type": "string",
               "attributes": {},
               "state": "ready",
-              "value": "02:00:00:00:04:2E"
+              "value": "02:00:00:00:04:30"
             },
             {
               "name": "TxQueueLen",
@@ -35237,7 +35237,7 @@
               "type": "string",
               "attributes": {},
               "state": "ready",
-              "value": "02:00:00:00:04:2e"
+              "value": "02:00:00:00:04:30"
             },
             {
               "name": "TxQueueLen",
@@ -38704,7 +38704,7 @@
                         "read_only": true
                       },
                       "state": "ready",
-                      "value": "[{NetDevIndex:17,NetDevName:bridge,Family:ipv4,Address:192.168.2.254,Peer:,PrefixLen:24,Flags:permanent,Scope:global,NeMoIntf:bridge,Status:bound,NeMoFlags:@private},{NetDevIndex:17,NetDevName:bridge,Family:ipv6,Address:fd4c:4b32:3131::1,Peer:,PrefixLen:64,Flags:permanent,Scope:global,NeMoIntf:bridge,Status:bound,NeMoFlags:@ula},{NetDevIndex:17,NetDevName:bridge,Family:ipv6,Address:2001:db8:1234::b,Peer:,PrefixLen:64,Flags:permanent,Scope:global,NeMoIntf:bridge,Status:bound,NeMoFlags:@gua},{NetDevIndex:17,NetDevName:bridge,Family:ipv6,Address:fe80::200:ff:fe00:3,Peer:,PrefixLen:64,Flags:permanent,Scope:link,NeMoIntf:bridge,Status:dynamic,NeMoFlags:@lla}]"
+                      "value": "[{NetDevIndex:17,NetDevName:bridge,Family:ipv4,Address:192.168.2.254,Peer:,PrefixLen:24,Flags:permanent,Scope:global,NeMoIntf:bridge,Status:bound,NeMoFlags:@private},{NetDevIndex:17,NetDevName:bridge,Family:ipv6,Address:fd4c:4b32:3131::1,Peer:,PrefixLen:64,Flags:permanent,Scope:global,NeMoIntf:bridge,Status:bound,NeMoFlags:@ula},{NetDevIndex:17,NetDevName:bridge,Family:ipv6,Address:2001:db8:1234::b,Peer:,PrefixLen:64,Flags:permanent,Scope:global,NeMoIntf:bridge,Status:bound,NeMoFlags:@gua},{NetDevIndex:17,NetDevName:bridge,Family:ipv6,Address:fe80::200:ff:fe00:6,Peer:,PrefixLen:64,Flags:permanent,Scope:link,NeMoIntf:bridge,Status:dynamic,NeMoFlags:@lla}]"
                     }
                   ],
                   "children": [],
@@ -39568,7 +39568,7 @@
                         "read_only": true
                       },
                       "state": "ready",
-                      "value": "[{NetDevIndex:17,NetDevName:bridge,Family:ipv4,Address:192.168.2.254,Peer:,PrefixLen:24,Flags:permanent,Scope:global,NeMoIntf:bridge,Status:bound,NeMoFlags:@private},{NetDevIndex:17,NetDevName:bridge,Family:ipv6,Address:fd4c:4b32:3131::1,Peer:,PrefixLen:64,Flags:permanent,Scope:global,NeMoIntf:bridge,Status:bound,NeMoFlags:@ula},{NetDevIndex:17,NetDevName:bridge,Family:ipv6,Address:2001:db8:1234::b,Peer:,PrefixLen:64,Flags:permanent,Scope:global,NeMoIntf:bridge,Status:bound,NeMoFlags:@gua},{NetDevIndex:17,NetDevName:bridge,Family:ipv6,Address:fe80::200:ff:fe00:3,Peer:,PrefixLen:64,Flags:permanent,Scope:link,NeMoIntf:bridge,Status:dynamic,NeMoFlags:@lla}]"
+                      "value": "[{NetDevIndex:17,NetDevName:bridge,Family:ipv4,Address:192.168.2.254,Peer:,PrefixLen:24,Flags:permanent,Scope:global,NeMoIntf:bridge,Status:bound,NeMoFlags:@private},{NetDevIndex:17,NetDevName:bridge,Family:ipv6,Address:fd4c:4b32:3131::1,Peer:,PrefixLen:64,Flags:permanent,Scope:global,NeMoIntf:bridge,Status:bound,NeMoFlags:@ula},{NetDevIndex:17,NetDevName:bridge,Family:ipv6,Address:2001:db8:1234::b,Peer:,PrefixLen:64,Flags:permanent,Scope:global,NeMoIntf:bridge,Status:bound,NeMoFlags:@gua},{NetDevIndex:17,NetDevName:bridge,Family:ipv6,Address:fe80::200:ff:fe00:6,Peer:,PrefixLen:64,Flags:permanent,Scope:link,NeMoIntf:bridge,Status:dynamic,NeMoFlags:@lla}]"
                     }
                   ],
                   "children": [],
@@ -39784,7 +39784,7 @@
                         "read_only": true
                       },
                       "state": "ready",
-                      "value": "[{NetDevIndex:17,NetDevName:bridge,Family:ipv4,Address:192.168.2.254,Peer:,PrefixLen:24,Flags:permanent,Scope:global,NeMoIntf:bridge,Status:bound,NeMoFlags:@private},{NetDevIndex:17,NetDevName:bridge,Family:ipv6,Address:fd4c:4b32:3131::1,Peer:,PrefixLen:64,Flags:permanent,Scope:global,NeMoIntf:bridge,Status:bound,NeMoFlags:@ula},{NetDevIndex:17,NetDevName:bridge,Family:ipv6,Address:2001:db8:1234::b,Peer:,PrefixLen:64,Flags:permanent,Scope:global,NeMoIntf:bridge,Status:bound,NeMoFlags:@gua},{NetDevIndex:17,NetDevName:bridge,Family:ipv6,Address:fe80::200:ff:fe00:3,Peer:,PrefixLen:64,Flags:permanent,Scope:link,NeMoIntf:bridge,Status:dynamic,NeMoFlags:@lla}]"
+                      "value": "[{NetDevIndex:17,NetDevName:bridge,Family:ipv4,Address:192.168.2.254,Peer:,PrefixLen:24,Flags:permanent,Scope:global,NeMoIntf:bridge,Status:bound,NeMoFlags:@private},{NetDevIndex:17,NetDevName:bridge,Family:ipv6,Address:fd4c:4b32:3131::1,Peer:,PrefixLen:64,Flags:permanent,Scope:global,NeMoIntf:bridge,Status:bound,NeMoFlags:@ula},{NetDevIndex:17,NetDevName:bridge,Family:ipv6,Address:2001:db8:1234::b,Peer:,PrefixLen:64,Flags:permanent,Scope:global,NeMoIntf:bridge,Status:bound,NeMoFlags:@gua},{NetDevIndex:17,NetDevName:bridge,Family:ipv6,Address:fe80::200:ff:fe00:6,Peer:,PrefixLen:64,Flags:permanent,Scope:link,NeMoIntf:bridge,Status:dynamic,NeMoFlags:@lla}]"
                     }
                   ],
                   "children": [],
@@ -40518,7 +40518,7 @@
                         "persistent": true
                       },
                       "state": "ready",
-                      "value": "fe80::200:ff:fe00:3"
+                      "value": "fe80::200:ff:fe00:6"
                     },
                     {
                       "name": "Peer",
@@ -41745,7 +41745,7 @@
                     "indexPath": "NeMo.Intf.17.IPv6Route",
                     "keyPath": "NeMo.Intf.bridge.IPv6Route",
                     "name": "10",
-                    "key": "02:00:00:00:04:0A:00:00:03:01",
+                    "key": "02:00:00:00:04:16:00:00:03:01",
                     "attributes": {
                       "instance": true
                     },
@@ -41861,7 +41861,7 @@
                         "persistent": true
                       },
                       "state": "ready",
-                      "value": "fe80::200:ff:fe00:2"
+                      "value": "fe80::200:ff:fe00:3"
                     }
                   ],
                   "children": [],
@@ -60616,7 +60616,7 @@
               "type": "string",
               "attributes": {},
               "state": "ready",
-              "value": "02:00:00:00:04:2f"
+              "value": "02:00:00:00:04:31"
             },
             {
               "name": "TxQueueLen",
@@ -63032,7 +63032,7 @@
               "type": "string",
               "attributes": {},
               "state": "ready",
-              "value": "02:00:00:00:04:2F"
+              "value": "02:00:00:00:04:31"
             },
             {
               "name": "TxQueueLen",
@@ -78906,7 +78906,7 @@
                         "read_only": true
                       },
                       "state": "ready",
-                      "value": "[{NetDevIndex:17,NetDevName:bridge,Family:ipv4,Address:192.168.2.254,Peer:,PrefixLen:24,Flags:permanent,Scope:global,NeMoIntf:bridge,Status:bound,NeMoFlags:@private},{NetDevIndex:17,NetDevName:bridge,Family:ipv6,Address:fd4c:4b32:3131::1,Peer:,PrefixLen:64,Flags:permanent,Scope:global,NeMoIntf:bridge,Status:bound,NeMoFlags:@ula},{NetDevIndex:17,NetDevName:bridge,Family:ipv6,Address:2001:db8:1234::b,Peer:,PrefixLen:64,Flags:permanent,Scope:global,NeMoIntf:bridge,Status:bound,NeMoFlags:@gua},{NetDevIndex:17,NetDevName:bridge,Family:ipv6,Address:fe80::200:ff:fe00:3,Peer:,PrefixLen:64,Flags:permanent,Scope:link,NeMoIntf:bridge,Status:dynamic,NeMoFlags:@lla}]"
+                      "value": "[{NetDevIndex:17,NetDevName:bridge,Family:ipv4,Address:192.168.2.254,Peer:,PrefixLen:24,Flags:permanent,Scope:global,NeMoIntf:bridge,Status:bound,NeMoFlags:@private},{NetDevIndex:17,NetDevName:bridge,Family:ipv6,Address:fd4c:4b32:3131::1,Peer:,PrefixLen:64,Flags:permanent,Scope:global,NeMoIntf:bridge,Status:bound,NeMoFlags:@ula},{NetDevIndex:17,NetDevName:bridge,Family:ipv6,Address:2001:db8:1234::b,Peer:,PrefixLen:64,Flags:permanent,Scope:global,NeMoIntf:bridge,Status:bound,NeMoFlags:@gua},{NetDevIndex:17,NetDevName:bridge,Family:ipv6,Address:fe80::200:ff:fe00:6,Peer:,PrefixLen:64,Flags:permanent,Scope:link,NeMoIntf:bridge,Status:dynamic,NeMoFlags:@lla}]"
                     }
                   ],
                   "children": [],
@@ -79338,7 +79338,7 @@
                         "read_only": true
                       },
                       "state": "ready",
-                      "value": "[{NetDevIndex:17,NetDevName:bridge,Family:ipv4,Address:192.168.2.254,Peer:,PrefixLen:24,Flags:permanent,Scope:global,NeMoIntf:bridge,Status:bound,NeMoFlags:@private},{NetDevIndex:17,NetDevName:bridge,Family:ipv6,Address:fd4c:4b32:3131::1,Peer:,PrefixLen:64,Flags:permanent,Scope:global,NeMoIntf:bridge,Status:bound,NeMoFlags:@ula},{NetDevIndex:17,NetDevName:bridge,Family:ipv6,Address:2001:db8:1234::b,Peer:,PrefixLen:64,Flags:permanent,Scope:global,NeMoIntf:bridge,Status:bound,NeMoFlags:@gua},{NetDevIndex:17,NetDevName:bridge,Family:ipv6,Address:fe80::200:ff:fe00:3,Peer:,PrefixLen:64,Flags:permanent,Scope:link,NeMoIntf:bridge,Status:dynamic,NeMoFlags:@lla}]"
+                      "value": "[{NetDevIndex:17,NetDevName:bridge,Family:ipv4,Address:192.168.2.254,Peer:,PrefixLen:24,Flags:permanent,Scope:global,NeMoIntf:bridge,Status:bound,NeMoFlags:@private},{NetDevIndex:17,NetDevName:bridge,Family:ipv6,Address:fd4c:4b32:3131::1,Peer:,PrefixLen:64,Flags:permanent,Scope:global,NeMoIntf:bridge,Status:bound,NeMoFlags:@ula},{NetDevIndex:17,NetDevName:bridge,Family:ipv6,Address:2001:db8:1234::b,Peer:,PrefixLen:64,Flags:permanent,Scope:global,NeMoIntf:bridge,Status:bound,NeMoFlags:@gua},{NetDevIndex:17,NetDevName:bridge,Family:ipv6,Address:fe80::200:ff:fe00:6,Peer:,PrefixLen:64,Flags:permanent,Scope:link,NeMoIntf:bridge,Status:dynamic,NeMoFlags:@lla}]"
                     }
                   ],
                   "children": [],
@@ -79446,7 +79446,7 @@
                         "read_only": true
                       },
                       "state": "ready",
-                      "value": "{bridge:02:00:00:00:01:00,vap2g0priv:02:00:00:00:04:02,vap5g0priv:02:00:00:00:04:09,wds2g0priv_0vPriv:02:00:00:00:01:00,wds2g0priv_0:02:00:00:00:01:00,wds2g0priv_1vPriv:02:00:00:00:01:00,wds2g0priv_1:02:00:00:00:01:00,wds2g0priv_2vPriv:02:00:00:00:01:00,wds2g0priv_2:02:00:00:00:01:00,wds2g0priv_3vPriv:02:00:00:00:01:00,wds2g0priv_3:02:00:00:00:01:00,wds2g0priv_4vPriv:02:00:00:00:01:00,wds2g0priv_4:02:00:00:00:01:00,wds2g0priv_5vPriv:02:00:00:00:01:00,wds2g0priv_5:02:00:00:00:01:00,wds5g0priv_0vPriv:02:00:00:00:01:00,wds5g0priv_0:02:00:00:00:01:00,wds5g0priv_1vPriv:02:00:00:00:01:00,wds5g0priv_1:02:00:00:00:01:00,wds5g0priv_2vPriv:02:00:00:00:01:00,wds5g0priv_2:02:00:00:00:01:00,wds5g0priv_3vPriv:02:00:00:00:01:00,wds5g0priv_3:02:00:00:00:01:00,wds5g0priv_4vPriv:02:00:00:00:01:00,wds5g0priv_4:02:00:00:00:01:00,wds5g0priv_5vPriv:02:00:00:00:01:00,wds5g0priv_5:02:00:00:00:01:00,wds2g0backhaul_0vPriv:02:00:00:00:01:00,wds2g0backhaul_0:02:00:00:00:01:00,wds2g0backhaul_1vPriv:02:00:00:00:01:00,wds2g0backhaul_1:02:00:00:00:01:00,wds2g0backhaul_2vPriv:02:00:00:00:01:00,wds2g0backhaul_2:02:00:00:00:01:00,wds2g0backhaul_3vPriv:02:00:00:00:01:00,wds2g0backhaul_3:02:00:00:00:01:00,wds2g0backhaul_4vPriv:02:00:00:00:01:00,wds2g0backhaul_4:02:00:00:00:01:00,wds2g0backhaul_5vPriv:02:00:00:00:01:00,wds2g0backhaul_5:02:00:00:00:01:00,wds5g0backhaul_0:02:00:00:00:01:00,wds5g0backhaul_1:02:00:00:00:01:00,wds5g0backhaul_2:02:00:00:00:01:00,wds5g0backhaul_3:02:00:00:00:01:00,wds5g0backhaul_4:02:00:00:00:01:00,wds5g0backhaul_5:02:00:00:00:01:00,ETH0:02:00:00:00:01:00,eth0:02:00:00:00:01:00,ETH1:02:00:00:00:01:00,eth1:02:00:00:00:01:00,ETH3:02:00:00:00:01:00,eth3:02:00:00:00:01:00}"
+                      "value": "{bridge:02:00:00:00:01:00,vap2g0priv:02:00:00:00:04:0D,vap5g0priv:02:00:00:00:04:10,wds2g0priv_0vPriv:02:00:00:00:01:00,wds2g0priv_0:02:00:00:00:01:00,wds2g0priv_1vPriv:02:00:00:00:01:00,wds2g0priv_1:02:00:00:00:01:00,wds2g0priv_2vPriv:02:00:00:00:01:00,wds2g0priv_2:02:00:00:00:01:00,wds2g0priv_3vPriv:02:00:00:00:01:00,wds2g0priv_3:02:00:00:00:01:00,wds2g0priv_4vPriv:02:00:00:00:01:00,wds2g0priv_4:02:00:00:00:01:00,wds2g0priv_5vPriv:02:00:00:00:01:00,wds2g0priv_5:02:00:00:00:01:00,wds5g0priv_0vPriv:02:00:00:00:01:00,wds5g0priv_0:02:00:00:00:01:00,wds5g0priv_1vPriv:02:00:00:00:01:00,wds5g0priv_1:02:00:00:00:01:00,wds5g0priv_2vPriv:02:00:00:00:01:00,wds5g0priv_2:02:00:00:00:01:00,wds5g0priv_3vPriv:02:00:00:00:01:00,wds5g0priv_3:02:00:00:00:01:00,wds5g0priv_4vPriv:02:00:00:00:01:00,wds5g0priv_4:02:00:00:00:01:00,wds5g0priv_5vPriv:02:00:00:00:01:00,wds5g0priv_5:02:00:00:00:01:00,wds2g0backhaul_0vPriv:02:00:00:00:01:00,wds2g0backhaul_0:02:00:00:00:01:00,wds2g0backhaul_1vPriv:02:00:00:00:01:00,wds2g0backhaul_1:02:00:00:00:01:00,wds2g0backhaul_2vPriv:02:00:00:00:01:00,wds2g0backhaul_2:02:00:00:00:01:00,wds2g0backhaul_3vPriv:02:00:00:00:01:00,wds2g0backhaul_3:02:00:00:00:01:00,wds2g0backhaul_4vPriv:02:00:00:00:01:00,wds2g0backhaul_4:02:00:00:00:01:00,wds2g0backhaul_5vPriv:02:00:00:00:01:00,wds2g0backhaul_5:02:00:00:00:01:00,wds5g0backhaul_0:02:00:00:00:01:00,wds5g0backhaul_1:02:00:00:00:01:00,wds5g0backhaul_2:02:00:00:00:01:00,wds5g0backhaul_3:02:00:00:00:01:00,wds5g0backhaul_4:02:00:00:00:01:00,wds5g0backhaul_5:02:00:00:00:01:00,ETH0:02:00:00:00:01:00,eth0:02:00:00:00:01:00,ETH1:02:00:00:00:01:00,eth1:02:00:00:00:01:00,ETH3:02:00:00:00:01:00,eth3:02:00:00:00:01:00}"
                     }
                   ],
                   "children": [],
@@ -80472,7 +80472,7 @@
                         "read_only": true
                       },
                       "state": "ready",
-                      "value": "[{NetDevIndex:17,NetDevName:bridge,Family:ipv4,Address:192.168.2.254,Peer:,PrefixLen:24,Flags:permanent,Scope:global,NeMoIntf:bridge,Status:bound,NeMoFlags:@private},{NetDevIndex:17,NetDevName:bridge,Family:ipv6,Address:fd4c:4b32:3131::1,Peer:,PrefixLen:64,Flags:permanent,Scope:global,NeMoIntf:bridge,Status:bound,NeMoFlags:@ula},{NetDevIndex:17,NetDevName:bridge,Family:ipv6,Address:2001:db8:1234::b,Peer:,PrefixLen:64,Flags:permanent,Scope:global,NeMoIntf:bridge,Status:bound,NeMoFlags:@gua},{NetDevIndex:17,NetDevName:bridge,Family:ipv6,Address:fe80::200:ff:fe00:3,Peer:,PrefixLen:64,Flags:permanent,Scope:link,NeMoIntf:bridge,Status:dynamic,NeMoFlags:@lla}]"
+                      "value": "[{NetDevIndex:17,NetDevName:bridge,Family:ipv4,Address:192.168.2.254,Peer:,PrefixLen:24,Flags:permanent,Scope:global,NeMoIntf:bridge,Status:bound,NeMoFlags:@private},{NetDevIndex:17,NetDevName:bridge,Family:ipv6,Address:fd4c:4b32:3131::1,Peer:,PrefixLen:64,Flags:permanent,Scope:global,NeMoIntf:bridge,Status:bound,NeMoFlags:@ula},{NetDevIndex:17,NetDevName:bridge,Family:ipv6,Address:2001:db8:1234::b,Peer:,PrefixLen:64,Flags:permanent,Scope:global,NeMoIntf:bridge,Status:bound,NeMoFlags:@gua},{NetDevIndex:17,NetDevName:bridge,Family:ipv6,Address:fe80::200:ff:fe00:6,Peer:,PrefixLen:64,Flags:permanent,Scope:link,NeMoIntf:bridge,Status:dynamic,NeMoFlags:@lla}]"
                     }
                   ],
                   "children": [],
@@ -92016,7 +92016,7 @@
               "type": "string",
               "attributes": {},
               "state": "ready",
-              "value": "02:00:00:00:04:26"
+              "value": "02:00:00:00:04:2D"
             },
             {
               "name": "TxQueueLen",
@@ -93201,7 +93201,7 @@
                         "read_only": true
                       },
                       "state": "ready",
-                      "value": "[{NetDevIndex:18,NetDevName:brguest,Family:ipv6,Address:2001:db8:1234::d,Peer:,PrefixLen:64,Flags:permanent,Scope:global,NeMoIntf:brguest,Status:bound,NeMoFlags:@gua}]"
+                      "value": "[{NetDevIndex:18,NetDevName:brguest,Family:ipv6,Address:2001:db8:1234::f,Peer:,PrefixLen:64,Flags:permanent,Scope:global,NeMoIntf:brguest,Status:bound,NeMoFlags:@gua}]"
                     }
                   ],
                   "children": [],
@@ -94147,7 +94147,7 @@
                         "persistent": true
                       },
                       "state": "ready",
-                      "value": "2001:db8:1234::d"
+                      "value": "2001:db8:1234::f"
                     },
                     {
                       "name": "Peer",
@@ -94930,7 +94930,7 @@
                         "persistent": true
                       },
                       "state": "ready",
-                      "value": "2001:db8:1234::e"
+                      "value": "2001:db8:1234::10"
                     },
                     {
                       "name": "Priority",
@@ -109051,7 +109051,7 @@
                         "read_only": true
                       },
                       "state": "ready",
-                      "value": "02:00:00:00:04:08 @ wl0 => wl1"
+                      "value": "02:00:00:00:04:03 @ wl0 => wl1"
                     }
                   ],
                   "children": [],
@@ -110224,7 +110224,7 @@
                             "read_only": true
                           },
                           "state": "ready",
-                          "value": "02:00:00:00:04:0B 0x00 0x01 => 774631 151591 713429 148907 61202"
+                          "value": "02:00:00:00:04:17 0x00 0x01 => 774631 151591 713429 148907 61202"
                         }
                       ],
                       "children": [],
@@ -110289,7 +110289,7 @@
                             "read_only": true
                           },
                           "state": "ready",
-                          "value": "02:00:00:00:04:0B 0x00 0x01 => 803424 162065 730430 159220 72994"
+                          "value": "02:00:00:00:04:17 0x00 0x01 => 803424 162065 730430 159220 72994"
                         }
                       ],
                       "children": [],
@@ -110354,7 +110354,7 @@
                             "read_only": true
                           },
                           "state": "ready",
-                          "value": "02:00:00:00:04:0B 0x00 0x01 => 808917 164913 733206 161915 75711"
+                          "value": "02:00:00:00:04:17 0x00 0x01 => 808917 164913 733206 161915 75711"
                         }
                       ],
                       "children": [],
@@ -110419,7 +110419,7 @@
                             "read_only": true
                           },
                           "state": "ready",
-                          "value": "02:00:00:00:04:0B 0x00 0x01 => 1002233 193764 924307 190537 77926"
+                          "value": "02:00:00:00:04:17 0x00 0x01 => 1002233 193764 924307 190537 77926"
                         }
                       ],
                       "children": [],
@@ -110484,7 +110484,7 @@
                             "read_only": true
                           },
                           "state": "ready",
-                          "value": "02:00:00:00:04:0B 0x00 0x01 => 3575233 490365 3488787 485676 86446"
+                          "value": "02:00:00:00:04:17 0x00 0x01 => 3575233 490365 3488787 485676 86446"
                         }
                       ],
                       "children": [],
@@ -110549,7 +110549,7 @@
                             "read_only": true
                           },
                           "state": "ready",
-                          "value": "02:00:00:00:04:0B 0x00 0x01 => 4055133 595735 3918439 589540 136694"
+                          "value": "02:00:00:00:04:17 0x00 0x01 => 4055133 595735 3918439 589540 136694"
                         }
                       ],
                       "children": [],
@@ -110614,7 +110614,7 @@
                             "read_only": true
                           },
                           "state": "ready",
-                          "value": "02:00:00:00:04:0B 0x00 0x01 => 4509622 687877 4328782 680321 180840"
+                          "value": "02:00:00:00:04:17 0x00 0x01 => 4509622 687877 4328782 680321 180840"
                         }
                       ],
                       "children": [],
@@ -110679,7 +110679,7 @@
                             "read_only": true
                           },
                           "state": "ready",
-                          "value": "02:00:00:00:04:0B 0x00 0x01 => 5781413 857613 5588700 848399 192713"
+                          "value": "02:00:00:00:04:17 0x00 0x01 => 5781413 857613 5588700 848399 192713"
                         }
                       ],
                       "children": [],
@@ -110744,7 +110744,7 @@
                             "read_only": true
                           },
                           "state": "ready",
-                          "value": "02:00:00:00:04:0B 0x00 0x01 => 5783495 857877 5588717 848663 194778"
+                          "value": "02:00:00:00:04:17 0x00 0x01 => 5783495 857877 5588717 848663 194778"
                         }
                       ],
                       "children": [],
@@ -110809,7 +110809,7 @@
                             "read_only": true
                           },
                           "state": "ready",
-                          "value": "02:00:00:00:04:0B 0x00 0x01 => 5860172 874685 5588722 865471 271450"
+                          "value": "02:00:00:00:04:17 0x00 0x01 => 5860172 874685 5588722 865471 271450"
                         }
                       ],
                       "children": [],
@@ -120962,7 +120962,7 @@
                         "indexPath": "NeMo.Intf.46.NaStaMonitor.NonAssociatedDevice",
                         "keyPath": "NeMo.Intf.rad5g0.NaStaMonitor.NonAssociatedDevice",
                         "name": "226",
-                        "key": "02:00:00:00:04:08",
+                        "key": "02:00:00:00:04:03",
                         "attributes": {
                           "instance": true
                         },
@@ -120980,7 +120980,7 @@
                             "read_only": true
                           },
                           "state": "ready",
-                          "value": "02:00:00:00:04:08"
+                          "value": "02:00:00:00:04:03"
                         },
                         {
                           "name": "SignalStrength",
@@ -121288,7 +121288,7 @@
                         "read_only": true
                       },
                       "state": "ready",
-                      "value": "02:00:00:00:04:08 @ wl1 => wl0"
+                      "value": "02:00:00:00:04:03 @ wl1 => wl0"
                     }
                   ],
                   "children": [],
@@ -122461,7 +122461,7 @@
                             "read_only": true
                           },
                           "state": "ready",
-                          "value": "0 41 0 0 02:00:00:00:04:0e 2417: 2439 567: 213 567: 213"
+                          "value": "0 41 0 0 02:00:00:00:04:19 2417: 2439 567: 213 567: 213"
                         }
                       ],
                       "children": [],
@@ -125585,7 +125585,7 @@
                 "persistent": true
               },
               "state": "ready",
-              "value": "02:00:00:00:04:02"
+              "value": "02:00:00:00:04:0D"
             },
             {
               "name": "BSSID",
@@ -125594,7 +125594,7 @@
                 "persistent": true
               },
               "state": "ready",
-              "value": "02:00:00:00:04:02"
+              "value": "02:00:00:00:04:0d"
             },
             {
               "name": "SSID",
@@ -125903,7 +125903,7 @@
               "type": "string",
               "attributes": {},
               "state": "ready",
-              "value": "02:00:00:00:04:02"
+              "value": "02:00:00:00:04:0D"
             },
             {
               "name": "TxQueueLen",
@@ -126588,7 +126588,7 @@
                         "read_only": true
                       },
                       "state": "ready",
-                      "value": "{vap2g0priv:02:00:00:00:04:02}"
+                      "value": "{vap2g0priv:02:00:00:00:04:0d}"
                     }
                   ],
                   "children": [],
@@ -133130,7 +133130,7 @@
                 "persistent": true
               },
               "state": "ready",
-              "value": "02:00:00:00:04:22"
+              "value": "02:00:00:00:04:0C"
             },
             {
               "name": "BSSID",
@@ -133139,7 +133139,7 @@
                 "persistent": true
               },
               "state": "ready",
-              "value": "02:00:00:00:04:22"
+              "value": "02:00:00:00:04:0c"
             },
             {
               "name": "SSID",
@@ -133448,7 +133448,7 @@
               "type": "string",
               "attributes": {},
               "state": "ready",
-              "value": "02:00:00:00:04:22"
+              "value": "02:00:00:00:04:0C"
             },
             {
               "name": "TxQueueLen",
@@ -133959,7 +133959,7 @@
                         "read_only": true
                       },
                       "state": "ready",
-                      "value": "{vap2g0ext:02:00:00:00:04:22}"
+                      "value": "{vap2g0ext:02:00:00:00:04:0c}"
                     }
                   ],
                   "children": [],
@@ -139139,7 +139139,7 @@
                 "persistent": true
               },
               "state": "ready",
-              "value": "02:00:00:00:04:09"
+              "value": "02:00:00:00:04:10"
             },
             {
               "name": "BSSID",
@@ -139148,7 +139148,7 @@
                 "persistent": true
               },
               "state": "ready",
-              "value": "02:00:00:00:04:09"
+              "value": "02:00:00:00:04:10"
             },
             {
               "name": "SSID",
@@ -139457,7 +139457,7 @@
               "type": "string",
               "attributes": {},
               "state": "ready",
-              "value": "02:00:00:00:04:09"
+              "value": "02:00:00:00:04:10"
             },
             {
               "name": "TxQueueLen",
@@ -140142,7 +140142,7 @@
                         "read_only": true
                       },
                       "state": "ready",
-                      "value": "{vap5g0priv:02:00:00:00:04:09}"
+                      "value": "{vap5g0priv:02:00:00:00:04:10}"
                     }
                   ],
                   "children": [],
@@ -142950,7 +142950,7 @@
                     "indexPath": "NeMo.Intf.49.AssociatedDevice",
                     "keyPath": "NeMo.Intf.vap5g0priv.AssociatedDevice",
                     "name": "163",
-                    "key": "02:00:00:00:04:08",
+                    "key": "02:00:00:00:04:03",
                     "attributes": {
                       "instance": true
                     },
@@ -142975,7 +142975,7 @@
                         "read_only": true
                       },
                       "state": "ready",
-                      "value": "02:00:00:00:04:08"
+                      "value": "02:00:00:00:04:03"
                     },
                     {
                       "name": "AuthenticationState",
@@ -143806,7 +143806,7 @@
                     {
                       "objectInfo": {
                         "indexPath": "NeMo.Intf.49.AssociatedDevice.163",
-                        "keyPath": "NeMo.Intf.vap5g0priv.AssociatedDevice.02:00:00:00:04:08",
+                        "keyPath": "NeMo.Intf.vap5g0priv.AssociatedDevice.02:00:00:00:04:03",
                         "name": "ProbeReqCaps",
                         "key": "ProbeReqCaps",
                         "attributes": {
@@ -143939,7 +143939,7 @@
                     {
                       "objectInfo": {
                         "indexPath": "NeMo.Intf.49.AssociatedDevice.163",
-                        "keyPath": "NeMo.Intf.vap5g0priv.AssociatedDevice.02:00:00:00:04:08",
+                        "keyPath": "NeMo.Intf.vap5g0priv.AssociatedDevice.02:00:00:00:04:03",
                         "name": "AffiliatedSta",
                         "key": "AffiliatedSta",
                         "attributes": {
@@ -146684,7 +146684,7 @@
                 "persistent": true
               },
               "state": "ready",
-              "value": "02:00:00:00:04:23"
+              "value": "02:00:00:00:04:0F"
             },
             {
               "name": "BSSID",
@@ -146693,7 +146693,7 @@
                 "persistent": true
               },
               "state": "ready",
-              "value": "02:00:00:00:04:23"
+              "value": "02:00:00:00:04:0f"
             },
             {
               "name": "SSID",
@@ -147002,7 +147002,7 @@
               "type": "string",
               "attributes": {},
               "state": "ready",
-              "value": "02:00:00:00:04:23"
+              "value": "02:00:00:00:04:0F"
             },
             {
               "name": "TxQueueLen",
@@ -147513,7 +147513,7 @@
                         "read_only": true
                       },
                       "state": "ready",
-                      "value": "{vap5g0ext:02:00:00:00:04:23}"
+                      "value": "{vap5g0ext:02:00:00:00:04:0f}"
                     }
                   ],
                   "children": [],
@@ -152693,7 +152693,7 @@
                 "persistent": true
               },
               "state": "ready",
-              "value": "02:00:00:00:04:24"
+              "value": "02:00:00:00:04:0B"
             },
             {
               "name": "BSSID",
@@ -152702,7 +152702,7 @@
                 "persistent": true
               },
               "state": "ready",
-              "value": "02:00:00:00:04:24"
+              "value": "02:00:00:00:04:0b"
             },
             {
               "name": "SSID",
@@ -153011,7 +153011,7 @@
               "type": "string",
               "attributes": {},
               "state": "ready",
-              "value": "02:00:00:00:04:24"
+              "value": "02:00:00:00:04:0B"
             },
             {
               "name": "TxQueueLen",
@@ -153696,7 +153696,7 @@
                         "read_only": true
                       },
                       "state": "ready",
-                      "value": "{vap2g0backhaul:02:00:00:00:04:24}"
+                      "value": "{vap2g0backhaul:02:00:00:00:04:0b}"
                     }
                   ],
                   "children": [],
@@ -158876,7 +158876,7 @@
                 "persistent": true
               },
               "state": "ready",
-              "value": "02:00:00:00:04:25"
+              "value": "02:00:00:00:04:0E"
             },
             {
               "name": "BSSID",
@@ -158885,7 +158885,7 @@
                 "persistent": true
               },
               "state": "ready",
-              "value": "02:00:00:00:04:25"
+              "value": "02:00:00:00:04:0e"
             },
             {
               "name": "SSID",
@@ -159194,7 +159194,7 @@
               "type": "string",
               "attributes": {},
               "state": "ready",
-              "value": "02:00:00:00:04:25"
+              "value": "02:00:00:00:04:0E"
             },
             {
               "name": "TxQueueLen",
@@ -159879,7 +159879,7 @@
                         "read_only": true
                       },
                       "state": "ready",
-                      "value": "{vap5g0backhaul:02:00:00:00:04:25}"
+                      "value": "{vap5g0backhaul:02:00:00:00:04:0e}"
                     }
                   ],
                   "children": [],
@@ -275585,7 +275585,7 @@
                 "persistent": true
               },
               "state": "ready",
-              "value": "02:00:00:00:04:27"
+              "value": "02:00:00:00:04:09"
             },
             {
               "name": "BSSID",
@@ -275594,7 +275594,7 @@
                 "persistent": true
               },
               "state": "ready",
-              "value": "02:00:00:00:04:27"
+              "value": "02:00:00:00:04:09"
             },
             {
               "name": "SSID",
@@ -275903,7 +275903,7 @@
               "type": "string",
               "attributes": {},
               "state": "ready",
-              "value": "02:00:00:00:04:27"
+              "value": "02:00:00:00:04:09"
             },
             {
               "name": "TxQueueLen",
@@ -276414,7 +276414,7 @@
                         "read_only": true
                       },
                       "state": "ready",
-                      "value": "{vap2g0guest:02:00:00:00:04:27}"
+                      "value": "{vap2g0guest:02:00:00:00:04:09}"
                     }
                   ],
                   "children": [],
@@ -281689,7 +281689,7 @@
                 "persistent": true
               },
               "state": "ready",
-              "value": "02:00:00:00:04:28"
+              "value": "02:00:00:00:04:0A"
             },
             {
               "name": "BSSID",
@@ -281698,7 +281698,7 @@
                 "persistent": true
               },
               "state": "ready",
-              "value": "02:00:00:00:04:28"
+              "value": "02:00:00:00:04:0a"
             },
             {
               "name": "SSID",
@@ -282007,7 +282007,7 @@
               "type": "string",
               "attributes": {},
               "state": "ready",
-              "value": "02:00:00:00:04:28"
+              "value": "02:00:00:00:04:0A"
             },
             {
               "name": "TxQueueLen",
@@ -282518,7 +282518,7 @@
                         "read_only": true
                       },
                       "state": "ready",
-                      "value": "{vap5g0guest:02:00:00:00:04:28}"
+                      "value": "{vap5g0guest:02:00:00:00:04:0a}"
                     }
                   ],
                   "children": [],
@@ -288258,7 +288258,7 @@
                         "read_only": true
                       },
                       "state": "ready",
-                      "value": "[{NetDevIndex:18,NetDevName:brguest,Family:ipv4,Address:192.168.3.254,Peer:,PrefixLen:24,Flags:permanent,Scope:global,NeMoIntf:brguest,Status:bound,NeMoFlags:@private},{NetDevIndex:18,NetDevName:brguest,Family:ipv6,Address:2001:db8:1234::d,Peer:,PrefixLen:64,Flags:permanent,Scope:global,NeMoIntf:brguest,Status:bound,NeMoFlags:@gua},{NetDevIndex:18,NetDevName:brguest,Family:ipv6,Address:fe80::200:ff:fe00:9,Peer:,PrefixLen:64,Flags:permanent,Scope:link,NeMoIntf:brguest,Status:dynamic,NeMoFlags:@lla}]"
+                      "value": "[{NetDevIndex:18,NetDevName:brguest,Family:ipv4,Address:192.168.3.254,Peer:,PrefixLen:24,Flags:permanent,Scope:global,NeMoIntf:brguest,Status:bound,NeMoFlags:@private},{NetDevIndex:18,NetDevName:brguest,Family:ipv6,Address:2001:db8:1234::f,Peer:,PrefixLen:64,Flags:permanent,Scope:global,NeMoIntf:brguest,Status:bound,NeMoFlags:@gua},{NetDevIndex:18,NetDevName:brguest,Family:ipv6,Address:fe80::200:ff:fe00:9,Peer:,PrefixLen:64,Flags:permanent,Scope:link,NeMoIntf:brguest,Status:dynamic,NeMoFlags:@lla}]"
                     }
                   ],
                   "children": [],
@@ -288312,7 +288312,7 @@
                         "read_only": true
                       },
                       "state": "ready",
-                      "value": "{brguest:02:00:00:00:04:26,ethguest0:02:00:00:00:01:00,eth0:02:00:00:00:01:00,ethguest1:02:00:00:00:01:00,eth1:02:00:00:00:01:00,ethguest3:02:00:00:00:01:00,eth3:02:00:00:00:01:00,wds2g0priv_0vGuest:02:00:00:00:01:00,wds2g0priv_0:02:00:00:00:01:00,vap2g0priv:02:00:00:00:04:02,wds2g0priv_1vGuest:02:00:00:00:01:00,wds2g0priv_1:02:00:00:00:01:00,wds2g0priv_2vGuest:02:00:00:00:01:00,wds2g0priv_2:02:00:00:00:01:00,wds2g0priv_3vGuest:02:00:00:00:01:00,wds2g0priv_3:02:00:00:00:01:00,wds2g0priv_4vGuest:02:00:00:00:01:00,wds2g0priv_4:02:00:00:00:01:00,wds2g0priv_5vGuest:02:00:00:00:01:00,wds2g0priv_5:02:00:00:00:01:00,wds5g0priv_0vGuest:02:00:00:00:01:00,wds5g0priv_0:02:00:00:00:01:00,vap5g0priv:02:00:00:00:04:09,wds5g0priv_1vGuest:02:00:00:00:01:00,wds5g0priv_1:02:00:00:00:01:00,wds5g0priv_2vGuest:02:00:00:00:01:00,wds5g0priv_2:02:00:00:00:01:00,wds5g0priv_3vGuest:02:00:00:00:01:00,wds5g0priv_3:02:00:00:00:01:00,wds5g0priv_4vGuest:02:00:00:00:01:00,wds5g0priv_4:02:00:00:00:01:00,wds5g0priv_5vGuest:02:00:00:00:01:00,wds5g0priv_5:02:00:00:00:01:00,wds2g0backhaul_0vGuest:02:00:00:00:01:00,wds2g0backhaul_0:02:00:00:00:01:00,wds2g0backhaul_1vGuest:02:00:00:00:01:00,wds2g0backhaul_1:02:00:00:00:01:00,wds2g0backhaul_2vGuest:02:00:00:00:01:00,wds2g0backhaul_2:02:00:00:00:01:00,wds2g0backhaul_3vGuest:02:00:00:00:01:00,wds2g0backhaul_3:02:00:00:00:01:00,wds2g0backhaul_4vGuest:02:00:00:00:01:00,wds2g0backhaul_4:02:00:00:00:01:00,wds2g0backhaul_5vGuest:02:00:00:00:01:00,wds2g0backhaul_5:02:00:00:00:01:00}"
+                      "value": "{brguest:02:00:00:00:04:2D,ethguest0:02:00:00:00:01:00,eth0:02:00:00:00:01:00,ethguest1:02:00:00:00:01:00,eth1:02:00:00:00:01:00,ethguest3:02:00:00:00:01:00,eth3:02:00:00:00:01:00,wds2g0priv_0vGuest:02:00:00:00:01:00,wds2g0priv_0:02:00:00:00:01:00,vap2g0priv:02:00:00:00:04:0D,wds2g0priv_1vGuest:02:00:00:00:01:00,wds2g0priv_1:02:00:00:00:01:00,wds2g0priv_2vGuest:02:00:00:00:01:00,wds2g0priv_2:02:00:00:00:01:00,wds2g0priv_3vGuest:02:00:00:00:01:00,wds2g0priv_3:02:00:00:00:01:00,wds2g0priv_4vGuest:02:00:00:00:01:00,wds2g0priv_4:02:00:00:00:01:00,wds2g0priv_5vGuest:02:00:00:00:01:00,wds2g0priv_5:02:00:00:00:01:00,wds5g0priv_0vGuest:02:00:00:00:01:00,wds5g0priv_0:02:00:00:00:01:00,vap5g0priv:02:00:00:00:04:10,wds5g0priv_1vGuest:02:00:00:00:01:00,wds5g0priv_1:02:00:00:00:01:00,wds5g0priv_2vGuest:02:00:00:00:01:00,wds5g0priv_2:02:00:00:00:01:00,wds5g0priv_3vGuest:02:00:00:00:01:00,wds5g0priv_3:02:00:00:00:01:00,wds5g0priv_4vGuest:02:00:00:00:01:00,wds5g0priv_4:02:00:00:00:01:00,wds5g0priv_5vGuest:02:00:00:00:01:00,wds5g0priv_5:02:00:00:00:01:00,wds2g0backhaul_0vGuest:02:00:00:00:01:00,wds2g0backhaul_0:02:00:00:00:01:00,wds2g0backhaul_1vGuest:02:00:00:00:01:00,wds2g0backhaul_1:02:00:00:00:01:00,wds2g0backhaul_2vGuest:02:00:00:00:01:00,wds2g0backhaul_2:02:00:00:00:01:00,wds2g0backhaul_3vGuest:02:00:00:00:01:00,wds2g0backhaul_3:02:00:00:00:01:00,wds2g0backhaul_4vGuest:02:00:00:00:01:00,wds2g0backhaul_4:02:00:00:00:01:00,wds2g0backhaul_5vGuest:02:00:00:00:01:00,wds2g0backhaul_5:02:00:00:00:01:00}"
                     }
                   ],
                   "children": [],
@@ -303540,7 +303540,7 @@
                 "persistent": true
               },
               "state": "ready",
-              "value": "02:00:00:00:04:0A:00:00:01:00"
+              "value": "02:00:00:00:04:16:00:00:01:00"
             },
             {
               "name": "RequestAddresses",
@@ -304205,7 +304205,7 @@
                       "type": "string",
                       "attributes": {},
                       "state": "ready",
-                      "value": "02000000040A00000100"
+                      "value": "02000000041600000100"
                     }
                   ],
                   "children": [],

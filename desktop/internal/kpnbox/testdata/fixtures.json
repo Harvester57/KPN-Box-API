@@ -1,0 +1,1923 @@
+{
+  "NMC:getWANStatus": {
+    "status": true,
+    "data": {
+      "LinkType": "ethernet",
+      "LinkState": "up",
+      "MACAddress": "02:00:00:00:01:00",
+      "Protocol": "ppp",
+      "ConnectionState": "Connected",
+      "LastConnectionError": "RenewTimeout",
+      "IPAddress": "203.0.113.250",
+      "RemoteGateway": "198.51.100.1",
+      "DNSServers": "195.121.1.34,195.121.1.66,2a02:a47f:e000::53,2a02:a47f:e000::54",
+      "IPv6Address": "2001:db8:1234::b",
+      "IPv6DelegatedPrefix": "2001:db8:1234::/48"
+    }
+  },
+  "DeviceInfo:get#anonymous": {
+    "status": {
+      "ProductClass": "F5359s",
+      "SerialNumber": "SN0000000000001",
+      "SoftwareVersion": "V12.C.26.04.02",
+      "AdditionalSoftwareVersion": "",
+      "BaseMAC": "02:00:00:00:01:00"
+    }
+  },
+  "DeviceInfo:get": {
+    "status": {
+      "Manufacturer": "Sagemcom",
+      "ManufacturerOUI": "34495B",
+      "ModelName": "SagemcomFast5359_KPN",
+      "Description": "SagemcomFast5359_KPN Sagemcom NL",
+      "ProductClass": "F5359s",
+      "SerialNumber": "SN0000000000001",
+      "HardwareVersion": "1.0",
+      "SoftwareVersion": "V12.C.26.04.02",
+      "RescueVersion": "V12.C.25.08.16",
+      "ModemFirmwareVersion": "",
+      "EnabledOptions": "",
+      "AdditionalHardwareVersion": "",
+      "AdditionalSoftwareVersion": "",
+      "SpecVersion": "1.1",
+      "ProvisioningCode": "",
+      "UpTime": 1349585,
+      "FirstUseDate": "0001-01-01T00:00:00Z",
+      "DeviceLog": "",
+      "VendorConfigFileNumberOfEntries": 0,
+      "ManufacturerURL": "http://www.sagemcom.com/",
+      "Country": "NL",
+      "ExternalIPAddress": "203.0.113.250",
+      "DeviceStatus": "Up",
+      "NumberOfReboots": 3,
+      "UpgradeOccurred": false,
+      "ResetOccurred": false,
+      "RestoreOccurred": false,
+      "StandbyOccurred": false,
+      "X_SOFTATHOME-COM_AdditionalSoftwareVersions": "Bootloader=0.96.42-sec,RescueBootloader=0.96.30-sec",
+      "BaseMAC": "02:00:00:00:01:00"
+    }
+  },
+  "LEDs.LED:get": {
+    "status": {
+      "PowerGreen": {
+        "CurrentColor": "PlainGreen",
+        "Brightness": 255,
+        "BlinkPeriod": 0,
+        "Path": "/var/dev/led/PowerGreen",
+        "CalibrationTable": "0:0,128:128,255:255"
+      },
+      "PowerRed": {
+        "CurrentColor": "Off",
+        "Brightness": 255,
+        "BlinkPeriod": 0,
+        "Path": "/var/dev/led/PowerRed",
+        "CalibrationTable": "0:0,128:128,255:255"
+      },
+      "WifiGreen": {
+        "CurrentColor": "PlainGreen",
+        "Brightness": 255,
+        "BlinkPeriod": 0,
+        "Path": "/var/dev/led/WifiGreen",
+        "CalibrationTable": "0:0,128:128,255:255"
+      },
+      "WifiRed": {
+        "CurrentColor": "Off",
+        "Brightness": 255,
+        "BlinkPeriod": 0,
+        "Path": "/var/dev/led/WifiRed",
+        "CalibrationTable": "0:0,128:128,255:255"
+      },
+      "InternetGreen": {
+        "CurrentColor": "PlainGreen",
+        "Brightness": 255,
+        "BlinkPeriod": 0,
+        "Path": "/var/dev/led/InternetGreen",
+        "CalibrationTable": "0:0,128:128,255:255"
+      },
+      "PhoneGreen": {
+        "CurrentColor": "Off",
+        "Brightness": 255,
+        "BlinkPeriod": 0,
+        "Path": "/var/dev/led/PhoneGreen",
+        "CalibrationTable": "0:0,128:128,255:255"
+      },
+      "TvGreen": {
+        "CurrentColor": "PlainGreen",
+        "Brightness": 255,
+        "BlinkPeriod": 0,
+        "Path": "/var/dev/led/TvGreen",
+        "CalibrationTable": "0:0,128:128,255:255"
+      }
+    }
+  },
+  "NMC.Wifi:get#anonymous": {
+    "status": null,
+    "errors": [
+      {
+        "error": 13,
+        "description": "Permission denied",
+        "info": "NMC.Wifi"
+      }
+    ]
+  },
+  "NMC.Devices:findSSW": {
+    "status": [
+      "02:00:00:00:02:00"
+    ]
+  },
+  "NMC.Devices:getDevice": {
+    "status": {
+      "Key": "02:00:00:00:02:00",
+      "DiscoverySource": "import",
+      "Name": "SW1-000200",
+      "DeviceType": "SAH AP",
+      "Active": true,
+      "Tags": "lan mac physical eth ipv4 ipv6 dhcp ssw hnid manageable mdns ssw_sta wifi security",
+      "FirstSeen": "2026-08-22T09:17:56Z",
+      "LastConnection": "2026-11-22T03:29:45Z",
+      "LastChanged": "2026-12-10T16:21:37Z",
+      "Master": "02:00:00:00:02:00",
+      "VendorClassID": "",
+      "UserClassID": "",
+      "ClientID": "02:00:00:00:04:04:00",
+      "SerialNumber": "SN00000002",
+      "ProductClass": "WE410443B-99s",
+      "OUI": "44FE3B",
+      "DHCPOption55": "[1,3,6,12,43,51,58,59,120,121,125]",
+      "IPAddress": "192.168.2.23",
+      "IPAddressSource": "DHCP",
+      "Location": "",
+      "PhysAddress": "02:00:00:00:02:00",
+      "Layer2Interface": "ETH1",
+      "InterfaceName": "ETH1",
+      "MACVendor": "",
+      "Owner": "",
+      "UniqueID": "urn:uuid:1701f883-d21a-4025-9273-b562fb1f7bc6",
+      "LocalWiFiEnable": 1,
+      "LocalWiFiTempEnable": 1,
+      "LocalWiFiStatus": 1,
+      "Index": "5",
+      "Actions": [
+        {
+          "Function": "setName",
+          "Name": "Edit Name",
+          "Arguments": [
+            {
+              "Name": "name",
+              "Type": "string",
+              "Mandatory": true
+            },
+            {
+              "Name": "source",
+              "Type": "string",
+              "Mandatory": false
+            }
+          ]
+        },
+        {
+          "Function": "setType",
+          "Name": "Edit Type",
+          "Arguments": [
+            {
+              "Name": "type",
+              "Type": "string",
+              "Mandatory": true
+            },
+            {
+              "Name": "source",
+              "Type": "string",
+              "Mandatory": false
+            }
+          ]
+        }
+      ],
+      "Alternative": [
+        "02:00:00:00:04:05"
+      ],
+      "BDD": {
+        "CloudVersion": "",
+        "BDDRequestsSent": 0,
+        "BDDRequestsAnswered": 0,
+        "BDDRequestsFailed": 0,
+        "BDDLastSyncTimestamp": "0001-01-01T00:00:00Z",
+        "DeviceName": "",
+        "DeviceType": "",
+        "ModelName": "",
+        "OperatingSystem": "",
+        "SoftwareVersion": "",
+        "Manufacturer": "",
+        "MACVendor": "",
+        "DeviceCategory": "",
+        "PerformManualLookup": false
+      },
+      "IPv4Address": [
+        {
+          "Address": "192.168.2.23",
+          "Status": "reachable",
+          "Scope": "global",
+          "AddressSource": "DHCP",
+          "Reserved": false,
+          "Id": "192_168_2_23"
+        }
+      ],
+      "IPv6Address": [
+        {
+          "Address": "fe80::200:ff:fe00:2",
+          "Status": "reachable",
+          "Scope": "link",
+          "AddressSource": "Static",
+          "Id": "fe80::200:ff:fe00:2"
+        },
+        {
+          "Address": "2001:db8:1234::c",
+          "Status": "reachable",
+          "Scope": "global",
+          "AddressSource": "Static",
+          "Id": "2001:db8:1234::c"
+        }
+      ],
+      "mDNSService": [],
+      "mDNSRecord": [],
+      "Priority": {
+        "Configuration": "Automatic",
+        "Type": "BestEffort"
+      },
+      "SSW": {
+        "State": "Synced",
+        "Protocol": "MQTT",
+        "Capabilities": "Slave",
+        "CurrentMode": "Slave",
+        "CommonName": "02:00:00:00:02:00",
+        "FirmwareImageStatus": "",
+        "SoftwareVersion": "SW1.C.25.14.02",
+        "Manufacturer": "Arcadyan",
+        "SerialNumber": "SN00000002",
+        "ModelName": "WE410443B-99s",
+        "LastCheckTime": "2026-12-13T15:09:53Z",
+        "PairingTime": "2026-11-22T03:29:37Z",
+        "LocalUplinkInterface": "_02:00:00:00:02:00_eth0",
+        "UplinkType": "Ethernet",
+        "SupportedAPBands": "2.4GHz,5GHz",
+        "SupportedEndpointBands": "5GHz",
+        "LED": []
+      },
+      "SSWSta": {
+        "AssociationMACAddress": "02:00:00:00:02:00",
+        "SupportedStandards": "",
+        "Supports24GHz": false,
+        "Supports5GHz": false,
+        "Supports6GHz": false,
+        "ReconnectClass": "",
+        "FailedSteerCount": 0,
+        "SuccessSteerCount": 0,
+        "AvgSteeringTime": 0,
+        "SupportedUNIIBands": "",
+        "VendorSpecificElementOUIList": "",
+        "SupportedRadioStandards": "",
+        "SupportedMLOModes": "",
+        "MaxNumberOfAffiliatedSta": 0
+      },
+      "WANAccess": {
+        "BlockedReasons": ""
+      },
+      "SignalStrength": 0,
+      "SignalNoiseRatio": 0,
+      "LastDataDownlinkRate": 0,
+      "LastDataUplinkRate": 0,
+      "EncryptionMode": "",
+      "LinkBandwidth": "",
+      "SecurityModeEnabled": "",
+      "HtCapabilities": "",
+      "VhtCapabilities": "",
+      "HeCapabilities": "",
+      "PairwiseAKM": "",
+      "VendorCapabilities": "",
+      "SupportedMCS": "",
+      "AuthenticationState": false,
+      "OperatingStandard": "",
+      "OperatingFrequencyBand": "",
+      "AvgSignalStrengthByChain": 0,
+      "MaxBandwidthSupported": "",
+      "MaxDownlinkRateSupported": 0,
+      "MaxDownlinkRateReached": 0,
+      "DownlinkMCS": 0,
+      "DownlinkBandwidth": 0,
+      "DownlinkShortGuard": false,
+      "UplinkMCS": 0,
+      "UplinkBandwidth": 0,
+      "UplinkShortGuard": false,
+      "MaxUplinkRateSupported": 0,
+      "MaxUplinkRateReached": 0,
+      "MaxTxSpatialStreamsSupported": 65535,
+      "MaxRxSpatialStreamsSupported": 65535,
+      "Names": [
+        {
+          "Name": "Device",
+          "Source": "default",
+          "Suffix": "5",
+          "Id": "default"
+        },
+        {
+          "Name": "SW1-000200",
+          "Source": "dhcp",
+          "Suffix": "",
+          "Id": "dhcp"
+        },
+        {
+          "Name": "SW1",
+          "Source": "mdns",
+          "Suffix": "",
+          "Id": "mdns"
+        }
+      ],
+      "DeviceTypes": [
+        {
+          "Type": "SAH AP",
+          "Source": "mdns",
+          "Id": "mdns"
+        }
+      ],
+      "Locations": [],
+      "Groups": [],
+      "UserAgents": [],
+      "WiFiStaStats": {
+        "EhtCapabilities": "",
+        "MLOMode": "",
+        "OperatingFrequencyBandList": "",
+        "AffiliatedSta": []
+      },
+      "Security": {
+        "Algorithm": "Weight",
+        "Score": 100,
+        "Scores": []
+      }
+    }
+  },
+  "DeviceInfo.MemoryStatus:get": {
+    "status": {
+      "Total": 1028856,
+      "Free": 582392,
+      "Buffered": 30348,
+      "Cached": 102176
+    }
+  },
+  "NeMo.Intf.ppp_vdata:getNetDevStats": {
+    "status": {
+      "RxPackets": 2265376074,
+      "TxPackets": 2449103480,
+      "RxBytes": 2155850788368,
+      "TxBytes": 1504237087568,
+      "RxErrors": 0,
+      "TxErrors": 0,
+      "RxDropped": 0,
+      "TxDropped": 0,
+      "Multicast": 0,
+      "Collisions": 0,
+      "RxLengthErrors": 0,
+      "RxOverErrors": 0,
+      "RxCrcErrors": 0,
+      "RxFrameErrors": 0,
+      "RxFifoErrors": 0,
+      "RxMissedErrors": 0,
+      "TxAbortedErrors": 0,
+      "TxCarrierErrors": 0,
+      "TxFifoErrors": 0,
+      "TxHeartbeatErrors": 0,
+      "TxWindowErrors": 0
+    }
+  },
+  "Devices:get": {
+    "status": [
+      {
+        "Key": "02:00:00:00:03:01",
+        "DiscoverySource": "bridge",
+        "Name": "Asus 133B",
+        "DeviceType": "Computer",
+        "Active": true,
+        "Tags": "lan edev mac physical eth security ipv4 ipv6 dhcp",
+        "FirstSeen": "2026-08-22T09:17:57Z",
+        "LastConnection": "2026-10-12T10:21:44Z",
+        "LastChanged": "2026-10-12T10:21:47Z",
+        "Master": "",
+        "Location": "",
+        "PhysAddress": "02:00:00:00:03:01",
+        "Layer2Interface": "ETH0",
+        "InterfaceName": "ETH0",
+        "MACVendor": "",
+        "Owner": "",
+        "UniqueID": "urn:uuid:53ddd5a6-dbe2-4749-97d6-3bb1707e2408",
+        "IPAddress": "192.168.2.1",
+        "IPAddressSource": "DHCP",
+        "VendorClassID": "",
+        "UserClassID": "",
+        "ClientID": "02:00:00:00:04:06:01",
+        "SerialNumber": "",
+        "ProductClass": "",
+        "OUI": "",
+        "DHCPOption55": "",
+        "Index": "24",
+        "Actions": [
+          {
+            "Function": "setName",
+            "Name": "Edit Name",
+            "Arguments": [
+              {
+                "Name": "name",
+                "Type": "string",
+                "Mandatory": true
+              },
+              {
+                "Name": "source",
+                "Type": "string",
+                "Mandatory": false
+              }
+            ]
+          },
+          {
+            "Function": "setType",
+            "Name": "Edit Type",
+            "Arguments": [
+              {
+                "Name": "type",
+                "Type": "string",
+                "Mandatory": true
+              },
+              {
+                "Name": "source",
+                "Type": "string",
+                "Mandatory": false
+              }
+            ]
+          }
+        ],
+        "Names": [
+          {
+            "Name": "Device",
+            "Source": "default",
+            "Suffix": "24",
+            "Id": "default"
+          },
+          {
+            "Name": "Asus 133B",
+            "Source": "webui",
+            "Suffix": "",
+            "Id": "webui"
+          }
+        ],
+        "DeviceTypes": [
+          {
+            "Type": "Computer",
+            "Source": "default",
+            "Id": "default"
+          },
+          {
+            "Type": "Computer",
+            "Source": "webui",
+            "Id": "webui"
+          }
+        ],
+        "BDD": {
+          "CloudVersion": "",
+          "BDDRequestsSent": 0,
+          "BDDRequestsAnswered": 0,
+          "BDDRequestsFailed": 0,
+          "BDDLastSyncTimestamp": "0001-01-01T00:00:00Z",
+          "DeviceName": "",
+          "DeviceType": "",
+          "ModelName": "",
+          "OperatingSystem": "",
+          "SoftwareVersion": "",
+          "Manufacturer": "",
+          "MACVendor": "",
+          "DeviceCategory": "",
+          "PerformManualLookup": false
+        },
+        "Locations": [],
+        "Groups": [],
+        "Priority": {
+          "Configuration": "Automatic",
+          "Type": "BestEffort"
+        },
+        "UserAgents": [],
+        "WANAccess": {
+          "BlockedReasons": ""
+        },
+        "Security": {
+          "Algorithm": "Weight",
+          "Score": 100,
+          "Scores": []
+        },
+        "IPv4Address": [
+          {
+            "Address": "192.168.2.1",
+            "Status": "reachable",
+            "Scope": "global",
+            "AddressSource": "DHCP",
+            "Reserved": true,
+            "Id": "192_168_2_1"
+          }
+        ],
+        "IPv6Address": [
+          {
+            "Address": "fe80::200:ff:fe00:3",
+            "Status": "reachable",
+            "Scope": "link",
+            "AddressSource": "Static",
+            "Id": "fe80::200:ff:fe00:3"
+          },
+          {
+            "Address": "2001:db8:1234::d",
+            "Status": "reachable",
+            "Scope": "global",
+            "AddressSource": "Static",
+            "Id": "2001:db8:1234::d"
+          }
+        ]
+      },
+      {
+        "Key": "02:00:00:00:03:02",
+        "DiscoverySource": "bridge",
+        "Name": "VIP5202_000303",
+        "DeviceType": "Set-top Box",
+        "Active": true,
+        "Tags": "lan edev mac physical eth security ipv4 ipv6 dhcp stb upnp manageable",
+        "FirstSeen": "2026-08-22T09:33:26Z",
+        "LastConnection": "2026-10-27T01:30:39Z",
+        "LastChanged": "2026-10-27T01:30:53Z",
+        "Master": "",
+        "Location": "",
+        "PhysAddress": "02:00:00:00:03:02",
+        "Layer2Interface": "ETH3",
+        "InterfaceName": "ETH3",
+        "MACVendor": "",
+        "Owner": "",
+        "UniqueID": "urn:uuid:6ce6af66-9eff-4fc3-a143-1895ab1338eb",
+        "VendorClassID": "IPTV_STB_ARRIS_VIP5202",
+        "UserClassID": "",
+        "ClientID": "02:00:00:00:04:06:02",
+        "SerialNumber": "",
+        "ProductClass": "STB",
+        "OUI": "00029B",
+        "DHCPOption55": "[1,3,6,12,15,28,42,66,67,125]",
+        "IPAddress": "192.168.2.2",
+        "IPAddressSource": "DHCP",
+        "Index": "51",
+        "Actions": [
+          {
+            "Function": "setName",
+            "Name": "Edit Name",
+            "Arguments": [
+              {
+                "Name": "name",
+                "Type": "string",
+                "Mandatory": true
+              },
+              {
+                "Name": "source",
+                "Type": "string",
+                "Mandatory": false
+              }
+            ]
+          },
+          {
+            "Function": "setType",
+            "Name": "Edit Type",
+            "Arguments": [
+              {
+                "Name": "type",
+                "Type": "string",
+                "Mandatory": true
+              },
+              {
+                "Name": "source",
+                "Type": "string",
+                "Mandatory": false
+              }
+            ]
+          }
+        ],
+        "Names": [
+          {
+            "Name": "Device",
+            "Source": "default",
+            "Suffix": "51",
+            "Id": "default"
+          },
+          {
+            "Name": "VIP5202_000303",
+            "Source": "dhcp",
+            "Suffix": "",
+            "Id": "dhcp"
+          }
+        ],
+        "DeviceTypes": [
+          {
+            "Type": "Computer",
+            "Source": "default",
+            "Id": "default"
+          },
+          {
+            "Type": "Set-top Box",
+            "Source": "dhcp",
+            "Id": "dhcp"
+          }
+        ],
+        "BDD": {
+          "CloudVersion": "",
+          "BDDRequestsSent": 0,
+          "BDDRequestsAnswered": 0,
+          "BDDRequestsFailed": 0,
+          "BDDLastSyncTimestamp": "0001-01-01T00:00:00Z",
+          "DeviceName": "",
+          "DeviceType": "",
+          "ModelName": "",
+          "OperatingSystem": "",
+          "SoftwareVersion": "",
+          "Manufacturer": "",
+          "MACVendor": "",
+          "DeviceCategory": "",
+          "PerformManualLookup": false
+        },
+        "Locations": [],
+        "Groups": [],
+        "Priority": {
+          "Configuration": "Automatic",
+          "Type": "BestEffort"
+        },
+        "UserAgents": [],
+        "WANAccess": {
+          "BlockedReasons": ""
+        },
+        "Security": {
+          "Algorithm": "Weight",
+          "Score": 100,
+          "Scores": []
+        },
+        "IPv4Address": [
+          {
+            "Address": "192.168.2.2",
+            "Status": "reachable",
+            "Scope": "global",
+            "AddressSource": "DHCP",
+            "Reserved": false,
+            "Id": "192_168_2_2"
+          }
+        ],
+        "IPv6Address": []
+      },
+      {
+        "Key": "02:00:00:00:03:05",
+        "DiscoverySource": "dhcp",
+        "Name": "PS5-000302",
+        "DeviceType": "Computer",
+        "Active": true,
+        "Tags": "lan edev mac physical ipv4 ipv6 security ssw_sta dhcp events wifi",
+        "FirstSeen": "2026-09-29T22:33:19Z",
+        "LastConnection": "2026-10-27T23:39:35Z",
+        "LastChanged": "2026-10-27T23:39:46Z",
+        "Master": "",
+        "IPAddress": "192.168.2.39",
+        "IPAddressSource": "DHCP",
+        "Location": "",
+        "PhysAddress": "02:00:00:00:03:05",
+        "Layer2Interface": "ETH1",
+        "InterfaceName": "ETH1",
+        "MACVendor": "",
+        "Owner": "",
+        "UniqueID": "urn:uuid:7ff9d022-a672-45ca-8093-5fec93660117",
+        "VendorClassID": "PS5",
+        "UserClassID": "",
+        "ClientID": "02:00:00:00:04:06:05",
+        "SerialNumber": "",
+        "ProductClass": "",
+        "OUI": "",
+        "DHCPOption55": "[1,3,15,6]",
+        "SignalStrength": -56,
+        "SignalNoiseRatio": 32,
+        "LastDataDownlinkRate": 130000,
+        "LastDataUplinkRate": 144000,
+        "EncryptionMode": "Default",
+        "LinkBandwidth": "Unknown",
+        "SecurityModeEnabled": "None",
+        "HtCapabilities": "SGI20",
+        "VhtCapabilities": "",
+        "HeCapabilities": "SU-BFR,SU&MU-BFE,MU-BFR,TWT_REQ",
+        "PairwiseAKM": "000FAC00",
+        "VendorCapabilities": "",
+        "SupportedMCS": "",
+        "AuthenticationState": true,
+        "OperatingStandard": "n",
+        "OperatingFrequencyBand": "2.4GHz",
+        "AvgSignalStrengthByChain": 0,
+        "MaxBandwidthSupported": "20MHz",
+        "MaxDownlinkRateSupported": 0,
+        "MaxDownlinkRateReached": 130000,
+        "DownlinkMCS": 0,
+        "DownlinkBandwidth": 1,
+        "DownlinkShortGuard": false,
+        "UplinkMCS": 0,
+        "UplinkBandwidth": 1,
+        "UplinkShortGuard": false,
+        "MaxUplinkRateSupported": 0,
+        "MaxUplinkRateReached": 144000,
+        "MaxTxSpatialStreamsSupported": 2,
+        "MaxRxSpatialStreamsSupported": 2,
+        "Index": "426",
+        "Actions": [
+          {
+            "Function": "setName",
+            "Name": "Edit Name",
+            "Arguments": [
+              {
+                "Name": "name",
+                "Type": "string",
+                "Mandatory": true
+              },
+              {
+                "Name": "source",
+                "Type": "string",
+                "Mandatory": false
+              }
+            ]
+          },
+          {
+            "Function": "setType",
+            "Name": "Edit Type",
+            "Arguments": [
+              {
+                "Name": "type",
+                "Type": "string",
+                "Mandatory": true
+              },
+              {
+                "Name": "source",
+                "Type": "string",
+                "Mandatory": false
+              }
+            ]
+          },
+          {
+            "Function": "startEventing",
+            "Name": "startEventing",
+            "Arguments": [
+              {
+                "Name": "name",
+                "Type": "string",
+                "Mandatory": true
+              },
+              {
+                "Name": "types",
+                "Type": "string",
+                "Mandatory": false
+              }
+            ]
+          },
+          {
+            "Function": "stopEventing",
+            "Name": "stopEventing",
+            "Arguments": [
+              {
+                "Name": "name",
+                "Type": "string",
+                "Mandatory": true
+              }
+            ]
+          },
+          {
+            "Function": "getEventLog",
+            "Name": "getEventLog",
+            "Arguments": [
+              {
+                "Name": "type",
+                "Type": "string",
+                "Mandatory": true
+              },
+              {
+                "Name": "since",
+                "Type": "datetime",
+                "Mandatory": false
+              },
+              {
+                "Name": "until",
+                "Type": "datetime",
+                "Mandatory": false
+              }
+            ]
+          },
+          {
+            "Function": "listLiveEventTypes",
+            "Name": "listLiveEventTypes"
+          },
+          {
+            "Function": "listLogEventTypes",
+            "Name": "listLogEventTypes"
+          },
+          {
+            "Function": "listEventSubscribers",
+            "Name": "listEventSubscribers"
+          }
+        ],
+        "Names": [
+          {
+            "Name": "Device",
+            "Source": "default",
+            "Suffix": "426",
+            "Id": "default"
+          },
+          {
+            "Name": "PS5-000302",
+            "Source": "mdns",
+            "Suffix": "",
+            "Id": "mdns"
+          }
+        ],
+        "DeviceTypes": [
+          {
+            "Type": "Computer",
+            "Source": "default",
+            "Id": "default"
+          }
+        ],
+        "BDD": {
+          "CloudVersion": "",
+          "BDDRequestsSent": 0,
+          "BDDRequestsAnswered": 0,
+          "BDDRequestsFailed": 0,
+          "BDDLastSyncTimestamp": "0001-01-01T00:00:00Z",
+          "DeviceName": "",
+          "DeviceType": "",
+          "ModelName": "",
+          "OperatingSystem": "",
+          "SoftwareVersion": "",
+          "Manufacturer": "",
+          "MACVendor": "",
+          "DeviceCategory": "",
+          "PerformManualLookup": false
+        },
+        "IPv4Address": [
+          {
+            "Address": "192.168.2.39",
+            "Status": "reachable",
+            "Scope": "global",
+            "AddressSource": "DHCP",
+            "Reserved": false,
+            "Id": "192_168_2_39"
+          }
+        ],
+        "IPv6Address": [
+          {
+            "Address": "fe80::200:ff:fe00:4",
+            "Status": "reachable",
+            "Scope": "link",
+            "AddressSource": "Static",
+            "Id": "fe80::200:ff:fe00:4"
+          }
+        ],
+        "Locations": [],
+        "Groups": [],
+        "Priority": {
+          "Configuration": "Automatic",
+          "Type": "BestEffort"
+        },
+        "UserAgents": [],
+        "WANAccess": {
+          "BlockedReasons": ""
+        },
+        "Security": {
+          "Algorithm": "Weight",
+          "Score": 100,
+          "Scores": []
+        },
+        "SSWSta": {
+          "AssociationMACAddress": "02:00:00:00:03:05",
+          "SupportedStandards": "80211k,80211u,80211w",
+          "Supports24GHz": true,
+          "Supports5GHz": true,
+          "Supports6GHz": false,
+          "ReconnectClass": "",
+          "FailedSteerCount": 4,
+          "SuccessSteerCount": 0,
+          "AvgSteeringTime": 0,
+          "SupportedUNIIBands": "U-NII-1,U-NII-2C",
+          "VendorSpecificElementOUIList": "",
+          "SupportedRadioStandards": "b,g,n,ax",
+          "SupportedMLOModes": "",
+          "MaxNumberOfAffiliatedSta": 0
+        },
+        "WiFiStaStats": {
+          "EhtCapabilities": "",
+          "MLOMode": "Unknown",
+          "OperatingFrequencyBandList": "",
+          "AffiliatedSta": []
+        }
+      },
+      {
+        "Key": "02:00:00:00:03:06",
+        "DiscoverySource": "bridge",
+        "Name": "Device-427",
+        "DeviceType": "Computer",
+        "Active": true,
+        "Tags": "lan edev mac physical security ssw_sta ipv4 ipv6 dhcp events wifi",
+        "FirstSeen": "2026-09-30T00:40:49Z",
+        "LastConnection": "2026-10-28T00:00:30Z",
+        "LastChanged": "2026-10-28T00:00:38Z",
+        "Master": "",
+        "Location": "",
+        "PhysAddress": "02:00:00:00:03:06",
+        "Layer2Interface": "wl1",
+        "InterfaceName": "vap2g0priv",
+        "MACVendor": "",
+        "Owner": "",
+        "UniqueID": "urn:uuid:5dcb8de2-2333-48a0-a0b7-81463692a6dd",
+        "VendorClassID": "udhcp 1.31.1",
+        "UserClassID": "",
+        "ClientID": "02:00:00:00:04:06:06",
+        "SerialNumber": "",
+        "ProductClass": "",
+        "OUI": "",
+        "DHCPOption55": "[1,3,6,12,15,28,42]",
+        "IPAddress": "192.168.2.72",
+        "IPAddressSource": "DHCP",
+        "SignalStrength": -92,
+        "SignalNoiseRatio": 5,
+        "LastDataDownlinkRate": 6500,
+        "LastDataUplinkRate": 9000,
+        "EncryptionMode": "AES",
+        "LinkBandwidth": "20MHz",
+        "SecurityModeEnabled": "WPA2-Personal",
+        "HtCapabilities": "",
+        "VhtCapabilities": "",
+        "HeCapabilities": "",
+        "PairwiseAKM": "000FAC00",
+        "VendorCapabilities": "",
+        "SupportedMCS": "",
+        "AuthenticationState": true,
+        "OperatingStandard": "n",
+        "OperatingFrequencyBand": "2.4GHz",
+        "AvgSignalStrengthByChain": -94,
+        "MaxBandwidthSupported": "Unknown",
+        "MaxDownlinkRateSupported": 65000,
+        "MaxDownlinkRateReached": 65000,
+        "DownlinkMCS": 0,
+        "DownlinkBandwidth": 1,
+        "DownlinkShortGuard": false,
+        "UplinkMCS": 4,
+        "UplinkBandwidth": 1,
+        "UplinkShortGuard": false,
+        "MaxUplinkRateSupported": 65000,
+        "MaxUplinkRateReached": 18000,
+        "MaxTxSpatialStreamsSupported": 0,
+        "MaxRxSpatialStreamsSupported": 0,
+        "Index": "427",
+        "Actions": [
+          {
+            "Function": "setName",
+            "Name": "Edit Name",
+            "Arguments": [
+              {
+                "Name": "name",
+                "Type": "string",
+                "Mandatory": true
+              },
+              {
+                "Name": "source",
+                "Type": "string",
+                "Mandatory": false
+              }
+            ]
+          },
+          {
+            "Function": "setType",
+            "Name": "Edit Type",
+            "Arguments": [
+              {
+                "Name": "type",
+                "Type": "string",
+                "Mandatory": true
+              },
+              {
+                "Name": "source",
+                "Type": "string",
+                "Mandatory": false
+              }
+            ]
+          },
+          {
+            "Function": "startEventing",
+            "Name": "startEventing",
+            "Arguments": [
+              {
+                "Name": "name",
+                "Type": "string",
+                "Mandatory": true
+              },
+              {
+                "Name": "types",
+                "Type": "string",
+                "Mandatory": false
+              }
+            ]
+          },
+          {
+            "Function": "stopEventing",
+            "Name": "stopEventing",
+            "Arguments": [
+              {
+                "Name": "name",
+                "Type": "string",
+                "Mandatory": true
+              }
+            ]
+          },
+          {
+            "Function": "getEventLog",
+            "Name": "getEventLog",
+            "Arguments": [
+              {
+                "Name": "type",
+                "Type": "string",
+                "Mandatory": true
+              },
+              {
+                "Name": "since",
+                "Type": "datetime",
+                "Mandatory": false
+              },
+              {
+                "Name": "until",
+                "Type": "datetime",
+                "Mandatory": false
+              }
+            ]
+          },
+          {
+            "Function": "listLiveEventTypes",
+            "Name": "listLiveEventTypes"
+          },
+          {
+            "Function": "listLogEventTypes",
+            "Name": "listLogEventTypes"
+          },
+          {
+            "Function": "listEventSubscribers",
+            "Name": "listEventSubscribers"
+          }
+        ],
+        "Names": [
+          {
+            "Name": "Device",
+            "Source": "default",
+            "Suffix": "427",
+            "Id": "default"
+          }
+        ],
+        "DeviceTypes": [
+          {
+            "Type": "Computer",
+            "Source": "default",
+            "Id": "default"
+          }
+        ],
+        "BDD": {
+          "CloudVersion": "",
+          "BDDRequestsSent": 0,
+          "BDDRequestsAnswered": 0,
+          "BDDRequestsFailed": 0,
+          "BDDLastSyncTimestamp": "0001-01-01T00:00:00Z",
+          "DeviceName": "",
+          "DeviceType": "",
+          "ModelName": "",
+          "OperatingSystem": "",
+          "SoftwareVersion": "",
+          "Manufacturer": "",
+          "MACVendor": "",
+          "DeviceCategory": "",
+          "PerformManualLookup": false
+        },
+        "Locations": [],
+        "Groups": [],
+        "Priority": {
+          "Configuration": "Automatic",
+          "Type": "BestEffort"
+        },
+        "UserAgents": [],
+        "WANAccess": {
+          "BlockedReasons": ""
+        },
+        "Security": {
+          "Algorithm": "Weight",
+          "Score": 100,
+          "Scores": []
+        },
+        "SSWSta": {
+          "AssociationMACAddress": "02:00:00:00:03:06",
+          "SupportedStandards": "",
+          "Supports24GHz": true,
+          "Supports5GHz": false,
+          "Supports6GHz": false,
+          "ReconnectClass": "",
+          "FailedSteerCount": 0,
+          "SuccessSteerCount": 0,
+          "AvgSteeringTime": 0,
+          "SupportedUNIIBands": "",
+          "VendorSpecificElementOUIList": "00:50:F2",
+          "SupportedRadioStandards": "b,g,n",
+          "SupportedMLOModes": "",
+          "MaxNumberOfAffiliatedSta": 0
+        },
+        "IPv4Address": [
+          {
+            "Address": "192.168.2.72",
+            "Status": "reachable",
+            "Scope": "global",
+            "AddressSource": "DHCP",
+            "Reserved": false,
+            "Id": "192_168_2_72"
+          }
+        ],
+        "IPv6Address": [
+          {
+            "Address": "2001:db8:1234::e",
+            "Status": "reachable",
+            "Scope": "global",
+            "AddressSource": "Static",
+            "Id": "2001:db8:1234::e"
+          },
+          {
+            "Address": "fe80::200:ff:fe00:5",
+            "Status": "reachable",
+            "Scope": "link",
+            "AddressSource": "Static",
+            "Id": "fe80::200:ff:fe00:5"
+          }
+        ],
+        "WiFiStaStats": {
+          "EhtCapabilities": "",
+          "MLOMode": "Unknown",
+          "OperatingFrequencyBandList": "",
+          "AffiliatedSta": []
+        }
+      },
+      {
+        "Key": "02:00:00:00:03:04",
+        "DiscoverySource": "bridge",
+        "Name": "iPhone",
+        "DeviceType": "Mobile",
+        "Active": false,
+        "Tags": "lan edev mac physical ipv4 ipv6 ssw_sta security dhcp apple events wifi",
+        "FirstSeen": "2026-09-30T08:14:40Z",
+        "LastConnection": "2026-10-27T06:53:01Z",
+        "LastChanged": "2026-10-27T06:55:01Z",
+        "Master": "",
+        "Location": "",
+        "PhysAddress": "02:00:00:00:03:04",
+        "Layer2Interface": "ETH1",
+        "InterfaceName": "ETH1",
+        "MACVendor": "",
+        "Owner": "",
+        "UniqueID": "urn:uuid:7dd3ef5b-9b55-4e84-9712-628c1078ccf4",
+        "IPAddress": "",
+        "IPAddressSource": "",
+        "VendorClassID": "",
+        "UserClassID": "",
+        "ClientID": "02:00:00:00:04:06:04",
+        "SerialNumber": "",
+        "ProductClass": "",
+        "OUI": "",
+        "DHCPOption55": "[1,121,3,6,15,108,114,119,162,252]",
+        "SignalStrength": -89,
+        "SignalNoiseRatio": 2147483646,
+        "LastDataDownlinkRate": 130000,
+        "LastDataUplinkRate": 28000,
+        "EncryptionMode": "Default",
+        "LinkBandwidth": "Unknown",
+        "SecurityModeEnabled": "None",
+        "HtCapabilities": "40MHz,SGI20,SGI40",
+        "VhtCapabilities": "SGI80,SU-BFE",
+        "HeCapabilities": "SU&MU-BFE",
+        "PairwiseAKM": "000FAC00",
+        "VendorCapabilities": "",
+        "SupportedMCS": "",
+        "AuthenticationState": true,
+        "OperatingStandard": "n",
+        "OperatingFrequencyBand": "2.4GHz",
+        "AvgSignalStrengthByChain": 0,
+        "MaxBandwidthSupported": "80MHz",
+        "MaxDownlinkRateSupported": 0,
+        "MaxDownlinkRateReached": 130000,
+        "DownlinkMCS": 0,
+        "DownlinkBandwidth": 1,
+        "DownlinkShortGuard": false,
+        "UplinkMCS": 0,
+        "UplinkBandwidth": 1,
+        "UplinkShortGuard": false,
+        "MaxUplinkRateSupported": 0,
+        "MaxUplinkRateReached": 38000,
+        "MaxTxSpatialStreamsSupported": 2,
+        "MaxRxSpatialStreamsSupported": 2,
+        "Index": "428",
+        "Actions": [
+          {
+            "Function": "setName",
+            "Name": "Edit Name",
+            "Arguments": [
+              {
+                "Name": "name",
+                "Type": "string",
+                "Mandatory": true
+              },
+              {
+                "Name": "source",
+                "Type": "string",
+                "Mandatory": false
+              }
+            ]
+          },
+          {
+            "Function": "setType",
+            "Name": "Edit Type",
+            "Arguments": [
+              {
+                "Name": "type",
+                "Type": "string",
+                "Mandatory": true
+              },
+              {
+                "Name": "source",
+                "Type": "string",
+                "Mandatory": false
+              }
+            ]
+          },
+          {
+            "Function": "startEventing",
+            "Name": "startEventing",
+            "Arguments": [
+              {
+                "Name": "name",
+                "Type": "string",
+                "Mandatory": true
+              },
+              {
+                "Name": "types",
+                "Type": "string",
+                "Mandatory": false
+              }
+            ]
+          },
+          {
+            "Function": "stopEventing",
+            "Name": "stopEventing",
+            "Arguments": [
+              {
+                "Name": "name",
+                "Type": "string",
+                "Mandatory": true
+              }
+            ]
+          },
+          {
+            "Function": "getEventLog",
+            "Name": "getEventLog",
+            "Arguments": [
+              {
+                "Name": "type",
+                "Type": "string",
+                "Mandatory": true
+              },
+              {
+                "Name": "since",
+                "Type": "datetime",
+                "Mandatory": false
+              },
+              {
+                "Name": "until",
+                "Type": "datetime",
+                "Mandatory": false
+              }
+            ]
+          },
+          {
+            "Function": "listLiveEventTypes",
+            "Name": "listLiveEventTypes"
+          },
+          {
+            "Function": "listLogEventTypes",
+            "Name": "listLogEventTypes"
+          },
+          {
+            "Function": "listEventSubscribers",
+            "Name": "listEventSubscribers"
+          }
+        ],
+        "Names": [
+          {
+            "Name": "Device",
+            "Source": "default",
+            "Suffix": "428",
+            "Id": "default"
+          },
+          {
+            "Name": "iPhone",
+            "Source": "dhcp",
+            "Suffix": "",
+            "Id": "dhcp"
+          }
+        ],
+        "DeviceTypes": [
+          {
+            "Type": "Computer",
+            "Source": "default",
+            "Id": "default"
+          },
+          {
+            "Type": "Mobile",
+            "Source": "dhcp",
+            "Id": "dhcp"
+          }
+        ],
+        "BDD": {
+          "CloudVersion": "",
+          "BDDRequestsSent": 0,
+          "BDDRequestsAnswered": 0,
+          "BDDRequestsFailed": 0,
+          "BDDLastSyncTimestamp": "0001-01-01T00:00:00Z",
+          "DeviceName": "",
+          "DeviceType": "",
+          "ModelName": "",
+          "OperatingSystem": "",
+          "SoftwareVersion": "",
+          "Manufacturer": "",
+          "MACVendor": "",
+          "DeviceCategory": "",
+          "PerformManualLookup": false
+        },
+        "Locations": [],
+        "Groups": [],
+        "Priority": {
+          "Configuration": "Automatic",
+          "Type": "BestEffort"
+        },
+        "UserAgents": [],
+        "WANAccess": {
+          "BlockedReasons": ""
+        },
+        "IPv4Address": [],
+        "IPv6Address": [],
+        "SSWSta": {
+          "AssociationMACAddress": "",
+          "SupportedStandards": "80211k,80211v",
+          "Supports24GHz": true,
+          "Supports5GHz": true,
+          "Supports6GHz": false,
+          "ReconnectClass": "",
+          "FailedSteerCount": 0,
+          "SuccessSteerCount": 0,
+          "AvgSteeringTime": 0,
+          "SupportedUNIIBands": "U-NII-1,U-NII-2C",
+          "VendorSpecificElementOUIList": "",
+          "SupportedRadioStandards": "a,b,g,n,ac,ax",
+          "SupportedMLOModes": "",
+          "MaxNumberOfAffiliatedSta": 0
+        },
+        "Security": {
+          "Algorithm": "Weight",
+          "Score": 100,
+          "Scores": []
+        },
+        "WiFiStaStats": {
+          "EhtCapabilities": "",
+          "MLOMode": "Unknown",
+          "OperatingFrequencyBandList": "",
+          "AffiliatedSta": []
+        }
+      },
+      {
+        "Key": "02:00:00:00:02:00",
+        "DiscoverySource": "dhcp",
+        "Name": "SW1-000200",
+        "DeviceType": "SAH AP",
+        "Active": true,
+        "Tags": "lan mac physical eth ipv4 ipv6 dhcp ssw hnid manageable mdns security ssw_sta",
+        "FirstSeen": "2026-08-22T09:17:56Z",
+        "LastConnection": "2026-10-27T01:12:46Z",
+        "LastChanged": "2026-10-27T01:16:20Z",
+        "Master": "02:00:00:00:02:00",
+        "IPAddress": "192.168.2.23",
+        "IPAddressSource": "DHCP",
+        "Location": "",
+        "PhysAddress": "02:00:00:00:02:00",
+        "Layer2Interface": "ETH1",
+        "InterfaceName": "ETH1",
+        "MACVendor": "",
+        "Owner": "",
+        "UniqueID": "urn:uuid:aa921e01-d9ad-47be-8be5-08361a833c00",
+        "VendorClassID": "",
+        "UserClassID": "",
+        "ClientID": "02:00:00:00:04:04:00",
+        "SerialNumber": "SN00000002",
+        "ProductClass": "WE410443B-99s",
+        "OUI": "44FE3B",
+        "DHCPOption55": "[1,3,6,12,43,51,58,59,120,121,125]",
+        "LocalWiFiEnable": 1,
+        "LocalWiFiTempEnable": 1,
+        "LocalWiFiStatus": 1,
+        "Index": "38",
+        "Actions": [
+          {
+            "Function": "setName",
+            "Name": "Edit Name",
+            "Arguments": [
+              {
+                "Name": "name",
+                "Type": "string",
+                "Mandatory": true
+              },
+              {
+                "Name": "source",
+                "Type": "string",
+                "Mandatory": false
+              }
+            ]
+          },
+          {
+            "Function": "setType",
+            "Name": "Edit Type",
+            "Arguments": [
+              {
+                "Name": "type",
+                "Type": "string",
+                "Mandatory": true
+              },
+              {
+                "Name": "source",
+                "Type": "string",
+                "Mandatory": false
+              }
+            ]
+          }
+        ],
+        "Alternative": [
+          "02:00:00:00:04:07",
+          "02:00:00:00:04:05"
+        ],
+        "BDD": {
+          "CloudVersion": "",
+          "BDDRequestsSent": 0,
+          "BDDRequestsAnswered": 0,
+          "BDDRequestsFailed": 0,
+          "BDDLastSyncTimestamp": "0001-01-01T00:00:00Z",
+          "DeviceName": "",
+          "DeviceType": "",
+          "ModelName": "",
+          "OperatingSystem": "",
+          "SoftwareVersion": "",
+          "Manufacturer": "",
+          "MACVendor": "",
+          "DeviceCategory": "",
+          "PerformManualLookup": false
+        },
+        "Priority": {
+          "Configuration": "Automatic",
+          "Type": "BestEffort"
+        },
+        "WANAccess": {
+          "BlockedReasons": ""
+        },
+        "SSW": {
+          "State": "Synced",
+          "Protocol": "MQTT",
+          "Capabilities": "Slave",
+          "CurrentMode": "Slave",
+          "CommonName": "02:00:00:00:02:00",
+          "FirmwareImageStatus": "",
+          "SoftwareVersion": "SW1.C.25.14.02",
+          "Manufacturer": "Arcadyan",
+          "SerialNumber": "SN00000002",
+          "ModelName": "WE410443B-99s",
+          "LastCheckTime": "2026-10-28T01:10:04Z",
+          "PairingTime": "2026-10-27T01:13:18Z",
+          "LocalUplinkInterface": "_02:00:00:00:02:00_eth0",
+          "UplinkType": "Ethernet",
+          "SupportedAPBands": "2.4GHz,5GHz",
+          "SupportedEndpointBands": "5GHz",
+          "LED": []
+        },
+        "mDNSService": [
+          {
+            "Name": "SW1",
+            "ServiceName": "_http._tcp",
+            "Domain": "local",
+            "Port": "80",
+            "Text": "",
+            "Id": "_http__tcp"
+          }
+        ],
+        "mDNSRecord": [],
+        "IPv4Address": [
+          {
+            "Address": "192.168.2.23",
+            "Status": "reachable",
+            "Scope": "global",
+            "AddressSource": "DHCP",
+            "Reserved": false,
+            "Id": "192_168_2_23"
+          }
+        ],
+        "IPv6Address": [
+          {
+            "Address": "fe80::200:ff:fe00:2",
+            "Status": "reachable",
+            "Scope": "link",
+            "AddressSource": "Static",
+            "Id": "fe80::200:ff:fe00:2"
+          },
+          {
+            "Address": "2001:db8:1234::c",
+            "Status": "reachable",
+            "Scope": "global",
+            "AddressSource": "Static",
+            "Id": "2001:db8:1234::c"
+          }
+        ],
+        "Security": {
+          "Algorithm": "Weight",
+          "Score": 100,
+          "Scores": []
+        },
+        "Names": [
+          {
+            "Name": "Device",
+            "Source": "default",
+            "Suffix": "38",
+            "Id": "default"
+          },
+          {
+            "Name": "SW1-000200",
+            "Source": "dhcp",
+            "Suffix": "",
+            "Id": "dhcp"
+          },
+          {
+            "Name": "SW1",
+            "Source": "mdns",
+            "Suffix": "",
+            "Id": "mdns"
+          }
+        ],
+        "DeviceTypes": [
+          {
+            "Type": "Computer",
+            "Source": "default",
+            "Id": "default"
+          },
+          {
+            "Type": "SAH AP",
+            "Source": "mdns",
+            "Id": "mdns"
+          }
+        ],
+        "Locations": [],
+        "Groups": [],
+        "UserAgents": [],
+        "SSWSta": {
+          "AssociationMACAddress": "",
+          "SupportedStandards": "",
+          "Supports24GHz": false,
+          "Supports5GHz": true,
+          "Supports6GHz": false,
+          "ReconnectClass": "",
+          "FailedSteerCount": 0,
+          "SuccessSteerCount": 0,
+          "AvgSteeringTime": 0,
+          "SupportedUNIIBands": "U-NII-1,U-NII-2C",
+          "VendorSpecificElementOUIList": "00:0C:43,00:0C:E7,00:50:F2,50:6F:9A",
+          "SupportedRadioStandards": "a,n,ac",
+          "SupportedMLOModes": "",
+          "MaxNumberOfAffiliatedSta": 0
+        }
+      },
+      {
+        "Key": "uuid:caaab97d-3b4f-4e97-b117-fafcf402d7fe",
+        "DiscoverySource": "upnpDev",
+        "Name": "50NANO886PB",
+        "DeviceType": "",
+        "Active": true,
+        "Tags": "upnp root logical",
+        "FirstSeen": "2026-10-14T13:13:24Z",
+        "LastConnection": "2026-10-14T13:13:24Z",
+        "LastChanged": "2026-10-14T13:13:24Z",
+        "Master": "",
+        "Type": "urn:lge:device:tv:1",
+        "Manufacturer": "LG Electronics",
+        "ManufacturerURL": "",
+        "ModelDescription": "",
+        "ModelName": "50NANO886PB",
+        "ModelNumber": "",
+        "ModelURL": "",
+        "SerialNumber": "",
+        "UDN": "uuid:caaab97d-3b4f-4e97-b117-fafcf402d7fe",
+        "UPC": "",
+        "PresentationURL": "",
+        "Server": "WebOS/4.0.0 UPnP/1.0",
+        "Index": "546",
+        "Names": [
+          {
+            "Name": "50NANO886PB",
+            "Source": "default",
+            "Suffix": "",
+            "Id": "default"
+          },
+          {
+            "Name": "LG webOS TV NANO886PB 2",
+            "Source": "upnpfriendlyname",
+            "Suffix": "",
+            "Id": "upnpfriendlyname"
+          }
+        ],
+        "DeviceTypes": [],
+        "Service": [
+          {
+            "ServiceType": "urn:lge:service:virtualSvc:1",
+            "ServiceId": "urn:lge:serviceId:virtualSvc-0000-0001",
+            "SCPDURL": "/virtualService/caaab97d-3b4f-4e97-b117-fafcf402d7fe/scpd.xml",
+            "ControlURL": "/virtualService/caaab97d-3b4f-4e97-b117-fafcf402d7fe/control.xml",
+            "EventSubURL": "/virtualService/caaab97d-3b4f-4e97-b117-fafcf402d7fe/event.xml",
+            "Id": "1"
+          }
+        ]
+      }
+    ]
+  },
+  "DHCPv4.Server.Pool.default:getLeases": {
+    "status": {
+      "default": {
+        "02:00:00:00:04:06:01": {
+          "ClientID": "02:00:00:00:04:06:01",
+          "IPAddress": "192.168.2.1",
+          "MACAddress": "02:00:00:00:03:01",
+          "LeaseTimeRemaining": -1349588,
+          "LeaseTime": 86400,
+          "Gateway": "",
+          "WaitingForPing": false,
+          "StoppedWaitingForPing": false,
+          "Active": false,
+          "StopLease": false,
+          "NullTermination": false,
+          "MsftClasslessRt": false,
+          "Reserved": true,
+          "Internal": false,
+          "OnHold": false,
+          "FriendlyName": "",
+          "Flags": 512,
+          "TransactionID": 0,
+          "CIAddr": "0.0.0.0",
+          "GIAddr": "0.0.0.0",
+          "DiscoverOptionList": "",
+          "RequestOptionList": "",
+          "OptionNumberOfEntries": 0
+        },
+        "02:00:00:00:04:04:00": {
+          "ClientID": "02:00:00:00:04:04:00",
+          "IPAddress": "192.168.2.23",
+          "MACAddress": "02:00:00:00:02:00",
+          "LeaseTimeRemaining": 7306,
+          "LeaseTime": 14400,
+          "Gateway": "255.255.255.255",
+          "WaitingForPing": false,
+          "StoppedWaitingForPing": true,
+          "Active": true,
+          "StopLease": false,
+          "NullTermination": true,
+          "MsftClasslessRt": false,
+          "Reserved": false,
+          "Internal": false,
+          "OnHold": false,
+          "FriendlyName": "SW1-000200",
+          "Flags": 168,
+          "TransactionID": 552285575,
+          "CIAddr": "192.168.2.23",
+          "GIAddr": "0.0.0.0",
+          "DiscoverOptionList": "53,55,125,12",
+          "RequestOptionList": "53,55,125,12",
+          "OptionNumberOfEntries": 4
+        },
+        "02:00:00:00:04:06:05": {
+          "ClientID": "02:00:00:00:04:06:05",
+          "IPAddress": "192.168.2.39",
+          "MACAddress": "02:00:00:00:03:05",
+          "LeaseTimeRemaining": 8920,
+          "LeaseTime": 14400,
+          "Gateway": "255.255.255.255",
+          "WaitingForPing": false,
+          "StoppedWaitingForPing": true,
+          "Active": true,
+          "StopLease": false,
+          "NullTermination": false,
+          "MsftClasslessRt": false,
+          "Reserved": false,
+          "Internal": false,
+          "OnHold": false,
+          "FriendlyName": "",
+          "Flags": 40,
+          "TransactionID": 408290554,
+          "CIAddr": "0.0.0.0",
+          "GIAddr": "0.0.0.0",
+          "DiscoverOptionList": "53,61,60",
+          "RequestOptionList": "53,50,54,55,61,60",
+          "OptionNumberOfEntries": 6
+        },
+        "02:00:00:00:04:08:01": {
+          "ClientID": "02:00:00:00:04:08:01",
+          "IPAddress": "192.168.2.5",
+          "MACAddress": "02:00:00:00:04:01",
+          "LeaseTimeRemaining": 12603,
+          "LeaseTime": 14400,
+          "Gateway": "255.255.255.255",
+          "WaitingForPing": false,
+          "StoppedWaitingForPing": true,
+          "Active": true,
+          "StopLease": false,
+          "NullTermination": true,
+          "MsftClasslessRt": false,
+          "Reserved": false,
+          "Internal": false,
+          "OnHold": false,
+          "FriendlyName": "QCA7500-0001",
+          "Flags": 168,
+          "TransactionID": 1924991010,
+          "CIAddr": "192.168.2.5",
+          "GIAddr": "0.0.0.0",
+          "DiscoverOptionList": "53,61,55,12,125",
+          "RequestOptionList": "53,61,55,12,125",
+          "OptionNumberOfEntries": 5
+        },
+        "02:00:00:00:04:06:02": {
+          "ClientID": "02:00:00:00:04:06:02",
+          "IPAddress": "192.168.2.2",
+          "MACAddress": "02:00:00:00:03:02",
+          "LeaseTimeRemaining": 8387,
+          "LeaseTime": 14400,
+          "Gateway": "255.255.255.255",
+          "WaitingForPing": false,
+          "StoppedWaitingForPing": true,
+          "Active": true,
+          "StopLease": false,
+          "NullTermination": false,
+          "MsftClasslessRt": false,
+          "Reserved": false,
+          "Internal": false,
+          "OnHold": false,
+          "FriendlyName": "VIP5202_000303",
+          "Flags": 40,
+          "TransactionID": 1859885933,
+          "CIAddr": "192.168.2.2",
+          "GIAddr": "0.0.0.0",
+          "DiscoverOptionList": "53,57,55,60,12,125",
+          "RequestOptionList": "53,57,55,60,12,125",
+          "OptionNumberOfEntries": 6
+        },
+        "02:00:00:00:04:08:02": {
+          "ClientID": "02:00:00:00:04:08:02",
+          "IPAddress": "192.168.2.3",
+          "MACAddress": "02:00:00:00:04:02",
+          "LeaseTimeRemaining": 8388,
+          "LeaseTime": 14400,
+          "Gateway": "255.255.255.255",
+          "WaitingForPing": false,
+          "StoppedWaitingForPing": true,
+          "Active": true,
+          "StopLease": false,
+          "NullTermination": true,
+          "MsftClasslessRt": false,
+          "Reserved": false,
+          "Internal": false,
+          "OnHold": false,
+          "FriendlyName": "QCA7500-0002",
+          "Flags": 168,
+          "TransactionID": 26941847,
+          "CIAddr": "192.168.2.3",
+          "GIAddr": "0.0.0.0",
+          "DiscoverOptionList": "53,61,55,12,125",
+          "RequestOptionList": "53,61,55,12,125",
+          "OptionNumberOfEntries": 5
+        },
+        "02:00:00:00:04:06:03": {
+          "ClientID": "02:00:00:00:04:06:03",
+          "IPAddress": "192.168.2.6",
+          "MACAddress": "02:00:00:00:03:03",
+          "LeaseTimeRemaining": 14085,
+          "LeaseTime": 14400,
+          "Gateway": "255.255.255.255",
+          "WaitingForPing": false,
+          "StoppedWaitingForPing": true,
+          "Active": true,
+          "StopLease": false,
+          "NullTermination": false,
+          "MsftClasslessRt": false,
+          "Reserved": false,
+          "Internal": false,
+          "OnHold": false,
+          "FriendlyName": "VIP5202_000304",
+          "Flags": 40,
+          "TransactionID": 4262280797,
+          "CIAddr": "192.168.2.6",
+          "GIAddr": "0.0.0.0",
+          "DiscoverOptionList": "53,57,55,60,12,125",
+          "RequestOptionList": "53,57,55,60,12,125",
+          "OptionNumberOfEntries": 6
+        },
+        "02:00:00:00:04:06:07": {
+          "ClientID": "02:00:00:00:04:06:07",
+          "IPAddress": "192.168.2.4",
+          "MACAddress": "02:00:00:00:03:07",
+          "LeaseTimeRemaining": 10691,
+          "LeaseTime": 14400,
+          "Gateway": "255.255.255.255",
+          "WaitingForPing": false,
+          "StoppedWaitingForPing": true,
+          "Active": true,
+          "StopLease": false,
+          "NullTermination": false,
+          "MsftClasslessRt": false,
+          "Reserved": false,
+          "Internal": false,
+          "OnHold": false,
+          "FriendlyName": "",
+          "Flags": 40,
+          "TransactionID": 1748639562,
+          "CIAddr": "192.168.2.4",
+          "GIAddr": "0.0.0.0",
+          "DiscoverOptionList": "53,61,57,55,60",
+          "RequestOptionList": "53,61,57,55,60",
+          "OptionNumberOfEntries": 5
+        },
+        "02:00:00:00:04:08:03": {
+          "ClientID": "02:00:00:00:04:08:03",
+          "IPAddress": "192.168.2.38",
+          "MACAddress": "02:00:00:00:04:03",
+          "LeaseTimeRemaining": 9113,
+          "LeaseTime": 14400,
+          "Gateway": "255.255.255.255",
+          "WaitingForPing": false,
+          "StoppedWaitingForPing": true,
+          "Active": true,
+          "StopLease": false,
+          "NullTermination": false,
+          "MsftClasslessRt": false,
+          "Reserved": false,
+          "Internal": false,
+          "OnHold": false,
+          "FriendlyName": "Galaxy-S25",
+          "Flags": 40,
+          "TransactionID": 2039033621,
+          "CIAddr": "0.0.0.0",
+          "GIAddr": "0.0.0.0",
+          "DiscoverOptionList": "53,61,57,60,12,55,80",
+          "RequestOptionList": "53,61,50,54,57,60,12,55",
+          "OptionNumberOfEntries": 8
+        },
+        "02:00:00:00:04:06:06": {
+          "ClientID": "02:00:00:00:04:06:06",
+          "IPAddress": "192.168.2.72",
+          "MACAddress": "02:00:00:00:03:06",
+          "LeaseTimeRemaining": 10172,
+          "LeaseTime": 14400,
+          "Gateway": "255.255.255.255",
+          "WaitingForPing": false,
+          "StoppedWaitingForPing": true,
+          "Active": true,
+          "StopLease": false,
+          "NullTermination": false,
+          "MsftClasslessRt": false,
+          "Reserved": false,
+          "Internal": false,
+          "OnHold": false,
+          "FriendlyName": "",
+          "Flags": 40,
+          "TransactionID": 3984287768,
+          "CIAddr": "0.0.0.0",
+          "GIAddr": "0.0.0.0",
+          "DiscoverOptionList": "53,61,57,55,60",
+          "RequestOptionList": "53,61,50,54,57,55,60",
+          "OptionNumberOfEntries": 7
+        }
+      }
+    }
+  },
+  "DHCPv4.Server.Pool.guest:getLeases": {
+    "status": {
+      "default": {}
+    }
+  },
+  "DHCPv4.Server.Pool.default:getStaticLeases": {
+    "status": [
+      {
+        "IPAddress": "192.168.2.1",
+        "MACAddress": "02:00:00:00:03:01",
+        "LeasePath": "DHCPv4.Server.Pool.default.Rule.default.Lease.02:00:00:00:04:06:01"
+      }
+    ]
+  }
+}

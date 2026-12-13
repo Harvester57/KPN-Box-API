@@ -1,7 +1,7 @@
 # 05 - KPN SuperWifi Mesh Extender Proxy API (`Devices.Device.<MAC>.SSW:execAPI`)
 
 **Gateway**: KPN Box 12 (`192.168.2.254`)
-**Paired Mesh Extender Discovered**: `SW1-000200` (`MAC: 02:00:00:00:02:00`, `IP: 192.168.2.23`, Arcadyan `WE410443B-99s`, Firmware `SW1.C.24.05.03`)
+**Paired Mesh Extender Discovered**: `SW1-000200` (`MAC: 02:00:00:00:02:00`, `IP: 192.168.2.23`, Arcadyan `WE410443B-99s`, Firmware `SW1.C.24.05.03` / `SW1.C.25.14.02`)
 **Raw Dump**: [`dumps/authenticated/SuperWifi_Extender_SSW_execAPI.json`](../dumps/authenticated/SuperWifi_Extender_SSW_execAPI.json)
 
 ---
@@ -146,3 +146,56 @@ Returns the gateway-side representation of the extender, including its backhaul 
 
 ### 3.5 Extender `NeMo.Intf.lan.getMIBs` (Connected Stations & Radio State on Extender)
 Returns the extender's complete `base`, `wlanradio` (`rad2g0`, `rad5g0`), and `wlanvap` (`vap2g0priv`, `vap5g0priv`, including every Wi-Fi client currently associated to the SuperWifi extender and its RSSI/MCS rate!).
+
+### 3.6 Extender `DeviceInfo.MemoryStatus.get` (Extender RAM Telemetry)
+```json
+{
+  "status": {
+    "Total": 123256,
+    "Free": 38124,
+    "Buffered": 2992,
+    "Cached": 12596
+  }
+}
+```
+
+### 3.7 Extender `LEDs.LED.get` & `LEDs.LED.Root.set` (Extender RGB Status LED)
+Unlike the KPN Box 12 gateway (which exposes individual chassis LEDs `PowerGreen`, `WifiGreen`, `InternetGreen`, etc.), the paired SuperWifi extender exposes `Blue`, `Red`, `Green`, `DimPin`, and the composite `Root` LED (`LEDs.LED.Root`), which can be dimmed or turned off via `{"service": "LEDs.LED.Root", "method": "set", "parameters": {"Brightness": 0}}`:
+```json
+{
+  "status": {
+    "Blue": {"CurrentColor": "Off", "Brightness": 255, "BlinkPeriod": 0, "Path": "/var/dev/led/Blue", "CalibrationTable": "0:0,128:128,255:255"},
+    "Red": {"CurrentColor": "Off", "Brightness": 255, "BlinkPeriod": 0, "Path": "/var/dev/led/Red", "CalibrationTable": "0:0,128:128,255:255"},
+    "Green": {"CurrentColor": "PlainGreen", "Brightness": 255, "BlinkPeriod": 0, "Path": "/var/dev/led/Green", "CalibrationTable": "0:0,128:128,255:255"},
+    "Root": {"CurrentColor": "PlainGreen", "Brightness": 255, "BlinkPeriod": 0, "Path": "Red,Green,Blue", "CalibrationTable": "0:0,128:128,255:255"},
+    "DimPin": {"CurrentColor": "Off", "Brightness": 255, "BlinkPeriod": 0, "Path": "/sys/class/leds/led_dim_pin", "CalibrationTable": "0:0,128:128,255:255"}
+  }
+}
+```
+
+### 3.8 Live-Verified Extender LED Write: `LEDs.LED.DimPin:set` (2026-12-13)
+Verified against `SW1-000200` (firmware `SW1.C.25.14.02`) through the gateway (firmware `V12.C.26.04.06`) with the KPN Box Desktop toggle harness (`desktop/cmd/kpntoggle`). The box's own WebUI (`setSw1SswLed` in `schemas/webui-api-catalog.json`) dims a SuperWifi 1 with `DimPin`, not `Root`.
+
+Request (authenticated, sent to the gateway):
+```json
+{
+  "service": "Devices.Device.02:00:00:00:02:00.SSW",
+  "method": "execAPI",
+  "parameters": {
+    "service": "LEDs.LED.DimPin",
+    "method": "set",
+    "parameters": {"Brightness": 25}
+  }
+}
+```
+
+- The gateway answered `{"status": true}` in about 67 ms.
+- The next `LEDs.LED:get` through `execAPI` read `DimPin.Brightness` 25 within 100 ms; `Root`, `Red`, `Green` and `Blue` stayed at 255.
+- Restoring with `{"Brightness": 255}` read back 255 the same way.
+- Not yet confirmed: whether the physical light visibly dims (the read-back only shows the value was stored). `LEDs.LED.Root:set` (section 3.7) was not sent.
+
+### 3.9 Error Envelope for a Failed Extender Call
+An error raised on the extender comes back in the gateway's outer envelope, with `status` null. Observed for `NMC.WlanTimer:getActivationTimer` `{"InterfaceName": "Wifi"}` sent through `execAPI`:
+```json
+{"status": null, "errors": [{"error": 1245185, "description": "Interface name is not a valid name", "info": "Wifi"}]}
+```

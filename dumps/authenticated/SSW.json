@@ -1197,7 +1197,7 @@
                     "indexPath": "SSW.Steering.ExceptionList.Station",
                     "keyPath": "SSW.Steering.ExceptionList.Station",
                     "name": "5",
-                    "key": "02:00:00:00:04:0B_6",
+                    "key": "02:00:00:00:04:17_6",
                     "attributes": {
                       "instance": true,
                       "persistent": true
@@ -1216,7 +1216,7 @@
                         "persistent": true
                       },
                       "state": "ready",
-                      "value": "02:00:00:00:04:0B"
+                      "value": "02:00:00:00:04:17"
                     },
                     {
                       "name": "Mask",
@@ -1797,7 +1797,7 @@
                         "read_only": true
                       },
                       "state": "ready",
-                      "value": "02:00:00:00:04:08"
+                      "value": "02:00:00:00:04:03"
                     },
                     {
                       "name": "SourceBSSID",
@@ -1806,7 +1806,7 @@
                         "read_only": true
                       },
                       "state": "ready",
-                      "value": "02:00:00:00:04:09"
+                      "value": "02:00:00:00:04:10"
                     },
                     {
                       "name": "SourceDevice",
@@ -1869,7 +1869,7 @@
                         "read_only": true
                       },
                       "state": "ready",
-                      "value": "02:00:00:00:04:02"
+                      "value": "02:00:00:00:04:0d"
                     },
                     {
                       "name": "TargetDevice",
@@ -2060,7 +2060,7 @@
                         "read_only": true
                       },
                       "state": "ready",
-                      "value": "02:00:00:00:04:08"
+                      "value": "02:00:00:00:04:03"
                     },
                     {
                       "name": "SourceBSSID",
@@ -2069,7 +2069,7 @@
                         "read_only": true
                       },
                       "state": "ready",
-                      "value": "02:00:00:00:04:09"
+                      "value": "02:00:00:00:04:10"
                     },
                     {
                       "name": "SourceDevice",
@@ -2132,7 +2132,7 @@
                         "read_only": true
                       },
                       "state": "ready",
-                      "value": "02:00:00:00:04:02"
+                      "value": "02:00:00:00:04:0d"
                     },
                     {
                       "name": "TargetDevice",
@@ -2323,7 +2323,7 @@
                         "read_only": true
                       },
                       "state": "ready",
-                      "value": "02:00:00:00:04:08"
+                      "value": "02:00:00:00:04:03"
                     },
                     {
                       "name": "SourceBSSID",
@@ -2332,7 +2332,7 @@
                         "read_only": true
                       },
                       "state": "ready",
-                      "value": "02:00:00:00:04:09"
+                      "value": "02:00:00:00:04:10"
                     },
                     {
                       "name": "SourceDevice",
@@ -2395,7 +2395,7 @@
                         "read_only": true
                       },
                       "state": "ready",
-                      "value": "02:00:00:00:04:02"
+                      "value": "02:00:00:00:04:0d"
                     },
                     {
                       "name": "TargetDevice",
@@ -2586,7 +2586,7 @@
                         "read_only": true
                       },
                       "state": "ready",
-                      "value": "02:00:00:00:04:08"
+                      "value": "02:00:00:00:04:03"
                     },
                     {
                       "name": "SourceBSSID",
@@ -2595,7 +2595,7 @@
                         "read_only": true
                       },
                       "state": "ready",
-                      "value": "02:00:00:00:04:09"
+                      "value": "02:00:00:00:04:10"
                     },
                     {
                       "name": "SourceDevice",
@@ -2658,7 +2658,7 @@
                         "read_only": true
                       },
                       "state": "ready",
-                      "value": "02:00:00:00:04:02"
+                      "value": "02:00:00:00:04:0d"
                     },
                     {
                       "name": "TargetDevice",
@@ -2849,7 +2849,7 @@
                         "read_only": true
                       },
                       "state": "ready",
-                      "value": "02:00:00:00:04:08"
+                      "value": "02:00:00:00:04:03"
                     },
                     {
                       "name": "SourceBSSID",
@@ -2858,7 +2858,7 @@
                         "read_only": true
                       },
                       "state": "ready",
-                      "value": "02:00:00:00:04:09"
+                      "value": "02:00:00:00:04:10"
                     },
                     {
                       "name": "SourceDevice",
@@ -2921,7 +2921,7 @@
                         "read_only": true
                       },
                       "state": "ready",
-                      "value": "02:00:00:00:04:02"
+                      "value": "02:00:00:00:04:0d"
                     },
                     {
                       "name": "TargetDevice",
@@ -3112,7 +3112,7 @@
                         "read_only": true
                       },
                       "state": "ready",
-                      "value": "02:00:00:00:04:08"
+                      "value": "02:00:00:00:04:03"
                     },
                     {
                       "name": "SourceBSSID",
@@ -3121,7 +3121,7 @@
                         "read_only": true
                       },
                       "state": "ready",
-                      "value": "02:00:00:00:04:09"
+                      "value": "02:00:00:00:04:10"
                     },
                     {
                       "name": "SourceDevice",
@@ -3184,7 +3184,7 @@
                         "read_only": true
                       },
                       "state": "ready",
-                      "value": "02:00:00:00:04:02"
+                      "value": "02:00:00:00:04:0d"
                     },
                     {
                       "name": "TargetDevice",
@@ -3238,7 +3238,7 @@
                         "read_only": true
                       },
                       "state": "ready",
-                      "value": "02:00:00:00:04:02"
+                      "value": "02:00:00:00:04:0d"
                     },
                     {
                       "name": "ReconnectDevice",
@@ -3447,7 +3447,7 @@
                         "read_only": true
                       },
                       "state": "ready",
-                      "value": "02:00:00:00:04:29"
+                      "value": "02:00:00:00:04:13"
                     },
                     {
                       "name": "TargetDevice",
@@ -3647,7 +3647,7 @@
                         "read_only": true
                       },
                       "state": "ready",
-                      "value": "02:00:00:00:04:02"
+                      "value": "02:00:00:00:04:0d"
                     },
                     {
                       "name": "SourceDevice",
@@ -3710,7 +3710,7 @@
                         "read_only": true
                       },
                       "state": "ready",
-                      "value": "02:00:00:00:04:09"
+                      "value": "02:00:00:00:04:10"
                     },
                     {
                       "name": "TargetDevice",
@@ -3973,7 +3973,7 @@
                         "read_only": true
                       },
                       "state": "ready",
-                      "value": "02:00:00:00:04:29"
+                      "value": "02:00:00:00:04:13"
                     },
                     {
                       "name": "TargetDevice",
@@ -4173,7 +4173,7 @@
                         "read_only": true
                       },
                       "state": "ready",
-                      "value": "02:00:00:00:04:02"
+                      "value": "02:00:00:00:04:0d"
                     },
                     {
                       "name": "SourceDevice",
@@ -4236,7 +4236,7 @@
                         "read_only": true
                       },
                       "state": "ready",
-                      "value": "02:00:00:00:04:09"
+                      "value": "02:00:00:00:04:10"
                     },
                     {
                       "name": "TargetDevice",
@@ -16291,7 +16291,7 @@
                         "read_only": true
                       },
                       "state": "ready",
-                      "value": "02:00:00:00:04:08"
+                      "value": "02:00:00:00:04:03"
                     },
                     {
                       "name": "TimeStamp",
@@ -16343,7 +16343,7 @@
                         "read_only": true
                       },
                       "state": "ready",
-                      "value": "02:00:00:00:04:29"
+                      "value": "02:00:00:00:04:13"
                     },
                     {
                       "name": "GlobalName",
@@ -16370,7 +16370,7 @@
                         "read_only": true
                       },
                       "state": "ready",
-                      "value": "02:00:00:00:04:08"
+                      "value": "02:00:00:00:04:03"
                     },
                     {
                       "name": "TimeStamp",
@@ -16422,7 +16422,7 @@
                         "read_only": true
                       },
                       "state": "ready",
-                      "value": "02:00:00:00:04:02"
+                      "value": "02:00:00:00:04:0d"
                     },
                     {
                       "name": "GlobalName",
@@ -16710,7 +16710,7 @@
                         "read_only": true
                       },
                       "state": "ready",
-                      "value": "02:00:00:00:04:02"
+                      "value": "02:00:00:00:04:0d"
                     },
                     {
                       "name": "GlobalName",
@@ -16875,7 +16875,7 @@
                         "read_only": true
                       },
                       "state": "ready",
-                      "value": "02:00:00:00:04:02"
+                      "value": "02:00:00:00:04:0d"
                     },
                     {
                       "name": "GlobalName",
@@ -17205,7 +17205,7 @@
                         "read_only": true
                       },
                       "state": "ready",
-                      "value": "02:00:00:00:04:29"
+                      "value": "02:00:00:00:04:13"
                     },
                     {
                       "name": "GlobalName",
@@ -17232,7 +17232,7 @@
                         "read_only": true
                       },
                       "state": "ready",
-                      "value": "02:00:00:00:04:08"
+                      "value": "02:00:00:00:04:03"
                     },
                     {
                       "name": "ReasonCode",
@@ -17397,7 +17397,7 @@
                         "read_only": true
                       },
                       "state": "ready",
-                      "value": "02:00:00:00:04:08"
+                      "value": "02:00:00:00:04:03"
                     },
                     {
                       "name": "ReasonCode",

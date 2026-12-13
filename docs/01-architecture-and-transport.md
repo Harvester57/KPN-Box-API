@@ -91,12 +91,20 @@ Session creation and destruction are handled by an internal `mod_sah_ws` filter 
       }
     }
     ```
+- **Invalid Credentials Response (`HTTP 401 Unauthorized`)**:
+  - When `password` is invalid, `createContext` returns `HTTP 401` with JSON body `{"status": 1, "data": {}}` and increments `UserManagement.LoginCounters.LoginFailureCounter`.
+- **`aiohttp` Raw-IP Cookie Handling Caveat**:
+  - Standard RFC 6265 / `aiohttp.CookieJar(unsafe=False)` **silently drops `Set-Cookie` headers from raw IP addresses** such as `http://192.168.2.254`. Furthermore, Home Assistant's shared `async_get_clientsession(hass)` should not mutate shared cookies. Therefore, client libraries must extract the `<etag>/sessid=<token>` pair directly from `response.headers["Set-Cookie"]` during `createContext` and pass `Cookie: <etag>/sessid=<token>` explicitly in per-request headers only on authenticated calls.
 
 ### 3.2 Step 2: Authenticated Requests (`POST /ws` and `GET /ws/<ObjectPath>`)
 Every authenticated call must include three headers:
 - `Authorization: X-Sah <contextID>`
 - `X-Context: <contextID>`
 - `Cookie: a2724d9c/sessid=<SESSION_COOKIE_VALUE>`
+
+> [!IMPORTANT]
+> **Expired or Invalidated Context Behavior**:
+> When an authenticated `POST /ws` request is sent with an expired or logged-out `contextID`, `mod_sah_ws` does **not** return `HTTP 401`. Instead, it silently downgrades the caller's ACL group to the unauthenticated `default` role and returns `HTTP 200` with PCB error `13` (`{"status": null, "errors": [{"error": 13, "description": "Permission denied", "info": "<Service>"}]}`). On `GET /ws/<ObjectPath>`, an expired context either returns `{"errors": [{"error": 13, "description": "Permission denied", "info": ""}]}` (for fully restricted nodes like `DeviceInfo/MemoryStatus`) or silently strips restricted parameters/children (for partially public nodes like `DeviceInfo`).
 
 ### 3.3 Step 3: Logout (`releaseContext`)
 - **Request**:
@@ -135,8 +143,14 @@ Used to invoke PCB functions (`get`, `set`, `getMIBs`, `getWANStatus`, `getLease
   "parameters": {}
 }
 ```
-- **Parameter Value Read (`method: "get"`)**: Almost every PCB object supports `"method": "get", "parameters": {}`, returning a dictionary of all readable parameter names and their current values inside `{"status": { ... }}`.
+- **Parameter Value Read (`method: "get"`)**: Almost every PCB object supports `"method": "get", "parameters": {}`, returning a dictionary of all readable parameter names and their current values inside `{"status": { ... }}`. Child objects can also be queried directly via `POST /ws` (for example, `{"service": "DeviceInfo.MemoryStatus", "method": "get", "parameters": {}}` returns `{"status": {"Total": 1028856, "Free": 582392, "Buffered": 30348, "Cached": 102176}}` in 85 bytes without requiring a recursive `GET /ws/DeviceInfo` dump).
 - **Parameter Value Write (`method: "set"`)**: Writable PCB objects support `"method": "set", "parameters": {"ParamName": "NewValue"}`.
+- **Four `POST /ws` Response Envelope Shapes**:
+  Across the 34 accessible root services, `mod_sah_ws` returns four distinct JSON envelope shapes that client libraries must normalize:
+  1. **Direct value in `status`** (when `"data"` key is absent): `{"status": {...}}`, `{"status": [...]}`, `{"status": "Medium"}`, or `{"status": true}` (used by standard PCB `get`/`set`, `Devices:get`, `Firewall:get*`, `DHCPv4.Server.Pool.default:getLeases`, `VoiceService.VoiceApplication:list*`, etc.).
+  2. **Boolean or integer `status` + `data` dict**: `{"status": true, "data": {...}}` or `{"status": 0, "data": {...}}` (used by `NMC:getWANStatus`, `Time:getTime`, `Time:getLocalTimeZoneName`, `Scheduler:getScheduleTypes`, `UserInterface:getLanguage`, and `sah.Device.Information:createContext`).
+  3. **`status: null` + `data` dict**: `{"status": null, "data": {...}}` (used by methods with `out` arguments and `void` return type such as `Time:getUTCTime`, `Time:getStatus`, `Time:getNTPServers`, `NetMaster.LAN.default.Bridge.lan:getIPv4`, `ToD:listMST`, and `VPN:listServers`).
+  4. **Error envelope**: `{"status": null, "errors": [{"error": <int>, "description": "<str>", "info": "<str>"}]}` (or top-level `{"error": 196618, "description": "...", "info": "ws"}` when `Content-Type` is invalid).
 
 ### Mode B: Recursive PCB Data-Model Introspection (`GET /ws/<ObjectPath>`)
 Sending an HTTP `GET` request to `/ws/<ObjectPath>` (replacing dots `.` with slashes `/`, e.g., `GET /ws/DeviceInfo` or `GET /ws/Firewall` or `GET /ws/NeMo/Intf/lan`) returns the **entire recursive PCB schema and current values** of that object and all of its children and template instances:
