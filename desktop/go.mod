@@ -3,7 +3,7 @@ module kpnbox-desktop
 go 1.26.0
 
 require (
-	github.com/wailsapp/wails/v2 v2.17.2
+	github.com/wailsapp/wails/v2 v2.17.3
 	github.com/zalando/go-keyring v0.2.8
 )
 
@@ -38,4 +38,3 @@ require (
 	golang.org/x/sys v0.48.0 // indirect
 	golang.org/x/text v0.42.0 // indirect
 )
-
