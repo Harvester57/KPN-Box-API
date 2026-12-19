@@ -3448,7 +3448,7 @@
       "parameters": {},
       "unauthenticated_allowed": false,
       "unauthenticated_response_preview": "{'status': None, 'errors': [{'error': 13, 'description': 'Permission denied', 'info': 'DHCPv4.Server.Pool.default'}]}",
-      "authenticated_response_preview": "{'status': [{'IPAddress': '192.168.2.1', 'MACAddress': '02:00:00:00:03:01', 'LeasePath': 'DHCPv4.Server.Pool.default.Rule.default.Lease.02:00:00:00:04:06:01'}]}"
+      "authenticated_response_preview": "{'status': [{'IPAddress': '192.168.2.1', 'MACAddress': '02:00:00:00:03:01', 'LeasePath': 'DHCPv4.Server.Pool.default.Rule.default.Lease.02:00:00:00:04:07:01'}]}"
     },
     {
       "service": "DHCPv4.Server.Pool.default",
@@ -3456,7 +3456,7 @@
       "parameters": {},
       "unauthenticated_allowed": false,
       "unauthenticated_response_preview": "{'status': None, 'errors': [{'error': 13, 'description': 'Permission denied', 'info': 'DHCPv4.Server.Pool.default'}]}",
-      "authenticated_response_preview": "{'status': {'default': {'02:00:00:00:04:06:01': {'ClientID': '02:00:00:00:04:06:01', 'IPAddress': '192.168.2.1', 'MACAddress': '02:00:00:00:03:01', 'LeaseTimeRemaining': -1349588, 'LeaseTime': 86400, 'Gateway': '', 'WaitingForPing': False, 'StoppedWaitingForPing': False, 'Active': False, 'StopLease'"
+      "authenticated_response_preview": "{'status': {'default': {'02:00:00:00:04:07:01': {'ClientID': '02:00:00:00:04:07:01', 'IPAddress': '192.168.2.1', 'MACAddress': '02:00:00:00:03:01', 'LeaseTimeRemaining': -1349588, 'LeaseTime': 86400, 'Gateway': '', 'WaitingForPing': False, 'StoppedWaitingForPing': False, 'Active': False, 'StopLease'"
     },
     {
       "service": "DHCPv4.Server.Pool.guest",

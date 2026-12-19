@@ -2844,7 +2844,7 @@
                 "Origin": "System",
                 "Gateway": ""
               },
-              "02:00:00:00:04:16:00:00:03:01": {
+              "02:00:00:00:04:17:00:00:03:01": {
                 "Enable": true,
                 "Status": "bound",
                 "DstLen": 56,
@@ -2864,7 +2864,7 @@
             "NetDevType": "ether",
             "NetDevFlags": "up broadcast multicast",
             "NetDevName": "wl1",
-            "LLAddress": "02:00:00:00:04:0D",
+            "LLAddress": "02:00:00:00:04:0E",
             "TxQueueLen": 100,
             "MTU": 1500,
             "NetDevState": "up",
@@ -2898,7 +2898,7 @@
             "NetDevType": "ether",
             "NetDevFlags": "up broadcast multicast",
             "NetDevName": "wl0",
-            "LLAddress": "02:00:00:00:04:10",
+            "LLAddress": "02:00:00:00:04:11",
             "TxQueueLen": 100,
             "MTU": 1500,
             "NetDevState": "up",
@@ -2932,7 +2932,7 @@
             "NetDevType": "ether",
             "NetDevFlags": "up broadcast multicast",
             "NetDevName": "wl1.1",
-            "LLAddress": "02:00:00:00:04:0C",
+            "LLAddress": "02:00:00:00:04:0D",
             "TxQueueLen": 100,
             "MTU": 1500,
             "NetDevState": "unknown",
@@ -2966,7 +2966,7 @@
             "NetDevType": "ether",
             "NetDevFlags": "up broadcast multicast",
             "NetDevName": "wl0.1",
-            "LLAddress": "02:00:00:00:04:0F",
+            "LLAddress": "02:00:00:00:04:10",
             "TxQueueLen": 100,
             "MTU": 1500,
             "NetDevState": "unknown",
@@ -3000,7 +3000,7 @@
             "NetDevType": "ether",
             "NetDevFlags": "up broadcast multicast",
             "NetDevName": "wl1.2",
-            "LLAddress": "02:00:00:00:04:0B",
+            "LLAddress": "02:00:00:00:04:0C",
             "TxQueueLen": 1000,
             "MTU": 1500,
             "NetDevState": "unknown",
@@ -3034,7 +3034,7 @@
             "NetDevType": "ether",
             "NetDevFlags": "up broadcast multicast",
             "NetDevName": "wl0.2",
-            "LLAddress": "02:00:00:00:04:0E",
+            "LLAddress": "02:00:00:00:04:0F",
             "TxQueueLen": 1000,
             "MTU": 1500,
             "NetDevState": "unknown",
@@ -5832,7 +5832,7 @@
                 "Key": "DoubleAssoc",
                 "Value": 28,
                 "LastOccurrence": "2026-10-27T22:07:39Z",
-                "Info": "02:00:00:00:04:03 @ wl0 => wl1"
+                "Info": "02:00:00:00:04:04 @ wl0 => wl1"
               },
               "EpAssocFail": {
                 "Key": "EpAssocFail",
@@ -5936,70 +5936,70 @@
                   "StopTime": "2026-10-23T07:45:41Z",
                   "NrObservations": 427,
                   "Type": "StaStuck",
-                  "Description": "02:00:00:00:04:17 0x00 0x01 => 774631 151591 713429 148907 61202"
+                  "Description": "02:00:00:00:04:18 0x00 0x01 => 774631 151591 713429 148907 61202"
                 },
                 "15": {
                   "StartTime": "2026-10-23T09:10:47Z",
                   "StopTime": "2026-10-23T11:50:49Z",
                   "NrObservations": 80,
                   "Type": "StaStuck",
-                  "Description": "02:00:00:00:04:17 0x00 0x01 => 803424 162065 730430 159220 72994"
+                  "Description": "02:00:00:00:04:18 0x00 0x01 => 803424 162065 730430 159220 72994"
                 },
                 "16": {
                   "StartTime": "2026-10-23T12:19:18Z",
                   "StopTime": "2026-10-23T12:31:31Z",
                   "NrObservations": 7,
                   "Type": "StaStuck",
-                  "Description": "02:00:00:00:04:17 0x00 0x01 => 808917 164913 733206 161915 75711"
+                  "Description": "02:00:00:00:04:18 0x00 0x01 => 808917 164913 733206 161915 75711"
                 },
                 "17": {
                   "StartTime": "2026-10-23T13:04:04Z",
                   "StopTime": "2026-10-23T13:08:08Z",
                   "NrObservations": 3,
                   "Type": "StaStuck",
-                  "Description": "02:00:00:00:04:17 0x00 0x01 => 1002233 193764 924307 190537 77926"
+                  "Description": "02:00:00:00:04:18 0x00 0x01 => 1002233 193764 924307 190537 77926"
                 },
                 "18": {
                   "StartTime": "2026-10-23T14:41:39Z",
                   "StopTime": "2026-10-23T14:57:55Z",
                   "NrObservations": 9,
                   "Type": "StaStuck",
-                  "Description": "02:00:00:00:04:17 0x00 0x01 => 3575233 490365 3488787 485676 86446"
+                  "Description": "02:00:00:00:04:18 0x00 0x01 => 3575233 490365 3488787 485676 86446"
                 },
                 "19": {
                   "StartTime": "2026-10-23T16:49:51Z",
                   "StopTime": "2026-10-24T09:32:02Z",
                   "NrObservations": 496,
                   "Type": "StaStuck",
-                  "Description": "02:00:00:00:04:17 0x00 0x01 => 4055133 595735 3918439 589540 136694"
+                  "Description": "02:00:00:00:04:18 0x00 0x01 => 4055133 595735 3918439 589540 136694"
                 },
                 "20": {
                   "StartTime": "2026-10-24T11:19:33Z",
                   "StopTime": "2026-10-25T05:25:49Z",
                   "NrObservations": 537,
                   "Type": "StaStuck",
-                  "Description": "02:00:00:00:04:17 0x00 0x01 => 4509622 687877 4328782 680321 180840"
+                  "Description": "02:00:00:00:04:18 0x00 0x01 => 4509622 687877 4328782 680321 180840"
                 },
                 "21": {
                   "StartTime": "2026-10-25T07:51:54Z",
                   "StopTime": "2026-10-25T09:27:07Z",
                   "NrObservations": 48,
                   "Type": "StaStuck",
-                  "Description": "02:00:00:00:04:17 0x00 0x01 => 5781413 857613 5588700 848399 192713"
+                  "Description": "02:00:00:00:04:18 0x00 0x01 => 5781413 857613 5588700 848399 192713"
                 },
                 "22": {
                   "StartTime": "2026-10-25T10:03:36Z",
                   "StopTime": "2026-10-25T10:03:36Z",
                   "NrObservations": 1,
                   "Type": "StaStuck",
-                  "Description": "02:00:00:00:04:17 0x00 0x01 => 5783495 857877 5588717 848663 194778"
+                  "Description": "02:00:00:00:04:18 0x00 0x01 => 5783495 857877 5588717 848663 194778"
                 },
                 "23": {
                   "StartTime": "2026-10-25T10:23:55Z",
                   "StopTime": "2026-10-26T22:31:49Z",
                   "NrObservations": 1073,
                   "Type": "StaStuck",
-                  "Description": "02:00:00:00:04:17 0x00 0x01 => 5860172 874685 5588722 865471 271450"
+                  "Description": "02:00:00:00:04:18 0x00 0x01 => 5860172 874685 5588722 865471 271450"
                 }
               },
               "EventType": {
@@ -6786,8 +6786,8 @@
                 "Interval": 1000
               },
               "NonAssociatedDevice": {
-                "02:00:00:00:04:03": {
-                  "MACAddress": "02:00:00:00:04:03",
+                "02:00:00:00:04:04": {
+                  "MACAddress": "02:00:00:00:04:04",
                   "SignalStrength": -92,
                   "TimeStamp": "2026-10-28T01:10:11Z"
                 }
@@ -6811,7 +6811,7 @@
                 "Key": "DoubleAssoc",
                 "Value": 29,
                 "LastOccurrence": "2026-10-27T22:06:54Z",
-                "Info": "02:00:00:00:04:03 @ wl1 => wl0"
+                "Info": "02:00:00:00:04:04 @ wl1 => wl0"
               },
               "EpAssocFail": {
                 "Key": "EpAssocFail",
@@ -6915,7 +6915,7 @@
                   "StopTime": "2026-10-14T19:41:25Z",
                   "NrObservations": 4,
                   "Type": "FlowringStuck",
-                  "Description": "0 41 0 0 02:00:00:00:04:19 2417: 2439 567: 213 567: 213"
+                  "Description": "0 41 0 0 02:00:00:00:04:1a 2417: 2439 567: 213 567: 213"
                 }
               },
               "EventType": {
@@ -7082,8 +7082,8 @@
             "LastStatusChangeTimeStamp": "2026-10-12T10:20:01Z",
             "LastChangeTime": 123,
             "LastChange": 1349455,
-            "MACAddress": "02:00:00:00:04:0D",
-            "BSSID": "02:00:00:00:04:0d",
+            "MACAddress": "02:00:00:00:04:0E",
+            "BSSID": "02:00:00:00:04:0e",
             "SSID": "KPN_EXAMPLE",
             "RadioReference": "",
             "SSIDAdvertisementEnabled": true,
@@ -7382,8 +7382,8 @@
             "LastStatusChangeTimeStamp": "2026-10-12T10:20:55Z",
             "LastChangeTime": 177,
             "LastChange": 1349401,
-            "MACAddress": "02:00:00:00:04:10",
-            "BSSID": "02:00:00:00:04:10",
+            "MACAddress": "02:00:00:00:04:11",
+            "BSSID": "02:00:00:00:04:11",
             "SSID": "KPN_EXAMPLE",
             "RadioReference": "",
             "SSIDAdvertisementEnabled": true,
@@ -7486,9 +7486,9 @@
               "VenueGroup": 2
             },
             "AssociatedDevice": {
-              "02:00:00:00:04:03": {
+              "02:00:00:00:04:04": {
                 "ChargeableUserId": "",
-                "MACAddress": "02:00:00:00:04:03",
+                "MACAddress": "02:00:00:00:04:04",
                 "AuthenticationState": false,
                 "LastDataDownlinkRate": 680550,
                 "LastDataUplinkRate": 6000,
@@ -7682,8 +7682,8 @@
             "LastStatusChangeTimeStamp": "2026-10-12T10:19:44Z",
             "LastChangeTime": 107,
             "LastChange": 1349471,
-            "MACAddress": "02:00:00:00:04:0C",
-            "BSSID": "02:00:00:00:04:0c",
+            "MACAddress": "02:00:00:00:04:0D",
+            "BSSID": "02:00:00:00:04:0d",
             "SSID": "KPN_EXAMPLE_ExtraWiFi2G",
             "RadioReference": "",
             "SSIDAdvertisementEnabled": true,
@@ -7885,8 +7885,8 @@
             "LastStatusChangeTimeStamp": "2026-10-12T10:19:17Z",
             "LastChangeTime": 79,
             "LastChange": 1349499,
-            "MACAddress": "02:00:00:00:04:0F",
-            "BSSID": "02:00:00:00:04:0f",
+            "MACAddress": "02:00:00:00:04:10",
+            "BSSID": "02:00:00:00:04:10",
             "SSID": "KPN_EXAMPLE_ExtraWiFi5G",
             "RadioReference": "",
             "SSIDAdvertisementEnabled": true,
@@ -8088,8 +8088,8 @@
             "LastStatusChangeTimeStamp": "2026-10-12T10:19:45Z",
             "LastChangeTime": 107,
             "LastChange": 1349471,
-            "MACAddress": "02:00:00:00:04:0B",
-            "BSSID": "02:00:00:00:04:0b",
+            "MACAddress": "02:00:00:00:04:0C",
+            "BSSID": "02:00:00:00:04:0c",
             "SSID": "BH_KPN_EXAMPLE",
             "RadioReference": "",
             "SSIDAdvertisementEnabled": true,
@@ -8291,8 +8291,8 @@
             "LastStatusChangeTimeStamp": "2026-10-12T10:19:17Z",
             "LastChangeTime": 79,
             "LastChange": 1349499,
-            "MACAddress": "02:00:00:00:04:0E",
-            "BSSID": "02:00:00:00:04:0e",
+            "MACAddress": "02:00:00:00:04:0F",
+            "BSSID": "02:00:00:00:04:0f",
             "SSID": "BH_KPN_EXAMPLE",
             "RadioReference": "",
             "SSIDAdvertisementEnabled": true,
@@ -8744,7 +8744,7 @@
             "LastConnectionError": "RenewTimeout",
             "Uptime": 1349535,
             "DSCPMark": 0,
-            "DUID": "02:00:00:00:04:16:00:00:01:00",
+            "DUID": "02:00:00:00:04:17:00:00:01:00",
             "RequestAddresses": false,
             "RequestPrefixes": true,
             "RapidCommit": false,
@@ -8764,7 +8764,7 @@
               "1": {
                 "Tag": 1,
                 "Alias": "cpe-1",
-                "Value": "02000000041600000100"
+                "Value": "02000000041700000100"
               },
               "2": {
                 "Tag": 2,
@@ -9001,7 +9001,7 @@
             "NetDevType": "ether",
             "NetDevFlags": "up broadcast allmulti multicast",
             "NetDevName": "eth4",
-            "LLAddress": "02:00:00:00:04:30",
+            "LLAddress": "02:00:00:00:04:31",
             "TxQueueLen": 1000,
             "MTU": 1508,
             "NetDevState": "up",
@@ -9413,7 +9413,7 @@
             "LastConnectionError": "RenewTimeout",
             "Uptime": 1349536,
             "DSCPMark": 0,
-            "DUID": "02:00:00:00:04:16:00:00:01:00",
+            "DUID": "02:00:00:00:04:17:00:00:01:00",
             "RequestAddresses": false,
             "RequestPrefixes": true,
             "RapidCommit": false,
@@ -9433,7 +9433,7 @@
               "1": {
                 "Tag": 1,
                 "Alias": "cpe-1",
-                "Value": "02000000041600000100"
+                "Value": "02000000041700000100"
               },
               "2": {
                 "Tag": 2,
@@ -9669,7 +9669,7 @@
             "NetDevType": "ether",
             "NetDevFlags": "up broadcast allmulti multicast",
             "NetDevName": "eth4",
-            "LLAddress": "02:00:00:00:04:30",
+            "LLAddress": "02:00:00:00:04:31",
             "TxQueueLen": 1000,
             "MTU": 1508,
             "NetDevState": "up",
@@ -12294,7 +12294,7 @@
             "NetDevType": "ether",
             "NetDevFlags": "broadcast multicast nomultipath up",
             "NetDevName": "brguest",
-            "LLAddress": "02:00:00:00:04:2D",
+            "LLAddress": "02:00:00:00:04:2E",
             "TxQueueLen": 0,
             "MTU": 1500,
             "NetDevState": "up",
@@ -12677,7 +12677,7 @@
             "NetDevType": "ether",
             "NetDevFlags": "up broadcast multicast",
             "NetDevName": "wl1.3",
-            "LLAddress": "02:00:00:00:04:09",
+            "LLAddress": "02:00:00:00:04:0A",
             "TxQueueLen": 1000,
             "MTU": 1500,
             "NetDevState": "unknown",
@@ -12711,7 +12711,7 @@
             "NetDevType": "ether",
             "NetDevFlags": "up broadcast multicast",
             "NetDevName": "wl0.3",
-            "LLAddress": "02:00:00:00:04:0A",
+            "LLAddress": "02:00:00:00:04:0B",
             "TxQueueLen": 1000,
             "MTU": 1500,
             "NetDevState": "unknown",
@@ -12813,7 +12813,7 @@
             "NetDevType": "ether",
             "NetDevFlags": "up broadcast multicast",
             "NetDevName": "wl1",
-            "LLAddress": "02:00:00:00:04:0D",
+            "LLAddress": "02:00:00:00:04:0E",
             "TxQueueLen": 100,
             "MTU": 1500,
             "NetDevState": "up",
@@ -13255,7 +13255,7 @@
             "NetDevType": "ether",
             "NetDevFlags": "up broadcast multicast",
             "NetDevName": "wl0",
-            "LLAddress": "02:00:00:00:04:10",
+            "LLAddress": "02:00:00:00:04:11",
             "TxQueueLen": 100,
             "MTU": 1500,
             "NetDevState": "up",
@@ -13697,7 +13697,7 @@
             "NetDevType": "ether",
             "NetDevFlags": "up broadcast multicast",
             "NetDevName": "wl1.2",
-            "LLAddress": "02:00:00:00:04:0B",
+            "LLAddress": "02:00:00:00:04:0C",
             "TxQueueLen": 1000,
             "MTU": 1500,
             "NetDevState": "unknown",
@@ -15153,7 +15153,7 @@
                 "Key": "DoubleAssoc",
                 "Value": 28,
                 "LastOccurrence": "2026-10-27T22:07:39Z",
-                "Info": "02:00:00:00:04:03 @ wl0 => wl1"
+                "Info": "02:00:00:00:04:04 @ wl0 => wl1"
               },
               "EpAssocFail": {
                 "Key": "EpAssocFail",
@@ -15257,70 +15257,70 @@
                   "StopTime": "2026-10-23T07:45:41Z",
                   "NrObservations": 427,
                   "Type": "StaStuck",
-                  "Description": "02:00:00:00:04:17 0x00 0x01 => 774631 151591 713429 148907 61202"
+                  "Description": "02:00:00:00:04:18 0x00 0x01 => 774631 151591 713429 148907 61202"
                 },
                 "15": {
                   "StartTime": "2026-10-23T09:10:47Z",
                   "StopTime": "2026-10-23T11:50:49Z",
                   "NrObservations": 80,
                   "Type": "StaStuck",
-                  "Description": "02:00:00:00:04:17 0x00 0x01 => 803424 162065 730430 159220 72994"
+                  "Description": "02:00:00:00:04:18 0x00 0x01 => 803424 162065 730430 159220 72994"
                 },
                 "16": {
                   "StartTime": "2026-10-23T12:19:18Z",
                   "StopTime": "2026-10-23T12:31:31Z",
                   "NrObservations": 7,
                   "Type": "StaStuck",
-                  "Description": "02:00:00:00:04:17 0x00 0x01 => 808917 164913 733206 161915 75711"
+                  "Description": "02:00:00:00:04:18 0x00 0x01 => 808917 164913 733206 161915 75711"
                 },
                 "17": {
                   "StartTime": "2026-10-23T13:04:04Z",
                   "StopTime": "2026-10-23T13:08:08Z",
                   "NrObservations": 3,
                   "Type": "StaStuck",
-                  "Description": "02:00:00:00:04:17 0x00 0x01 => 1002233 193764 924307 190537 77926"
+                  "Description": "02:00:00:00:04:18 0x00 0x01 => 1002233 193764 924307 190537 77926"
                 },
                 "18": {
                   "StartTime": "2026-10-23T14:41:39Z",
                   "StopTime": "2026-10-23T14:57:55Z",
                   "NrObservations": 9,
                   "Type": "StaStuck",
-                  "Description": "02:00:00:00:04:17 0x00 0x01 => 3575233 490365 3488787 485676 86446"
+                  "Description": "02:00:00:00:04:18 0x00 0x01 => 3575233 490365 3488787 485676 86446"
                 },
                 "19": {
                   "StartTime": "2026-10-23T16:49:51Z",
                   "StopTime": "2026-10-24T09:32:02Z",
                   "NrObservations": 496,
                   "Type": "StaStuck",
-                  "Description": "02:00:00:00:04:17 0x00 0x01 => 4055133 595735 3918439 589540 136694"
+                  "Description": "02:00:00:00:04:18 0x00 0x01 => 4055133 595735 3918439 589540 136694"
                 },
                 "20": {
                   "StartTime": "2026-10-24T11:19:33Z",
                   "StopTime": "2026-10-25T05:25:49Z",
                   "NrObservations": 537,
                   "Type": "StaStuck",
-                  "Description": "02:00:00:00:04:17 0x00 0x01 => 4509622 687877 4328782 680321 180840"
+                  "Description": "02:00:00:00:04:18 0x00 0x01 => 4509622 687877 4328782 680321 180840"
                 },
                 "21": {
                   "StartTime": "2026-10-25T07:51:54Z",
                   "StopTime": "2026-10-25T09:27:07Z",
                   "NrObservations": 48,
                   "Type": "StaStuck",
-                  "Description": "02:00:00:00:04:17 0x00 0x01 => 5781413 857613 5588700 848399 192713"
+                  "Description": "02:00:00:00:04:18 0x00 0x01 => 5781413 857613 5588700 848399 192713"
                 },
                 "22": {
                   "StartTime": "2026-10-25T10:03:36Z",
                   "StopTime": "2026-10-25T10:03:36Z",
                   "NrObservations": 1,
                   "Type": "StaStuck",
-                  "Description": "02:00:00:00:04:17 0x00 0x01 => 5783495 857877 5588717 848663 194778"
+                  "Description": "02:00:00:00:04:18 0x00 0x01 => 5783495 857877 5588717 848663 194778"
                 },
                 "23": {
                   "StartTime": "2026-10-25T10:23:55Z",
                   "StopTime": "2026-10-26T22:31:49Z",
                   "NrObservations": 1073,
                   "Type": "StaStuck",
-                  "Description": "02:00:00:00:04:17 0x00 0x01 => 5860172 874685 5588722 865471 271450"
+                  "Description": "02:00:00:00:04:18 0x00 0x01 => 5860172 874685 5588722 865471 271450"
                 }
               },
               "EventType": {
@@ -16107,8 +16107,8 @@
                 "Interval": 1000
               },
               "NonAssociatedDevice": {
-                "02:00:00:00:04:03": {
-                  "MACAddress": "02:00:00:00:04:03",
+                "02:00:00:00:04:04": {
+                  "MACAddress": "02:00:00:00:04:04",
                   "SignalStrength": -92,
                   "TimeStamp": "2026-10-28T01:10:11Z"
                 }
@@ -16132,7 +16132,7 @@
                 "Key": "DoubleAssoc",
                 "Value": 29,
                 "LastOccurrence": "2026-10-27T22:06:54Z",
-                "Info": "02:00:00:00:04:03 @ wl1 => wl0"
+                "Info": "02:00:00:00:04:04 @ wl1 => wl0"
               },
               "EpAssocFail": {
                 "Key": "EpAssocFail",
@@ -16236,7 +16236,7 @@
                   "StopTime": "2026-10-14T19:41:25Z",
                   "NrObservations": 4,
                   "Type": "FlowringStuck",
-                  "Description": "0 41 0 0 02:00:00:00:04:19 2417: 2439 567: 213 567: 213"
+                  "Description": "0 41 0 0 02:00:00:00:04:1a 2417: 2439 567: 213 567: 213"
                 }
               },
               "EventType": {
@@ -16403,8 +16403,8 @@
             "LastStatusChangeTimeStamp": "2026-10-12T10:19:45Z",
             "LastChangeTime": 107,
             "LastChange": 1349472,
-            "MACAddress": "02:00:00:00:04:09",
-            "BSSID": "02:00:00:00:04:09",
+            "MACAddress": "02:00:00:00:04:0A",
+            "BSSID": "02:00:00:00:04:0a",
             "SSID": "KPN_EXAMPLE_Gast",
             "RadioReference": "",
             "SSIDAdvertisementEnabled": true,
@@ -16606,8 +16606,8 @@
             "LastStatusChangeTimeStamp": "2026-10-12T10:19:17Z",
             "LastChangeTime": 79,
             "LastChange": 1349500,
-            "MACAddress": "02:00:00:00:04:0A",
-            "BSSID": "02:00:00:00:04:0a",
+            "MACAddress": "02:00:00:00:04:0B",
+            "BSSID": "02:00:00:00:04:0b",
             "SSID": "KPN_EXAMPLE_Gast",
             "RadioReference": "",
             "SSIDAdvertisementEnabled": true,
@@ -16809,8 +16809,8 @@
             "LastStatusChangeTimeStamp": "2026-10-12T10:20:01Z",
             "LastChangeTime": 123,
             "LastChange": 1349456,
-            "MACAddress": "02:00:00:00:04:0D",
-            "BSSID": "02:00:00:00:04:0d",
+            "MACAddress": "02:00:00:00:04:0E",
+            "BSSID": "02:00:00:00:04:0e",
             "SSID": "KPN_EXAMPLE",
             "RadioReference": "",
             "SSIDAdvertisementEnabled": true,
@@ -17109,8 +17109,8 @@
             "LastStatusChangeTimeStamp": "2026-10-12T10:20:55Z",
             "LastChangeTime": 177,
             "LastChange": 1349402,
-            "MACAddress": "02:00:00:00:04:10",
-            "BSSID": "02:00:00:00:04:10",
+            "MACAddress": "02:00:00:00:04:11",
+            "BSSID": "02:00:00:00:04:11",
             "SSID": "KPN_EXAMPLE",
             "RadioReference": "",
             "SSIDAdvertisementEnabled": true,
@@ -17213,9 +17213,9 @@
               "VenueGroup": 2
             },
             "AssociatedDevice": {
-              "02:00:00:00:04:03": {
+              "02:00:00:00:04:04": {
                 "ChargeableUserId": "",
-                "MACAddress": "02:00:00:00:04:03",
+                "MACAddress": "02:00:00:00:04:04",
                 "AuthenticationState": false,
                 "LastDataDownlinkRate": 680550,
                 "LastDataUplinkRate": 6000,
@@ -17409,8 +17409,8 @@
             "LastStatusChangeTimeStamp": "2026-10-12T10:19:45Z",
             "LastChangeTime": 107,
             "LastChange": 1349472,
-            "MACAddress": "02:00:00:00:04:0B",
-            "BSSID": "02:00:00:00:04:0b",
+            "MACAddress": "02:00:00:00:04:0C",
+            "BSSID": "02:00:00:00:04:0c",
             "SSID": "BH_KPN_EXAMPLE",
             "RadioReference": "",
             "SSIDAdvertisementEnabled": true,
@@ -20461,7 +20461,7 @@
                 "Origin": "System",
                 "Gateway": ""
               },
-              "02:00:00:00:04:16:00:00:03:01": {
+              "02:00:00:00:04:17:00:00:03:01": {
                 "Enable": true,
                 "Status": "bound",
                 "DstLen": 56,
@@ -20481,7 +20481,7 @@
             "NetDevType": "ether",
             "NetDevFlags": "up broadcast multicast",
             "NetDevName": "wl1",
-            "LLAddress": "02:00:00:00:04:0D",
+            "LLAddress": "02:00:00:00:04:0E",
             "TxQueueLen": 100,
             "MTU": 1500,
             "NetDevState": "up",
@@ -20515,7 +20515,7 @@
             "NetDevType": "ether",
             "NetDevFlags": "up broadcast multicast",
             "NetDevName": "wl0",
-            "LLAddress": "02:00:00:00:04:10",
+            "LLAddress": "02:00:00:00:04:11",
             "TxQueueLen": 100,
             "MTU": 1500,
             "NetDevState": "up",
@@ -20549,7 +20549,7 @@
             "NetDevType": "ether",
             "NetDevFlags": "up broadcast multicast",
             "NetDevName": "wl1.1",
-            "LLAddress": "02:00:00:00:04:0C",
+            "LLAddress": "02:00:00:00:04:0D",
             "TxQueueLen": 100,
             "MTU": 1500,
             "NetDevState": "unknown",
@@ -20583,7 +20583,7 @@
             "NetDevType": "ether",
             "NetDevFlags": "up broadcast multicast",
             "NetDevName": "wl0.1",
-            "LLAddress": "02:00:00:00:04:0F",
+            "LLAddress": "02:00:00:00:04:10",
             "TxQueueLen": 100,
             "MTU": 1500,
             "NetDevState": "unknown",
@@ -20617,7 +20617,7 @@
             "NetDevType": "ether",
             "NetDevFlags": "up broadcast multicast",
             "NetDevName": "wl1.2",
-            "LLAddress": "02:00:00:00:04:0B",
+            "LLAddress": "02:00:00:00:04:0C",
             "TxQueueLen": 1000,
             "MTU": 1500,
             "NetDevState": "unknown",
@@ -20651,7 +20651,7 @@
             "NetDevType": "ether",
             "NetDevFlags": "up broadcast multicast",
             "NetDevName": "wl0.2",
-            "LLAddress": "02:00:00:00:04:0E",
+            "LLAddress": "02:00:00:00:04:0F",
             "TxQueueLen": 1000,
             "MTU": 1500,
             "NetDevState": "unknown",
@@ -23447,7 +23447,7 @@
                 "Key": "DoubleAssoc",
                 "Value": 28,
                 "LastOccurrence": "2026-10-27T22:07:39Z",
-                "Info": "02:00:00:00:04:03 @ wl0 => wl1"
+                "Info": "02:00:00:00:04:04 @ wl0 => wl1"
               },
               "EpAssocFail": {
                 "Key": "EpAssocFail",
@@ -23551,70 +23551,70 @@
                   "StopTime": "2026-10-23T07:45:41Z",
                   "NrObservations": 427,
                   "Type": "StaStuck",
-                  "Description": "02:00:00:00:04:17 0x00 0x01 => 774631 151591 713429 148907 61202"
+                  "Description": "02:00:00:00:04:18 0x00 0x01 => 774631 151591 713429 148907 61202"
                 },
                 "15": {
                   "StartTime": "2026-10-23T09:10:47Z",
                   "StopTime": "2026-10-23T11:50:49Z",
                   "NrObservations": 80,
                   "Type": "StaStuck",
-                  "Description": "02:00:00:00:04:17 0x00 0x01 => 803424 162065 730430 159220 72994"
+                  "Description": "02:00:00:00:04:18 0x00 0x01 => 803424 162065 730430 159220 72994"
                 },
                 "16": {
                   "StartTime": "2026-10-23T12:19:18Z",
                   "StopTime": "2026-10-23T12:31:31Z",
                   "NrObservations": 7,
                   "Type": "StaStuck",
-                  "Description": "02:00:00:00:04:17 0x00 0x01 => 808917 164913 733206 161915 75711"
+                  "Description": "02:00:00:00:04:18 0x00 0x01 => 808917 164913 733206 161915 75711"
                 },
                 "17": {
                   "StartTime": "2026-10-23T13:04:04Z",
                   "StopTime": "2026-10-23T13:08:08Z",
                   "NrObservations": 3,
                   "Type": "StaStuck",
-                  "Description": "02:00:00:00:04:17 0x00 0x01 => 1002233 193764 924307 190537 77926"
+                  "Description": "02:00:00:00:04:18 0x00 0x01 => 1002233 193764 924307 190537 77926"
                 },
                 "18": {
                   "StartTime": "2026-10-23T14:41:39Z",
                   "StopTime": "2026-10-23T14:57:55Z",
                   "NrObservations": 9,
                   "Type": "StaStuck",
-                  "Description": "02:00:00:00:04:17 0x00 0x01 => 3575233 490365 3488787 485676 86446"
+                  "Description": "02:00:00:00:04:18 0x00 0x01 => 3575233 490365 3488787 485676 86446"
                 },
                 "19": {
                   "StartTime": "2026-10-23T16:49:51Z",
                   "StopTime": "2026-10-24T09:32:02Z",
                   "NrObservations": 496,
                   "Type": "StaStuck",
-                  "Description": "02:00:00:00:04:17 0x00 0x01 => 4055133 595735 3918439 589540 136694"
+                  "Description": "02:00:00:00:04:18 0x00 0x01 => 4055133 595735 3918439 589540 136694"
                 },
                 "20": {
                   "StartTime": "2026-10-24T11:19:33Z",
                   "StopTime": "2026-10-25T05:25:49Z",
                   "NrObservations": 537,
                   "Type": "StaStuck",
-                  "Description": "02:00:00:00:04:17 0x00 0x01 => 4509622 687877 4328782 680321 180840"
+                  "Description": "02:00:00:00:04:18 0x00 0x01 => 4509622 687877 4328782 680321 180840"
                 },
                 "21": {
                   "StartTime": "2026-10-25T07:51:54Z",
                   "StopTime": "2026-10-25T09:27:07Z",
                   "NrObservations": 48,
                   "Type": "StaStuck",
-                  "Description": "02:00:00:00:04:17 0x00 0x01 => 5781413 857613 5588700 848399 192713"
+                  "Description": "02:00:00:00:04:18 0x00 0x01 => 5781413 857613 5588700 848399 192713"
                 },
                 "22": {
                   "StartTime": "2026-10-25T10:03:36Z",
                   "StopTime": "2026-10-25T10:03:36Z",
                   "NrObservations": 1,
                   "Type": "StaStuck",
-                  "Description": "02:00:00:00:04:17 0x00 0x01 => 5783495 857877 5588717 848663 194778"
+                  "Description": "02:00:00:00:04:18 0x00 0x01 => 5783495 857877 5588717 848663 194778"
                 },
                 "23": {
                   "StartTime": "2026-10-25T10:23:55Z",
                   "StopTime": "2026-10-26T22:31:49Z",
                   "NrObservations": 1073,
                   "Type": "StaStuck",
-                  "Description": "02:00:00:00:04:17 0x00 0x01 => 5860172 874685 5588722 865471 271450"
+                  "Description": "02:00:00:00:04:18 0x00 0x01 => 5860172 874685 5588722 865471 271450"
                 }
               },
               "EventType": {
@@ -24401,8 +24401,8 @@
                 "Interval": 1000
               },
               "NonAssociatedDevice": {
-                "02:00:00:00:04:03": {
-                  "MACAddress": "02:00:00:00:04:03",
+                "02:00:00:00:04:04": {
+                  "MACAddress": "02:00:00:00:04:04",
                   "SignalStrength": -92,
                   "TimeStamp": "2026-10-28T01:10:11Z"
                 }
@@ -24426,7 +24426,7 @@
                 "Key": "DoubleAssoc",
                 "Value": 29,
                 "LastOccurrence": "2026-10-27T22:06:54Z",
-                "Info": "02:00:00:00:04:03 @ wl1 => wl0"
+                "Info": "02:00:00:00:04:04 @ wl1 => wl0"
               },
               "EpAssocFail": {
                 "Key": "EpAssocFail",
@@ -24530,7 +24530,7 @@
                   "StopTime": "2026-10-14T19:41:25Z",
                   "NrObservations": 4,
                   "Type": "FlowringStuck",
-                  "Description": "0 41 0 0 02:00:00:00:04:19 2417: 2439 567: 213 567: 213"
+                  "Description": "0 41 0 0 02:00:00:00:04:1a 2417: 2439 567: 213 567: 213"
                 }
               },
               "EventType": {
@@ -24697,8 +24697,8 @@
             "LastStatusChangeTimeStamp": "2026-10-12T10:20:01Z",
             "LastChangeTime": 123,
             "LastChange": 1349456,
-            "MACAddress": "02:00:00:00:04:0D",
-            "BSSID": "02:00:00:00:04:0d",
+            "MACAddress": "02:00:00:00:04:0E",
+            "BSSID": "02:00:00:00:04:0e",
             "SSID": "KPN_EXAMPLE",
             "RadioReference": "",
             "SSIDAdvertisementEnabled": true,
@@ -24997,8 +24997,8 @@
             "LastStatusChangeTimeStamp": "2026-10-12T10:20:55Z",
             "LastChangeTime": 177,
             "LastChange": 1349402,
-            "MACAddress": "02:00:00:00:04:10",
-            "BSSID": "02:00:00:00:04:10",
+            "MACAddress": "02:00:00:00:04:11",
+            "BSSID": "02:00:00:00:04:11",
             "SSID": "KPN_EXAMPLE",
             "RadioReference": "",
             "SSIDAdvertisementEnabled": true,
@@ -25101,9 +25101,9 @@
               "VenueGroup": 2
             },
             "AssociatedDevice": {
-              "02:00:00:00:04:03": {
+              "02:00:00:00:04:04": {
                 "ChargeableUserId": "",
-                "MACAddress": "02:00:00:00:04:03",
+                "MACAddress": "02:00:00:00:04:04",
                 "AuthenticationState": false,
                 "LastDataDownlinkRate": 680550,
                 "LastDataUplinkRate": 6000,
@@ -25297,8 +25297,8 @@
             "LastStatusChangeTimeStamp": "2026-10-12T10:19:44Z",
             "LastChangeTime": 107,
             "LastChange": 1349472,
-            "MACAddress": "02:00:00:00:04:0C",
-            "BSSID": "02:00:00:00:04:0c",
+            "MACAddress": "02:00:00:00:04:0D",
+            "BSSID": "02:00:00:00:04:0d",
             "SSID": "KPN_EXAMPLE_ExtraWiFi2G",
             "RadioReference": "",
             "SSIDAdvertisementEnabled": true,
@@ -25500,8 +25500,8 @@
             "LastStatusChangeTimeStamp": "2026-10-12T10:19:17Z",
             "LastChangeTime": 79,
             "LastChange": 1349500,
-            "MACAddress": "02:00:00:00:04:0F",
-            "BSSID": "02:00:00:00:04:0f",
+            "MACAddress": "02:00:00:00:04:10",
+            "BSSID": "02:00:00:00:04:10",
             "SSID": "KPN_EXAMPLE_ExtraWiFi5G",
             "RadioReference": "",
             "SSIDAdvertisementEnabled": true,
@@ -25703,8 +25703,8 @@
             "LastStatusChangeTimeStamp": "2026-10-12T10:19:45Z",
             "LastChangeTime": 107,
             "LastChange": 1349472,
-            "MACAddress": "02:00:00:00:04:0B",
-            "BSSID": "02:00:00:00:04:0b",
+            "MACAddress": "02:00:00:00:04:0C",
+            "BSSID": "02:00:00:00:04:0c",
             "SSID": "BH_KPN_EXAMPLE",
             "RadioReference": "",
             "SSIDAdvertisementEnabled": true,
@@ -25906,8 +25906,8 @@
             "LastStatusChangeTimeStamp": "2026-10-12T10:19:17Z",
             "LastChangeTime": 79,
             "LastChange": 1349500,
-            "MACAddress": "02:00:00:00:04:0E",
-            "BSSID": "02:00:00:00:04:0e",
+            "MACAddress": "02:00:00:00:04:0F",
+            "BSSID": "02:00:00:00:04:0f",
             "SSID": "BH_KPN_EXAMPLE",
             "RadioReference": "",
             "SSIDAdvertisementEnabled": true,
@@ -28029,7 +28029,7 @@
             "NetDevType": "ether",
             "NetDevFlags": "up broadcast allmulti multicast",
             "NetDevName": "eth4",
-            "LLAddress": "02:00:00:00:04:30",
+            "LLAddress": "02:00:00:00:04:31",
             "TxQueueLen": 1000,
             "MTU": 1508,
             "NetDevState": "up",
@@ -28857,7 +28857,7 @@
                 "Key": "DoubleAssoc",
                 "Value": 28,
                 "LastOccurrence": "2026-10-27T22:07:39Z",
-                "Info": "02:00:00:00:04:03 @ wl0 => wl1"
+                "Info": "02:00:00:00:04:04 @ wl0 => wl1"
               },
               "EpAssocFail": {
                 "Key": "EpAssocFail",
@@ -28961,70 +28961,70 @@
                   "StopTime": "2026-10-23T07:45:41Z",
                   "NrObservations": 427,
                   "Type": "StaStuck",
-                  "Description": "02:00:00:00:04:17 0x00 0x01 => 774631 151591 713429 148907 61202"
+                  "Description": "02:00:00:00:04:18 0x00 0x01 => 774631 151591 713429 148907 61202"
                 },
                 "15": {
                   "StartTime": "2026-10-23T09:10:47Z",
                   "StopTime": "2026-10-23T11:50:49Z",
                   "NrObservations": 80,
                   "Type": "StaStuck",
-                  "Description": "02:00:00:00:04:17 0x00 0x01 => 803424 162065 730430 159220 72994"
+                  "Description": "02:00:00:00:04:18 0x00 0x01 => 803424 162065 730430 159220 72994"
                 },
                 "16": {
                   "StartTime": "2026-10-23T12:19:18Z",
                   "StopTime": "2026-10-23T12:31:31Z",
                   "NrObservations": 7,
                   "Type": "StaStuck",
-                  "Description": "02:00:00:00:04:17 0x00 0x01 => 808917 164913 733206 161915 75711"
+                  "Description": "02:00:00:00:04:18 0x00 0x01 => 808917 164913 733206 161915 75711"
                 },
                 "17": {
                   "StartTime": "2026-10-23T13:04:04Z",
                   "StopTime": "2026-10-23T13:08:08Z",
                   "NrObservations": 3,
                   "Type": "StaStuck",
-                  "Description": "02:00:00:00:04:17 0x00 0x01 => 1002233 193764 924307 190537 77926"
+                  "Description": "02:00:00:00:04:18 0x00 0x01 => 1002233 193764 924307 190537 77926"
                 },
                 "18": {
                   "StartTime": "2026-10-23T14:41:39Z",
                   "StopTime": "2026-10-23T14:57:55Z",
                   "NrObservations": 9,
                   "Type": "StaStuck",
-                  "Description": "02:00:00:00:04:17 0x00 0x01 => 3575233 490365 3488787 485676 86446"
+                  "Description": "02:00:00:00:04:18 0x00 0x01 => 3575233 490365 3488787 485676 86446"
                 },
                 "19": {
                   "StartTime": "2026-10-23T16:49:51Z",
                   "StopTime": "2026-10-24T09:32:02Z",
                   "NrObservations": 496,
                   "Type": "StaStuck",
-                  "Description": "02:00:00:00:04:17 0x00 0x01 => 4055133 595735 3918439 589540 136694"
+                  "Description": "02:00:00:00:04:18 0x00 0x01 => 4055133 595735 3918439 589540 136694"
                 },
                 "20": {
                   "StartTime": "2026-10-24T11:19:33Z",
                   "StopTime": "2026-10-25T05:25:49Z",
                   "NrObservations": 537,
                   "Type": "StaStuck",
-                  "Description": "02:00:00:00:04:17 0x00 0x01 => 4509622 687877 4328782 680321 180840"
+                  "Description": "02:00:00:00:04:18 0x00 0x01 => 4509622 687877 4328782 680321 180840"
                 },
                 "21": {
                   "StartTime": "2026-10-25T07:51:54Z",
                   "StopTime": "2026-10-25T09:27:07Z",
                   "NrObservations": 48,
                   "Type": "StaStuck",
-                  "Description": "02:00:00:00:04:17 0x00 0x01 => 5781413 857613 5588700 848399 192713"
+                  "Description": "02:00:00:00:04:18 0x00 0x01 => 5781413 857613 5588700 848399 192713"
                 },
                 "22": {
                   "StartTime": "2026-10-25T10:03:36Z",
                   "StopTime": "2026-10-25T10:03:36Z",
                   "NrObservations": 1,
                   "Type": "StaStuck",
-                  "Description": "02:00:00:00:04:17 0x00 0x01 => 5783495 857877 5588717 848663 194778"
+                  "Description": "02:00:00:00:04:18 0x00 0x01 => 5783495 857877 5588717 848663 194778"
                 },
                 "23": {
                   "StartTime": "2026-10-25T10:23:55Z",
                   "StopTime": "2026-10-26T22:31:49Z",
                   "NrObservations": 1073,
                   "Type": "StaStuck",
-                  "Description": "02:00:00:00:04:17 0x00 0x01 => 5860172 874685 5588722 865471 271450"
+                  "Description": "02:00:00:00:04:18 0x00 0x01 => 5860172 874685 5588722 865471 271450"
                 }
               },
               "EventType": {
@@ -29990,8 +29990,8 @@
                 "Interval": 1000
               },
               "NonAssociatedDevice": {
-                "02:00:00:00:04:03": {
-                  "MACAddress": "02:00:00:00:04:03",
+                "02:00:00:00:04:04": {
+                  "MACAddress": "02:00:00:00:04:04",
                   "SignalStrength": -92,
                   "TimeStamp": "2026-10-28T01:10:58Z"
                 }
@@ -30015,7 +30015,7 @@
                 "Key": "DoubleAssoc",
                 "Value": 29,
                 "LastOccurrence": "2026-10-27T22:06:54Z",
-                "Info": "02:00:00:00:04:03 @ wl1 => wl0"
+                "Info": "02:00:00:00:04:04 @ wl1 => wl0"
               },
               "EpAssocFail": {
                 "Key": "EpAssocFail",
@@ -30119,7 +30119,7 @@
                   "StopTime": "2026-10-14T19:41:25Z",
                   "NrObservations": 4,
                   "Type": "FlowringStuck",
-                  "Description": "0 41 0 0 02:00:00:00:04:19 2417: 2439 567: 213 567: 213"
+                  "Description": "0 41 0 0 02:00:00:00:04:1a 2417: 2439 567: 213 567: 213"
                 }
               },
               "EventType": {
@@ -30401,7 +30401,7 @@
             "NetDevType": "ether",
             "NetDevFlags": "up broadcast multicast",
             "NetDevName": "wl1",
-            "LLAddress": "02:00:00:00:04:0D",
+            "LLAddress": "02:00:00:00:04:0E",
             "TxQueueLen": 100,
             "MTU": 1500,
             "NetDevState": "up",
@@ -31097,7 +31097,7 @@
                 "Key": "DoubleAssoc",
                 "Value": 28,
                 "LastOccurrence": "2026-10-27T22:07:39Z",
-                "Info": "02:00:00:00:04:03 @ wl0 => wl1"
+                "Info": "02:00:00:00:04:04 @ wl0 => wl1"
               },
               "EpAssocFail": {
                 "Key": "EpAssocFail",
@@ -31201,70 +31201,70 @@
                   "StopTime": "2026-10-23T07:45:41Z",
                   "NrObservations": 427,
                   "Type": "StaStuck",
-                  "Description": "02:00:00:00:04:17 0x00 0x01 => 774631 151591 713429 148907 61202"
+                  "Description": "02:00:00:00:04:18 0x00 0x01 => 774631 151591 713429 148907 61202"
                 },
                 "15": {
                   "StartTime": "2026-10-23T09:10:47Z",
                   "StopTime": "2026-10-23T11:50:49Z",
                   "NrObservations": 80,
                   "Type": "StaStuck",
-                  "Description": "02:00:00:00:04:17 0x00 0x01 => 803424 162065 730430 159220 72994"
+                  "Description": "02:00:00:00:04:18 0x00 0x01 => 803424 162065 730430 159220 72994"
                 },
                 "16": {
                   "StartTime": "2026-10-23T12:19:18Z",
                   "StopTime": "2026-10-23T12:31:31Z",
                   "NrObservations": 7,
                   "Type": "StaStuck",
-                  "Description": "02:00:00:00:04:17 0x00 0x01 => 808917 164913 733206 161915 75711"
+                  "Description": "02:00:00:00:04:18 0x00 0x01 => 808917 164913 733206 161915 75711"
                 },
                 "17": {
                   "StartTime": "2026-10-23T13:04:04Z",
                   "StopTime": "2026-10-23T13:08:08Z",
                   "NrObservations": 3,
                   "Type": "StaStuck",
-                  "Description": "02:00:00:00:04:17 0x00 0x01 => 1002233 193764 924307 190537 77926"
+                  "Description": "02:00:00:00:04:18 0x00 0x01 => 1002233 193764 924307 190537 77926"
                 },
                 "18": {
                   "StartTime": "2026-10-23T14:41:39Z",
                   "StopTime": "2026-10-23T14:57:55Z",
                   "NrObservations": 9,
                   "Type": "StaStuck",
-                  "Description": "02:00:00:00:04:17 0x00 0x01 => 3575233 490365 3488787 485676 86446"
+                  "Description": "02:00:00:00:04:18 0x00 0x01 => 3575233 490365 3488787 485676 86446"
                 },
                 "19": {
                   "StartTime": "2026-10-23T16:49:51Z",
                   "StopTime": "2026-10-24T09:32:02Z",
                   "NrObservations": 496,
                   "Type": "StaStuck",
-                  "Description": "02:00:00:00:04:17 0x00 0x01 => 4055133 595735 3918439 589540 136694"
+                  "Description": "02:00:00:00:04:18 0x00 0x01 => 4055133 595735 3918439 589540 136694"
                 },
                 "20": {
                   "StartTime": "2026-10-24T11:19:33Z",
                   "StopTime": "2026-10-25T05:25:49Z",
                   "NrObservations": 537,
                   "Type": "StaStuck",
-                  "Description": "02:00:00:00:04:17 0x00 0x01 => 4509622 687877 4328782 680321 180840"
+                  "Description": "02:00:00:00:04:18 0x00 0x01 => 4509622 687877 4328782 680321 180840"
                 },
                 "21": {
                   "StartTime": "2026-10-25T07:51:54Z",
                   "StopTime": "2026-10-25T09:27:07Z",
                   "NrObservations": 48,
                   "Type": "StaStuck",
-                  "Description": "02:00:00:00:04:17 0x00 0x01 => 5781413 857613 5588700 848399 192713"
+                  "Description": "02:00:00:00:04:18 0x00 0x01 => 5781413 857613 5588700 848399 192713"
                 },
                 "22": {
                   "StartTime": "2026-10-25T10:03:36Z",
                   "StopTime": "2026-10-25T10:03:36Z",
                   "NrObservations": 1,
                   "Type": "StaStuck",
-                  "Description": "02:00:00:00:04:17 0x00 0x01 => 5783495 857877 5588717 848663 194778"
+                  "Description": "02:00:00:00:04:18 0x00 0x01 => 5783495 857877 5588717 848663 194778"
                 },
                 "23": {
                   "StartTime": "2026-10-25T10:23:55Z",
                   "StopTime": "2026-10-26T22:31:49Z",
                   "NrObservations": 1073,
                   "Type": "StaStuck",
-                  "Description": "02:00:00:00:04:17 0x00 0x01 => 5860172 874685 5588722 865471 271450"
+                  "Description": "02:00:00:00:04:18 0x00 0x01 => 5860172 874685 5588722 865471 271450"
                 }
               },
               "EventType": {
@@ -31431,8 +31431,8 @@
             "LastStatusChangeTimeStamp": "2026-10-12T10:20:01Z",
             "LastChangeTime": 123,
             "LastChange": 1349458,
-            "MACAddress": "02:00:00:00:04:0D",
-            "BSSID": "02:00:00:00:04:0d",
+            "MACAddress": "02:00:00:00:04:0E",
+            "BSSID": "02:00:00:00:04:0e",
             "SSID": "KPN_EXAMPLE",
             "RadioReference": "",
             "SSIDAdvertisementEnabled": true,
@@ -31862,7 +31862,7 @@
             "NetDevType": "ether",
             "NetDevFlags": "up broadcast multicast",
             "NetDevName": "wl0",
-            "LLAddress": "02:00:00:00:04:10",
+            "LLAddress": "02:00:00:00:04:11",
             "TxQueueLen": 100,
             "MTU": 1500,
             "NetDevState": "up",
@@ -32655,8 +32655,8 @@
                 "Interval": 1000
               },
               "NonAssociatedDevice": {
-                "02:00:00:00:04:03": {
-                  "MACAddress": "02:00:00:00:04:03",
+                "02:00:00:00:04:04": {
+                  "MACAddress": "02:00:00:00:04:04",
                   "SignalStrength": -92,
                   "TimeStamp": "2026-10-28T01:10:58Z"
                 }
@@ -32680,7 +32680,7 @@
                 "Key": "DoubleAssoc",
                 "Value": 29,
                 "LastOccurrence": "2026-10-27T22:06:54Z",
-                "Info": "02:00:00:00:04:03 @ wl1 => wl0"
+                "Info": "02:00:00:00:04:04 @ wl1 => wl0"
               },
               "EpAssocFail": {
                 "Key": "EpAssocFail",
@@ -32784,7 +32784,7 @@
                   "StopTime": "2026-10-14T19:41:25Z",
                   "NrObservations": 4,
                   "Type": "FlowringStuck",
-                  "Description": "0 41 0 0 02:00:00:00:04:19 2417: 2439 567: 213 567: 213"
+                  "Description": "0 41 0 0 02:00:00:00:04:1a 2417: 2439 567: 213 567: 213"
                 }
               },
               "EventType": {
@@ -32951,8 +32951,8 @@
             "LastStatusChangeTimeStamp": "2026-10-12T10:20:55Z",
             "LastChangeTime": 177,
             "LastChange": 1349404,
-            "MACAddress": "02:00:00:00:04:10",
-            "BSSID": "02:00:00:00:04:10",
+            "MACAddress": "02:00:00:00:04:11",
+            "BSSID": "02:00:00:00:04:11",
             "SSID": "KPN_EXAMPLE",
             "RadioReference": "",
             "SSIDAdvertisementEnabled": true,
@@ -33055,9 +33055,9 @@
               "VenueGroup": 2
             },
             "AssociatedDevice": {
-              "02:00:00:00:04:03": {
+              "02:00:00:00:04:04": {
                 "ChargeableUserId": "",
-                "MACAddress": "02:00:00:00:04:03",
+                "MACAddress": "02:00:00:00:04:04",
                 "AuthenticationState": false,
                 "LastDataDownlinkRate": 680550,
                 "LastDataUplinkRate": 6000,
@@ -33364,7 +33364,7 @@
             "NetDevType": "ether",
             "NetDevFlags": "up broadcast multicast",
             "NetDevName": "wl1.3",
-            "LLAddress": "02:00:00:00:04:09",
+            "LLAddress": "02:00:00:00:04:0A",
             "TxQueueLen": 1000,
             "MTU": 1500,
             "NetDevState": "unknown",
@@ -34050,7 +34050,7 @@
                 "Key": "DoubleAssoc",
                 "Value": 28,
                 "LastOccurrence": "2026-10-27T22:07:39Z",
-                "Info": "02:00:00:00:04:03 @ wl0 => wl1"
+                "Info": "02:00:00:00:04:04 @ wl0 => wl1"
               },
               "EpAssocFail": {
                 "Key": "EpAssocFail",
@@ -34154,70 +34154,70 @@
                   "StopTime": "2026-10-23T07:45:41Z",
                   "NrObservations": 427,
                   "Type": "StaStuck",
-                  "Description": "02:00:00:00:04:17 0x00 0x01 => 774631 151591 713429 148907 61202"
+                  "Description": "02:00:00:00:04:18 0x00 0x01 => 774631 151591 713429 148907 61202"
                 },
                 "15": {
                   "StartTime": "2026-10-23T09:10:47Z",
                   "StopTime": "2026-10-23T11:50:49Z",
                   "NrObservations": 80,
                   "Type": "StaStuck",
-                  "Description": "02:00:00:00:04:17 0x00 0x01 => 803424 162065 730430 159220 72994"
+                  "Description": "02:00:00:00:04:18 0x00 0x01 => 803424 162065 730430 159220 72994"
                 },
                 "16": {
                   "StartTime": "2026-10-23T12:19:18Z",
                   "StopTime": "2026-10-23T12:31:31Z",
                   "NrObservations": 7,
                   "Type": "StaStuck",
-                  "Description": "02:00:00:00:04:17 0x00 0x01 => 808917 164913 733206 161915 75711"
+                  "Description": "02:00:00:00:04:18 0x00 0x01 => 808917 164913 733206 161915 75711"
                 },
                 "17": {
                   "StartTime": "2026-10-23T13:04:04Z",
                   "StopTime": "2026-10-23T13:08:08Z",
                   "NrObservations": 3,
                   "Type": "StaStuck",
-                  "Description": "02:00:00:00:04:17 0x00 0x01 => 1002233 193764 924307 190537 77926"
+                  "Description": "02:00:00:00:04:18 0x00 0x01 => 1002233 193764 924307 190537 77926"
                 },
                 "18": {
                   "StartTime": "2026-10-23T14:41:39Z",
                   "StopTime": "2026-10-23T14:57:55Z",
                   "NrObservations": 9,
                   "Type": "StaStuck",
-                  "Description": "02:00:00:00:04:17 0x00 0x01 => 3575233 490365 3488787 485676 86446"
+                  "Description": "02:00:00:00:04:18 0x00 0x01 => 3575233 490365 3488787 485676 86446"
                 },
                 "19": {
                   "StartTime": "2026-10-23T16:49:51Z",
                   "StopTime": "2026-10-24T09:32:02Z",
                   "NrObservations": 496,
                   "Type": "StaStuck",
-                  "Description": "02:00:00:00:04:17 0x00 0x01 => 4055133 595735 3918439 589540 136694"
+                  "Description": "02:00:00:00:04:18 0x00 0x01 => 4055133 595735 3918439 589540 136694"
                 },
                 "20": {
                   "StartTime": "2026-10-24T11:19:33Z",
                   "StopTime": "2026-10-25T05:25:49Z",
                   "NrObservations": 537,
                   "Type": "StaStuck",
-                  "Description": "02:00:00:00:04:17 0x00 0x01 => 4509622 687877 4328782 680321 180840"
+                  "Description": "02:00:00:00:04:18 0x00 0x01 => 4509622 687877 4328782 680321 180840"
                 },
                 "21": {
                   "StartTime": "2026-10-25T07:51:54Z",
                   "StopTime": "2026-10-25T09:27:07Z",
                   "NrObservations": 48,
                   "Type": "StaStuck",
-                  "Description": "02:00:00:00:04:17 0x00 0x01 => 5781413 857613 5588700 848399 192713"
+                  "Description": "02:00:00:00:04:18 0x00 0x01 => 5781413 857613 5588700 848399 192713"
                 },
                 "22": {
                   "StartTime": "2026-10-25T10:03:36Z",
                   "StopTime": "2026-10-25T10:03:36Z",
                   "NrObservations": 1,
                   "Type": "StaStuck",
-                  "Description": "02:00:00:00:04:17 0x00 0x01 => 5783495 857877 5588717 848663 194778"
+                  "Description": "02:00:00:00:04:18 0x00 0x01 => 5783495 857877 5588717 848663 194778"
                 },
                 "23": {
                   "StartTime": "2026-10-25T10:23:55Z",
                   "StopTime": "2026-10-26T22:31:49Z",
                   "NrObservations": 1073,
                   "Type": "StaStuck",
-                  "Description": "02:00:00:00:04:17 0x00 0x01 => 5860172 874685 5588722 865471 271450"
+                  "Description": "02:00:00:00:04:18 0x00 0x01 => 5860172 874685 5588722 865471 271450"
                 }
               },
               "EventType": {
@@ -34384,8 +34384,8 @@
             "LastStatusChangeTimeStamp": "2026-10-12T10:19:45Z",
             "LastChangeTime": 107,
             "LastChange": 1349474,
-            "MACAddress": "02:00:00:00:04:09",
-            "BSSID": "02:00:00:00:04:09",
+            "MACAddress": "02:00:00:00:04:0A",
+            "BSSID": "02:00:00:00:04:0a",
             "SSID": "KPN_EXAMPLE_Gast",
             "RadioReference": "",
             "SSIDAdvertisementEnabled": true,
@@ -34700,7 +34700,7 @@
             "NetDevType": "ether",
             "NetDevFlags": "up broadcast multicast",
             "NetDevName": "wl0.3",
-            "LLAddress": "02:00:00:00:04:0A",
+            "LLAddress": "02:00:00:00:04:0B",
             "TxQueueLen": 1000,
             "MTU": 1500,
             "NetDevState": "unknown",
@@ -35483,8 +35483,8 @@
                 "Interval": 1000
               },
               "NonAssociatedDevice": {
-                "02:00:00:00:04:03": {
-                  "MACAddress": "02:00:00:00:04:03",
+                "02:00:00:00:04:04": {
+                  "MACAddress": "02:00:00:00:04:04",
                   "SignalStrength": -92,
                   "TimeStamp": "2026-10-28T01:10:58Z"
                 }
@@ -35508,7 +35508,7 @@
                 "Key": "DoubleAssoc",
                 "Value": 29,
                 "LastOccurrence": "2026-10-27T22:06:54Z",
-                "Info": "02:00:00:00:04:03 @ wl1 => wl0"
+                "Info": "02:00:00:00:04:04 @ wl1 => wl0"
               },
               "EpAssocFail": {
                 "Key": "EpAssocFail",
@@ -35612,7 +35612,7 @@
                   "StopTime": "2026-10-14T19:41:25Z",
                   "NrObservations": 4,
                   "Type": "FlowringStuck",
-                  "Description": "0 41 0 0 02:00:00:00:04:19 2417: 2439 567: 213 567: 213"
+                  "Description": "0 41 0 0 02:00:00:00:04:1a 2417: 2439 567: 213 567: 213"
                 }
               },
               "EventType": {
@@ -35779,8 +35779,8 @@
             "LastStatusChangeTimeStamp": "2026-10-12T10:19:17Z",
             "LastChangeTime": 79,
             "LastChange": 1349502,
-            "MACAddress": "02:00:00:00:04:0A",
-            "BSSID": "02:00:00:00:04:0a",
+            "MACAddress": "02:00:00:00:04:0B",
+            "BSSID": "02:00:00:00:04:0b",
             "SSID": "KPN_EXAMPLE_Gast",
             "RadioReference": "",
             "SSIDAdvertisementEnabled": true,
@@ -36095,7 +36095,7 @@
             "NetDevType": "ether",
             "NetDevFlags": "up broadcast multicast",
             "NetDevName": "wl1.1",
-            "LLAddress": "02:00:00:00:04:0C",
+            "LLAddress": "02:00:00:00:04:0D",
             "TxQueueLen": 100,
             "MTU": 1500,
             "NetDevState": "unknown",
@@ -36770,7 +36770,7 @@
                 "Key": "DoubleAssoc",
                 "Value": 28,
                 "LastOccurrence": "2026-10-27T22:07:39Z",
-                "Info": "02:00:00:00:04:03 @ wl0 => wl1"
+                "Info": "02:00:00:00:04:04 @ wl0 => wl1"
               },
               "EpAssocFail": {
                 "Key": "EpAssocFail",
@@ -36874,70 +36874,70 @@
                   "StopTime": "2026-10-23T07:45:41Z",
                   "NrObservations": 427,
                   "Type": "StaStuck",
-                  "Description": "02:00:00:00:04:17 0x00 0x01 => 774631 151591 713429 148907 61202"
+                  "Description": "02:00:00:00:04:18 0x00 0x01 => 774631 151591 713429 148907 61202"
                 },
                 "15": {
                   "StartTime": "2026-10-23T09:10:47Z",
                   "StopTime": "2026-10-23T11:50:49Z",
                   "NrObservations": 80,
                   "Type": "StaStuck",
-                  "Description": "02:00:00:00:04:17 0x00 0x01 => 803424 162065 730430 159220 72994"
+                  "Description": "02:00:00:00:04:18 0x00 0x01 => 803424 162065 730430 159220 72994"
                 },
                 "16": {
                   "StartTime": "2026-10-23T12:19:18Z",
                   "StopTime": "2026-10-23T12:31:31Z",
                   "NrObservations": 7,
                   "Type": "StaStuck",
-                  "Description": "02:00:00:00:04:17 0x00 0x01 => 808917 164913 733206 161915 75711"
+                  "Description": "02:00:00:00:04:18 0x00 0x01 => 808917 164913 733206 161915 75711"
                 },
                 "17": {
                   "StartTime": "2026-10-23T13:04:04Z",
                   "StopTime": "2026-10-23T13:08:08Z",
                   "NrObservations": 3,
                   "Type": "StaStuck",
-                  "Description": "02:00:00:00:04:17 0x00 0x01 => 1002233 193764 924307 190537 77926"
+                  "Description": "02:00:00:00:04:18 0x00 0x01 => 1002233 193764 924307 190537 77926"
                 },
                 "18": {
                   "StartTime": "2026-10-23T14:41:39Z",
                   "StopTime": "2026-10-23T14:57:55Z",
                   "NrObservations": 9,
                   "Type": "StaStuck",
-                  "Description": "02:00:00:00:04:17 0x00 0x01 => 3575233 490365 3488787 485676 86446"
+                  "Description": "02:00:00:00:04:18 0x00 0x01 => 3575233 490365 3488787 485676 86446"
                 },
                 "19": {
                   "StartTime": "2026-10-23T16:49:51Z",
                   "StopTime": "2026-10-24T09:32:02Z",
                   "NrObservations": 496,
                   "Type": "StaStuck",
-                  "Description": "02:00:00:00:04:17 0x00 0x01 => 4055133 595735 3918439 589540 136694"
+                  "Description": "02:00:00:00:04:18 0x00 0x01 => 4055133 595735 3918439 589540 136694"
                 },
                 "20": {
                   "StartTime": "2026-10-24T11:19:33Z",
                   "StopTime": "2026-10-25T05:25:49Z",
                   "NrObservations": 537,
                   "Type": "StaStuck",
-                  "Description": "02:00:00:00:04:17 0x00 0x01 => 4509622 687877 4328782 680321 180840"
+                  "Description": "02:00:00:00:04:18 0x00 0x01 => 4509622 687877 4328782 680321 180840"
                 },
                 "21": {
                   "StartTime": "2026-10-25T07:51:54Z",
                   "StopTime": "2026-10-25T09:27:07Z",
                   "NrObservations": 48,
                   "Type": "StaStuck",
-                  "Description": "02:00:00:00:04:17 0x00 0x01 => 5781413 857613 5588700 848399 192713"
+                  "Description": "02:00:00:00:04:18 0x00 0x01 => 5781413 857613 5588700 848399 192713"
                 },
                 "22": {
                   "StartTime": "2026-10-25T10:03:36Z",
                   "StopTime": "2026-10-25T10:03:36Z",
                   "NrObservations": 1,
                   "Type": "StaStuck",
-                  "Description": "02:00:00:00:04:17 0x00 0x01 => 5783495 857877 5588717 848663 194778"
+                  "Description": "02:00:00:00:04:18 0x00 0x01 => 5783495 857877 5588717 848663 194778"
                 },
                 "23": {
                   "StartTime": "2026-10-25T10:23:55Z",
                   "StopTime": "2026-10-26T22:31:49Z",
                   "NrObservations": 1073,
                   "Type": "StaStuck",
-                  "Description": "02:00:00:00:04:17 0x00 0x01 => 5860172 874685 5588722 865471 271450"
+                  "Description": "02:00:00:00:04:18 0x00 0x01 => 5860172 874685 5588722 865471 271450"
                 }
               },
               "EventType": {
@@ -37104,8 +37104,8 @@
             "LastStatusChangeTimeStamp": "2026-10-12T10:19:44Z",
             "LastChangeTime": 107,
             "LastChange": 1349474,
-            "MACAddress": "02:00:00:00:04:0C",
-            "BSSID": "02:00:00:00:04:0c",
+            "MACAddress": "02:00:00:00:04:0D",
+            "BSSID": "02:00:00:00:04:0d",
             "SSID": "KPN_EXAMPLE_ExtraWiFi2G",
             "RadioReference": "",
             "SSIDAdvertisementEnabled": true,
@@ -37420,7 +37420,7 @@
             "NetDevType": "ether",
             "NetDevFlags": "up broadcast multicast",
             "NetDevName": "wl0.1",
-            "LLAddress": "02:00:00:00:04:0F",
+            "LLAddress": "02:00:00:00:04:10",
             "TxQueueLen": 100,
             "MTU": 1500,
             "NetDevState": "unknown",
@@ -38192,8 +38192,8 @@
                 "Interval": 1000
               },
               "NonAssociatedDevice": {
-                "02:00:00:00:04:03": {
-                  "MACAddress": "02:00:00:00:04:03",
+                "02:00:00:00:04:04": {
+                  "MACAddress": "02:00:00:00:04:04",
                   "SignalStrength": -92,
                   "TimeStamp": "2026-10-28T01:10:58Z"
                 }
@@ -38217,7 +38217,7 @@
                 "Key": "DoubleAssoc",
                 "Value": 29,
                 "LastOccurrence": "2026-10-27T22:06:54Z",
-                "Info": "02:00:00:00:04:03 @ wl1 => wl0"
+                "Info": "02:00:00:00:04:04 @ wl1 => wl0"
               },
               "EpAssocFail": {
                 "Key": "EpAssocFail",
@@ -38321,7 +38321,7 @@
                   "StopTime": "2026-10-14T19:41:25Z",
                   "NrObservations": 4,
                   "Type": "FlowringStuck",
-                  "Description": "0 41 0 0 02:00:00:00:04:19 2417: 2439 567: 213 567: 213"
+                  "Description": "0 41 0 0 02:00:00:00:04:1a 2417: 2439 567: 213 567: 213"
                 }
               },
               "EventType": {
@@ -38488,8 +38488,8 @@
             "LastStatusChangeTimeStamp": "2026-10-12T10:19:17Z",
             "LastChangeTime": 79,
             "LastChange": 1349503,
-            "MACAddress": "02:00:00:00:04:0F",
-            "BSSID": "02:00:00:00:04:0f",
+            "MACAddress": "02:00:00:00:04:10",
+            "BSSID": "02:00:00:00:04:10",
             "SSID": "KPN_EXAMPLE_ExtraWiFi5G",
             "RadioReference": "",
             "SSIDAdvertisementEnabled": true,
@@ -38822,7 +38822,7 @@
             "NetDevType": "ether",
             "NetDevFlags": "up broadcast multicast",
             "NetDevName": "wl1.2",
-            "LLAddress": "02:00:00:00:04:0B",
+            "LLAddress": "02:00:00:00:04:0C",
             "TxQueueLen": 1000,
             "MTU": 1500,
             "NetDevState": "unknown",
@@ -39497,7 +39497,7 @@
                 "Key": "DoubleAssoc",
                 "Value": 28,
                 "LastOccurrence": "2026-10-27T22:07:39Z",
-                "Info": "02:00:00:00:04:03 @ wl0 => wl1"
+                "Info": "02:00:00:00:04:04 @ wl0 => wl1"
               },
               "EpAssocFail": {
                 "Key": "EpAssocFail",
@@ -39601,70 +39601,70 @@
                   "StopTime": "2026-10-23T07:45:41Z",
                   "NrObservations": 427,
                   "Type": "StaStuck",
-                  "Description": "02:00:00:00:04:17 0x00 0x01 => 774631 151591 713429 148907 61202"
+                  "Description": "02:00:00:00:04:18 0x00 0x01 => 774631 151591 713429 148907 61202"
                 },
                 "15": {
                   "StartTime": "2026-10-23T09:10:47Z",
                   "StopTime": "2026-10-23T11:50:49Z",
                   "NrObservations": 80,
                   "Type": "StaStuck",
-                  "Description": "02:00:00:00:04:17 0x00 0x01 => 803424 162065 730430 159220 72994"
+                  "Description": "02:00:00:00:04:18 0x00 0x01 => 803424 162065 730430 159220 72994"
                 },
                 "16": {
                   "StartTime": "2026-10-23T12:19:18Z",
                   "StopTime": "2026-10-23T12:31:31Z",
                   "NrObservations": 7,
                   "Type": "StaStuck",
-                  "Description": "02:00:00:00:04:17 0x00 0x01 => 808917 164913 733206 161915 75711"
+                  "Description": "02:00:00:00:04:18 0x00 0x01 => 808917 164913 733206 161915 75711"
                 },
                 "17": {
                   "StartTime": "2026-10-23T13:04:04Z",
                   "StopTime": "2026-10-23T13:08:08Z",
                   "NrObservations": 3,
                   "Type": "StaStuck",
-                  "Description": "02:00:00:00:04:17 0x00 0x01 => 1002233 193764 924307 190537 77926"
+                  "Description": "02:00:00:00:04:18 0x00 0x01 => 1002233 193764 924307 190537 77926"
                 },
                 "18": {
                   "StartTime": "2026-10-23T14:41:39Z",
                   "StopTime": "2026-10-23T14:57:55Z",
                   "NrObservations": 9,
                   "Type": "StaStuck",
-                  "Description": "02:00:00:00:04:17 0x00 0x01 => 3575233 490365 3488787 485676 86446"
+                  "Description": "02:00:00:00:04:18 0x00 0x01 => 3575233 490365 3488787 485676 86446"
                 },
                 "19": {
                   "StartTime": "2026-10-23T16:49:51Z",
                   "StopTime": "2026-10-24T09:32:02Z",
                   "NrObservations": 496,
                   "Type": "StaStuck",
-                  "Description": "02:00:00:00:04:17 0x00 0x01 => 4055133 595735 3918439 589540 136694"
+                  "Description": "02:00:00:00:04:18 0x00 0x01 => 4055133 595735 3918439 589540 136694"
                 },
                 "20": {
                   "StartTime": "2026-10-24T11:19:33Z",
                   "StopTime": "2026-10-25T05:25:49Z",
                   "NrObservations": 537,
                   "Type": "StaStuck",
-                  "Description": "02:00:00:00:04:17 0x00 0x01 => 4509622 687877 4328782 680321 180840"
+                  "Description": "02:00:00:00:04:18 0x00 0x01 => 4509622 687877 4328782 680321 180840"
                 },
                 "21": {
                   "StartTime": "2026-10-25T07:51:54Z",
                   "StopTime": "2026-10-25T09:27:07Z",
                   "NrObservations": 48,
                   "Type": "StaStuck",
-                  "Description": "02:00:00:00:04:17 0x00 0x01 => 5781413 857613 5588700 848399 192713"
+                  "Description": "02:00:00:00:04:18 0x00 0x01 => 5781413 857613 5588700 848399 192713"
                 },
                 "22": {
                   "StartTime": "2026-10-25T10:03:36Z",
                   "StopTime": "2026-10-25T10:03:36Z",
                   "NrObservations": 1,
                   "Type": "StaStuck",
-                  "Description": "02:00:00:00:04:17 0x00 0x01 => 5783495 857877 5588717 848663 194778"
+                  "Description": "02:00:00:00:04:18 0x00 0x01 => 5783495 857877 5588717 848663 194778"
                 },
                 "23": {
                   "StartTime": "2026-10-25T10:23:55Z",
                   "StopTime": "2026-10-26T22:31:49Z",
                   "NrObservations": 1073,
                   "Type": "StaStuck",
-                  "Description": "02:00:00:00:04:17 0x00 0x01 => 5860172 874685 5588722 865471 271450"
+                  "Description": "02:00:00:00:04:18 0x00 0x01 => 5860172 874685 5588722 865471 271450"
                 }
               },
               "EventType": {
@@ -39831,8 +39831,8 @@
             "LastStatusChangeTimeStamp": "2026-10-12T10:19:45Z",
             "LastChangeTime": 107,
             "LastChange": 1349475,
-            "MACAddress": "02:00:00:00:04:0B",
-            "BSSID": "02:00:00:00:04:0b",
+            "MACAddress": "02:00:00:00:04:0C",
+            "BSSID": "02:00:00:00:04:0c",
             "SSID": "BH_KPN_EXAMPLE",
             "RadioReference": "",
             "SSIDAdvertisementEnabled": true,
@@ -40165,7 +40165,7 @@
             "NetDevType": "ether",
             "NetDevFlags": "up broadcast multicast",
             "NetDevName": "wl0.2",
-            "LLAddress": "02:00:00:00:04:0E",
+            "LLAddress": "02:00:00:00:04:0F",
             "TxQueueLen": 1000,
             "MTU": 1500,
             "NetDevState": "unknown",
@@ -40937,8 +40937,8 @@
                 "Interval": 1000
               },
               "NonAssociatedDevice": {
-                "02:00:00:00:04:03": {
-                  "MACAddress": "02:00:00:00:04:03",
+                "02:00:00:00:04:04": {
+                  "MACAddress": "02:00:00:00:04:04",
                   "SignalStrength": -92,
                   "TimeStamp": "2026-10-28T01:10:58Z"
                 }
@@ -40962,7 +40962,7 @@
                 "Key": "DoubleAssoc",
                 "Value": 29,
                 "LastOccurrence": "2026-10-27T22:06:54Z",
-                "Info": "02:00:00:00:04:03 @ wl1 => wl0"
+                "Info": "02:00:00:00:04:04 @ wl1 => wl0"
               },
               "EpAssocFail": {
                 "Key": "EpAssocFail",
@@ -41066,7 +41066,7 @@
                   "StopTime": "2026-10-14T19:41:25Z",
                   "NrObservations": 4,
                   "Type": "FlowringStuck",
-                  "Description": "0 41 0 0 02:00:00:00:04:19 2417: 2439 567: 213 567: 213"
+                  "Description": "0 41 0 0 02:00:00:00:04:1a 2417: 2439 567: 213 567: 213"
                 }
               },
               "EventType": {
@@ -41233,8 +41233,8 @@
             "LastStatusChangeTimeStamp": "2026-10-12T10:19:17Z",
             "LastChangeTime": 79,
             "LastChange": 1349503,
-            "MACAddress": "02:00:00:00:04:0E",
-            "BSSID": "02:00:00:00:04:0e",
+            "MACAddress": "02:00:00:00:04:0F",
+            "BSSID": "02:00:00:00:04:0f",
             "SSID": "BH_KPN_EXAMPLE",
             "RadioReference": "",
             "SSIDAdvertisementEnabled": true,
@@ -41656,7 +41656,7 @@
             "LastConnectionError": "RenewTimeout",
             "Uptime": 1349539,
             "DSCPMark": 0,
-            "DUID": "02:00:00:00:04:16:00:00:01:00",
+            "DUID": "02:00:00:00:04:17:00:00:01:00",
             "RequestAddresses": false,
             "RequestPrefixes": true,
             "RapidCommit": false,
@@ -41676,7 +41676,7 @@
               "1": {
                 "Tag": 1,
                 "Alias": "cpe-1",
-                "Value": "02000000041600000100"
+                "Value": "02000000041700000100"
               },
               "2": {
                 "Tag": 2,
@@ -41911,7 +41911,7 @@
             "NetDevType": "ether",
             "NetDevFlags": "up broadcast allmulti multicast",
             "NetDevName": "eth4",
-            "LLAddress": "02:00:00:00:04:30",
+            "LLAddress": "02:00:00:00:04:31",
             "TxQueueLen": 1000,
             "MTU": 1508,
             "NetDevState": "up",
@@ -42460,7 +42460,7 @@
             "NetDevType": "ether",
             "NetDevFlags": "up broadcast allmulti multicast",
             "NetDevName": "eth4",
-            "LLAddress": "02:00:00:00:04:30",
+            "LLAddress": "02:00:00:00:04:31",
             "TxQueueLen": 1000,
             "MTU": 1508,
             "NetDevState": "up",
@@ -42883,7 +42883,7 @@
             "NetDevType": "ether",
             "NetDevFlags": "up broadcast allmulti multicast",
             "NetDevName": "eth4",
-            "LLAddress": "02:00:00:00:04:30",
+            "LLAddress": "02:00:00:00:04:31",
             "TxQueueLen": 1000,
             "MTU": 1508,
             "NetDevState": "up",
@@ -43310,7 +43310,7 @@
             "NetDevType": "ether",
             "NetDevFlags": "up broadcast allmulti multicast nomultipath",
             "NetDevName": "vlan_iptv",
-            "LLAddress": "02:00:00:00:04:31",
+            "LLAddress": "02:00:00:00:04:32",
             "TxQueueLen": 0,
             "MTU": 1500,
             "NetDevState": "up",
@@ -43382,7 +43382,7 @@
             "NetDevType": "ether",
             "NetDevFlags": "up broadcast allmulti multicast",
             "NetDevName": "eth4",
-            "LLAddress": "02:00:00:00:04:30",
+            "LLAddress": "02:00:00:00:04:31",
             "TxQueueLen": 1000,
             "MTU": 1508,
             "NetDevState": "up",
@@ -43783,7 +43783,7 @@
             "LastConnectionError": "RenewTimeout",
             "Uptime": 1349539,
             "DSCPMark": 0,
-            "DUID": "02:00:00:00:04:16:00:00:01:00",
+            "DUID": "02:00:00:00:04:17:00:00:01:00",
             "RequestAddresses": false,
             "RequestPrefixes": true,
             "RapidCommit": false,
@@ -43803,7 +43803,7 @@
               "1": {
                 "Tag": 1,
                 "Alias": "cpe-1",
-                "Value": "02000000041600000100"
+                "Value": "02000000041700000100"
               },
               "2": {
                 "Tag": 2,
@@ -44041,7 +44041,7 @@
             "NetDevType": "ether",
             "NetDevFlags": "up broadcast allmulti multicast",
             "NetDevName": "eth4",
-            "LLAddress": "02:00:00:00:04:30",
+            "LLAddress": "02:00:00:00:04:31",
             "TxQueueLen": 1000,
             "MTU": 1508,
             "NetDevState": "up",

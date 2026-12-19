@@ -27,6 +27,15 @@ type WriteResult struct {
 func (a *App) change(name string, settle time.Duration,
 	write func(ctx context.Context, s *sysbus.Session) error,
 	check func(ctx context.Context, s *sysbus.Session) (bool, error)) WriteResult {
+	return a.changeWithRead(name, settle,
+		func(ctx context.Context, s *sysbus.Session) error { _, err := check(ctx, s); return err },
+		write, check)
+}
+
+func (a *App) changeWithRead(name string, settle time.Duration,
+	read func(ctx context.Context, s *sysbus.Session) error,
+	write func(ctx context.Context, s *sysbus.Session) error,
+	check func(ctx context.Context, s *sysbus.Session) (bool, error)) WriteResult {
 	if !a.canPoll() {
 		return WriteResult{Message: "Sign in first."}
 	}
@@ -34,8 +43,7 @@ func (a *App) change(name string, settle time.Duration,
 
 	start := time.Now()
 	ctx, cancel := context.WithTimeout(a.ctx, 20*time.Second)
-	wrote, err := writeOnce(ctx, a.sessions.WithSession,
-		func(ctx context.Context, s *sysbus.Session) error { _, err := check(ctx, s); return err }, write)
+	wrote, err := writeOnce(ctx, a.sessions.WithSession, read, write)
 	cancel()
 	if err != nil {
 		a.log.Info("change failed", "change", name, "wrote", wrote, "err", err.Error())
@@ -139,21 +147,47 @@ func (a *App) refreshPageNow() {
 
 // SetWifiLED sets the gateway's Wi-Fi light brightness (0..255).
 func (a *App) SetWifiLED(brightness int) WriteResult {
+	m, ok := kpnbox.LookupModel(a.gatewayProductClass())
+	if !ok || m.DimLED == "" {
+		return WriteResult{Message: "Dimming the gateway light is not supported on this model yet."}
+	}
+	dimKey := m.DimLED
 	return a.change("wifi-led", 8*time.Second,
-		func(ctx context.Context, s *sysbus.Session) error { return kpnbox.SetWifiLED(ctx, s, brightness) },
+		func(ctx context.Context, s *sysbus.Session) error { return kpnbox.SetLED(ctx, s, dimKey, brightness) },
 		func(ctx context.Context, s *sysbus.Session) (bool, error) {
 			leds, err := kpnbox.GetLEDs(ctx, s)
-			return err == nil && leds["WifiGreen"].Brightness == brightness, err
+			if err != nil {
+				return false, err
+			}
+			l, ok := leds[dimKey]
+			if !ok {
+				return false, fmt.Errorf("no %s LED on this box", dimKey)
+			}
+			return l.Brightness == brightness, nil
 		})
 }
 
 // SetExtenderLED sets a SuperWifi's light brightness (0..255).
 func (a *App) SetExtenderLED(mac string, brightness int) WriteResult {
+	m, ok := kpnbox.LookupModel(a.extenderProductClass(mac))
+	if !ok || m.DimLED == "" {
+		return WriteResult{Message: "Dimming this extender's light is not supported on this model yet."}
+	}
+	dimKey := m.DimLED
 	return a.change("extender-led", 10*time.Second,
-		func(ctx context.Context, s *sysbus.Session) error { return kpnbox.SetExtenderLED(ctx, s, mac, brightness) },
+		func(ctx context.Context, s *sysbus.Session) error {
+			return kpnbox.SetExtenderLEDKey(ctx, s, mac, dimKey, brightness)
+		},
 		func(ctx context.Context, s *sysbus.Session) (bool, error) {
 			leds, err := kpnbox.GetLEDs(ctx, kpnbox.OnExtender(s, mac))
-			return err == nil && leds["DimPin"].Brightness == brightness, err
+			if err != nil {
+				return false, err
+			}
+			l, ok := leds[dimKey]
+			if !ok {
+				return false, fmt.Errorf("no %s LED on this extender", dimKey)
+			}
+			return l.Brightness == brightness, nil
 		})
 }
 
@@ -200,8 +234,30 @@ func (a *App) SetPortForward(id string, on bool) WriteResult {
 // SetMainWifi switches the main Wi-Fi on or off. Coming back on took 32 s on
 // this box (measured), so read-back waits up to a minute.
 func (a *App) SetMainWifi(on bool) WriteResult {
-	return a.change("main-wifi", 60*time.Second,
-		func(ctx context.Context, s *sysbus.Session) error { return kpnbox.SetMainWifi(ctx, s, on) },
+	var targets kpnbox.WifiTargets
+	return a.changeWithRead("main-wifi", 60*time.Second,
+		func(ctx context.Context, s *sysbus.Session) error {
+			radios, err := kpnbox.GetRadios(ctx, s)
+			if err != nil {
+				return err
+			}
+			vaps, err := kpnbox.GetVAPs(ctx, s, "lan")
+			if err != nil {
+				return err
+			}
+			t := kpnbox.ExtractWifiTargets(radios, vaps, nil)
+			if len(t.Radios) == 0 {
+				return errors.New("no Wi-Fi radios discovered")
+			}
+			if on && len(t.MainVAPs) == 0 {
+				return errors.New("no main Wi-Fi networks discovered")
+			}
+			targets = t
+			return nil
+		},
+		func(ctx context.Context, s *sysbus.Session) error {
+			return kpnbox.SetMainWifiTargets(ctx, s, on, targets.Radios, targets.MainVAPs)
+		},
 		func(ctx context.Context, s *sysbus.Session) (bool, error) {
 			vaps, err := kpnbox.GetVAPs(ctx, s, "lan")
 			if err != nil {

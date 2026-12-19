@@ -509,12 +509,12 @@ Below are the complete parameter dictionaries (including data types, read/write 
 | `AveragePhyRx` | `uint32` | `read_only`, `volatile` | - | `136` |
 | `AveragePhyTx` | `uint32` | `read_only`, `volatile` | - | `144` |
 | `AvgSignalStrengthByChain` | `int32` | `read_only`, `volatile` | - | `-72` |
-| `BSSID` | `string` | `read_only` | - | `"02:00:00:00:04:0d"` |
+| `BSSID` | `string` | `read_only` | - | `"02:00:00:00:04:0e"` |
 | `BootLoaderVersion` | `string` | `read_only` | - | `"0.96.42-sec"` |
 | `BusName` | `string` | read-write | - | `"sysbus"` |
 | `CatalogID` | `string` | `read_only`, `persistent` | - | `""` |
 | `Channel` | `uint32` | `read_only` | - | `11` |
-| `ClientID` | `string` | `read_only`, `persistent` | - | `"02:00:00:00:04:06:01"` |
+| `ClientID` | `string` | `read_only`, `persistent` | - | `"02:00:00:00:04:07:01"` |
 | `ConnectionIPv4Address` | `string` | `read_only` | - | `"203.0.113.250"` |
 | `ConnectionIPv6Address` | `string` | `read_only` | - | `"2001:db8:1234::b"` |
 | `ConnectionProtocol` | `string` | `read_only` | - | `"ppp"` |
@@ -648,7 +648,7 @@ Below are the complete parameter dictionaries (including data types, read/write 
 | `PerformManualLookup` | `bool` | read-write | - | `false` |
 | `SoftwareVersion` | `string` | `read_only`, `persistent` | - | `""` |
 
-#### `Devices.Device.<DeviceKey>.CatalogIDs` (Instances seen: `2`, Example: `Devices.Device.02:00:00:00:04:01.CatalogIDs`)
+#### `Devices.Device.<DeviceKey>.CatalogIDs` (Instances seen: `2`, Example: `Devices.Device.02:00:00:00:04:02.CatalogIDs`)
 | Parameter Name | Type | Attributes | Validator / Allowed Values | Live Value |
 | :--- | :--- | :--- | :--- | :--- |
 | `Priority` | `uint32` | `read_only`, `persistent` | range/len: `0..100` | `100` |
@@ -660,14 +660,14 @@ Below are the complete parameter dictionaries (including data types, read/write 
 | :--- | :--- | :--- | :--- | :--- |
 | `Enable` | `int8` | read-write | range/len: `-1..1` | `-1` |
 
-#### `Devices.Device.<DeviceKey>.DeviceCategories` (Instances seen: `2`, Example: `Devices.Device.02:00:00:00:04:01.DeviceCategories`)
+#### `Devices.Device.<DeviceKey>.DeviceCategories` (Instances seen: `2`, Example: `Devices.Device.02:00:00:00:04:02.DeviceCategories`)
 | Parameter Name | Type | Attributes | Validator / Allowed Values | Live Value |
 | :--- | :--- | :--- | :--- | :--- |
 | `Priority` | `uint32` | `read_only`, `persistent` | range/len: `0..100` | `100` |
 | `Source` | `string` | `read_only`, `persistent` | - | `""` |
 | `Value` | `string` | `read_only`, `persistent` | - | `""` |
 
-#### `Devices.Device.<DeviceKey>.DeviceDomains` (Instances seen: `2`, Example: `Devices.Device.02:00:00:00:04:01.DeviceDomains`)
+#### `Devices.Device.<DeviceKey>.DeviceDomains` (Instances seen: `2`, Example: `Devices.Device.02:00:00:00:04:02.DeviceDomains`)
 | Parameter Name | Type | Attributes | Validator / Allowed Values | Live Value |
 | :--- | :--- | :--- | :--- | :--- |
 | `Priority` | `uint32` | `read_only`, `persistent` | range/len: `0..100` | `100` |
@@ -740,21 +740,21 @@ Below are the complete parameter dictionaries (including data types, read/write 
 | :--- | :--- | :--- | :--- | :--- |
 | `Location` | `string` | read-write | - | `""` |
 
-#### `Devices.Device.<DeviceKey>.Manufacturers` (Instances seen: `2`, Example: `Devices.Device.02:00:00:00:04:01.Manufacturers`)
+#### `Devices.Device.<DeviceKey>.Manufacturers` (Instances seen: `2`, Example: `Devices.Device.02:00:00:00:04:02.Manufacturers`)
 | Parameter Name | Type | Attributes | Validator / Allowed Values | Live Value |
 | :--- | :--- | :--- | :--- | :--- |
 | `Priority` | `uint32` | `read_only`, `persistent` | range/len: `0..100` | `100` |
 | `Source` | `string` | `read_only`, `persistent` | - | `""` |
 | `Value` | `string` | `read_only`, `persistent` | - | `""` |
 
-#### `Devices.Device.<DeviceKey>.Manufacturers.<ManufacturersKey>` (Instances seen: `2`, Example: `Devices.Device.02:00:00:00:04:01.Manufacturers.homeplug_av`)
+#### `Devices.Device.<DeviceKey>.Manufacturers.<ManufacturersKey>` (Instances seen: `2`, Example: `Devices.Device.02:00:00:00:04:02.Manufacturers.homeplug_av`)
 | Parameter Name | Type | Attributes | Validator / Allowed Values | Live Value |
 | :--- | :--- | :--- | :--- | :--- |
 | `Priority` | `uint32` | `read_only`, `persistent` | range/len: `0..100` | `1` |
 | `Source` | `string` | `read_only`, `persistent` | - | `"homeplug_av"` |
 | `Value` | `string` | `read_only`, `persistent` | - | `"KPN DVS 1200 [MT2791]"` |
 
-#### `Devices.Device.<DeviceKey>.ModelNames` (Instances seen: `2`, Example: `Devices.Device.02:00:00:00:04:01.ModelNames`)
+#### `Devices.Device.<DeviceKey>.ModelNames` (Instances seen: `2`, Example: `Devices.Device.02:00:00:00:04:02.ModelNames`)
 | Parameter Name | Type | Attributes | Validator / Allowed Values | Live Value |
 | :--- | :--- | :--- | :--- | :--- |
 | `Priority` | `uint32` | `read_only`, `persistent` | range/len: `0..100` | `100` |
@@ -775,7 +775,7 @@ Below are the complete parameter dictionaries (including data types, read/write 
 | `Source` | `string` | `read_only`, `persistent` | - | `"default"` |
 | `Suffix` | `string` | `read_only`, `persistent` | - | `"24"` |
 
-#### `Devices.Device.<DeviceKey>.OperatingSystems` (Instances seen: `2`, Example: `Devices.Device.02:00:00:00:04:01.OperatingSystems`)
+#### `Devices.Device.<DeviceKey>.OperatingSystems` (Instances seen: `2`, Example: `Devices.Device.02:00:00:00:04:02.OperatingSystems`)
 | Parameter Name | Type | Attributes | Validator / Allowed Values | Live Value |
 | :--- | :--- | :--- | :--- | :--- |
 | `Priority` | `uint32` | `read_only`, `persistent` | range/len: `0..100` | `100` |
@@ -813,7 +813,7 @@ Below are the complete parameter dictionaries (including data types, read/write 
 | :--- | :--- | :--- | :--- | :--- |
 | `Brightness` | `uint8` | read-write | - | `255` |
 
-#### `Devices.Device.<DeviceKey>.SSWSta` (Instances seen: `27`, Example: `Devices.Device.02:00:00:00:04:05.SSWSta`)
+#### `Devices.Device.<DeviceKey>.SSWSta` (Instances seen: `27`, Example: `Devices.Device.02:00:00:00:04:06.SSWSta`)
 | Parameter Name | Type | Attributes | Validator / Allowed Values | Live Value |
 | :--- | :--- | :--- | :--- | :--- |
 | `AssociationMACAddress` | `string` | `read_only` | - | `"02:00:00:00:03:05"` |
@@ -863,7 +863,7 @@ Below are the complete parameter dictionaries (including data types, read/write 
 | `ServiceId` | `string` | read-write | - | `"urn:lge:serviceId:virtualSvc-0000-0001"` |
 | `ServiceType` | `string` | read-write | - | `"urn:lge:service:virtualSvc:1"` |
 
-#### `Devices.Device.<DeviceKey>.SoftwareVersions` (Instances seen: `2`, Example: `Devices.Device.02:00:00:00:04:01.SoftwareVersions`)
+#### `Devices.Device.<DeviceKey>.SoftwareVersions` (Instances seen: `2`, Example: `Devices.Device.02:00:00:00:04:02.SoftwareVersions`)
 | Parameter Name | Type | Attributes | Validator / Allowed Values | Live Value |
 | :--- | :--- | :--- | :--- | :--- |
 | `Priority` | `uint32` | `read_only`, `persistent` | range/len: `0..100` | `100` |
@@ -899,14 +899,14 @@ Below are the complete parameter dictionaries (including data types, read/write 
 | `Enable` | `bool` | `read_only` | - | `true` |
 | `PairingInProgress` | `bool` | `read_only` | - | `false` |
 
-#### `Devices.Device.<DeviceKey>.WiFiStaStats` (Instances seen: `26`, Example: `Devices.Device.02:00:00:00:04:15.WiFiStaStats`)
+#### `Devices.Device.<DeviceKey>.WiFiStaStats` (Instances seen: `26`, Example: `Devices.Device.02:00:00:00:04:16.WiFiStaStats`)
 | Parameter Name | Type | Attributes | Validator / Allowed Values | Live Value |
 | :--- | :--- | :--- | :--- | :--- |
 | `EhtCapabilities` | `string` | `read_only`, `volatile` | - | `""` |
 | `MLOMode` | `string` | `read_only`, `volatile` | - | `"Unknown"` |
 | `OperatingFrequencyBandList` | `string` | `read_only`, `volatile` | - | `""` |
 
-#### `Devices.Device.<DeviceKey>.WiFiStaStats.AffiliatedSta` (Instances seen: `26`, Example: `Devices.Device.02:00:00:00:04:15.WiFiStaStats.AffiliatedSta`)
+#### `Devices.Device.<DeviceKey>.WiFiStaStats.AffiliatedSta` (Instances seen: `26`, Example: `Devices.Device.02:00:00:00:04:16.WiFiStaStats.AffiliatedSta`)
 | Parameter Name | Type | Attributes | Validator / Allowed Values | Live Value |
 | :--- | :--- | :--- | :--- | :--- |
 | `APName` | `string` | `read_only`, `volatile` | - | `""` |
@@ -1420,12 +1420,12 @@ Below are the complete parameter dictionaries (including data types, read/write 
 | `TransactionID` | `uint32` | `read_only`, `volatile` | - | `0` |
 | `WaitingForPing` | `bool` | `read_only`, `volatile` | - | `false` |
 
-#### `DHCPv4.Server.Pool.<PoolKey>.Rule.<RuleKey>.Lease.<LeaseKey>` (Instances seen: `10`, Example: `DHCPv4.Server.Pool.default.Rule.default.Lease.02:00:00:00:04:06:01`)
+#### `DHCPv4.Server.Pool.<PoolKey>.Rule.<RuleKey>.Lease.<LeaseKey>` (Instances seen: `10`, Example: `DHCPv4.Server.Pool.default.Rule.default.Lease.02:00:00:00:04:07:01`)
 | Parameter Name | Type | Attributes | Validator / Allowed Values | Live Value |
 | :--- | :--- | :--- | :--- | :--- |
 | `Active` | `bool` | `read_only`, `volatile` | - | `true` |
 | `CIAddr` | `string` | `read_only`, `volatile` | - | `"0.0.0.0"` |
-| `ClientID` | `string` | `writable`, `persistent` | - | `"02:00:00:00:04:06:01"` |
+| `ClientID` | `string` | `writable`, `persistent` | - | `"02:00:00:00:04:07:01"` |
 | `DiscoverOptionList` | `string` | read-write | - | `"53,55,125,12"` |
 | `Flags` | `uint32` | `read_only`, `volatile` | - | `512` |
 | `FriendlyName` | `string` | `writable`, `persistent` | - | `"SW1-000200"` |
@@ -1447,13 +1447,13 @@ Below are the complete parameter dictionaries (including data types, read/write 
 | `TransactionID` | `uint32` | `read_only`, `volatile` | - | `552285575` |
 | `WaitingForPing` | `bool` | `read_only`, `volatile` | - | `false` |
 
-#### `DHCPv4.Server.Pool.<PoolKey>.Rule.<RuleKey>.Lease.<LeaseKey>.Option` (Instances seen: `10`, Example: `DHCPv4.Server.Pool.default.Rule.default.Lease.02:00:00:00:04:06:01.Option`)
+#### `DHCPv4.Server.Pool.<PoolKey>.Rule.<RuleKey>.Lease.<LeaseKey>.Option` (Instances seen: `10`, Example: `DHCPv4.Server.Pool.default.Rule.default.Lease.02:00:00:00:04:07:01.Option`)
 | Parameter Name | Type | Attributes | Validator / Allowed Values | Live Value |
 | :--- | :--- | :--- | :--- | :--- |
 | `Tag` | `uint8` | read-write | range/len: `0..255` | `0` |
 | `Value` | `string` | read-write | - | `""` |
 
-#### `DHCPv4.Server.Pool.<PoolKey>.Rule.<RuleKey>.Lease.<LeaseKey>.Option.<OptionKey>` (Instances seen: `52`, Example: `DHCPv4.Server.Pool.default.Rule.default.Lease.02:00:00:00:04:04:00.Option.12`)
+#### `DHCPv4.Server.Pool.<PoolKey>.Rule.<RuleKey>.Lease.<LeaseKey>.Option.<OptionKey>` (Instances seen: `52`, Example: `DHCPv4.Server.Pool.default.Rule.default.Lease.02:00:00:00:04:05:00.Option.12`)
 | Parameter Name | Type | Attributes | Validator / Allowed Values | Live Value |
 | :--- | :--- | :--- | :--- | :--- |
 | `Tag` | `uint8` | read-write | range/len: `0..255` | `12` |
@@ -2528,7 +2528,7 @@ Below are the complete parameter dictionaries (including data types, read/write 
 #### `SSW.DataElements.AssociationEvent.AssociationEventData.<AssociationEventDataKey>` (Instances seen: `5`, Example: `SSW.DataElements.AssociationEvent.AssociationEventData.951`)
 | Parameter Name | Type | Attributes | Validator / Allowed Values | Live Value |
 | :--- | :--- | :--- | :--- | :--- |
-| `BSSID` | `string` | `read_only` | - | `"02:00:00:00:04:07"` |
+| `BSSID` | `string` | `read_only` | - | `"02:00:00:00:04:08"` |
 | `GlobalName` | `string` | `read_only` | - | `"_02:00:00:00:02:00_vap2g0priv"` |
 | `MACAddress` | `string` | `read_only` | - | `"02:00:00:00:03:05"` |
 | `OperatingFrequencyBand` | `string` | `read_only` | - | `"2.4GHz"` |
@@ -2577,7 +2577,7 @@ Below are the complete parameter dictionaries (including data types, read/write 
 | Parameter Name | Type | Attributes | Validator / Allowed Values | Live Value |
 | :--- | :--- | :--- | :--- | :--- |
 | `AssocationTimeStamp` | `date_time` | `read_only` | - | `"2026-10-27T22:27:28.307252Z"` |
-| `BSSID` | `string` | `read_only` | - | `"02:00:00:00:04:0d"` |
+| `BSSID` | `string` | `read_only` | - | `"02:00:00:00:04:0e"` |
 | `BytesReceived` | `uint64` | read-write | - | `417474` |
 | `BytesSent` | `uint64` | read-write | - | `594427` |
 | `ErrorsReceived` | `uint32` | read-write | - | `0` |
@@ -3328,15 +3328,15 @@ Below are the complete parameter dictionaries (including data types, read/write 
 | `DiffTimeAssocDora` | `uint32` | `read_only` | - | `0` |
 | `DoraCycleDuration` | `uint32` | `read_only` | - | `0` |
 | `DoraCycleType` | `string` | `read_only` | - | `"NOT_DETECTED"` |
-| `MAC` | `string` | `read_only` | - | `"02:00:00:00:04:03"` |
+| `MAC` | `string` | `read_only` | - | `"02:00:00:00:04:04"` |
 | `Reason` | `string` | `read_only` | - | `"KickBadStation"` |
-| `ReconnectBSSID` | `string` | `read_only` | - | `"02:00:00:00:04:0d"` |
+| `ReconnectBSSID` | `string` | `read_only` | - | `"02:00:00:00:04:0e"` |
 | `ReconnectChannel` | `uint32` | `read_only` | - | `11` |
 | `ReconnectDevice` | `string` | `read_only` | - | `"02:00:00:00:01:00"` |
 | `ReconnectIsMLO` | `uint64` | `read_only` | - | `0` |
 | `ReconnectTime` | `int32` | `read_only` | - | `256` |
 | `SourceAvgRate` | `uint64` | `read_only` | - | `849908` |
-| `SourceBSSID` | `string` | `read_only` | - | `"02:00:00:00:04:10"` |
+| `SourceBSSID` | `string` | `read_only` | - | `"02:00:00:00:04:11"` |
 | `SourceChannel` | `uint64` | `read_only` | - | `100` |
 | `SourceDevice` | `string` | `read_only` | - | `"02:00:00:00:01:00"` |
 | `SourceIsMLO` | `uint64` | `read_only` | - | `0` |
@@ -3346,7 +3346,7 @@ Below are the complete parameter dictionaries (including data types, read/write 
 | `SteerEnd` | `date_time` | `read_only` | - | `"2026-10-26T20:28:55Z"` |
 | `SteerStart` | `date_time` | `read_only` | - | `"2026-10-26T20:28:53Z"` |
 | `SteeringTime` | `int32` | `read_only` | - | `750` |
-| `TargetBSSID` | `string` | `read_only` | - | `"02:00:00:00:04:0d"` |
+| `TargetBSSID` | `string` | `read_only` | - | `"02:00:00:00:04:0e"` |
 | `TargetChannel` | `uint32` | `read_only` | - | `11` |
 | `TargetDevice` | `string` | `read_only` | - | `"02:00:00:00:01:00"` |
 | `TargetIsMLO` | `uint64` | `read_only` | - | `0` |
@@ -4405,7 +4405,7 @@ Below are the complete parameter dictionaries (including data types, read/write 
 | `AutoChannelSelecting` | `bool` | `read_only` | - | `false` |
 | `AutoChannelSupported` | `bool` | `read_only` | - | `true` |
 | `AutoConnection` | `bool` | read-write | - | `false` |
-| `BSSID` | `string` | `writable`, `persistent` | - | `"02:00:00:00:04:0d"` |
+| `BSSID` | `string` | `writable`, `persistent` | - | `"02:00:00:00:04:0e"` |
 | `BandwidthAdjustmentFactor` | `uint32` | `writable`, `persistent` | range/len: `5..` | `1000` |
 | `BeaconPeriod` | `uint32` | `writable`, `persistent` | - | `100` |
 | `BridgeInterface` | `string` | read-write | - | `"bridge"` |
@@ -4434,7 +4434,7 @@ Below are the complete parameter dictionaries (including data types, read/write 
 | `DSLIPC` | `string` | `read_only` | - | `"/var/run/dsl"` |
 | `DSLPlugin` | `string` | `read_only` | - | `""` |
 | `DTIMPeriod` | `uint32` | `writable`, `persistent` | - | `1` |
-| `DUID` | `string` | `writable`, `persistent` | - | `"02:00:00:00:04:16:00:00:01:00"` |
+| `DUID` | `string` | `writable`, `persistent` | - | `"02:00:00:00:04:17:00:00:01:00"` |
 | `DataPath` | `string` | read-write | - | `"Interleaved"` |
 | `DefaultDeviceType` | `string` | `writable`, `persistent` | - | `"Data"` |
 | `DelayApUpPeriod` | `uint32` | `writable`, `persistent` | - | `10` |
@@ -4561,7 +4561,7 @@ Below are the complete parameter dictionaries (including data types, read/write 
 | `LinkType` | `string` | `writable`, `persistent` | - | `"EoA"` |
 | `LocalIPAddress` | `string` | `read_only` | - | `"0.0.0.0"` |
 | `LongRetryLimit` | `uint8` | `writable`, `persistent` | - | `6` |
-| `MACAddress` | `string` | `writable`, `persistent` | - | `"02:00:00:00:04:0D"` |
+| `MACAddress` | `string` | `writable`, `persistent` | - | `"02:00:00:00:04:0E"` |
 | `MACFilterAddressList` | `string` | `writable`, `persistent` | - | `""` |
 | `MBOEnable` | `bool` | `writable`, `persistent` | - | `false` |
 | `MCS` | `int32` | `writable`, `persistent` | range/len: `-1..31` | `10` |
@@ -5328,7 +5328,7 @@ Below are the complete parameter dictionaries (including data types, read/write 
 #### `NeMo.Intf.<IntfKey>.HealthMonitor.Event.<EventKey>` (Instances seen: `11`, Example: `NeMo.Intf.rad2g0.HealthMonitor.Event.14`)
 | Parameter Name | Type | Attributes | Validator / Allowed Values | Live Value |
 | :--- | :--- | :--- | :--- | :--- |
-| `Description` | `string` | `read_only` | - | `"02:00:00:00:04:17 0x00 0x01 => 774631 151591 713429 148907 61202"` |
+| `Description` | `string` | `read_only` | - | `"02:00:00:00:04:18 0x00 0x01 => 774631 151591 713429 148907 61202"` |
 | `NrObservations` | `uint32` | `read_only` | - | `427` |
 | `StartTime` | `date_time` | `read_only` | - | `"2026-10-22T17:23:07Z"` |
 | `StopTime` | `date_time` | `read_only` | - | `"2026-10-23T07:45:41Z"` |
@@ -5625,10 +5625,10 @@ Below are the complete parameter dictionaries (including data types, read/write 
 | `SignalStrength` | `int32` | `read_only` | range/len: `-200..0` | `0` |
 | `TimeStamp` | `date_time` | `read_only` | - | `"0001-01-01T00:00:00Z"` |
 
-#### `NeMo.Intf.<IntfKey>.NaStaMonitor.NonAssociatedDevice.<NonAssociatedDeviceKey>` (Instances seen: `1`, Example: `NeMo.Intf.rad5g0.NaStaMonitor.NonAssociatedDevice.02:00:00:00:04:03`)
+#### `NeMo.Intf.<IntfKey>.NaStaMonitor.NonAssociatedDevice.<NonAssociatedDeviceKey>` (Instances seen: `1`, Example: `NeMo.Intf.rad5g0.NaStaMonitor.NonAssociatedDevice.02:00:00:00:04:04`)
 | Parameter Name | Type | Attributes | Validator / Allowed Values | Live Value |
 | :--- | :--- | :--- | :--- | :--- |
-| `MACAddress` | `string` | `read_only` | - | `"02:00:00:00:04:03"` |
+| `MACAddress` | `string` | `read_only` | - | `"02:00:00:00:04:04"` |
 | `SignalStrength` | `int32` | `read_only` | range/len: `-200..0` | `-92` |
 | `TimeStamp` | `date_time` | `read_only` | - | `"2026-10-28T01:10:11Z"` |
 
@@ -5729,7 +5729,7 @@ Below are the complete parameter dictionaries (including data types, read/write 
 | :--- | :--- | :--- | :--- | :--- |
 | `Alias` | `string` | read-write | - | `"cpe-1"` |
 | `Tag` | `uint16` | read-write | - | `1` |
-| `Value` | `string` | read-write | - | `"02000000041600000100"` |
+| `Value` | `string` | read-write | - | `"02000000041700000100"` |
 
 #### `NeMo.Intf.<IntfKey>.ReqOption` (Instances seen: `6`, Example: `NeMo.Intf.dhcp_t.ReqOption`)
 | Parameter Name | Type | Attributes | Validator / Allowed Values | Live Value |

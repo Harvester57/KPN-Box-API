@@ -169,7 +169,7 @@ func (b *fakeBox) serveAnonymous(w http.ResponseWriter, rec recordedRequest) {
 	case "NMC:getWANStatus":
 		io.WriteString(w, `{"status":true,"data":{"LinkState":"up","ConnectionState":"Connected","IPAddress":"203.0.113.7"}}`)
 	case "NMC.Devices:findSSW":
-		io.WriteString(w, `{"status":["02:00:00:00:04:14"]}`)
+		io.WriteString(w, `{"status":["02:00:00:00:04:15"]}`)
 	default:
 		fmt.Fprintf(w, `{"status":null,"errors":[{"error":13,"description":"Permission denied","info":%q}]}`, rec.Service)
 	}

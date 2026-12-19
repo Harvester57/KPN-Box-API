@@ -51,8 +51,8 @@ func TestWifiView(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	ext := []ExtenderView{{MAC: "02:00:00:00:02:00", Name: "SW1-000200", Model: "SuperWifi 1", IP: "192.168.2.23"}}
-	v := newWifiView(d, ext, "")
+	ext := []ExtenderView{{MAC: "02:00:00:00:02:00", Name: "SW1-000200", Model: "SuperWifi 1", IP: "192.168.2.23", productClass: "WE410443B-99s"}}
+	v := newWifiView(d, "F5359s", ext, "")
 
 	if len(v.Warnings) != 0 {
 		t.Fatalf("warnings %v", v.Warnings)
@@ -116,5 +116,48 @@ func TestSecurityView(t *testing.T) {
 	}
 	if len(v.Pinholes) != 1 {
 		t.Errorf("pinholes = %+v", v.Pinholes)
+	}
+}
+
+func TestWifiViewLEDCapabilityGating(t *testing.T) {
+	d, err := kpnbox.FetchWifi(context.Background(), loadM3(t), []string{"02:00:00:00:02:00"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	ext := []ExtenderView{{MAC: "02:00:00:00:02:00", Name: "SW1-000200", Model: "SuperWifi 1", productClass: "WE410443B-99s"}}
+
+	// Box 12 exposes GatewayLED when WifiGreen is present.
+	v12 := newWifiView(d, "F5359s", ext, "")
+	if v12.GatewayLED != 255 {
+		t.Errorf("Box 12 GatewayLED = %d, want 255", v12.GatewayLED)
+	}
+
+	// Box 14 and unknown models keep GatewayLED == -1 even if WifiGreen is present.
+	for _, pc := range []string{"BoxV14", "H369As", ""} {
+		v := newWifiView(d, pc, ext, "")
+		if v.GatewayLED != -1 {
+			t.Errorf("ProductClass %q GatewayLED = %d, want -1", pc, v.GatewayLED)
+		}
+	}
+
+	// Extender with verified ProductClass (WE410443B-99s) via x.Info.ProductClass and via t1.productClass fallback.
+	x := d.Extenders[0]
+	ev1 := extenderDetailView(x, ext[0], d.At)
+	if ev1.LED != 255 {
+		t.Errorf("WE410443B-99s LED = %d, want 255", ev1.LED)
+	}
+	xFallback := x
+	xFallback.Info.ProductClass = ""
+	evFallback := extenderDetailView(xFallback, ext[0], d.At)
+	if evFallback.LED != 255 {
+		t.Errorf("fallback WE410443B-99s LED = %d, want 255", evFallback.LED)
+	}
+
+	// Unverified extender (SuperWifi 2) keeps LED == -1 even when DimPin key is present.
+	xSW2 := x
+	xSW2.Info.ProductClass = "WE620242s"
+	evSW2 := extenderDetailView(xSW2, ExtenderView{MAC: x.MAC, productClass: "WE620242s"}, d.At)
+	if evSW2.LED != -1 {
+		t.Errorf("WE620242s LED = %d, want -1", evSW2.LED)
 	}
 }

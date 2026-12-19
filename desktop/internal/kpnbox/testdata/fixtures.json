@@ -140,7 +140,7 @@
       "Master": "02:00:00:00:02:00",
       "VendorClassID": "",
       "UserClassID": "",
-      "ClientID": "02:00:00:00:04:04:00",
+      "ClientID": "02:00:00:00:04:05:00",
       "SerialNumber": "SN00000002",
       "ProductClass": "WE410443B-99s",
       "OUI": "44FE3B",
@@ -193,7 +193,7 @@
         }
       ],
       "Alternative": [
-        "02:00:00:00:04:05"
+        "02:00:00:00:04:06"
       ],
       "BDD": {
         "CloudVersion": "",
@@ -411,7 +411,7 @@
         "IPAddressSource": "DHCP",
         "VendorClassID": "",
         "UserClassID": "",
-        "ClientID": "02:00:00:00:04:06:01",
+        "ClientID": "02:00:00:00:04:07:01",
         "SerialNumber": "",
         "ProductClass": "",
         "OUI": "",
@@ -555,7 +555,7 @@
         "UniqueID": "urn:uuid:6ce6af66-9eff-4fc3-a143-1895ab1338eb",
         "VendorClassID": "IPTV_STB_ARRIS_VIP5202",
         "UserClassID": "",
-        "ClientID": "02:00:00:00:04:06:02",
+        "ClientID": "02:00:00:00:04:07:02",
         "SerialNumber": "",
         "ProductClass": "STB",
         "OUI": "00029B",
@@ -688,7 +688,7 @@
         "UniqueID": "urn:uuid:7ff9d022-a672-45ca-8093-5fec93660117",
         "VendorClassID": "PS5",
         "UserClassID": "",
-        "ClientID": "02:00:00:00:04:06:05",
+        "ClientID": "02:00:00:00:04:07:05",
         "SerialNumber": "",
         "ProductClass": "",
         "OUI": "",
@@ -932,7 +932,7 @@
         "UniqueID": "urn:uuid:5dcb8de2-2333-48a0-a0b7-81463692a6dd",
         "VendorClassID": "udhcp 1.31.1",
         "UserClassID": "",
-        "ClientID": "02:00:00:00:04:06:06",
+        "ClientID": "02:00:00:00:04:07:06",
         "SerialNumber": "",
         "ProductClass": "",
         "OUI": "",
@@ -1181,7 +1181,7 @@
         "IPAddressSource": "",
         "VendorClassID": "",
         "UserClassID": "",
-        "ClientID": "02:00:00:00:04:06:04",
+        "ClientID": "02:00:00:00:04:07:04",
         "SerialNumber": "",
         "ProductClass": "",
         "OUI": "",
@@ -1415,7 +1415,7 @@
         "UniqueID": "urn:uuid:aa921e01-d9ad-47be-8be5-08361a833c00",
         "VendorClassID": "",
         "UserClassID": "",
-        "ClientID": "02:00:00:00:04:04:00",
+        "ClientID": "02:00:00:00:04:05:00",
         "SerialNumber": "SN00000002",
         "ProductClass": "WE410443B-99s",
         "OUI": "44FE3B",
@@ -1459,8 +1459,8 @@
           }
         ],
         "Alternative": [
-          "02:00:00:00:04:07",
-          "02:00:00:00:04:05"
+          "02:00:00:00:04:08",
+          "02:00:00:00:04:06"
         ],
         "BDD": {
           "CloudVersion": "",
@@ -1653,8 +1653,8 @@
   "DHCPv4.Server.Pool.default:getLeases": {
     "status": {
       "default": {
-        "02:00:00:00:04:06:01": {
-          "ClientID": "02:00:00:00:04:06:01",
+        "02:00:00:00:04:07:01": {
+          "ClientID": "02:00:00:00:04:07:01",
           "IPAddress": "192.168.2.1",
           "MACAddress": "02:00:00:00:03:01",
           "LeaseTimeRemaining": -1349588,
@@ -1678,8 +1678,8 @@
           "RequestOptionList": "",
           "OptionNumberOfEntries": 0
         },
-        "02:00:00:00:04:04:00": {
-          "ClientID": "02:00:00:00:04:04:00",
+        "02:00:00:00:04:05:00": {
+          "ClientID": "02:00:00:00:04:05:00",
           "IPAddress": "192.168.2.23",
           "MACAddress": "02:00:00:00:02:00",
           "LeaseTimeRemaining": 7306,
@@ -1703,8 +1703,8 @@
           "RequestOptionList": "53,55,125,12",
           "OptionNumberOfEntries": 4
         },
-        "02:00:00:00:04:06:05": {
-          "ClientID": "02:00:00:00:04:06:05",
+        "02:00:00:00:04:07:05": {
+          "ClientID": "02:00:00:00:04:07:05",
           "IPAddress": "192.168.2.39",
           "MACAddress": "02:00:00:00:03:05",
           "LeaseTimeRemaining": 8920,
@@ -1728,10 +1728,10 @@
           "RequestOptionList": "53,50,54,55,61,60",
           "OptionNumberOfEntries": 6
         },
-        "02:00:00:00:04:08:01": {
-          "ClientID": "02:00:00:00:04:08:01",
+        "02:00:00:00:04:09:02": {
+          "ClientID": "02:00:00:00:04:09:02",
           "IPAddress": "192.168.2.5",
-          "MACAddress": "02:00:00:00:04:01",
+          "MACAddress": "02:00:00:00:04:02",
           "LeaseTimeRemaining": 12603,
           "LeaseTime": 14400,
           "Gateway": "255.255.255.255",
@@ -1753,8 +1753,8 @@
           "RequestOptionList": "53,61,55,12,125",
           "OptionNumberOfEntries": 5
         },
-        "02:00:00:00:04:06:02": {
-          "ClientID": "02:00:00:00:04:06:02",
+        "02:00:00:00:04:07:02": {
+          "ClientID": "02:00:00:00:04:07:02",
           "IPAddress": "192.168.2.2",
           "MACAddress": "02:00:00:00:03:02",
           "LeaseTimeRemaining": 8387,
@@ -1778,10 +1778,10 @@
           "RequestOptionList": "53,57,55,60,12,125",
           "OptionNumberOfEntries": 6
         },
-        "02:00:00:00:04:08:02": {
-          "ClientID": "02:00:00:00:04:08:02",
+        "02:00:00:00:04:09:03": {
+          "ClientID": "02:00:00:00:04:09:03",
           "IPAddress": "192.168.2.3",
-          "MACAddress": "02:00:00:00:04:02",
+          "MACAddress": "02:00:00:00:04:03",
           "LeaseTimeRemaining": 8388,
           "LeaseTime": 14400,
           "Gateway": "255.255.255.255",
@@ -1803,8 +1803,8 @@
           "RequestOptionList": "53,61,55,12,125",
           "OptionNumberOfEntries": 5
         },
-        "02:00:00:00:04:06:03": {
-          "ClientID": "02:00:00:00:04:06:03",
+        "02:00:00:00:04:07:03": {
+          "ClientID": "02:00:00:00:04:07:03",
           "IPAddress": "192.168.2.6",
           "MACAddress": "02:00:00:00:03:03",
           "LeaseTimeRemaining": 14085,
@@ -1828,8 +1828,8 @@
           "RequestOptionList": "53,57,55,60,12,125",
           "OptionNumberOfEntries": 6
         },
-        "02:00:00:00:04:06:07": {
-          "ClientID": "02:00:00:00:04:06:07",
+        "02:00:00:00:04:07:07": {
+          "ClientID": "02:00:00:00:04:07:07",
           "IPAddress": "192.168.2.4",
           "MACAddress": "02:00:00:00:03:07",
           "LeaseTimeRemaining": 10691,
@@ -1853,10 +1853,10 @@
           "RequestOptionList": "53,61,57,55,60",
           "OptionNumberOfEntries": 5
         },
-        "02:00:00:00:04:08:03": {
-          "ClientID": "02:00:00:00:04:08:03",
+        "02:00:00:00:04:09:04": {
+          "ClientID": "02:00:00:00:04:09:04",
           "IPAddress": "192.168.2.38",
-          "MACAddress": "02:00:00:00:04:03",
+          "MACAddress": "02:00:00:00:04:04",
           "LeaseTimeRemaining": 9113,
           "LeaseTime": 14400,
           "Gateway": "255.255.255.255",
@@ -1878,8 +1878,8 @@
           "RequestOptionList": "53,61,50,54,57,60,12,55",
           "OptionNumberOfEntries": 8
         },
-        "02:00:00:00:04:06:06": {
-          "ClientID": "02:00:00:00:04:06:06",
+        "02:00:00:00:04:07:06": {
+          "ClientID": "02:00:00:00:04:07:06",
           "IPAddress": "192.168.2.72",
           "MACAddress": "02:00:00:00:03:06",
           "LeaseTimeRemaining": 10172,
@@ -1916,7 +1916,7 @@
       {
         "IPAddress": "192.168.2.1",
         "MACAddress": "02:00:00:00:03:01",
-        "LeasePath": "DHCPv4.Server.Pool.default.Rule.default.Lease.02:00:00:00:04:06:01"
+        "LeasePath": "DHCPv4.Server.Pool.default.Rule.default.Lease.02:00:00:00:04:07:01"
       }
     ]
   }

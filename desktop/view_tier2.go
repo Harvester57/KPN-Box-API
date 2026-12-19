@@ -4,6 +4,7 @@ import (
 	"cmp"
 	"net/netip"
 	"slices"
+	"strconv"
 	"strings"
 	"time"
 
@@ -152,7 +153,22 @@ type StaticLeaseView struct {
 	Name string `json:"name"`
 }
 
-var ethPorts = map[string]string{"ETH0": "LAN 1", "ETH1": "LAN 2", "ETH2": "LAN 3", "ETH3": "LAN 4"}
+func lanPortLabel(intf string) string {
+	rest, ok := strings.CutPrefix(intf, "ETH")
+	if !ok || rest == "" {
+		return ""
+	}
+	for i := 0; i < len(rest); i++ {
+		if rest[i] < '0' || rest[i] > '9' {
+			return ""
+		}
+	}
+	n, err := strconv.Atoi(rest)
+	if err != nil || n < 0 {
+		return ""
+	}
+	return "LAN " + strconv.Itoa(n+1)
+}
 
 // newInventoryView reshapes an inventory. extenderPorts maps the gateway port
 // each extender hangs off (e.g. ETH1) to its model name.
@@ -214,7 +230,7 @@ func newInventoryView(inv kpnbox.Inventory, extenderPorts map[string]string, err
 		if model, ok := extenderPorts[d.Layer2Interface]; ok {
 			dv.Via, dv.ViaName = "extender", model
 		} else if dv.Medium == "ethernet" {
-			dv.Port = ethPorts[d.Layer2Interface]
+			dv.Port = lanPortLabel(d.Layer2Interface)
 		}
 		if d.Active && dv.Medium == "wifi" {
 			dv.Band = bandLabel(d.OperatingFrequencyBand)

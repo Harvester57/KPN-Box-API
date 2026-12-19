@@ -192,3 +192,56 @@ func (e onExtender) Call(ctx context.Context, service, method string, params any
 // OnExtender returns a Caller whose calls run on the SuperWifi extender with
 // the given MAC, through Devices.Device.<mac>.SSW:execAPI on the gateway.
 func OnExtender(s extenderCaller, mac string) Caller { return onExtender{s: s, mac: mac} }
+
+// WifiTargets lists discovered wireless interface names for write chains.
+type WifiTargets struct {
+	Radios    []string
+	MainVAPs  []string
+	GuestVAPs []string
+}
+
+// ExtractWifiTargets collects, deduplicates, and sorts radio, main VAP, and
+// guest VAP interface names deterministically.
+func ExtractWifiTargets(radios []Radio, mainVAPs, guestVAPs []VAP) WifiTargets {
+	var t WifiTargets
+	for _, r := range radios {
+		if name := strings.TrimSpace(r.Name); name != "" {
+			t.Radios = append(t.Radios, name)
+		}
+	}
+	for _, v := range mainVAPs {
+		if v.Kind() == "main" {
+			if name := strings.TrimSpace(v.Name); name != "" {
+				t.MainVAPs = append(t.MainVAPs, name)
+			}
+		}
+	}
+	for _, v := range guestVAPs {
+		if v.Kind() == "guest" {
+			if name := strings.TrimSpace(v.Name); name != "" {
+				t.GuestVAPs = append(t.GuestVAPs, name)
+			}
+		}
+	}
+	t.Radios = dedupSorted(t.Radios)
+	t.MainVAPs = dedupSorted(t.MainVAPs)
+	t.GuestVAPs = dedupSorted(t.GuestVAPs)
+	return t
+}
+
+func dedupSorted(in []string) []string {
+	if len(in) == 0 {
+		return nil
+	}
+	slices.Sort(in)
+	return slices.Compact(in)
+}
+
+// DefaultWifiTargets returns the standard Box 12 dual-band wireless target names.
+func DefaultWifiTargets() WifiTargets {
+	return WifiTargets{
+		Radios:    []string{"rad2g0", "rad5g0"},
+		MainVAPs:  []string{"vap2g0priv", "vap5g0priv"},
+		GuestVAPs: []string{"vap2g0guest", "vap5g0guest"},
+	}
+}

@@ -3,11 +3,15 @@ package kpnbox
 import (
 	"context"
 	"fmt"
+	"strings"
 	"time"
 )
 
-// WANInterface is the NeMo interface carrying the PPPoE WAN session.
+// WANInterface is the NeMo interface carrying the Ethernet PPPoE WAN session.
 const WANInterface = "ppp_vdata"
+
+// WANInterfaceDSL is the NeMo interface carrying the DSL/VDSL PPP WAN session.
+const WANInterfaceDSL = "ppp_vvdata"
 
 // Live is the fast authenticated poll: WAN byte counters and memory.
 type Live struct {
@@ -17,11 +21,20 @@ type Live struct {
 	MemoryErr error
 }
 
-// FetchLive runs the fast batch. The WAN counter call is authenticated-only,
-// so it doubles as the session check: its error, including ErrPermission for a
-// dead context, is returned. Memory is optional and reported separately.
+// FetchLive runs the fast batch on the default Ethernet WAN interface.
 func FetchLive(ctx context.Context, c Caller) (Live, error) {
-	stats, err := GetNetDevStats(ctx, c, WANInterface)
+	return FetchLiveFor(ctx, c, WANInterface)
+}
+
+// FetchLiveFor runs the fast batch against wanIntf (defaulting empty to WANInterface).
+// The WAN counter call is authenticated-only, so it doubles as the session check:
+// its error, including ErrPermission for a dead context, is returned. Memory is
+// optional and reported separately.
+func FetchLiveFor(ctx context.Context, c Caller, wanIntf string) (Live, error) {
+	if strings.TrimSpace(wanIntf) == "" {
+		wanIntf = WANInterface
+	}
+	stats, err := GetNetDevStats(ctx, c, wanIntf)
 	if err != nil {
 		return Live{}, err
 	}

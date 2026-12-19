@@ -34,13 +34,13 @@
       on
         ? {
             title: 'Turn on main Wi-Fi?',
-            body: [`${name} starts broadcasting again on both bands. On this box that takes about 30 seconds.`],
+            body: [`${name} starts broadcasting again on all bands. On this box that takes about 30 seconds.`],
             confirmLabel: 'Turn on',
           }
         : {
             title: 'Turn off main Wi-Fi?',
             body: [
-              `Every device on ${name} loses its connection, on both bands.`,
+              `Every device on ${name} loses its connection, on all bands.`,
               ...(mesh ? ["The SuperWifi copies the box's Wi-Fi settings, so its devices will probably drop too."] : []),
               'If this PC reaches the box over Wi-Fi, this app loses the box as well, and you need a network cable to turn Wi-Fi back on.',
             ],
@@ -188,9 +188,13 @@
           <span class="r-sub">brightness</span>
         </div>
         <div class="meter"><span style:width="{w.gatewayLed < 0 ? 0 : (w.gatewayLed / 255) * 100}%"></span></div>
-        <div class="picker">
-          <BrightnessPicker value={w.gatewayLed} busy={!!changes.busy['gateway-led']} label="Box light brightness" onpick={gatewayLight} />
-        </div>
+        {#if w.gatewayLed >= 0}
+          <div class="picker">
+            <BrightnessPicker value={w.gatewayLed} busy={!!changes.busy['gateway-led']} label="Box light brightness" onpick={gatewayLight} />
+          </div>
+        {:else}
+          <div class="hint">Not available on this model.</div>
+        {/if}
       </Card>
       {#if w.extra.length}
         <Card eyebrow="Optional" title="Extra networks">

@@ -1,7 +1,10 @@
 package main
 
 import (
+	"cmp"
 	"errors"
+	"maps"
+	"slices"
 	"strings"
 	"time"
 
@@ -60,20 +63,21 @@ type LEDView struct {
 
 // ExtenderView describes one paired SuperWifi extender.
 type ExtenderView struct {
-	MAC         string `json:"mac"`
-	Name        string `json:"name"`
-	Model       string `json:"model"`
-	Vendor      string `json:"vendor"`
-	Serial      string `json:"serial"`
-	Firmware    string `json:"firmware"`
-	IP          string `json:"ip"`
-	Online      bool   `json:"online"`
-	State       string `json:"state"`
-	Uplink      string `json:"uplink"`
-	Interface   string `json:"interface"`
-	Bands       string `json:"bands"`
-	PairedSince string `json:"pairedSince"`
-	LastCheck   string `json:"lastCheck"`
+	MAC          string `json:"mac"`
+	Name         string `json:"name"`
+	Model        string `json:"model"`
+	Vendor       string `json:"vendor"`
+	Serial       string `json:"serial"`
+	Firmware     string `json:"firmware"`
+	IP           string `json:"ip"`
+	Online       bool   `json:"online"`
+	State        string `json:"state"`
+	Uplink       string `json:"uplink"`
+	Interface    string `json:"interface"`
+	Bands        string `json:"bands"`
+	PairedSince  string `json:"pairedSince"`
+	LastCheck    string `json:"lastCheck"`
+	productClass string
 }
 
 func newTier1View(host string, t kpnbox.Tier1) Tier1View {
@@ -136,34 +140,37 @@ func newTier1View(host string, t kpnbox.Tier1) Tier1View {
 	}
 	for _, e := range t.Extenders {
 		v.Extenders = append(v.Extenders, ExtenderView{
-			MAC:         e.Key,
-			Name:        e.Name,
-			Model:       extenderModel(e),
-			Vendor:      e.SSW.Manufacturer,
-			Serial:      e.SerialNumber,
-			Firmware:    e.SSW.SoftwareVersion,
-			IP:          e.IPAddress,
-			Online:      e.Online(),
-			State:       e.SSW.State,
-			Uplink:      e.SSW.UplinkType,
-			Interface:   e.Layer2Interface,
-			Bands:       e.SSW.SupportedAPBands,
-			PairedSince: e.SSW.PairingTime,
-			LastCheck:   e.SSW.LastCheckTime,
+			MAC:          e.Key,
+			Name:         e.Name,
+			Model:        extenderModel(e),
+			Vendor:       e.SSW.Manufacturer,
+			Serial:       e.SerialNumber,
+			Firmware:     e.SSW.SoftwareVersion,
+			IP:           e.IPAddress,
+			Online:       e.Online(),
+			State:        e.SSW.State,
+			Uplink:       e.SSW.UplinkType,
+			Interface:    e.Layer2Interface,
+			Bands:        e.SSW.SupportedAPBands,
+			PairedSince:  e.SSW.PairingTime,
+			LastCheck:    e.SSW.LastCheckTime,
+			productClass: cmp.Or(e.ProductClass, e.SSW.ModelName),
 		})
 	}
 	return v
 }
 
 func gatewayName(productClass string) (name, vendor string) {
-	switch strings.ToUpper(productClass) {
-	case "F5359S":
-		return "KPN Box 12", "Sagemcom"
+	if m, ok := kpnbox.LookupModel(productClass); ok {
+		return m.Name, m.Vendor
 	}
 	return "KPN Box", ""
 }
 
 func extenderModel(e kpnbox.ExtenderDevice) string {
+	if m, ok := kpnbox.LookupModel(cmp.Or(e.ProductClass, e.SSW.ModelName)); ok {
+		return m.Name
+	}
 	switch {
 	case strings.HasPrefix(e.Name, "SW1-"):
 		return "SuperWifi 1"
@@ -180,23 +187,29 @@ var ledOrder = []struct{ key, label string }{
 	{"Power", "Power"},
 	{"Internet", "Internet"},
 	{"Wifi", "Wi-Fi"},
+	{"Wireless", "Wi-Fi"},
 	{"Tv", "TV"},
 	{"Phone", "Phone"},
+	{"Service", "Services"},
 }
 
-var ledColorSuffixes = []string{"Green", "Red", "Orange", "Amber", "Blue", "White"}
+var ledColorSuffixes = []string{"Green", "Red", "Orange", "Amber", "Yellow", "Blue", "White", "Purple"}
 
 func ledViews(leds map[string]kpnbox.LED) []LEDView {
 	groups := map[string][]kpnbox.LED{}
-	for name, led := range leds {
+	for _, name := range slices.Sorted(maps.Keys(leds)) {
 		base := name
 		for _, s := range ledColorSuffixes {
-			if strings.HasSuffix(name, s) {
-				base = strings.TrimSuffix(name, s)
+			if trimmed, ok := strings.CutSuffix(name, "_"+s); ok && trimmed != "" {
+				base = trimmed
+				break
+			}
+			if trimmed, ok := strings.CutSuffix(name, s); ok && trimmed != "" {
+				base = trimmed
 				break
 			}
 		}
-		groups[base] = append(groups[base], led)
+		groups[base] = append(groups[base], leds[name])
 	}
 	out := []LEDView{}
 	seen := map[string]bool{}
@@ -222,7 +235,7 @@ func ledViews(leds map[string]kpnbox.LED) []LEDView {
 	for _, o := range ledOrder {
 		emit(o.key, o.label)
 	}
-	for key := range groups {
+	for _, key := range slices.Sorted(maps.Keys(groups)) {
 		if !seen[key] {
 			emit(key, key)
 		}
@@ -231,9 +244,9 @@ func ledViews(leds map[string]kpnbox.LED) []LEDView {
 }
 
 func ledColor(c string) string {
-	for _, name := range []string{"green", "red", "orange", "amber", "blue", "white"} {
+	for _, name := range []string{"green", "red", "orange", "amber", "yellow", "blue", "white", "purple"} {
 		if strings.Contains(c, name) {
-			if name == "orange" {
+			if name == "orange" || name == "yellow" {
 				return "amber"
 			}
 			return name

@@ -126,10 +126,10 @@
     {#if t?.gateway.vendor}
       <div class="subtitle">{t.gateway.vendor} {t.gateway.productClass}</div>
     {/if}
-    {#if t && t.leds.length > 0}
-      <LedPanel leds={t.leds} />
-    {:else}
+    {#if !t}
       <Skeleton h="62px" r="12px" />
+    {:else if t.leds.length > 0}
+      <LedPanel leds={t.leds} />
     {/if}
     <dl class="kvs">
       <KV label="Firmware" value={t?.gateway.firmware} mono />

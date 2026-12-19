@@ -39,6 +39,7 @@
   --led-amber: #ffbf3c;
   --led-blue: #58a6ff;
   --led-white: #f4f7fb;
+  --led-purple: #b87dff;
   --led-off: #2a313c;
 
   --radius-lg: 18px;
@@ -87,6 +88,7 @@
   --rx: #10a866;
   --tx: #5b6cf0;
 
+  --led-purple: #8b5cf6;
   --led-off: #d4d9e1;
 
   --shadow-card: 0 1px 2px rgba(16, 24, 40, 0.05), 0 8px 24px -14px rgba(16, 24, 40, 0.18);

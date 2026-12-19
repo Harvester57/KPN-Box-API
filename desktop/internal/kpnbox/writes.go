@@ -4,7 +4,9 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"strings"
 	"time"
+	"unicode"
 
 	"kpnbox-desktop/internal/sysbus"
 )
@@ -33,22 +35,39 @@ func checkBrightness(b int) error {
 	return nil
 }
 
-// SetWifiLED sets the gateway's Wi-Fi LED brightness, as the WebUI's
-// setLedBrightness does (LEDs.LED.WifiGreen).
-func SetWifiLED(ctx context.Context, c Caller, brightness int) error {
+func checkLEDKey(ledKey string) error {
+	if ledKey == "" || strings.Contains(ledKey, ".") || strings.IndexFunc(ledKey, unicode.IsSpace) >= 0 {
+		return fmt.Errorf("invalid LED key %q", ledKey)
+	}
+	return nil
+}
+
+// SetLED sets the brightness of a named LED object (LEDs.LED.<ledKey>:set).
+func SetLED(ctx context.Context, c Caller, ledKey string, brightness int) error {
+	if err := checkLEDKey(ledKey); err != nil {
+		return err
+	}
 	if err := checkBrightness(brightness); err != nil {
 		return err
 	}
-	return write(ctx, c, "LEDs.LED.WifiGreen", "set", map[string]any{"Brightness": brightness})
+	return write(ctx, c, "LEDs.LED."+ledKey, "set", map[string]any{"Brightness": brightness})
+}
+
+// SetExtenderLEDKey sets a named LED's brightness on an extender through execAPI.
+func SetExtenderLEDKey(ctx context.Context, s SessionCaller, mac, ledKey string, brightness int) error {
+	return SetLED(ctx, OnExtender(s, mac), ledKey, brightness)
+}
+
+// SetWifiLED sets the gateway's Wi-Fi LED brightness, as the WebUI's
+// setLedBrightness does (LEDs.LED.WifiGreen).
+func SetWifiLED(ctx context.Context, c Caller, brightness int) error {
+	return SetLED(ctx, c, "WifiGreen", brightness)
 }
 
 // SetExtenderLED sets a SuperWifi 1's LED brightness through execAPI, as the
 // WebUI's setSw1SswLed does (LEDs.LED.DimPin).
 func SetExtenderLED(ctx context.Context, s SessionCaller, mac string, brightness int) error {
-	if err := checkBrightness(brightness); err != nil {
-		return err
-	}
-	return write(ctx, OnExtender(s, mac), "LEDs.LED.DimPin", "set", map[string]any{"Brightness": brightness})
+	return SetExtenderLEDKey(ctx, s, mac, "DimPin", brightness)
 }
 
 // SetRespondToPing sets whether the box answers pings from the internet.
@@ -71,37 +90,81 @@ func EnablePortForward(ctx context.Context, c Caller, id string, on bool) error 
 	return write(ctx, c, "Firewall", "enablePortForwarding", map[string]any{"id": id, "origin": "webui", "enable": on})
 }
 
-// SetGuestWifi switches both guest networks, as the WebUI's setGuestWiFiStatus does.
+// SetGuestWifi switches both default guest networks, as the WebUI's setGuestWiFiStatus does.
 func SetGuestWifi(ctx context.Context, c Caller, on bool) error {
+	return SetGuestWifiTargets(ctx, c, on, DefaultWifiTargets().GuestVAPs)
+}
+
+// SetGuestWifiTargets switches the given guest VAPs in a single setWLANConfig call.
+// It fails closed when guestVAPs is empty or contains invalid names.
+func SetGuestWifiTargets(ctx context.Context, c Caller, on bool, guestVAPs []string) error {
+	if len(guestVAPs) == 0 {
+		return errors.New("no guest Wi-Fi VAP targets provided")
+	}
 	vap := map[string]any{"Enable": on, "PersistentEnable": on, "Status": on}
+	penable := make(map[string]any, len(guestVAPs))
+	for _, v := range guestVAPs {
+		if err := checkTargetName("guest VAP", v); err != nil {
+			return err
+		}
+		penable[v] = vap
+	}
 	return write(ctx, c, "NeMo.Intf.lan", "setWLANConfig", map[string]any{
-		"mibs": map[string]any{"penable": map[string]any{"vap5g0guest": vap, "vap2g0guest": vap}},
+		"mibs": map[string]any{"penable": penable},
 	})
 }
 
-// SetMainWifi follows the WebUI's setOverAllWifiStatus chain: NMC.Wifi, then
-// both radios, then (when switching on) the main networks' persistent enable.
-// It stops at the first failed step, so a half-applied change is reported.
+func checkTargetName(kind, name string) error {
+	if name == "" || strings.Contains(name, ".") || strings.IndexFunc(name, unicode.IsSpace) >= 0 {
+		return fmt.Errorf("invalid %s target %q", kind, name)
+	}
+	return nil
+}
+
+// SetMainWifi follows the WebUI's setOverAllWifiStatus chain on the default
+// Box 12 dual-band targets: NMC.Wifi, then both radios, then (when switching on)
+// the main networks' persistent enable.
 func SetMainWifi(ctx context.Context, c Caller, on bool) error {
-	steps := []struct {
-		service string
-		params  map[string]any
-	}{
-		{"NMC.Wifi", map[string]any{"Enable": on}},
-		{"NeMo.Intf.rad2g0", map[string]any{"Enable": on}},
-		{"NeMo.Intf.rad5g0", map[string]any{"Enable": on}},
+	t := DefaultWifiTargets()
+	return SetMainWifiTargets(ctx, c, on, t.Radios, t.MainVAPs)
+}
+
+// SetMainWifiTargets runs the setOverAllWifiStatus chain across the provided
+// radio and main VAP interface names. It fails closed when radios is empty or
+// when switching on without any mainVAPs, and stops at the first failed step.
+func SetMainWifiTargets(ctx context.Context, c Caller, on bool, radios, mainVAPs []string) error {
+	if len(radios) == 0 {
+		return errors.New("no Wi-Fi radio targets provided")
+	}
+	if on && len(mainVAPs) == 0 {
+		return errors.New("no main Wi-Fi VAP targets provided")
+	}
+	for _, r := range radios {
+		if err := checkTargetName("radio", r); err != nil {
+			return err
+		}
 	}
 	if on {
-		steps = append(steps,
-			struct {
-				service string
-				params  map[string]any
-			}{"NeMo.Intf.vap2g0priv", map[string]any{"PersistentEnable": true}},
-			struct {
-				service string
-				params  map[string]any
-			}{"NeMo.Intf.vap5g0priv", map[string]any{"PersistentEnable": true}},
-		)
+		for _, v := range mainVAPs {
+			if err := checkTargetName("main VAP", v); err != nil {
+				return err
+			}
+		}
+	}
+
+	type step struct {
+		service string
+		params  map[string]any
+	}
+	steps := make([]step, 0, 1+len(radios)+len(mainVAPs))
+	steps = append(steps, step{"NMC.Wifi", map[string]any{"Enable": on}})
+	for _, r := range radios {
+		steps = append(steps, step{"NeMo.Intf." + r, map[string]any{"Enable": on}})
+	}
+	if on {
+		for _, v := range mainVAPs {
+			steps = append(steps, step{"NeMo.Intf." + v, map[string]any{"PersistentEnable": true}})
+		}
 	}
 	for i, s := range steps {
 		if err := write(ctx, c, s.service, "set", s.params); err != nil {

@@ -27,12 +27,13 @@ By combining recursive PCB REST introspection (`GET /ws/<ObjectPath>`) with `sah
 
 | Document | Description |
 | :--- | :--- |
-| [**`docs/01-architecture-and-transport.md`**](./docs/01-architecture-and-transport.md) | `mod_sah_ws` HTTP/JSON-RPC transport protocol, `Content-Type` envelopes (`sah-ws-1..4`), `X-Sah-Login` / `X-Sah-Logout` session lifecycle, `GET /ws/<Path>` recursive PCB introspection vs `POST /ws` JSON-RPC, and error codes |
+| [**`docs/01-architecture-and-transport.md`**](./docs/01-architecture-and-transport.md) | `mod_sah_ws` HTTP/JSON-RPC transport protocol, `Content-Type` envelopes (`sah-ws-1..4`), `X-Sah-Login` / `X-Sah-Logout` session lifecycle, 4 response envelope shapes, `aiohttp` raw-IP cookie handling, and error codes |
 | [**`docs/02-unauthenticated-capabilities.md`**](./docs/02-unauthenticated-capabilities.md) | Full analysis of all 27 PCB objects, 89 parameters, and 16+ JSON-RPC methods reachable **without credentials** (`NMC:getWANStatus`, `NMC.Devices:findSSW`, `NMC.Devices:getDevice`, `LEDs`, `MSS`), plus the 56-service ACL comparison matrix |
 | [**`docs/03-authenticated-api-reference.md`**](./docs/03-authenticated-api-reference.md) | Complete reference of all 34+ accessible root services and every RPC method signature (`name`, return type, argument names, argument types, and mandatory flags) |
 | [**`docs/04-data-structures-and-field-dictionary.md`**](./docs/04-data-structures-and-field-dictionary.md) | Exhaustive field-by-field and value-by-value dictionary for all `673` canonical PCB object schemas, all `45` `NeMo.MIB` models, and `getNetDevStats` 64-bit interface counters |
-| [**`docs/05-superwifi-extender-proxy-api.md`**](./docs/05-superwifi-extender-proxy-api.md) | How the KPN Box 12 proxies `sysbus` JSON-RPC calls over MQTT to paired KPN SuperWifi extenders via `Devices.Device.<MAC>.SSW:execAPI` |
+| [**`docs/05-superwifi-extender-proxy-api.md`**](./docs/05-superwifi-extender-proxy-api.md) | How the KPN Box 12 proxies `sysbus` JSON-RPC calls over MQTT to paired KPN SuperWifi extenders via `Devices.Device.<MAC>.SSW:execAPI` (including `DeviceInfo.MemoryStatus:get` and `LEDs.LED:get`) |
 | [**`docs/06-homeassistant-integration-blueprint.md`**](./docs/06-homeassistant-integration-blueprint.md) | Complete architectural blueprint and entity mapping for the Home Assistant custom integration (`custom_components/kpn_box`) using Two-Tier Hybrid Polling |
+| [**`docs/07-homeassistant-api-library-plan.md`**](./docs/07-homeassistant-api-library-plan.md) | Comprehensive engineering plan for the standalone async Python library (`aiokpnbox`) aligned with Home Assistant's API Library guidelines, Bronze-to-Platinum Quality Scale rules, `/python-patterns`, `/python-testing`, and `/error-handling` |
 
 ---
 
@@ -42,7 +43,9 @@ By combining recursive PCB REST introspection (`GET /ws/<ObjectPath>`) with `sah
 
 ├── AGENTS.md                                       # Operational guide for AI agents working in this repo
 ├── README.md                                       # Repository index & quickstart
-├── docs\                                           # Comprehensive technical documentation (01..06)
+├── TASKS.md                                        # Active task tracker
+├── BACKLOG.md                                      # Completed work & research log
+├── docs\                                           # Comprehensive technical documentation (01..07)
 ├── schemas\                                        # Programmatically extracted JSON schemas
 │   ├── sysbus-pcb-complete-schema.json             # All 4,973 PCB objects, 31,362 params, 8,238 functions
 │   ├── unauthenticated-vs-authenticated-matrix.json# Anonymous vs admin ACL comparison matrix
@@ -71,8 +74,8 @@ python tools/kpn_cli.py --unauth --service NMC --method getWANStatus
 # 2. Discover paired SuperWifi extenders WITHOUT authentication:
 python tools/kpn_cli.py --unauth --service NMC.Devices --method findSSW
 
-# 3. Introspect system RAM usage (`DeviceInfo.MemoryStatus`) with automatic login & logout:
-python tools/kpn_cli.py "--password=<ADMIN_PASSWORD>" --introspect DeviceInfo.MemoryStatus
+# 3. Query system RAM usage (`DeviceInfo.MemoryStatus:get`) with automatic login & logout:
+python tools/kpn_cli.py "--password=<ADMIN_PASSWORD>" --service DeviceInfo.MemoryStatus --method get
 
 # 4. Query WAN PPPoE 64-bit byte/packet counters (`NeMo.Intf.ppp_vdata:getNetDevStats`):
 python tools/kpn_cli.py "--password=<ADMIN_PASSWORD>" --service NeMo.Intf.ppp_vdata --method getNetDevStats

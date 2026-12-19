@@ -139,3 +139,33 @@ func TestBatchesSurfaceDeadSessionOnly(t *testing.T) {
 		t.Fatalf("live = %+v, err %v", live, err)
 	}
 }
+
+func TestFetchLiveForDSLAndDefault(t *testing.T) {
+	fc := newFixtureCaller(t, "")
+	fc.fx["NeMo.Intf.ppp_vvdata:getNetDevStats"] = fc.fx["NeMo.Intf.ppp_vdata:getNetDevStats"]
+
+	liveDSL, err := FetchLiveFor(context.Background(), fc, WANInterfaceDSL)
+	if err != nil || liveDSL.WAN.RxBytes == 0 || liveDSL.MemoryErr != nil || liveDSL.Memory.Total == 0 {
+		t.Fatalf("FetchLiveFor(ppp_vvdata) = %+v, err %v", liveDSL, err)
+	}
+	if fc.calls[0] != "NeMo.Intf.ppp_vvdata:getNetDevStats" {
+		t.Fatalf("first call = %q, want NeMo.Intf.ppp_vvdata:getNetDevStats", fc.calls[0])
+	}
+
+	// Empty wanIntf defaults to ppp_vdata.
+	fc.calls = nil
+	liveDefault, err := FetchLiveFor(context.Background(), fc, "")
+	if err != nil || liveDefault.WAN.RxBytes == 0 {
+		t.Fatalf("FetchLiveFor(\"\") = %+v, err %v", liveDefault, err)
+	}
+	if fc.calls[0] != "NeMo.Intf.ppp_vdata:getNetDevStats" {
+		t.Fatalf("default first call = %q, want NeMo.Intf.ppp_vdata:getNetDevStats", fc.calls[0])
+	}
+
+	// Permission error on ppp_vvdata propagates as ErrPermission.
+	fcErr := newFixtureCaller(t, "anonymous")
+	fcErr.fx["NeMo.Intf.ppp_vvdata:getNetDevStats#anonymous"] = []byte(`{"status":null,"errors":[{"error":13,"description":"Permission denied","info":"NeMo"}]}`)
+	if _, err := FetchLiveFor(context.Background(), fcErr, WANInterfaceDSL); !errors.Is(err, sysbus.ErrPermission) {
+		t.Fatalf("err = %v, want ErrPermission", err)
+	}
+}

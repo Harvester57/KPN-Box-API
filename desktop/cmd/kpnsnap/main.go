@@ -1,9 +1,11 @@
-// Command kpnsnap takes a read-only snapshot of the calls the Wi-Fi, mesh and
-// Security pages use, in one admin session, with the password the desktop app
-// saved in Windows Credential Manager. Every value under a secret-looking key
-// (Wi-Fi passphrases, PSKs, WPS, PINs, RADIUS) is replaced before anything is
-// written, and the tool refuses to write if any removed value still appears
-// in the output. Only get* methods are allowed, including inside execAPI.
+// Command kpnsnap takes a read-only snapshot of the unauthenticated and
+// authenticated calls the app uses, in one admin session, with the password
+// saved in Windows Credential Manager (or an environment variable fallback).
+// Every value under a secret-looking key (Wi-Fi passphrases, PSKs, WPS, PINs,
+// RADIUS) is replaced before anything is written, optionally anonymized with
+// -anonymize, and the tool refuses to write if any removed value still appears
+// in the output. Only get* and findSSW methods are allowed, including inside
+// execAPI.
 //
 //	go run ./cmd/kpnsnap -out snapshot.json
 package main
@@ -15,10 +17,10 @@ import (
 	"flag"
 	"fmt"
 	"os"
+	"sort"
 	"strings"
 	"time"
 
-	"kpnbox-desktop/internal/kpnbox"
 	"kpnbox-desktop/internal/secrets"
 	"kpnbox-desktop/internal/sysbus"
 )
@@ -27,18 +29,41 @@ type call struct {
 	Service, Method string
 	Params          any
 	Extender        bool // run through Devices.Device.<mac>.SSW:execAPI
+	Unauth          bool // run unauthenticated via client.Call
 }
 
 func (c call) key() string {
 	p, _ := json.Marshal(c.Params)
 	prefix := ""
-	if c.Extender {
+	if c.Unauth {
+		prefix = "unauth:"
+	} else if c.Extender {
 		prefix = "ext:"
 	}
 	return fmt.Sprintf("%s%s:%s(%s)", prefix, c.Service, c.Method, p)
 }
 
+func isReadOnlyMethod(method string) bool {
+	return strings.HasPrefix(method, "get") || method == "findSSW"
+}
+
+var unauthCalls = []call{
+	{Service: "DeviceInfo", Method: "get", Params: map[string]any{}, Unauth: true},
+	{Service: "NMC", Method: "getWANStatus", Params: map[string]any{}, Unauth: true},
+	{Service: "LEDs.LED", Method: "get", Params: map[string]any{}, Unauth: true},
+	{Service: "NMC.Devices", Method: "findSSW", Params: map[string]any{}, Unauth: true},
+}
+
 var calls = []call{
+	{Service: "DeviceInfo", Method: "get", Params: map[string]any{}},
+	{Service: "DeviceInfo.MemoryStatus", Method: "get", Params: map[string]any{}},
+	{Service: "NeMo.Intf.ppp_vdata", Method: "getNetDevStats", Params: map[string]any{}},
+	{Service: "NeMo.Intf.ppp_vvdata", Method: "getNetDevStats", Params: map[string]any{}},
+	{Service: "NeMo.Intf.lan", Method: "getMIBs", Params: map[string]any{"mibs": "base"}},
+	{Service: "DHCPv4.Server.Pool.default", Method: "getLeases", Params: map[string]any{}},
+	{Service: "DHCPv4.Server.Pool.guest", Method: "getLeases", Params: map[string]any{}},
+	{Service: "DHCPv4.Server.Pool.default", Method: "getStaticLeases", Params: map[string]any{}},
+	{Service: "Devices", Method: "get", Params: map[string]any{"expression": "not interface and not self and not voice"}},
 	{Service: "NMC.Wifi", Method: "get", Params: map[string]any{}},
 	{Service: "NMC.Guest", Method: "get", Params: map[string]any{}},
 	{Service: "WLanManager.AccessPoint", Method: "get", Params: map[string]any{}},
@@ -77,16 +102,23 @@ type entry struct {
 func main() {
 	host := flag.String("host", sysbus.DefaultHost, "box address")
 	out := flag.String("out", "kpnsnap.json", "output file")
+	anonymize := flag.Bool("anonymize", false, "anonymize MACs, public IPs, and identifying labels")
+	passwordEnv := flag.String("password-env", "KPNBOX_PASSWORD", "env var fallback when no password is in keyring")
 	flag.Parse()
-	if err := run(*host, *out); err != nil {
+	if err := run(*host, *out, *anonymize, *passwordEnv); err != nil {
 		fmt.Fprintln(os.Stderr, "kpnsnap:", err)
 		os.Exit(1)
 	}
 }
 
-func run(host, out string) error {
+func run(host, out string, anonymize bool, passwordEnv string) error {
+	for _, c := range unauthCalls {
+		if !isReadOnlyMethod(c.Method) {
+			return fmt.Errorf("refusing non-read call %s", c.key())
+		}
+	}
 	for _, c := range calls {
-		if !strings.HasPrefix(c.Method, "get") {
+		if !isReadOnlyMethod(c.Method) {
 			return fmt.Errorf("refusing non-read call %s", c.key())
 		}
 	}
@@ -96,9 +128,19 @@ func run(host, out string) error {
 	}
 	store := secrets.NewKeyring(sysbus.DefaultUsername, client.BaseURL())
 	pw, err := store.Get()
-	if errors.Is(err, secrets.ErrNotFound) {
-		return fmt.Errorf("no saved password for %s", store.Account())
-	} else if err != nil {
+	if err != nil && passwordEnv != "" {
+		if envPW := os.Getenv(passwordEnv); envPW != "" {
+			pw = envPW
+			err = nil
+		}
+	}
+	if err != nil {
+		if errors.Is(err, secrets.ErrNotFound) {
+			if passwordEnv != "" {
+				return fmt.Errorf("no saved password for %s (and %s is unset)", store.Account(), passwordEnv)
+			}
+			return fmt.Errorf("no saved password for %s", store.Account())
+		}
 		return err
 	}
 	creds := func(context.Context) (sysbus.Credentials, error) {
@@ -108,46 +150,47 @@ func run(host, out string) error {
 
 	ctx, cancel := context.WithTimeout(context.Background(), 60*time.Second)
 	defer cancel()
-	exts, err := kpnbox.FindExtenders(ctx, client)
-	if err != nil {
-		return fmt.Errorf("findSSW: %w", err)
-	}
+
 	snap := map[string]entry{}
-	var removed []removedValue
+	var exts []string
+	for _, c := range unauthCalls {
+		if err := execCall(snap, c, func() (sysbus.Result, error) {
+			res, err := client.Call(ctx, c.Service, c.Method, c.Params)
+			if err == nil && c.Service == "NMC.Devices" && c.Method == "findSSW" {
+				_ = res.Decode(&exts)
+			}
+			return res, err
+		}); err != nil {
+			return err
+		}
+	}
+	if len(exts) > 0 {
+		devCall := call{
+			Service: "NMC.Devices",
+			Method:  "getDevice",
+			Params:  map[string]any{"macaddress": exts[0]},
+			Unauth:  true,
+		}
+		if err := execCall(snap, devCall, func() (sysbus.Result, error) {
+			return client.Call(ctx, devCall.Service, devCall.Method, devCall.Params)
+		}); err != nil {
+			return err
+		}
+	}
+
 	err = m.WithSession(ctx, func(ctx context.Context, s *sysbus.Session) error {
 		for _, c := range calls {
 			if c.Extender && len(exts) == 0 {
 				continue
 			}
-			start := time.Now()
-			var res sysbus.Result
-			var err error
-			if c.Extender {
-				res, err = s.CallExtender(ctx, exts[0], c.Service, c.Method, c.Params)
-			} else {
-				res, err = s.Call(ctx, c.Service, c.Method, c.Params)
-			}
-			e := entry{Millis: time.Since(start).Milliseconds()}
-			if err != nil {
-				e.Error = err.Error()
-				var rpc *sysbus.RPCError
-				if errors.As(err, &rpc) {
-					e.Code = rpc.Code
+			if err := execCall(snap, c, func() (sysbus.Result, error) {
+				if c.Extender {
+					return s.CallExtender(ctx, exts[0], c.Service, c.Method, c.Params)
 				}
+				return s.Call(ctx, c.Service, c.Method, c.Params)
+			}); err != nil {
+				return err
 			}
-			for _, f := range []*json.RawMessage{&res.Status, &res.Data} {
-				if len(*f) == 0 {
-					continue
-				}
-				clean, gone, rerr := redact(*f)
-				if rerr != nil {
-					*f = nil // not JSON we understand: drop rather than risk a leak
-					continue
-				}
-				*f, removed = clean, append(removed, gone...)
-			}
-			e.Status, e.Data = res.Status, res.Data
-			snap[c.key()] = e
 		}
 		return nil // per-call errors are recorded, never retried
 	})
@@ -155,26 +198,107 @@ func run(host, out string) error {
 		return err
 	}
 
-	b, err := json.MarshalIndent(snap, "", "  ")
+	b, redactedCount, err := finalizeSnapshot(snap, anonymize)
 	if err != nil {
 		return err
-	}
-	var leaks []string
-	for _, r := range removed {
-		if strings.Contains(string(b), r.Value) {
-			// Name the key and the value's length, never the value.
-			leaks = append(leaks, fmt.Sprintf("%s (%d chars)", r.Key, len(r.Value)))
-		}
-	}
-	if len(leaks) > 0 {
-		return fmt.Errorf("values redacted under these keys still appear elsewhere; nothing written: %s",
-			strings.Join(leaks, ", "))
 	}
 	if err := os.WriteFile(out, b, 0o600); err != nil {
 		return err
 	}
 	st := m.Stats()
-	fmt.Printf("wrote %d calls to %s (%d values redacted); session: %d login, %d logout, open %v\n",
-		len(snap), out, len(removed), st.Logins, st.Logouts, st.Open)
+	fmt.Printf("wrote %d calls to %s (%d values redacted, anonymized=%v); session: %d login, %d logout, open %v\n",
+		len(snap), out, redactedCount, anonymize, st.Logins, st.Logouts, st.Open)
 	return nil
+}
+
+func execCall(snap map[string]entry, c call, fn func() (sysbus.Result, error)) error {
+	if !isReadOnlyMethod(c.Method) {
+		return fmt.Errorf("refusing non-read call %s", c.key())
+	}
+	start := time.Now()
+	res, err := fn()
+	e := entry{
+		Status: res.Status,
+		Data:   res.Data,
+		Millis: time.Since(start).Milliseconds(),
+	}
+	if err != nil {
+		e.Error = err.Error()
+		var rpc *sysbus.RPCError
+		if errors.As(err, &rpc) {
+			e.Code = rpc.Code
+		}
+	}
+	snap[c.key()] = e
+	return nil
+}
+
+func finalizeSnapshot(snap map[string]entry, anonymize bool) ([]byte, int, error) {
+	keys := make([]string, 0, len(snap))
+	for k := range snap {
+		keys = append(keys, k)
+	}
+	sort.Strings(keys)
+
+	var removed []removedValue
+	cleaned := make(map[string]entry, len(snap))
+	for _, k := range keys {
+		e := snap[k]
+		for _, f := range []*json.RawMessage{&e.Status, &e.Data} {
+			if len(*f) == 0 {
+				continue
+			}
+			clean, gone, err := redact(*f)
+			if err != nil {
+				*f = nil // not JSON we understand: drop rather than risk a leak
+				continue
+			}
+			*f = clean
+			removed = append(removed, gone...)
+		}
+		cleaned[k] = e
+	}
+
+	if anonymize {
+		anon := newAnonymizer()
+		anonSnap := make(map[string]entry, len(cleaned))
+		for _, k := range keys {
+			e := cleaned[k]
+			for _, f := range []*json.RawMessage{&e.Status, &e.Data} {
+				if len(*f) == 0 {
+					continue
+				}
+				out, err := anon.anonymizeJSON(*f)
+				if err != nil {
+					*f = nil
+					continue
+				}
+				*f = out
+			}
+			if e.Error != "" {
+				e.Error = anon.anonymizeString(e.Error)
+			}
+			anonSnap[anon.anonymizeString(k)] = e
+		}
+		cleaned = anonSnap
+	}
+
+	b, err := json.MarshalIndent(cleaned, "", "  ")
+	if err != nil {
+		return nil, 0, err
+	}
+
+	var leaks []string
+	outStr := string(b)
+	for _, r := range removed {
+		if strings.Contains(outStr, r.Value) {
+			// Name the key and the value's length, never the value.
+			leaks = append(leaks, fmt.Sprintf("%s (%d chars)", r.Key, len(r.Value)))
+		}
+	}
+	if len(leaks) > 0 {
+		return nil, 0, fmt.Errorf("values redacted under these keys still appear elsewhere; nothing written: %s",
+			strings.Join(leaks, ", "))
+	}
+	return b, len(removed), nil
 }

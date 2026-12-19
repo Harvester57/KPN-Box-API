@@ -84,7 +84,7 @@ type ExtenderDetailView struct {
 	Errors      []string    `json:"errors"`
 }
 
-func newWifiView(d kpnbox.WifiData, ext []ExtenderView, errMsg string) WifiView {
+func newWifiView(d kpnbox.WifiData, gatewayProductClass string, ext []ExtenderView, errMsg string) WifiView {
 	v := WifiView{
 		UpdatedAt:  d.At.UTC().Format(time.RFC3339),
 		Error:      errMsg,
@@ -136,8 +136,10 @@ func newWifiView(d kpnbox.WifiData, ext []ExtenderView, errMsg string) WifiView 
 		v.Radios = append(v.Radios, radioView(r))
 	}
 	if d.LEDsErr == nil {
-		if l, ok := d.LEDs["WifiGreen"]; ok {
-			v.GatewayLED = l.Brightness
+		if m, ok := kpnbox.LookupModel(gatewayProductClass); ok && m.DimLED != "" {
+			if l, ok := d.LEDs[m.DimLED]; ok {
+				v.GatewayLED = l.Brightness
+			}
 		}
 	}
 
@@ -267,8 +269,11 @@ func extenderDetailView(x kpnbox.ExtenderDetail, t1 ExtenderView, at time.Time) 
 	}
 	add("Memory", x.MemoryErr)
 	if x.LEDsErr == nil {
-		if l, ok := x.LEDs["DimPin"]; ok {
-			v.LED = l.Brightness
+		pc := cmp.Or(x.Info.ProductClass, t1.productClass)
+		if m, ok := kpnbox.LookupModel(pc); ok && m.DimLED != "" {
+			if l, ok := x.LEDs[m.DimLED]; ok {
+				v.LED = l.Brightness
+			}
 		}
 		if l, ok := x.LEDs["Root"]; ok {
 			v.LEDColor = l.CurrentColor

@@ -232,7 +232,7 @@
    "wlanvap": {
     "vap2g0guest": {
      "ActiveAssociatedDeviceNumberOfEntries": 0,
-     "BSSID": "02:00:00:00:04:09",
+     "BSSID": "02:00:00:00:04:0a",
      "BridgeInterface": "brguest",
      "MaxAssociatedDevices": 16,
      "SSID": "KPN_EXAMPLE_Gast",
@@ -244,7 +244,7 @@
     },
     "vap5g0guest": {
      "ActiveAssociatedDeviceNumberOfEntries": 0,
-     "BSSID": "02:00:00:00:04:0a",
+     "BSSID": "02:00:00:00:04:0b",
      "BridgeInterface": "brguest",
      "MaxAssociatedDevices": 16,
      "SSID": "KPN_EXAMPLE_Gast",
@@ -274,7 +274,7 @@
    "wlanvap": {
     "vap2g0backhaul": {
      "ActiveAssociatedDeviceNumberOfEntries": 0,
-     "BSSID": "02:00:00:00:04:0b",
+     "BSSID": "02:00:00:00:04:0c",
      "BridgeInterface": "bridge",
      "MaxAssociatedDevices": 32,
      "SSID": "BH_KPN_EXAMPLE",
@@ -286,7 +286,7 @@
     },
     "vap2g0ext": {
      "ActiveAssociatedDeviceNumberOfEntries": 0,
-     "BSSID": "02:00:00:00:04:0c",
+     "BSSID": "02:00:00:00:04:0d",
      "BridgeInterface": "bridge",
      "MaxAssociatedDevices": 80,
      "SSID": "KPN_EXAMPLE_ExtraWiFi2G",
@@ -298,7 +298,7 @@
     },
     "vap2g0priv": {
      "ActiveAssociatedDeviceNumberOfEntries": 4,
-     "BSSID": "02:00:00:00:04:0d",
+     "BSSID": "02:00:00:00:04:0e",
      "BridgeInterface": "bridge",
      "MaxAssociatedDevices": 80,
      "SSID": "KPN_EXAMPLE",
@@ -310,7 +310,7 @@
     },
     "vap5g0backhaul": {
      "ActiveAssociatedDeviceNumberOfEntries": 0,
-     "BSSID": "02:00:00:00:04:0e",
+     "BSSID": "02:00:00:00:04:0f",
      "BridgeInterface": "bridge",
      "MaxAssociatedDevices": 32,
      "SSID": "BH_KPN_EXAMPLE",
@@ -322,7 +322,7 @@
     },
     "vap5g0ext": {
      "ActiveAssociatedDeviceNumberOfEntries": 0,
-     "BSSID": "02:00:00:00:04:0f",
+     "BSSID": "02:00:00:00:04:10",
      "BridgeInterface": "bridge",
      "MaxAssociatedDevices": 80,
      "SSID": "KPN_EXAMPLE_ExtraWiFi5G",
@@ -334,7 +334,7 @@
     },
     "vap5g0priv": {
      "ActiveAssociatedDeviceNumberOfEntries": 0,
-     "BSSID": "02:00:00:00:04:10",
+     "BSSID": "02:00:00:00:04:11",
      "BridgeInterface": "bridge",
      "MaxAssociatedDevices": 80,
      "SSID": "KPN_EXAMPLE",
@@ -544,7 +544,7 @@
    "wlanvap": {
     "vap2g0ext": {
      "ActiveAssociatedDeviceNumberOfEntries": 0,
-     "BSSID": "02:00:00:00:04:11",
+     "BSSID": "02:00:00:00:04:12",
      "BridgeInterface": "bridge",
      "MaxAssociatedDevices": 32,
      "SSID": "KPN_EXAMPLE_ExtraWiFi2G",
@@ -556,7 +556,7 @@
     },
     "vap2g0priv": {
      "ActiveAssociatedDeviceNumberOfEntries": 2,
-     "BSSID": "02:00:00:00:04:07",
+     "BSSID": "02:00:00:00:04:08",
      "BridgeInterface": "bridge",
      "MaxAssociatedDevices": 32,
      "SSID": "KPN_EXAMPLE",
@@ -568,7 +568,7 @@
     },
     "vap5g0ext": {
      "ActiveAssociatedDeviceNumberOfEntries": 0,
-     "BSSID": "02:00:00:00:04:12",
+     "BSSID": "02:00:00:00:04:13",
      "BridgeInterface": "bridge",
      "MaxAssociatedDevices": 32,
      "SSID": "KPN_EXAMPLE_ExtraWiFi5G",
@@ -580,7 +580,7 @@
     },
     "vap5g0priv": {
      "ActiveAssociatedDeviceNumberOfEntries": 0,
-     "BSSID": "02:00:00:00:04:13",
+     "BSSID": "02:00:00:00:04:14",
      "BridgeInterface": "bridge",
      "MaxAssociatedDevices": 32,
      "SSID": "KPN_EXAMPLE",

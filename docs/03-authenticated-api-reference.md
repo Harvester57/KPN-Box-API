@@ -89,7 +89,7 @@ Every method below can be invoked via `POST http://192.168.2.254/ws` with `{"ser
 | :--- | :--- | :--- | :--- |
 | **`forceRenew`** | `void` | `{}` *(no arguments)* | *None* |
 
-#### Object `DHCPv4.Server.Pool.<PoolKey>.Rule.<RuleKey>.Lease.<LeaseKey>` (Example: `DHCPv4.Server.Pool.default.Rule.default.Lease.02:00:00:00:04:06:01`)
+#### Object `DHCPv4.Server.Pool.<PoolKey>.Rule.<RuleKey>.Lease.<LeaseKey>` (Example: `DHCPv4.Server.Pool.default.Rule.default.Lease.02:00:00:00:04:07:01`)
 | Method (`method`) | Return Type | Arguments (`parameters` JSON keys) | Mandatory Args |
 | :--- | :--- | :--- | :--- |
 | **`forceRenew`** | `void` | `{}` *(no arguments)* | *None* |

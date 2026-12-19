@@ -987,7 +987,7 @@ Applying the [`python-testing`](../.agents/skills/python-testing/SKILL.md) skill
   - **>= 95% overall package coverage** enforced in CI via `pytest --cov=aiokpnbox --cov-fail-under=95`.
 
 ### 7.2 Sanitized Fixture Architecture (`tests/fixtures/`)
-- Real JSON responses captured in [`dumps/unauthenticated/`](../dumps/unauthenticated) and [`dumps/authenticated/`](../dumps/authenticated) are extracted into focused per-method fixture files under `tests/fixtures/` with real credentials/serials/MACs replaced by deterministic test identifiers (`SerialNumber: "LK00000TEST001"`, `BaseMAC: "02:00:00:00:04:18"`, `WANIPv4: "198.51.100.42"`, `IPv6Prefix: "2001:db8:1234::/48"`).
+- Real JSON responses captured in [`dumps/unauthenticated/`](../dumps/unauthenticated) and [`dumps/authenticated/`](../dumps/authenticated) are extracted into focused per-method fixture files under `tests/fixtures/` with real credentials/serials/MACs replaced by deterministic test identifiers (`SerialNumber: "LK00000TEST001"`, `BaseMAC: "02:00:00:00:04:19"`, `WANIPv4: "198.51.100.42"`, `IPv6Prefix: "2001:db8:1234::/48"`).
 - `tests/conftest.py` provides:
   - `load_fixture(name: str) -> dict[str, Any]`
   - `mock_aioresponse` (`aioresponses` fixture intercepting `http://192.168.2.254/ws` and `http://192.168.2.254/ws/*`)

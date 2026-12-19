@@ -303,10 +303,10 @@ func TestMissingPasswordMakesNoRequest(t *testing.T) {
 
 func TestCallExtenderEnvelope(t *testing.T) {
 	box := newFakeBox(t)
-	box.authReply["Devices.Device.02:00:00:00:04:14.SSW:execAPI"] = `{"status":{"Total":123256,"Free":38124}}`
+	box.authReply["Devices.Device.02:00:00:00:04:15.SSW:execAPI"] = `{"status":{"Total":123256,"Free":38124}}`
 	m := NewSessionManager(box.client(t), staticCreds(testPassword))
 	err := m.WithSession(context.Background(), func(ctx context.Context, s *Session) error {
-		res, err := s.CallExtender(ctx, "02:00:00:00:04:14", "DeviceInfo.MemoryStatus", "get", nil)
+		res, err := s.CallExtender(ctx, "02:00:00:00:04:15", "DeviceInfo.MemoryStatus", "get", nil)
 		if err != nil {
 			return err
 		}

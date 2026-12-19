@@ -80,7 +80,7 @@ func (a *App) publishWifi(d kpnbox.WifiData, err error) {
 		}
 		a.mu.Unlock()
 	}
-	v := newWifiView(d, a.extenderViews(), msg)
+	v := newWifiView(d, a.gatewayProductClass(), a.extenderViews(), msg)
 	a.mu.Lock()
 	if err == nil {
 		a.lastWifi = &d

@@ -63,6 +63,9 @@
   .lamp.white {
     --c: var(--led-white);
   }
+  .lamp.purple {
+    --c: var(--led-purple);
+  }
   .lamp.blink {
     animation: blink 1.1s steps(2, jump-none) infinite;
   }

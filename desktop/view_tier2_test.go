@@ -134,3 +134,29 @@ func TestBackoff(t *testing.T) {
 		t.Fatalf("backoff = %v", seen)
 	}
 }
+
+func TestLanPortLabel(t *testing.T) {
+	cases := []struct {
+		in   string
+		want string
+	}{
+		{"ETH0", "LAN 1"},
+		{"ETH1", "LAN 2"},
+		{"ETH2", "LAN 3"},
+		{"ETH3", "LAN 4"},
+		{"ETH4", "LAN 5"},
+		{"ETH5", "LAN 6"},
+		{"", ""},
+		{"ETH", ""},
+		{"ETH-1", ""},
+		{"ETH+1", ""},
+		{"eth0", ""},
+		{"LAN1", ""},
+		{"ETH0a", ""},
+	}
+	for _, tc := range cases {
+		if got := lanPortLabel(tc.in); got != tc.want {
+			t.Errorf("lanPortLabel(%q) = %q, want %q", tc.in, got, tc.want)
+		}
+	}
+}

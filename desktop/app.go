@@ -448,13 +448,14 @@ func (a *App) runTier2(ctx context.Context) {
 	ticker := time.NewTicker(liveInterval)
 	defer ticker.Stop()
 	var (
-		lastInv    time.Time
-		lastPage   time.Time // last Wi-Fi or Security page batch
-		backoff    time.Duration
-		resumeAt   time.Time
-		wasHidden  bool
-		liveOK     bool // logged the first success since start or the last failure
-		lastFailed bool
+		lastInv     time.Time
+		lastPage    time.Time // last Wi-Fi or Security page batch
+		lastWANIntf string
+		backoff     time.Duration
+		resumeAt    time.Time
+		wasHidden   bool
+		liveOK      bool // logged the first success since start or the last failure
+		lastFailed  bool
 	)
 	for {
 		select {
@@ -492,6 +493,15 @@ func (a *App) runTier2(ctx context.Context) {
 		wifiDue := route == "wifi" && pageDue
 		secDue := route == "security" && pageDue
 		extMACs := a.extenderMACs()
+		linkType := ""
+		if t1 := a.GetTier1(); t1 != nil {
+			linkType = t1.WAN.LinkType
+		}
+		wanIntf := kpnbox.WANInterfaceFor(linkType)
+		if lastWANIntf != "" && wanIntf != lastWANIntf {
+			a.rates.MarkGap(time.Now())
+		}
+		lastWANIntf = wanIntf
 
 		var (
 			live    kpnbox.Live
@@ -505,7 +515,7 @@ func (a *App) runTier2(ctx context.Context) {
 		bctx, cancel := context.WithTimeout(ctx, tier2Timeout)
 		err := a.sessions.WithSession(bctx, func(ctx context.Context, s *sysbus.Session) error {
 			var err error
-			if live, err = kpnbox.FetchLive(ctx, s); err != nil {
+			if live, err = kpnbox.FetchLiveFor(ctx, s, wanIntf); err != nil {
 				return err
 			}
 			if invDue {
@@ -638,6 +648,25 @@ func (a *App) extenderPorts() map[string]string {
 		}
 	}
 	return ports
+}
+
+func (a *App) gatewayProductClass() string {
+	if t1 := a.GetTier1(); t1 != nil {
+		return t1.Gateway.ProductClass
+	}
+	return ""
+}
+
+func (a *App) extenderProductClass(mac string) string {
+	want := kpnbox.NormalizeMAC(mac)
+	if t1 := a.GetTier1(); t1 != nil {
+		for _, e := range t1.Extenders {
+			if kpnbox.NormalizeMAC(e.MAC) == want {
+				return e.productClass
+			}
+		}
+	}
+	return ""
 }
 
 func (a *App) publishInventory(inv kpnbox.Inventory, errMsg string) {
