@@ -1,85 +1,138 @@
-# KPN Box 12 (`Sagemcom F5359s`) `prplOS` / `sysbus` JSON-RPC & PCB API Reverse Engineering
+# KPN Box API & Desktop App
 
-**Target Hardware**: Sagemcom `F5359s` (`SagemcomFast5359_KPN`, Hardware `1.0`) + Paired Arcadyan `WE410443B-99s` (`KPN SuperWifi 1`)
-**Target Firmware**: `V12.C.26.04.02` (Rescue: `V12.C.25.08.16`, Bootloader: `0.96.42-sec`)
-**Software Stack**: SoftAtHome `prplOS` / `Lifebox` (`PCB` Process Communication Bus + `mod_sah_ws` `sah-ws-4` gateway + `NeMo` Network Modularity stack)
+Documentation, schemas, Python tools, and a native Windows desktop app for KPN routers running KPN Software (`prplOS` / SoftAtHome `sysbus`).
 
----
-
-## 1. Key Findings & Statistics
-
-By combining recursive PCB REST introspection (`GET /ws/<ObjectPath>`) with `sah-ws-4` JSON-RPC probing (`POST /ws`) across both the `anonymous` (unauthenticated) and `admin,httpd` (authenticated) ACL contexts, we extracted the complete live data model of `prplOS` on the KPN Box 12:
-
-| Metric | Value |
-| :--- | :--- |
-| **Total Registered Root Services on `sysbus`** | **56** (`33` fully introspectable + `2` sub-object accessible + `21` internal daemon-only) |
-| **Total Authenticated PCB Object Nodes** | **4,973** (`673` canonical singleton/template schemas) |
-| **Total Authenticated PCB Parameters** | **31,362** (with types, read/write flags, `min`/`max`/enum validators, and live values) |
-| **Total Authenticated RPC Function Instances** | **8,238** |
-| **Registered `NeMo.MIB` Data Models** | **45** (`base`, `ppp`, `dhcp`, `dhcpv6`, `nat`, `netdev`, `wlanradio`, `wlanvap`, etc.) |
-| **Instantiated `NeMo.Intf` Interfaces** | **130** (`data`, `ppp_vdata`, `dhcpv6_pdata`, `lan`, `bridge`, `brguest`, `ETH0..ETH3`, `rad2g0`, `rad5g0`, `vap*`, etc.) |
-| **Unauthenticated (`anonymous`) Accessible PCB Objects** | **27** (`DeviceInfo`, `NMC`, `NMC.Devices`, `MSS`, `LEDs`, `PasswordRecovery`, `UserInterface`, `eventmanager`) |
-| **Unauthenticated (`anonymous`) Accessible JSON-RPC Calls** | **16+** (including `NMC:getWANStatus`, `NMC.Devices:findSSW`, `NMC.Devices:getDevice`, `DeviceInfo:get`, `LEDs.LED:get`) |
+Instead of relying on the router's built-in web interface, this repository documents the underlying local JSON-RPC and PCB REST API and provides ready-to-use tooling on top of it.
 
 ---
 
-## 2. Documentation Index (`docs/`)
+## What's Inside
 
-| Document | Description |
-| :--- | :--- |
-| [**`docs/01-architecture-and-transport.md`**](./docs/01-architecture-and-transport.md) | `mod_sah_ws` HTTP/JSON-RPC transport protocol, `Content-Type` envelopes (`sah-ws-1..4`), `X-Sah-Login` / `X-Sah-Logout` session lifecycle, 4 response envelope shapes, `aiohttp` raw-IP cookie handling, and error codes |
-| [**`docs/02-unauthenticated-capabilities.md`**](./docs/02-unauthenticated-capabilities.md) | Full analysis of all 27 PCB objects, 89 parameters, and 16+ JSON-RPC methods reachable **without credentials** (`NMC:getWANStatus`, `NMC.Devices:findSSW`, `NMC.Devices:getDevice`, `LEDs`, `MSS`), plus the 56-service ACL comparison matrix |
-| [**`docs/03-authenticated-api-reference.md`**](./docs/03-authenticated-api-reference.md) | Complete reference of all 34+ accessible root services and every RPC method signature (`name`, return type, argument names, argument types, and mandatory flags) |
-| [**`docs/04-data-structures-and-field-dictionary.md`**](./docs/04-data-structures-and-field-dictionary.md) | Exhaustive field-by-field and value-by-value dictionary for all `673` canonical PCB object schemas, all `45` `NeMo.MIB` models, and `getNetDevStats` 64-bit interface counters |
-| [**`docs/05-superwifi-extender-proxy-api.md`**](./docs/05-superwifi-extender-proxy-api.md) | How the KPN Box 12 proxies `sysbus` JSON-RPC calls over MQTT to paired KPN SuperWifi extenders via `Devices.Device.<MAC>.SSW:execAPI` (including `DeviceInfo.MemoryStatus:get` and `LEDs.LED:get`) |
-| [**`docs/06-homeassistant-integration-blueprint.md`**](./docs/06-homeassistant-integration-blueprint.md) | Complete architectural blueprint and entity mapping for the Home Assistant custom integration (`custom_components/kpn_box`) using Two-Tier Hybrid Polling |
-| [**`docs/07-homeassistant-api-library-plan.md`**](./docs/07-homeassistant-api-library-plan.md) | Comprehensive engineering plan for the standalone async Python library (`aiokpnbox`) aligned with Home Assistant's API Library guidelines, Bronze-to-Platinum Quality Scale rules, `/python-patterns`, `/python-testing`, and `/error-handling` |
+- **KPN Box Desktop ([`desktop/`](./desktop/README.md))**: A standalone Go + Wails v2 + Svelte 5 Windows app for monitoring WAN status, live traffic, connected devices, DHCP leases, Wi-Fi/mesh extenders, and firewall/port-forward settings—without opening the router WebUI.
+- **Python Client & CLI ([`tools/`](./tools/))**: A lightweight `KPNBoxClient` ([`kpn_client.py`](./tools/kpn_client.py)), an interactive CLI ([`kpn_cli.py`](./tools/kpn_cli.py)), and crawlers used to extract live API schemas and generate docs.
+- **API Documentation ([`docs/`](./docs/))**: Protocol specs, unauthenticated vs. admin endpoints, full parameter/field dictionaries, SuperWifi proxy calls (`SSW:execAPI`), and Home Assistant integration blueprints.
+- **Extracted Schemas & Scrubbed Dumps ([`schemas/`](./schemas/), [`dumps/`](./dumps/))**: Complete PCB object trees, WebUI API definitions, and anonymized/redacted live dumps captured from a KPN Box 12 and SuperWifi 1.
 
 ---
 
-## 3. Repository Layout
+## Supported Hardware
 
-```text
+Live API behavior has been verified on a KPN Box 12 and SuperWifi 1. Additional KPN Software models are wired up in `desktop/` using metadata from KPN's unified WebUI, with write-heavy or hardware-specific controls (such as LED dimming) safely disabled until confirmed with real device snapshots.
 
-├── AGENTS.md                                       # Operational guide for AI agents working in this repo
-├── README.md                                       # Repository index & quickstart
-├── TASKS.md                                        # Active task tracker
-├── BACKLOG.md                                      # Completed work & research log
-├── docs\                                           # Comprehensive technical documentation (01..07)
-├── schemas\                                        # Programmatically extracted JSON schemas
-│   ├── sysbus-pcb-complete-schema.json             # All 4,973 PCB objects, 31,362 params, 8,238 functions
-│   ├── unauthenticated-vs-authenticated-matrix.json# Anonymous vs admin ACL comparison matrix
-│   ├── webui-api-catalog.json                      # 462 WebUI API definitions across 89 services
-│   └── webui-resources-manifest.json               # Full HTTP server static asset manifest (733 files)
-├── dumps\                                          # Raw live JSON dumps from 192.168.2.254
-│   ├── unauthenticated\                            # Unauthenticated GET /ws/<Root> & POST /ws dumps
-│   └── authenticated\                              # Authenticated GET /ws/<Root>, NeMo MIBs, SSW & RPC dumps
-├── tools\                                          # Python client library, crawlers, and CLI tools
-│   ├── kpn_client.py                               # Reusable KPNBoxClient with context manager auto-logout
-│   ├── kpn_cli.py                                  # Command-line query & introspection tool
-│   ├── probe_sysbus_model.py                       # Full PCB & JSON-RPC crawler (unauth + auth + SSW)
-│   ├── extract_webui_assets.py                     # WebUI asset downloader & YAML API extractor
-│   └── generate_docs.py                            # Automated Markdown documentation generator
-└── raw-webui\                                      # Mirror of WebUI YAML screens, JS helpers, and i18n files
-```
+| Model | `ProductClass` | Role | Status |
+| :--- | :--- | :--- | :--- |
+| **KPN Box 12** (Sagemcom) | `F5359s` | Gateway | Verified live (Firmware `V12.C.26.04.02`) |
+| **KPN SuperWifi 1** (Arcadyan) | `WE410443B-99s` | Mesh Extender | Verified live via `SSW:execAPI` |
+| **KPN Box 14** (Arcadyan) | `BoxV14` | Gateway | Multi-box ready; LED dimming disabled until verified |
+| **Experia Box V10** (ZTE) | `H369As` | Gateway | Multi-box ready (DSL `ppp_vvdata` support); LED dimming disabled until verified |
+| **Experia Box V10A** (Arcadyan) | `VRV9517s` | Gateway | Multi-box ready (DSL `ppp_vvdata` support); LED dimming disabled until verified |
+| **KPN SuperWifi 2** (Arcadyan) | `WE620242s` | Mesh Extender | Multi-box ready; LED dimming disabled until verified |
+| **Experia Wifi** (Arcadyan) | `WE420223-99s` | Mesh Extender | Multi-box ready; LED dimming disabled until verified |
 
 ---
 
-## 4. Quickstart CLI Usage (`tools/kpn_cli.py`)
+## Quick Start
+
+### 1. Run or Build KPN Box Desktop
+
+See [`desktop/README.md`](./desktop/README.md) for full details, session behavior, and verified switches. On a fresh clone (PowerShell):
 
 ```powershell
-# 1. Query live WAN IPv4/IPv6 status WITHOUT authentication:
+cd desktop/frontend
+npm install
+npm run build
+cd ..
+wails dev
+```
+
+To build a standalone Windows executable (`desktop/build/bin/KPNBoxDesktop.exe`):
+
+```powershell
+cd desktop
+wails build -trimpath
+```
+
+### 2. Query Your Router with the Python CLI
+
+Set your router password in `KPN_PASSWORD` (or pass `"--password=..."`) when running authenticated commands with [`tools/kpn_cli.py`](./tools/kpn_cli.py):
+
+```powershell
+# Unauthenticated: check live WAN IPv4/IPv6 status
 python tools/kpn_cli.py --unauth --service NMC --method getWANStatus
 
-# 2. Discover paired SuperWifi extenders WITHOUT authentication:
+# Unauthenticated: discover paired SuperWifi extenders
 python tools/kpn_cli.py --unauth --service NMC.Devices --method findSSW
 
-# 3. Query system RAM usage (`DeviceInfo.MemoryStatus:get`) with automatic login & logout:
-python tools/kpn_cli.py "--password=<ADMIN_PASSWORD>" --service DeviceInfo.MemoryStatus --method get
+# Authenticated: check system RAM usage (logs in and cleanly logs out)
+$env:KPN_PASSWORD = "your-router-admin-password"
+python tools/kpn_cli.py --service DeviceInfo.MemoryStatus --method get
 
-# 4. Query WAN PPPoE 64-bit byte/packet counters (`NeMo.Intf.ppp_vdata:getNetDevStats`):
-python tools/kpn_cli.py "--password=<ADMIN_PASSWORD>" --service NeMo.Intf.ppp_vdata --method getNetDevStats
+# Authenticated: query PPPoE 64-bit byte/packet counters
+python tools/kpn_cli.py --service NeMo.Intf.ppp_vdata --method getNetDevStats
 
-# 5. Proxy a `DeviceInfo.get` call to the paired SuperWifi extender (`02:00:00:00:02:00`):
-python tools/kpn_cli.py "--password=<ADMIN_PASSWORD>" --extender 02:00:00:00:02:00 --service DeviceInfo --method get
+# Authenticated: proxy a call to a paired SuperWifi extender by MAC
+python tools/kpn_cli.py --extender 02:00:00:00:02:00 --service DeviceInfo --method get
 ```
+
+### 3. Share an Anonymized Hardware Snapshot (Optional)
+
+If you own another KPN Software model (such as a KPN Box 14, V10, V10A, or SuperWifi 2) and want to help verify support, you can capture a read-only snapshot using `desktop/cmd/kpnsnap`:
+
+```powershell
+cd desktop
+$env:KPNBOX_PASSWORD = "your-router-admin-password"
+go run ./cmd/kpnsnap "-out=snapshot.json" -anonymize
+```
+
+`kpnsnap` only executes allowlisted read-only methods (`get*` and `findSSW`), redacts Wi-Fi passphrases/keys/PINs before anonymizing MACs, public IPs, serial numbers, SSIDs, and device names, and refuses to write if any redacted secret still appears in the output.
+
+---
+
+## Documentation ([`docs/`](./docs/))
+
+| Guide | What It Covers |
+| :--- | :--- |
+| [**`docs/01-architecture-and-transport.md`**](./docs/01-architecture-and-transport.md) | `mod_sah_ws` HTTP/JSON-RPC transport, `X-Sah-Login` / `X-Sah-Logout` session lifecycle, 4 response envelope shapes, and error codes |
+| [**`docs/02-unauthenticated-capabilities.md`**](./docs/02-unauthenticated-capabilities.md) | All 27 PCB objects, 89 parameters, and 16+ RPC methods available without logging in, plus the 56-service ACL comparison matrix |
+| [**`docs/03-authenticated-api-reference.md`**](./docs/03-authenticated-api-reference.md) | Reference of all 34+ accessible root services and RPC method signatures |
+| [**`docs/04-data-structures-and-field-dictionary.md`**](./docs/04-data-structures-and-field-dictionary.md) | Field-by-field dictionary for 673 canonical PCB object schemas, 45 `NeMo.MIB` models, and `getNetDevStats` counters |
+| [**`docs/05-superwifi-extender-proxy-api.md`**](./docs/05-superwifi-extender-proxy-api.md) | How the gateway proxies JSON-RPC calls over MQTT to SuperWifi extenders via `Devices.Device.<MAC>.SSW:execAPI` |
+| [**`docs/06-homeassistant-integration-blueprint.md`**](./docs/06-homeassistant-integration-blueprint.md) | Architectural blueprint for a Home Assistant integration using Two-Tier Hybrid Polling |
+| [**`docs/07-homeassistant-api-library-plan.md`**](./docs/07-homeassistant-api-library-plan.md) | Engineering plan for a standalone async Python library (`aiokpnbox`) |
+
+---
+
+## Repository Layout
+
+```text
+KPN-API/
+├── README.md                                        # Project overview & quickstart
+├── AGENTS.md                                        # Operational rules for AI agents
+├── TASKS.md                                         # Active task tracker
+├── BACKLOG.md                                       # Research log & completed milestones
+├── desktop/                                         # KPN Box Desktop (Go + Wails v2 + Svelte 5)
+├── docs/                                            # Protocol & API documentation (01..07)
+├── schemas/                                         # Extracted PCB, ACL, and WebUI API schemas
+│   ├── sysbus-pcb-complete-schema.json              # 4,973 PCB objects, 31,362 params, 8,238 functions
+│   ├── unauthenticated-vs-authenticated-matrix.json # Anonymous vs. admin ACL matrix
+│   ├── webui-api-catalog.json                       # 462 WebUI API definitions across 89 services
+│   └── webui-resources-manifest.json                # WebUI static asset manifest (733 files)
+├── dumps/                                           # Scrubbed live JSON captures
+│   ├── unauthenticated/                             # Anonymous GET /ws/<Root> & POST /ws dumps
+│   └── authenticated/                               # Admin GET /ws/<Root>, NeMo MIBs, SSW & RPC dumps
+├── tools/                                           # Python client, CLI, crawlers & doc generator
+│   ├── kpn_client.py                                # Reusable KPNBoxClient with auto-logout
+│   ├── kpn_cli.py                                   # Command-line query & introspection tool
+│   ├── probe_sysbus_model.py                        # Full PCB & JSON-RPC crawler
+│   ├── extract_webui_assets.py                      # WebUI asset & YAML API extractor
+│   └── generate_docs.py                             # Markdown documentation generator
+└── raw-webui/                                       # Mirror of stock WebUI YAML screens, JS, and i18n
+```
+
+---
+
+## Key API Notes & Stats
+
+- **Mapped Surface (Box 12 `V12.C.26.04.02`)**: 56 root `sysbus` services (`33` introspectable, `2` sub-object accessible, `21` internal), `4,973` PCB object nodes (`673` canonical schemas), `31,362` parameters, `8,238` RPC functions, `45` `NeMo.MIB` models, and `27` unauthenticated PCB objects.
+- **Always Close Sessions (`X-Sah-Logout`)**: Every `sah.Device.Information:createContext` login increments the router's persistent `LoginSuccessCounter`. Always release contexts with `Authorization: X-Sah-Logout <contextID>` (or use `with KPNBoxClient(...) as client:` in Python / `sysbus.SessionManager` in Go). Sending `X-Sah <contextID>` on `releaseContext` does **not** close the session and returns error `196618`.
+- **Example Identifiers**: Public IPs (`203.0.113.x`, `2001:db8:1234::/48`), MAC addresses (`02:00:00:00:...`), serial numbers, SSIDs, and secrets across [`dumps/`](./dumps/), [`schemas/`](./schemas/), [`docs/`](./docs/), and test fixtures are scrubbed/documentation placeholders.
