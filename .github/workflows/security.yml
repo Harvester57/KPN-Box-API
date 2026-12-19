@@ -1,0 +1,66 @@
+name: Security
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "desktop/go.mod"
+      - "desktop/go.sum"
+      - "desktop/**/*.go"
+      - ".github/workflows/security.yml"
+  pull_request:
+    branches:
+      - main
+    paths:
+      - "desktop/go.mod"
+      - "desktop/go.sum"
+      - "desktop/**/*.go"
+      - ".github/workflows/security.yml"
+  schedule:
+    - cron: "30 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  govulncheck:
+    name: Go Vulnerability Scan (govulncheck)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup Go
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: desktop/go.mod
+          go-version-file-latest-patch: true
+          cache-dependency-path: desktop/go.sum
+
+      - name: Prepare placeholder embed directory
+        run: |
+          mkdir -p desktop/frontend/dist
+          touch desktop/frontend/dist/.keep
+
+      - name: Install govulncheck
+        run: go install golang.org/x/vuln/cmd/govulncheck@v1.11.0
+
+      - name: Run govulncheck on pure-Go packages
+        working-directory: desktop
+        run: govulncheck -show verbose ./internal/... ./cmd/...
+
+      - name: Run govulncheck for Windows target
+        working-directory: desktop
+        env:
+          GOOS: windows
+          CGO_ENABLED: "0"
+        run: govulncheck -show verbose ./...

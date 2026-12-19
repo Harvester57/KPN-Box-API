@@ -37,7 +37,7 @@ func (r Result) Decode(v any) error {
 		return fmt.Errorf("%w: empty payload", ErrParse)
 	}
 	if err := json.Unmarshal(p, v); err != nil {
-		return fmt.Errorf("%w: %v", ErrParse, err)
+		return fmt.Errorf("%w: %w", ErrParse, err)
 	}
 	return nil
 }
@@ -85,7 +85,7 @@ func ParseEnvelope(service, method string, body []byte) (Result, error) {
 func parseEnvelope(service, method string, body []byte) (Result, error) {
 	var env wireEnvelope
 	if err := json.Unmarshal(body, &env); err != nil {
-		return Result{}, fmt.Errorf("%w: %s:%s: %v", ErrParse, service, method, err)
+		return Result{}, fmt.Errorf("%w: %s:%s: %w", ErrParse, service, method, err)
 	}
 	if !isNull(env.Result) {
 		return parseEnvelope(service, method, env.Result)

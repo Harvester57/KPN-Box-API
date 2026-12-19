@@ -32,7 +32,7 @@ func NewLoop[T any](interval, timeout time.Duration, fetch func(ctx context.Cont
 	}
 }
 
-// Run polls immediately and then on every tick until ctx is cancelled.
+// Run polls immediately and then on every tick until ctx is canceled.
 func (l *Loop[T]) Run(ctx context.Context) {
 	timer := time.NewTimer(0)
 	defer timer.Stop()

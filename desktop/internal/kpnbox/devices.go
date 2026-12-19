@@ -33,6 +33,7 @@ func (a *addrList) UnmarshalJSON(b []byte) error {
 	var v []IPAddr
 	if err := json.Unmarshal(b, &v); err != nil {
 		*a = nil
+		//nolint:nilerr // one malformed address entry falls back to nil.
 		return nil
 	}
 	*a = v
@@ -105,6 +106,7 @@ func GetDevices(ctx context.Context, c Caller) (devices []Device, skipped int, e
 	}
 	var raws []json.RawMessage
 	if err := res.Decode(&raws); err != nil {
+		//nolint:staticcheck // ST1005: Devices is the exact sysbus service name.
 		return nil, 0, fmt.Errorf("Devices:get: %w", err)
 	}
 	for _, r := range raws {

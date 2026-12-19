@@ -359,7 +359,7 @@ func (m *SessionManager) login(ctx context.Context) (*Session, error) {
 	}
 	var lr loginResponse
 	if err := json.Unmarshal(body, &lr); err != nil {
-		return nil, fmt.Errorf("%w: createContext: %v", ErrParse, err)
+		return nil, fmt.Errorf("%w: createContext: %w", ErrParse, err)
 	}
 	if lr.Data.ContextID == "" {
 		if strings.TrimSpace(string(lr.Status)) == "1" {
@@ -377,7 +377,7 @@ func (m *SessionManager) login(ctx context.Context) (*Session, error) {
 	}, nil
 }
 
-// logout releases the context. It runs even if ctx is already cancelled.
+// logout releases the context. It runs even if ctx is already canceled.
 func (m *SessionManager) logout(ctx context.Context, s *Session) {
 	lctx, cancel := context.WithTimeout(context.WithoutCancel(ctx), m.logoutTimeout)
 	defer cancel()

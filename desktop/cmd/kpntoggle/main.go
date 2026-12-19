@@ -53,6 +53,14 @@ func main() {
 
 func same(a, b any) bool { return reflect.DeepEqual(a, b) }
 
+func mustAs[T any](v any) T {
+	t, ok := v.(T)
+	if !ok {
+		panic(fmt.Sprintf("kpntoggle: unexpected state type %T", v))
+	}
+	return t
+}
+
 func ledToggle(on func(kpnbox.SessionCaller) kpnbox.Caller, key string,
 	set func(context.Context, kpnbox.SessionCaller, int) error) toggle {
 	const test = 25
@@ -74,9 +82,9 @@ func ledToggle(on func(kpnbox.SessionCaller) kpnbox.Caller, key string,
 		apply: func(ctx context.Context, c kpnbox.SessionCaller, _ any) (string, error) {
 			return fmt.Sprintf("%s brightness %d", key, test), set(ctx, c, test)
 		},
-		applied: func(now, _ any) bool { return now.(map[string]int)[key] == test },
+		applied: func(now, _ any) bool { return mustAs[map[string]int](now)[key] == test },
 		restore: func(ctx context.Context, c kpnbox.SessionCaller, before any) error {
-			return set(ctx, c, before.(map[string]int)[key])
+			return set(ctx, c, mustAs[map[string]int](before)[key])
 		},
 		restored: same, // every LED's brightness as before, not just the one written
 	}
@@ -159,14 +167,14 @@ func wifiToggle(intf, kind string, set func(context.Context, kpnbox.Caller, bool
 			return st, nil
 		},
 		apply: func(ctx context.Context, c kpnbox.SessionCaller, before any) (string, error) {
-			to := !before.(wifiState).on()
+			to := !mustAs[wifiState](before).on()
 			return fmt.Sprintf("%s Wi-Fi on=%v", kind, to), set(ctx, c, to)
 		},
-		applied: func(now, before any) bool { return now.(wifiState).all(!before.(wifiState).on()) },
+		applied: func(now, before any) bool { return mustAs[wifiState](now).all(!mustAs[wifiState](before).on()) },
 		restore: func(ctx context.Context, c kpnbox.SessionCaller, before any) error {
-			return set(ctx, c, before.(wifiState).on())
+			return set(ctx, c, mustAs[wifiState](before).on())
 		},
-		restored: func(now, before any) bool { return same(now.(wifiState).Up, before.(wifiState).Up) },
+		restored: func(now, before any) bool { return same(mustAs[wifiState](now).Up, mustAs[wifiState](before).Up) },
 	}
 }
 
@@ -180,21 +188,23 @@ func toggleFor(args []string, ext string) (toggle, error) {
 			return toggle{}, errors.New("no extender found")
 		}
 		return ledToggle(func(c kpnbox.SessionCaller) kpnbox.Caller { return kpnbox.OnExtender(c, ext) }, "DimPin",
-			func(ctx context.Context, c kpnbox.SessionCaller, b int) error { return kpnbox.SetExtenderLED(ctx, c, ext, b) }), nil
+			func(ctx context.Context, c kpnbox.SessionCaller, b int) error {
+				return kpnbox.SetExtenderLED(ctx, c, ext, b)
+			}), nil
 	case "ping":
 		return toggle{settle: 6 * time.Second, hold: 3 * time.Second,
 			read: func(ctx context.Context, c kpnbox.SessionCaller) (any, error) { return kpnbox.GetRespondToPing(ctx, c) },
 			apply: func(ctx context.Context, c kpnbox.SessionCaller, before any) (string, error) {
-				b := before.(kpnbox.RespondToPing)
+				b := mustAs[kpnbox.RespondToPing](before)
 				t := kpnbox.RespondToPing{EnableIPv4: !b.EnableIPv4, EnableIPv6: !b.EnableIPv6}
 				return fmt.Sprintf("ping %+v", t), kpnbox.SetRespondToPing(ctx, c, t)
 			},
 			applied: func(now, before any) bool {
-				n, b := now.(kpnbox.RespondToPing), before.(kpnbox.RespondToPing)
+				n, b := mustAs[kpnbox.RespondToPing](now), mustAs[kpnbox.RespondToPing](before)
 				return n.EnableIPv4 != b.EnableIPv4 && n.EnableIPv6 != b.EnableIPv6
 			},
 			restore: func(ctx context.Context, c kpnbox.SessionCaller, before any) error {
-				return kpnbox.SetRespondToPing(ctx, c, before.(kpnbox.RespondToPing))
+				return kpnbox.SetRespondToPing(ctx, c, mustAs[kpnbox.RespondToPing](before))
 			},
 			restored: same,
 		}, nil
@@ -209,16 +219,16 @@ func toggleFor(args []string, ext string) (toggle, error) {
 				return upnpState{fw.UpnpPortForwardingEnable, fw.UpnpPortForwardingStatus, rules}, err
 			},
 			apply: func(ctx context.Context, c kpnbox.SessionCaller, before any) (string, error) {
-				to := !before.(upnpState).Enable
+				to := !mustAs[upnpState](before).Enable
 				return fmt.Sprintf("UPnP on=%v", to), kpnbox.SetUPnP(ctx, c, to)
 			},
-			applied: func(now, before any) bool { return now.(upnpState).Enable != before.(upnpState).Enable },
+			applied: func(now, before any) bool { return mustAs[upnpState](now).Enable != mustAs[upnpState](before).Enable },
 			restore: func(ctx context.Context, c kpnbox.SessionCaller, before any) error {
-				return kpnbox.SetUPnP(ctx, c, before.(upnpState).Enable)
+				return kpnbox.SetUPnP(ctx, c, mustAs[upnpState](before).Enable)
 			},
 			// The switch must be back; rules opened by devices are reported if they did not survive.
 			restored: func(now, before any) bool {
-				n, b := now.(upnpState), before.(upnpState)
+				n, b := mustAs[upnpState](now), mustAs[upnpState](before)
 				return n.Enable == b.Enable && n.Status == b.Status
 			},
 		}, nil
@@ -246,12 +256,12 @@ func toggleFor(args []string, ext string) (toggle, error) {
 				return rules, err
 			},
 			apply: func(ctx context.Context, c kpnbox.SessionCaller, before any) (string, error) {
-				r, _ := find(before.([]kpnbox.PortForward))
+				r, _ := find(mustAs[[]kpnbox.PortForward](before))
 				return fmt.Sprintf("%s enable=%v", id, !r.Enable), kpnbox.EnablePortForward(ctx, c, id, !r.Enable)
 			},
 			// Same rules, same count; only this rule's Enable (and Status) flipped.
 			applied: func(now, before any) bool {
-				n, b := now.([]kpnbox.PortForward), before.([]kpnbox.PortForward)
+				n, b := mustAs[[]kpnbox.PortForward](now), mustAs[[]kpnbox.PortForward](before)
 				if len(n) != len(b) {
 					return false
 				}
@@ -274,7 +284,7 @@ func toggleFor(args []string, ext string) (toggle, error) {
 				return true
 			},
 			restore: func(ctx context.Context, c kpnbox.SessionCaller, before any) error {
-				r, _ := find(before.([]kpnbox.PortForward))
+				r, _ := find(mustAs[[]kpnbox.PortForward](before))
 				return kpnbox.EnablePortForward(ctx, c, id, r.Enable)
 			},
 			restored: same, // the whole list identical to before

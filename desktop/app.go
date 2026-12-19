@@ -157,8 +157,9 @@ func (a *App) savedPasswordRejected() bool {
 // newLogger writes to the file named by KPNBOX_LOG, or discards. It never
 // receives passwords: only states, counts and error codes are logged.
 func newLogger() *slog.Logger {
-	var w io.Writer = io.Discard
+	w := io.Discard
 	if p := os.Getenv("KPNBOX_LOG"); p != "" {
+		//nolint:gosec // G703: KPNBOX_LOG is an explicit user-configured log file path.
 		if f, err := os.OpenFile(p, os.O_CREATE|os.O_APPEND|os.O_WRONLY, 0o600); err == nil {
 			w = f
 		}

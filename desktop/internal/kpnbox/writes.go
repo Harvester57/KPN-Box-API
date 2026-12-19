@@ -23,6 +23,7 @@ var ErrDenied = errors.New("the box refused this change")
 func write(ctx context.Context, c Caller, service, method string, params any) error {
 	_, err := c.Call(ctx, service, method, params)
 	if errors.Is(err, sysbus.ErrPermission) {
+		//nolint:errorlint // intentionally breaks the sysbus.ErrPermission chain.
 		return fmt.Errorf("%s:%s: %w (%v)", service, method, ErrDenied, err)
 	}
 	return err

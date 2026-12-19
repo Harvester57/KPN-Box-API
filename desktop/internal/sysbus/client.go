@@ -158,7 +158,7 @@ func (c *Client) introspect(ctx context.Context, objectPath string, auth *authSt
 		Errors []wireError `json:"errors"`
 	}
 	if err := json.Unmarshal(fixed, &probe); err != nil {
-		return nil, fmt.Errorf("%w: introspect %s: %v", ErrParse, objectPath, err)
+		return nil, fmt.Errorf("%w: introspect %s: %w", ErrParse, objectPath, err)
 	}
 	if len(probe.Errors) > 0 && !bytes.Contains(fixed, []byte(`"objectInfo"`)) {
 		e := probe.Errors[0]

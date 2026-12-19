@@ -124,12 +124,12 @@ func TestTier1ViewModels(t *testing.T) {
 func TestLEDViewsUnderscorePurpleAndDeterminism(t *testing.T) {
 	// Experia Box V10 underscore-delimited LEDs + unknown extra key.
 	v10 := map[string]kpnbox.LED{
-		"Power_Red":     {CurrentColor: "BlinkRed", Brightness: 200},
-		"Power_Green":   {CurrentColor: "Off", Brightness: 0},
-		"Internet_Red":  {CurrentColor: "Off"},
-		"Wireless_Blue": {CurrentColor: "PlainBlue", Brightness: 255},
+		"Power_Red":      {CurrentColor: "BlinkRed", Brightness: 200},
+		"Power_Green":    {CurrentColor: "Off", Brightness: 0},
+		"Internet_Red":   {CurrentColor: "Off"},
+		"Wireless_Blue":  {CurrentColor: "PlainBlue", Brightness: 255},
 		"Service_Yellow": {CurrentColor: "PlainYellow", Brightness: 180},
-		"DSL_L1":        {CurrentColor: "PlainGreen", Brightness: 255},
+		"DSL_L1":         {CurrentColor: "PlainGreen", Brightness: 255},
 	}
 	got := ledViews(v10)
 	var names []string

@@ -288,7 +288,10 @@ func (a *App) RebootBox(confirm string) WriteResult {
 	ctx, cancel := context.WithTimeout(a.ctx, 20*time.Second)
 	defer cancel()
 	wrote, err := writeOnce(ctx, a.sessions.WithSession,
-		func(ctx context.Context, s *sysbus.Session) error { _, err := kpnbox.GetMemoryStatus(ctx, s); return err },
+		func(ctx context.Context, s *sysbus.Session) error {
+			_, err := kpnbox.GetMemoryStatus(ctx, s)
+			return err
+		},
 		func(ctx context.Context, s *sysbus.Session) error { return kpnbox.Reboot(ctx, s) })
 	// The box may go down before it answers: once the request was sent, a
 	// lost connection most likely means it is restarting.

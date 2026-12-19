@@ -81,6 +81,7 @@ func FetchWifi(ctx context.Context, s SessionCaller, extenders []string) (WifiDa
 		}
 		d.Extenders = append(d.Extenders, fetchExtender(ctx, s, mac))
 	}
+	//nolint:nilerr // returns partial WifiData collected before ctx cancellation.
 	return d, nil
 }
 

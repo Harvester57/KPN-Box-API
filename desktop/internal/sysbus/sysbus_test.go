@@ -177,7 +177,7 @@ func TestWithSessionReleasesOnEveryPath(t *testing.T) {
 			}()
 			return m.WithSession(context.Background(), func(context.Context, *Session) error { panic("kaboom") })
 		}},
-		{"caller context cancelled mid-session", func(m *SessionManager) error {
+		{"caller context canceled mid-session", func(m *SessionManager) error {
 			ctx, cancel := context.WithCancel(context.Background())
 			return m.WithSession(ctx, func(context.Context, *Session) error {
 				cancel()
