@@ -67,8 +67,8 @@ jobs:
       - name: Setup Go
         uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
-          go-version-file: desktop/go.mod
-          go-version-file-latest-patch: true
+          go-version: 'stable'
+          check-latest: true
           cache-dependency-path: desktop/go.sum
 
       - name: Ensure C compiler for race detector
@@ -115,8 +115,8 @@ jobs:
       - name: Setup Go
         uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
-          go-version-file: desktop/go.mod
-          go-version-file-latest-patch: true
+          go-version: 'stable'
+          check-latest: true
           cache-dependency-path: desktop/go.sum
 
       - name: Install Wails CLI matching go.mod
@@ -160,8 +160,8 @@ jobs:
       - name: Setup Go
         uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
-          go-version-file: desktop/go.mod
-          go-version-file-latest-patch: true
+          go-version: 'stable'
+          check-latest: true
           cache-dependency-path: desktop/go.sum
 
       - name: Cross-compile and package CLI binaries
